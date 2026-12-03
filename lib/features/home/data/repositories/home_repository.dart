@@ -368,8 +368,8 @@ class HomeRepository {
   // düzenli ifade (`inceleme_tam_satir_test.dart`) ardışık dizgi bekliyor,
   // araya giren bir yorum satırı eşleşmeyi komple düşürüyor.
   static const String _kuyrukSutunlari =
-      'id,title,summary,image_url,thumb_image_url,image_lqip,source_name,'
-      'source_url,created_at,published_at,topic,region,category_id,'
+      'id,title,summary,image_url,image_credit,thumb_image_url,image_lqip,'
+      'source_name,source_url,created_at,published_at,topic,region,category_id,'
       'hero_score,status,article_format,rejection_reason,rejected_at,'
       'ozel_bolum,scheduled_at,story_image_url,title_en,is_hero,is_breaking,'
       'sosyal_instagram,sosyal_facebook';

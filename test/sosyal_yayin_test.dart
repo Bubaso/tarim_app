@@ -131,6 +131,28 @@ void main() {
       expect(blok.group(1)!, contains('sosyal_facebook'));
     });
 
+    test('çipin okuduğu HER sütun kuyrukta çekiliyor', () {
+      // 3 Aralık 2026: çip `image_credit`e bakıyordu ama sorgu onu
+      // çekmiyordu. Model null görüyor, çip "künye yok" diyip kendini
+      // kapatıyordu — künyesi OLAN haberlerde bile. Hata ekranda
+      // görünüyordu ama yanlış sebebi gösteriyordu; onay kuyruğundaki
+      // iki haberin de künyesi vardı.
+      final k = _oku('lib/features/home/data/repositories/'
+          'home_repository.dart');
+      final blok = RegExp(r"_kuyrukSutunlari\s*=\s*((?:\s*'[^']*'\s*)+);")
+          .firstMatch(k);
+      expect(blok, isNotNull);
+      for (final a in [
+        'image_url',
+        'image_credit',
+        'sosyal_instagram',
+        'sosyal_facebook',
+      ]) {
+        expect(blok!.group(1)!, contains(a),
+            reason: '_sosyalKararlari bu sütunu okuyor ama sorgu çekmiyor');
+      }
+    });
+
     test('ANA SAYFA listesi işaretleri ÇEKMİYOR', () {
       // Okura ait bir bilgi değil. 500 satırda iki sütun taşımak bedava
       // değil ve kart bunları hiç okumuyor.
