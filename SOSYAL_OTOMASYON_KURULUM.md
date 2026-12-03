@@ -84,14 +84,22 @@ istek sınırına** takıldı (`OAuthException 4`). Karosel başına ~10 Graph
 
 | | Koşu başına | Günlük tavan |
 |---|---|---|
-| Instagram | 1 | 3 |
+| Instagram | 1 | **5** |
 | Facebook | 6 | yok |
 
-Instagram'ın günlük 3'ü hız değil **görünüm** kararı. Tavan dolunca
-kuyruktaki satırlar düşmüyor, ertesi güne kalıyor.
+Instagram'ın günlük tavanı hız değil **görünüm** kararı. 3 Aralık
+2026'da 3 olarak kondu, aynı gün 5'e çıkarıldı: ilk gerçek koşuda üç
+haberin ikisi kuyrukta kaldı ve sınır fazla dar bulundu.
+
+**Hız sınırı değişmedi** — koşu başına hâlâ 1 gönderi. Yani 5 kare en
+erken beş koşuda, ~75 dakikada çıkıyor; Meta'nın istek sınırına yaklaşan
+bir şey olmuyor.
+
+Tavan dolunca kuyruktaki satırlar düşmüyor: `planlanan` zamanları
+pencerenin serbest kalacağı ana atılıyor ve sonra gidiyorlar.
 
 Günde ortalama 18,9 haber yayınlanıyor. Yani Facebook kuyruğu aynı gün
-boşalıyor, Instagram kuyruğu işaretlenen sayıya bağlı — günde 3'ten fazla
+boşalıyor, Instagram kuyruğu işaretlenen sayıya bağlı — günde 5'ten fazla
 işaretlenirse birikir.
 
 ---
@@ -272,7 +280,7 @@ sekmesi.
 | Hiçbir gönderi gitmiyor, satırlar "kuyrukta" | Actions sekmesi: zamanlama susmuş olabilir (60 gün kuralı) ya da sır eksik |
 | Satır "hata", mesaj `OAuthException 4` | Uygulama istek sınırı. Kendiliğinden geçiyor; satır "Yeniden kuyruğa al" ile tekrar denenir |
 | Satır "gönderiliyor"da takılı | Koşu gönderim ortasında ölmüş. **Önce mecrada gerçekten var mı diye bak**, sonra karar ver |
-| Instagram günde 3'te duruyor | Tavan. `GUNLUK_TAVAN` içinde |
+| Instagram günde 5'te duruyor | Tavan. `GUNLUK_TAVAN` içinde |
 | Çipler her haberde kapalı | Göç uygulanmamış ya da `_kuyrukSutunlari` sütunları çekmiyor |
 | Onay kuyruğu komple boş | Göç uygulanmadan dağıtım yapılmış. Göçü uygula |
 
