@@ -97,6 +97,19 @@ class _SosyalPanelEkraniState extends ConsumerState<SosyalPanelEkrani> {
             const LinearProgressIndicator(minHeight: 2),
           ],
           const SizedBox(height: 22),
+          _baslik('Hikâye hattı'),
+          Padding(
+            padding: const EdgeInsets.only(top: 4, bottom: 10),
+            child: Text(
+              'Portala düşen her hikâye, onay beklemeden iki mecraya da '
+              'Story olarak gidiyor. Anahtar kapanınca yeni hikâye '
+              'kuyruğa GİRMİYOR; kuyrukta bekleyen varsa onu aşağıdan '
+              'tek tek çıkarmak gerekiyor.',
+              style: GoogleFonts.inter(fontSize: 12, color: _soluk),
+            ),
+          ),
+          _hikayeAnahtarlari(),
+          const SizedBox(height: 28),
           _baslik('Son gönderiler'),
           const SizedBox(height: 10),
           _sonGonderiler(),
@@ -115,6 +128,72 @@ class _SosyalPanelEkraniState extends ConsumerState<SosyalPanelEkrani> {
       ),
     );
   }
+
+  // ─── hikâye anahtarları ───────────────────────────────────────────────
+  Widget _hikayeAnahtarlari() {
+    final akis = ref.watch(sosyalAyarlarProvider);
+    return akis.when(
+      loading: () => const Padding(
+          padding: EdgeInsets.symmetric(vertical: 12),
+          child: LinearProgressIndicator(minHeight: 2)),
+      error: (e, _) => _uyari('Anahtarlar okunamadı.\n\n$e'),
+      data: (ayar) => Column(
+        children: [
+          _anahtar('hikaye_instagram', 'Instagram Story', _ig,
+              ayar['hikaye_instagram'] ?? true),
+          const SizedBox(height: 8),
+          _anahtar('hikaye_facebook', 'Facebook Story', _fb,
+              ayar['hikaye_facebook'] ?? true),
+        ],
+      ),
+    );
+  }
+
+  Widget _anahtar(String kod, String ad, Color renk, bool acik) => Container(
+        padding: const EdgeInsets.fromLTRB(12, 4, 6, 4),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+              color: isDark
+                  ? Colors.white12
+                  : Colors.black.withValues(alpha: .1)),
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.amp_stories_rounded, size: 18, color: renk),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(ad,
+                  style: GoogleFonts.inter(
+                      fontSize: 13.5, fontWeight: FontWeight.w600)),
+            ),
+            Text(acik ? 'açık' : 'kapalı',
+                style: GoogleFonts.inter(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w800,
+                    color: acik ? Colors.green.shade600 : _soluk)),
+            Switch(
+              value: acik,
+              activeThumbColor: renk,
+              onChanged: _islemde
+                  ? null
+                  : (y) async {
+                      setState(() => _islemde = true);
+                      final ok = await ref
+                          .read(sosyalDeposuProvider)
+                          .ayarDegistir(kod, y);
+                      _bildir(ok
+                          ? (y
+                              ? '$ad açıldı. Bundan sonraki hikâyeler gider.'
+                              : '$ad kapandı. Yeni hikâye kuyruğa girmez.')
+                          : 'Anahtar yazılamadı.');
+                      ref.invalidate(sosyalAyarlarProvider);
+                      _tazele();
+                    },
+            ),
+          ],
+        ),
+      );
 
   Widget _baslik(String s) => Text(s,
       style: GoogleFonts.outfit(fontSize: 17, fontWeight: FontWeight.w800));
@@ -140,6 +219,17 @@ class _SosyalPanelEkraniState extends ConsumerState<SosyalPanelEkrani> {
     );
   }
 
+  /// Hatalı satırı yeniden dener.
+  ///
+  /// Haber satırı RPC'den, Story satırı doğrudan güncellemeden geçiyor
+  /// (bkz. `SosyalDeposu.yenidenDene`); panel ikisini ayırt etmiyor.
+  Future<void> _yeniden(SosyalGonderi g) async {
+    setState(() => _islemde = true);
+    final sonuc = await ref.read(sosyalDeposuProvider).yenidenDene(g);
+    _bildir(_cevir(sonuc));
+    _tazele();
+  }
+
   Widget _satir(SosyalGonderi g) {
     final (renk, ikon, etiket) = switch (g.durum) {
       'gonderildi' => (Colors.green.shade600, Icons.check_circle_rounded,
@@ -163,14 +253,20 @@ class _SosyalPanelEkraniState extends ConsumerState<SosyalPanelEkrani> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(g.instagram ? Icons.camera_alt_rounded : Icons.public_rounded,
-              size: 18, color: mecraRenk),
+          Icon(
+              g.hikaye
+                  ? Icons.amp_stories_rounded
+                  : (g.instagram
+                      ? Icons.camera_alt_rounded
+                      : Icons.public_rounded),
+              size: 18,
+              color: mecraRenk),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(g.haberBasligi ?? '(başlık yok)',
+                Text(g.etiket,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.inter(
@@ -189,6 +285,14 @@ class _SosyalPanelEkraniState extends ConsumerState<SosyalPanelEkrani> {
                               fontWeight: FontWeight.w800,
                               color: renk)),
                     ]),
+                    // Mecra adı yazıyla da duruyor: simge rengi Story ile
+                    // akış gönderisini ayırmaya yetmiyor, ikisi de aynı
+                    // mecranın rengini taşıyor.
+                    Text(g.mecraAdi,
+                        style: GoogleFonts.inter(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: mecraRenk)),
                     if (g.sayfaSayisi > 1)
                       Text('${g.sayfaSayisi} sayfa',
                           style:
@@ -220,8 +324,7 @@ class _SosyalPanelEkraniState extends ConsumerState<SosyalPanelEkrani> {
             IconButton(
               tooltip: 'Yeniden kuyruğa al',
               icon: const Icon(Icons.replay_rounded, size: 19),
-              onPressed:
-                  _islemde ? null : () => _kuyrugaAt(g.haberId, g.mecra),
+              onPressed: _islemde ? null : () => _yeniden(g),
             ),
           if (g.durum == 'kuyrukta')
             IconButton(

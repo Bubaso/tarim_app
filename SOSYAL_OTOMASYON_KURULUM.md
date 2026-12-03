@@ -239,12 +239,124 @@ Actions'tan: **Sosyal yayın → Run workflow**.
 
 ---
 
+## Hikâyeler → Instagram ve Facebook Story
+
+**Portala düşen her hikâye, onay beklemeden iki mecraya da Story olarak
+gidiyor.** Haber gönderisinden üç farkı var ve üçü de bilerek:
+
+| | Haber gönderisi | Story |
+|---|---|---|
+| onay | editör işaretler | **yok** — hat üretir, o an gider |
+| metin | açıklama + bağlantı | **yok** — her şey karenin içinde |
+| bağlantı | tıklanabilir | **yok** (aşağıda) |
+| durdurma | işareti kaldır | `sosyal_ayarlar` anahtarı |
+
+### Bağlantı neden yok
+
+Meta'nın kendi belgesi: Story çıkartmaları — link, anket, konum —
+**API'den yayınlanamıyor**. Elle eklenen çıkartma çalışıyor ama
+yayınlanmış bir Story sonradan düzenlenemiyor. Yani API'den çıkan Story
+tıklanamaz. Kareye `tarimportali.net` basılıyor; bu kabul edilmiş bir
+sınır, çözülecek bir hata değil.
+
+### Kare nasıl üretiliyor
+
+`src/sosyal_cikis/hikaye.py` — 1080×1920. Haberin fotoğrafı arka planda:
+üstte net bant, altta aynı fotoğrafın bulanık dolgusu, metnin arkasında
+ölçülerek koyulaştırılan perde. 9:16'ya kırpmak yerine bulanık dolgu
+seçildi; kırpmak yatay fotoğrafın genişliğinin ~%70'ini atıyordu.
+
+**Perde ölçülüyor, sabit değil.** Fotoğrafın parlaklığı önceden
+bilinemiyor; perde, metin alanının ortalama parlaklığı eşiğin altına
+inene kadar dört kademede koyulaşıyor. Başlık puntosu 46'nın altına
+inmiyor — tabana dayanınca punto değil BAŞLIK kısalıyor.
+
+**Künye zorunlu.** Habere bağlı hikâyenin künyesi yoksa Story'ye
+çıkmıyor; görseli olmayan hikâye de çıkmıyor. Dosya hikâyelerinde
+(`gorsel_url` dolu) künye aranmıyor — o grafiği biz üretiyoruz.
+
+### Font yedeği — ölçülmüş tuzak
+
+**Outfit-Bold Türk lirası işaretini çizmiyor.** `₺` (U+20BA) ve `‰`
+(U+2030) o fontta boş kutu olarak çıkıyor; `€` çıkıyor. Hata sessiz:
+Pillow uyarmıyor, ölçüm bir genişlik döndürüyor, kare üretiliyor ve
+"80 milyon ▯" yayına gidiyor. Gerçek bir hikâye karesinde görüldü.
+
+Çözüm `slayt.py:yaz()`: ana fontun çizemediği harf Roboto-Bold ile, aynı
+taban çizgisine oturtularak çiziliyor. **Karosel slaytları da bu yoldan
+geçiyor** — aynı font, aynı risk.
+
+### Kaç tane gidiyor
+
+Ölçüm: günde ortalama 10,1 hikâye, hikâye başına 1,09 kart → **günde
+~11 Story karesi**, iki mecrada. Koşu başına 4, günlük tavan 30.
+
+Tavan burada **görünüm değil kaçak freni**: Instagram gönderi tavanı
+profil ızgarasını korumak içindi, Story ızgaraya hiç girmiyor ve 24
+saatte siliniyor. 30 rakamı gerçek hacmin üç katı — normal günde
+değmiyor, hat döngüye girerse durduruyor.
+
+### Durdurma
+
+Panel → **Sosyal** → *Hikâye hattı*. İki anahtar: Instagram Story,
+Facebook Story. Anahtar **kuyruğa girişi** kesiyor, kuyrukta bekleyeni
+değil; bekleyeni aşağıdaki listeden tek tek çıkarmak gerekiyor.
+"Hepsini sil" yok — gitmiş sanılan bir gönderiyi sessizce yok etmek
+olurdu.
+
+Anahtar satırı yoksa **açık** sayılıyor (veritabanında, hatta ve panelde
+aynı varsayım): eksik bir ayar yüzünden hattın sessizce durması,
+fazladan bir gönderiden kötü.
+
+### Süresi geçmiş hikâye gitmiyor
+
+`portal_stories.expires_at` geçmişse satır gönderim anında iptale
+düşüyor. Portalda görünmeyen bir hikâyeyi Story'ye koymak, okurun dönüp
+bakacağı bir yer bırakmamak demek. Anahtar günlerce kapalı kalıp sonra
+açılırsa eski içerik aniden akmıyor.
+
+### Tekillik neden kısmi indeks değil
+
+İlk taslak `create unique index ... where haber_id is not null` kuruyordu.
+Postgres kısmi bir indeksi **ancak** `on conflict (kolonlar) where yüklem`
+yazıldığında seçiyor; PostgREST'in `on_conflict` parametresi ise yalnız
+kolon adı alıyor. Göndericideki upsert "no unique or exclusion constraint
+matching" ile düşerdi — üstelik **haber tarafında da**, çünkü o kısıt da
+kısmiye dönüşüyordu.
+
+Düz kısıt yetiyor: `haber_id` artık null olabildiği için hikâye satırları
+eski kısıta takılmıyor (SQL'de iki NULL birbirine eşit sayılmaz).
+Çalışan haber tekilliğine hiç dokunulmuyor.
+
+### Göç sırası ZORUNLU
+
+`sosyal_kuyrugu_bosalt.py` artık `hikaye_id` ve `sira` kolonlarını
+sorguluyor. Göç uygulanmadan bu dosya `main`'e giderse **yalnız
+hikâyeler değil, haber kuyruğu da düşer** (ölçüldü: `42703 column does
+not exist`, dört mecranın dördü).
+
+Sıra: **önce** `supabase/migrations/20261203220000_sosyal_hikayeler.sql`,
+**sonra** hat deposuna push.
+
+### Geçmişe dönük gönderim yok
+
+Tetikleyici `after insert`. Göçten önceki 1211 hikâye satırı kuyruğa
+GİRMİYOR — yalnız bundan sonra üretilenler gidiyor.
+
 ## Sınamalar
 
-`test/sosyal_yayin_test.dart` — 16 sınama. Zinciri denetliyor, görünümü
+`test/sosyal_yayin_test.dart` — 31 sınama. Zinciri denetliyor, görünümü
 değil: varsayılanların yönü, `toJson`'un işaretleri taşımaması, sütun
 listesi, tetikleyicinin üç yayın kapısını da yakalaması, künye şartı,
-iş akışının sırları.
+iş akışının sırları; Story tarafında satırın hangi kaynağa bağlı olduğu,
+`null` haber kimliğinin `"null"` dizesine dönmemesi, tekilliğin KISMİ
+İNDEKS değil düz kısıt olması, her kartın ayrı satır açması.
+
+Hat tarafında `tests/test_story_karesi.py` — 9 sınama: font yedeği
+(liranın kutu olarak çıkmaması, taban çizgisinin kaymaması, genişliğin
+yedeği sayması), parlak fotoğrafta perdenin yetmesi, uzun başlığın
+kareye sığması, arka plan kaynak sırasının göçteki tetikleyiciyle aynı
+olması.
 
 Bu otomasyonun kırılma biçimi sessiz: hiçbir ekran kararmıyor, hiçbir
 istek düşmüyor, yalnız gönderi gitmiyor. Sınamalar o yüzden metin okuyor.

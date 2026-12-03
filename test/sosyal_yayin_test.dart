@@ -209,4 +209,192 @@ void main() {
               'gürültüyle düşmeli');
     });
   });
+
+  // ════════════════════════════════════════════════════════════════════════
+  //  HİKÂYE → STORY (3 Aralık 2026)
+  // ────────────────────────────────────────────────────────────────────────
+  //  Bu halkanın haber zincirinden ayrı sınanmasının sebebi: Story
+  //  gönderimi ONAYSIZ. Haber yanlış giderse editör işareti koymamıştır,
+  //  yani bir insan hata yapmıştır ve farkındadır. Story yanlış giderse
+  //  kimse farkında değildir — hat üretir, tetikleyici atar, gönderici
+  //  yayınlar. Hatanın görüleceği tek yer burası.
+  // ════════════════════════════════════════════════════════════════════════
+
+  group('Story satırı', () {
+    SosyalGonderi h(Map<String, dynamic> ek) => SosyalGonderi.fromJson({
+          'id': 's9',
+          'haber_id': null,
+          'hikaye_id': 'hk1',
+          'sira': 0,
+          'mecra': 'instagram_story',
+          'durum': 'kuyrukta',
+          'olusturuldu': '2026-12-03T10:00:00Z',
+          ...ek,
+        });
+
+    test('null haber_id "null" DİZESİNE dönmüyor', () {
+      // Dart'ta `null.toString()` patlamıyor, `"null"` üretiyor. Model
+      // `haber_id`yi zorunlu tutarken Story satırında tam olarak bu
+      // oluyordu: kimliği "null" olan bir haber aranıyor, bulunamıyor,
+      // satır sessizce iptale düşüyordu.
+      final s = h({});
+      expect(s.haberId, isNull);
+      expect(s.hikayeId, 'hk1');
+    });
+
+    test('Story mecraları tanınıyor', () {
+      expect(h({'mecra': 'instagram_story'}).hikaye, isTrue);
+      expect(h({'mecra': 'facebook_story'}).hikaye, isTrue);
+      expect(h({'mecra': 'instagram'}).hikaye, isFalse);
+      expect(h({'mecra': 'facebook'}).hikaye, isFalse);
+    });
+
+    test('instagram ayrımı Story\'de de çalışıyor', () {
+      // Renk ve simge bu gettera bakıyor. `== "instagram"` kalsaydı
+      // Instagram Story satırı Facebook mavisiyle görünürdü.
+      expect(h({'mecra': 'instagram_story'}).instagram, isTrue);
+      expect(h({'mecra': 'facebook_story'}).instagram, isFalse);
+    });
+
+    test('etiket grup adından, çok kartlıda sıra görünüyor', () {
+      expect(
+          h({'portal_stories': {'group_title': 'Destekleme'}}).etiket,
+          'Destekleme');
+      expect(
+          h({'sira': 2, 'portal_stories': {'group_title': 'Destekleme'}})
+              .etiket,
+          'Destekleme · 3. kart');
+      expect(h({}).etiket, 'Hikâye');
+    });
+
+    test('Story gönderi adresi vermiyor', () {
+      // Story'nin kalıcı genel adresi YOK; 24 saat sonra siliniyor.
+      // Facebook akış gönderisinde kullanılan `_` → `/posts/` çevirisini
+      // Story kimliğine uygulamak 404'e götürürdü.
+      final f = h({'mecra': 'facebook_story', 'dis_kimlik': '123_456'});
+      expect(f.adres, 'https://www.facebook.com/tarimportali/');
+      final i = h({'mecra': 'instagram_story', 'dis_kimlik': '178000111'});
+      expect(i.adres, 'https://www.instagram.com/tarimportali/');
+    });
+
+    test('mecra adları okunur', () {
+      expect(h({'mecra': 'instagram_story'}).mecraAdi, 'Instagram Story');
+      expect(h({'mecra': 'facebook_story'}).mecraAdi, 'Facebook Story');
+      expect(h({'mecra': 'facebook'}).mecraAdi, 'Facebook');
+    });
+  });
+
+  group('hikâye göçü', () {
+    const yol =
+        'supabase/migrations/20261203220000_sosyal_hikayeler.sql';
+    late final String sql = _oku(yol);
+
+    test('satır ya habere YA hikâyeye bağlı', () {
+      // `<>` mantıksal XOR. `or` yazılsaydı ikisi birden dolu satır
+      // geçerdi ve gönderici hangisini göndereceğini bilemezdi.
+      expect(sql, contains('(haber_id is not null) <> (hikaye_id is not null)'),
+          reason: 'tam olarak biri dolu şartı yok');
+      expect(sql, contains('alter column haber_id drop not null'),
+          reason: 'haber_id zorunlu kalırsa hikâye satırı hiç açılamaz');
+    });
+
+    test('dört mecra da kısıtta', () {
+      for (final m in [
+        "'instagram'",
+        "'facebook'",
+        "'instagram_story'",
+        "'facebook_story'",
+      ]) {
+        expect(sql, contains(m), reason: '$m mecra kısıtında yok');
+      }
+    });
+
+    test('tekillik DÜZ kısıt, kısmi indeks DEĞİL', () {
+      // Postgres kısmi bir indeksi ancak `on conflict (kolonlar) where
+      // yüklem` yazıldığında seçiyor; PostgREST'in `on_conflict`
+      // parametresi yüklem taşıyamıyor. Kısmi indekse geçilseydi
+      // göndericinin upsert'ü "no unique or exclusion constraint
+      // matching" ile düşerdi — hem Story hem HABER tarafında.
+      expect(sql, contains('add constraint sosyal_gonderiler_hikaye_benzersiz'));
+      expect(sql, contains('unique (hikaye_id, mecra, sira)'));
+      // Yalnız KOMUTLARA bakılıyor: gerekçe yorumunda "create unique
+      // index" sözü geçiyor ve ham metin araması ona takılıyordu.
+      final komut = sql
+          .split('\n')
+          .where((l) => !l.trimLeft().startsWith('--'))
+          .join('\n');
+      expect(komut, isNot(contains('create unique index')),
+          reason: 'kısmi indeks PostgREST upsert\'ünü bozar');
+      expect(sql, contains('on conflict (hikaye_id, mecra, sira) do nothing'));
+
+      // Eski haber kısıtına DOKUNULMUYOR: haber_id artık null olabildiği
+      // için hikâye satırları ona takılmıyor (iki NULL eşit sayılmaz).
+      expect(sql,
+          isNot(contains('drop constraint if exists '
+              'sosyal_gonderiler_haber_id_mecra_key')),
+          reason: 'çalışan haber tekilliği düşürülmemeli');
+    });
+
+    test('tetikleyici portal_stories INSERT\'inde', () {
+      // Hikâyenin onayı yok: UPDATE beklemek, hiç ateşlenmemek demek.
+      expect(sql, contains('after insert on public.portal_stories'));
+      expect(sql, contains('sosyal_hikayeyi_kuyruga_ekle'));
+    });
+
+    test('her kart için ayrı satır', () {
+      expect(sql, contains('jsonb_array_length(new.items)'));
+      expect(sql, contains('for i in 0 .. kart_sayisi - 1 loop'),
+          reason: 'yalnız ilk kart gönderilirse çok kartlı hikâyenin '
+              'gerisi sessizce kaybolur');
+    });
+
+    test('görselsiz ya da künyesiz hikâye kuyruğa GİRMİYOR', () {
+      expect(sql, contains('if gorsel is null or kunye is null then'));
+    });
+
+    test('anahtar eksikse AÇIK sayılıyor', () {
+      // Ters varsayım daha kötü: eksik bir satır yüzünden hat sessizce
+      // durur ve kimse fark etmez.
+      expect(sql, contains('where anahtar = p_anahtar), true)'));
+      expect(sql, contains("sosyal_ayar('hikaye_instagram')"));
+      expect(sql, contains("sosyal_ayar('hikaye_facebook')"));
+    });
+  });
+
+  group('Story sütun listesi', () {
+    test('panel sorgusu hikâye alanlarını çekiyor', () {
+      final k = _oku('lib/features/sosyal_yayin/data/sosyal_deposu.dart');
+      final blok = RegExp(r"_alanlar = ((?:\s*'[^']*'\s*)+);").firstMatch(k);
+      expect(blok, isNotNull, reason: '_alanlar bildirimi bulunamadı');
+      for (final a in [
+        'hikaye_id',
+        'sira',
+        'portal_stories(group_title)',
+        'articles(title)',
+      ]) {
+        expect(blok!.group(1)!, contains(a), reason: '$a çekilmiyor');
+      }
+    });
+  });
+
+  group('gönderici hattı', () {
+    const yol = '/Users/BURHAN/tarim_ai_pipeline/sosyal_kuyrugu_bosalt.py';
+
+    test('Story mecraları kuyruktan okunuyor', () {
+      if (!File(yol).existsSync()) {
+        markTestSkipped('hat deposu bu makinede yok');
+        return;
+      }
+      final py = File(yol).readAsStringSync();
+      expect(py, contains('HIKAYE_MECRALARI'));
+      expect(py, contains('instagram_story'));
+      expect(py, contains('facebook_story'));
+      // GÖÇ SIRASI: betik `hikaye_id` sorguluyor, göç uygulanmadan `main`'e
+      // giderse HABER kuyruğu da düşer. Gerekçe dosyada dursun.
+      expect(py, contains('GÖÇ SIRASI ZORUNLU'),
+          reason: 'göç sırası kısıtı belgelenmemiş');
+      expect(py, contains('süresi geçmiş'),
+          reason: 'portalda görünmeyen hikâye Story\'ye çıkmamalı');
+    });
+  });
 }

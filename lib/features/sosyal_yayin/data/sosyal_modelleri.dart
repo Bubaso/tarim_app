@@ -3,12 +3,22 @@
 /// Tabloyu YAZAN taraf Python hattı (`sosyal_kuyrugu_bosalt.py`); burası
 /// yalnız okuyor ve iki düğmeyle müdahale ediyor. Bu yüzden model tam
 /// değil: `metin` ve `kare_adresi` panelde gösterilmiyor, çekilmiyor da.
+///
+/// SATIRIN İKİ CİNSİ VAR (3 Aralık 2026). Bir satır ya bir HABERE bağlı
+/// (akış gönderisi) ya bir HİKÂYEYE (Story). Şemada `haber_id` ve
+/// `hikaye_id` kolonlarından tam olarak biri dolu; model de o yüzden
+/// ikisini de nullable tutuyor. Eski hâlinde `haber_id` zorunluydu ve
+/// `j['haber_id'].toString()` null'da patlamıyor, `"null"` DİZESİ
+/// üretiyordu — sessiz ve bulunması zor bir hata; nullable yapmanın asıl
+/// gerekçesi bu.
 library;
 
 class SosyalGonderi {
   const SosyalGonderi({
     required this.id,
-    required this.haberId,
+    this.haberId,
+    this.hikayeId,
+    this.sira = 0,
     required this.mecra,
     required this.durum,
     this.disKimlik,
@@ -18,10 +28,20 @@ class SosyalGonderi {
     this.gonderildiAt,
     required this.olusturuldu,
     this.haberBasligi,
+    this.hikayeGrubu,
   });
 
   final String id;
-  final String haberId;
+
+  /// Akış gönderisiyse dolu. Story satırında null.
+  final String? haberId;
+
+  /// Story satırıysa dolu. Akış gönderisinde null.
+  final String? hikayeId;
+
+  /// `portal_stories.items` dizisindeki kart sırası (0 tabanlı).
+  final int sira;
+
   final String mecra;
   final String durum;
   final String? disKimlik;
@@ -35,10 +55,40 @@ class SosyalGonderi {
   /// satır da cascade ile gider, yani pratikte dolu.
   final String? haberBasligi;
 
-  bool get instagram => mecra == 'instagram';
+  /// Gömülü `portal_stories(group_title)` seçiminden.
+  ///
+  /// NEDEN KART BAŞLIĞI DEĞİL. Kartın kendi manşeti `items` dizisinin
+  /// içinde; onu çekmek 60 satırın jsonb gövdesini indirmek demek. Grup
+  /// adı satırı tanımaya yetiyor (ölçüm: hikâye başına ortalama 1,09 kart,
+  /// yani çoğu satırda zaten tek kart var).
+  final String? hikayeGrubu;
+
+  /// Story satırı mı.
+  bool get hikaye => mecra.endsWith('_story');
+
+  bool get instagram => mecra.startsWith('instagram');
   bool get gitti => durum == 'gonderildi';
   bool get bekliyor => durum == 'kuyrukta' || durum == 'gonderiliyor';
   bool get sorunlu => durum == 'hata' || durum == 'iptal';
+
+  /// Listede görünen ad.
+  String get etiket {
+    if (hikaye) {
+      final g = (hikayeGrubu ?? '').trim();
+      final ad = g.isEmpty ? 'Hikâye' : g;
+      return sira == 0 ? ad : '$ad · ${sira + 1}. kart';
+    }
+    return haberBasligi ?? '(başlık yok)';
+  }
+
+  /// Mecra adının okunur hâli.
+  String get mecraAdi => switch (mecra) {
+        'instagram' => 'Instagram',
+        'facebook' => 'Facebook',
+        'instagram_story' => 'Instagram Story',
+        'facebook_story' => 'Facebook Story',
+        _ => mecra,
+      };
 
   /// Mecradaki gönderinin adresi.
   ///
@@ -47,30 +97,43 @@ class SosyalGonderi {
   /// yapmıyoruz (hız sınırı ölçüldü), bu yüzden panelden doğrudan gönderiye
   /// gidilemiyor — profil açılıyor. Facebook'ta kimlik zaten adresin
   /// kendisi.
+  ///
+  /// STORY'DE HİÇ YOK: Story'nin kalıcı bir genel adresi yok, 24 saat sonra
+  /// siliniyor. Her iki mecrada da profil/sayfa açılıyor.
   String? get adres {
     final k = disKimlik;
     if (k == null || k.isEmpty) return null;
     if (instagram) return 'https://www.instagram.com/tarimportali/';
+    if (hikaye) return 'https://www.facebook.com/tarimportali/';
     return 'https://www.facebook.com/${k.replaceAll('_', '/posts/')}';
   }
 
   static DateTime? _t(Object? v) =>
       v == null ? null : DateTime.tryParse(v.toString())?.toLocal();
 
+  static String? _m(Object? v) {
+    final s = v?.toString();
+    return (s == null || s.isEmpty || s == 'null') ? null : s;
+  }
+
   factory SosyalGonderi.fromJson(Map<String, dynamic> j) {
     final haber = j['articles'];
+    final hik = j['portal_stories'];
     return SosyalGonderi(
       id: j['id'].toString(),
-      haberId: j['haber_id'].toString(),
+      haberId: _m(j['haber_id']),
+      hikayeId: _m(j['hikaye_id']),
+      sira: (j['sira'] as num?)?.toInt() ?? 0,
       mecra: j['mecra']?.toString() ?? '',
       durum: j['durum']?.toString() ?? '',
-      disKimlik: j['dis_kimlik']?.toString(),
-      hata: j['hata']?.toString(),
+      disKimlik: _m(j['dis_kimlik']),
+      hata: _m(j['hata']),
       sayfaSayisi: (j['sayfa_sayisi'] as num?)?.toInt() ?? 1,
       planlanan: _t(j['planlanan']),
       gonderildiAt: _t(j['gonderildi_at']),
       olusturuldu: _t(j['olusturuldu']) ?? DateTime.now(),
-      haberBasligi: haber is Map ? haber['title']?.toString() : null,
+      haberBasligi: haber is Map ? _m(haber['title']) : null,
+      hikayeGrubu: hik is Map ? _m(hik['group_title']) : null,
     );
   }
 }

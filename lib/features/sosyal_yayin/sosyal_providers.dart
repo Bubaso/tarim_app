@@ -30,3 +30,12 @@ final sosyalIlgiSayisiProvider = FutureProvider<int>((ref) async {
   final s = await ref.watch(sosyalDurumSayilariProvider.future);
   return (s['kuyrukta'] ?? 0) + (s['gonderiliyor'] ?? 0) + (s['hata'] ?? 0);
 });
+
+/// Hikâye hattının anahtarları (`sosyal_ayarlar`).
+///
+/// Tablo yoksa boş harita dönüyor; ekran da eksik anahtarı AÇIK sayıyor —
+/// veritabanındaki `sosyal_ayar()` ile aynı varsayım. Üç yerde aynı
+/// varsayımın durması tekrar değil, üçünün birbirine yalan söylememesi.
+final sosyalAyarlarProvider = FutureProvider<Map<String, bool>>(
+  (ref) => ref.read(sosyalDeposuProvider).ayarlar(),
+);

@@ -14,8 +14,11 @@ class SosyalDeposu {
 
   final SupabaseClient _db;
 
-  static const _alanlar = 'id,haber_id,mecra,durum,dis_kimlik,hata,'
-      'sayfa_sayisi,planlanan,gonderildi_at,olusturuldu,articles(title)';
+  // İKİ GÖMÜLÜ İLİŞKİ. Satır ya habere ya hikâyeye bağlı; PostgREST
+  // dolmayan tarafı null döndürüyor, iki ayrı sorgu gerekmiyor.
+  static const _alanlar = 'id,haber_id,hikaye_id,sira,mecra,durum,'
+      'dis_kimlik,hata,sayfa_sayisi,planlanan,gonderildi_at,olusturuldu,'
+      'articles(title),portal_stories(group_title)';
 
   /// Son gönderiler — en yeni önce.
   ///
@@ -123,7 +126,66 @@ class SosyalDeposu {
   /// Aynı RPC'yi çağırıyor: `hata` ve `iptal` satırlarını o da yeniden
   /// kuyruğa alıyor, `gonderildi` olanlara dokunmuyor. İkinci bir yazma
   /// yolu açmak, "gönderilmiş satır yeniden gitti" kazasının kapısı olurdu.
-  Future<String> yenidenDene(SosyalGonderi g) => kuyrugaAt(g.haberId, g.mecra);
+  Future<String> yenidenDene(SosyalGonderi g) async {
+    final haber = g.haberId;
+    if (haber != null) return kuyrugaAt(haber, g.mecra);
+
+    // STORY SATIRINDA RPC YOK. `sosyale_gonder` haber kimliği alıyor ve
+    // haber şartlarını (yayında mı, künye var mı) sınıyor; hikâyenin
+    // şartları başka. İkinci bir RPC yazmak yerine satır doğrudan kuyruğa
+    // alınıyor — ama `gonderildi` satıra dokunmama güvencesi korunuyor:
+    // koşul `durum in ('hata','iptal')`. Gitmiş bir Story bu yoldan
+    // yeniden gönderilemiyor.
+    try {
+      final d = await _db
+          .from('sosyal_gonderiler')
+          .update({
+            'durum': 'kuyrukta',
+            'hata': null,
+            'planlanan': DateTime.now().toUtc().toIso8601String(),
+          })
+          .eq('id', g.id)
+          .inFilter('durum', ['hata', 'iptal'])
+          .select('id');
+      return (d as List).isEmpty ? 'zaten_kuyrukta' : 'kuyruga_alindi';
+    } catch (_) {
+      return 'bilinmiyor';
+    }
+  }
+
+  /// Hikâye hattının açma/kapama anahtarları.
+  ///
+  /// NEDEN SADECE HİKÂYEDE VAR. Haber gönderisi onaydan geçiyor: editör
+  /// işareti koymadıysa hiçbir şey gitmiyor. Hikâyenin onayı yok — hat
+  /// saat başı üretiyor, tetikleyici kuyruğa atıyor. Arada insan olmayan
+  /// tek yol bu, anahtar da onun için.
+  Future<Map<String, bool>> ayarlar() async {
+    try {
+      final d = await _db.from('sosyal_ayarlar').select('anahtar,acik');
+      final m = <String, bool>{};
+      for (final e in (d as List)) {
+        m[e['anahtar'].toString()] = e['acik'] == true;
+      }
+      return m;
+    } catch (_) {
+      // Tablo yoksa (göç uygulanmamış) hat açık sayılıyor — veritabanı
+      // tarafındaki `sosyal_ayar()` ile aynı varsayım.
+      return const {};
+    }
+  }
+
+  Future<bool> ayarDegistir(String anahtar, bool acik) async {
+    try {
+      await _db.from('sosyal_ayarlar').upsert({
+        'anahtar': anahtar,
+        'acik': acik,
+        'guncellendi': DateTime.now().toUtc().toIso8601String(),
+      });
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 
   /// Satırı iptal eder — kuyrukta bekleyen gönderiyi durdurmanın panel yolu.
   ///
