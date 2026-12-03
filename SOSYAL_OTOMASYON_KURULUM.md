@@ -197,6 +197,55 @@ yoksayılmıyordu ve içlerinde çalışan belirteçler var.
 
 ---
 
+## Zamanlama Cloud Scheduler'da — GitHub'ın cron'u güvenilmez
+
+**ÖLÇÜLDÜ, 3 Aralık 2026.** GitHub'ın `schedule:` tetiği bu depoda
+çalışmıyor:
+
+| | |
+|---|---|
+| `haber-cekimi` cron'u eklendi | 2 Eylül 2026, `45 4 * * *` (04:45 UTC) |
+| İlk zamanlanmış koşu | **3 Kasım** — iki ay sonra |
+| Koşan günler | 3–9 Kasım (7 gün) |
+| Gerçekleşen saatler | 11:21 · 12:23 · 12:35 · 12:45 · 13:24 UTC |
+| Gecikme | **6,5 – 8,6 saat**, her gün |
+
+`sosyal_yayin` iş akışı `7,22,37,52 * * * *` ile eklendi ve iki buçuk
+saatte tek bir zamanlanmış koşu vermedi. Aynı dakikada elle tetiklenince
+**anında** koştu. Gecikip düşen yalnız `schedule:`; `workflow_dispatch`
+o kuyruğa hiç girmiyor.
+
+**Çözüm:** `functions/index.js` → `sosyalKuyrukTetigi`. Cloud Scheduler
+üzerinde 15 dakikada bir koşuyor ve tek iş yapıyor — GitHub'ın
+`workflow_dispatch` ucunu çağırıyor. Ağır işin yeri değişmiyor.
+
+### Neden önce "iş var mı" diye soruyor
+
+Her 15 dakikada koşu tetiklemek günde **96 Actions koşusu** demek; özel
+depoda ayda ~2880 dakika, ücretsiz kota **2000**. Gerçek hacim günde
+~20-30 satır.
+
+Kapı `sosyal_kuyrukta_is_var()` — `security definer`, tek boolean.
+İçerik sızdırmıyor; anon anahtarı `sosyal_gonderiler`i zaten okuyamıyor
+(ölçüldü: anon 0 satır, servis anahtarı 17 satır).
+
+**Tavana takılan satır kapıyı açık tutmuyor.** Gönderici günlük tavana
+takıldığında o mecranın kuyruktaki satırlarının `planlanan` zamanını
+pencerenin serbest kalacağı ana atıyor (kayan 24 saat: en eski gönderim
++ 24 saat). Satır kuyrukta kalıyor, iptal edilmiyor.
+
+### Belirteç
+
+`GITHUB_ACTIONS_BELIRTECI` — Firebase Secret Manager'da, `config.js`'te
+**değil**: `tarim_app` herkese açık bir depo. Yetki en dar hâliyle
+yeter: yalnız `tarim_ai_pipeline` üzerinde *Actions: Read and write*.
+Belirteç süresi dolarsa fonksiyon günlüğe `401/403` yazıyor; panelde
+satırlar "kuyrukta" takılı kalır, ilk bakılacak yer Functions günlüğü.
+
+İş akışındaki `schedule:` **kaldırılmadı** — bedava yedek. Saatler sonra
+da olsa ateşlenirse kuyruğu boşaltır; `concurrency` grubu çakışmayı
+engelliyor.
+
 ## Zamanlama: depo kuralına istisna
 
 Bu depoda `haber-cekimi.yml` ve `telegram-gonderimi.yml` cron'u **bilerek

@@ -419,4 +419,110 @@ void main() {
           reason: 'portalda görünmeyen hikâye Story\'ye çıkmamalı');
     });
   });
+
+  // ════════════════════════════════════════════════════════════════════════
+  //  ZAMANLAMA KÖPRÜSÜ
+  // ────────────────────────────────────────────────────────────────────────
+  //  GitHub'ın `schedule:` tetiği bu depoda ölçülerek güvenilmez bulundu:
+  //  `haber-cekimi` cron'u iki ay hiç ateşlenmedi, sonra yedi gün boyunca
+  //  6,5–8,6 saat gecikmeli koştu. Zamanlama Cloud Scheduler'a taşındı.
+  //
+  //  Bu köprünün kırılma biçimi de SESSİZ: tetik çekilmezse hiçbir ekran
+  //  kararmaz, yalnız gönderi gitmez.
+  // ════════════════════════════════════════════════════════════════════════
+
+  group('zamanlama köprüsü', () {
+    late final String js = _oku('functions/index.js');
+
+    test('köprü var ve 15 dakikada bir koşuyor', () {
+      expect(js, contains('sosyalKuyrukTetigi'));
+      expect(js, contains("schedule: '7,22,37,52 * * * *'"));
+    });
+
+    test('belirteç SECRET MANAGER\'da, kaynakta değil', () {
+      // `tarim_app` HERKESE AÇIK bir depo. Buraya yazılan bir GitHub
+      // belirteci yayımlanmış sayılır.
+      expect(js, contains("secrets: ['GITHUB_ACTIONS_BELIRTECI']"));
+      expect(js, contains('process.env.GITHUB_ACTIONS_BELIRTECI'));
+      final cfg = _oku('functions/config.js');
+      expect(cfg, isNot(contains('GITHUB')),
+          reason: 'belirteç açık depodaki config.js\'e yazılmamalı');
+      // Kaynakta gerçek bir GitHub belirtecinin izi olmamalı.
+      expect(RegExp(r'gh[pousr]_[A-Za-z0-9]{20,}').hasMatch(js), isFalse,
+          reason: 'kaynakta çıplak GitHub belirteci var');
+      expect(RegExp(r'github_pat_[A-Za-z0-9_]{20,}').hasMatch(js), isFalse,
+          reason: 'kaynakta çıplak GitHub belirteci var');
+    });
+
+    test('`workflow_dispatch` ucu, `schedule` değil', () {
+      // Gecikip düşen şey yalnız `schedule:`; elle tetikleme anında koşuyor.
+      expect(js, contains('/dispatches'));
+      expect(js, contains("JSON.stringify({ ref: 'main' })"),
+          reason: 'zamanlama yalnız varsayılan daldan anlamlı');
+    });
+
+    test('belirteç yoksa GÜRÜLTÜYLE düşüyor', () {
+      expect(js, contains('GITHUB_ACTIONS_BELIRTECI sırrı yok'),
+          reason: 'sır eksikse sessizce hiçbir şey yapmamalı');
+    });
+
+    test('kapı okunamazsa yine tetikliyor', () {
+      // Yanılmanın iki yönü eşit değil: boşuna koşu bir dakika Actions
+      // süresi, kaçırılan koşu gitmeyen bir gönderi.
+      expect(js, contains('kapı okunamadı, yine de tetikleniyor'));
+    });
+
+    test('204 başarı sayılıyor', () {
+      // GitHub başarıda 204 döndürüyor, gövde YOK. `res.ok` kontrolü
+      // doğru çalışır ama 200 beklemek bu ucu her seferinde hata sayardı.
+      expect(js, contains('yanit.status === 204'));
+    });
+  });
+
+  group('kuyruk kapısı', () {
+    late final String sql =
+        _oku('supabase/migrations/20261203233000_sosyal_kuyruk_tetigi.sql');
+
+    test('tek boolean döndürüyor, içerik sızdırmıyor', () {
+      expect(sql, contains('returns boolean'));
+      expect(sql, contains('security definer'));
+      expect(sql, contains('select exists ('));
+      expect(sql, isNot(contains('returns setof')),
+          reason: 'kapı satır döndürmemeli');
+    });
+
+    test('anon çağırabiliyor', () {
+      // Köprü Cloud Function; elinde yalnız anon anahtarı var ve
+      // `sosyal_gonderiler` ona kapalı (ölçüldü).
+      expect(sql, contains('grant execute on function '
+          'public.sosyal_kuyrukta_is_var() to anon'));
+    });
+
+    test('tavana takılan satır kapıyı AÇIK tutmuyor', () {
+      expect(sql, contains('planlanan <= now()'),
+          reason: 'bu filtre olmadan tavanı dolmuş tek satır gün boyu '
+              'boşuna koşu tetikler');
+    });
+  });
+
+  group('tavan ertelemesi', () {
+    const yol = '/Users/BURHAN/tarim_ai_pipeline/sosyal_kuyrugu_bosalt.py';
+
+    test('tavan dolunca satır ERTELENİYOR, iptal edilmiyor', () {
+      if (!File(yol).existsSync()) {
+        markTestSkipped('hat deposu bu makinede yok');
+        return;
+      }
+      final py = File(yol).readAsStringSync();
+      expect(py, contains('def tavan_bosalma_ani'));
+      expect(py, contains('def tavani_ertele'));
+      // Tavan KAYAN 24 saat; "yarın sabah" yanlış cevap.
+      expect(py, contains('timedelta(hours=24)'));
+      // PostgREST'in varsayılanı AZALAN: en eskiyi isterken açıkça yazmak
+      // şart, yoksa erteleme 24 saat ileriye kayar.
+      expect(py, contains('.order("gonderildi_at", desc=False)'));
+      // İleride planlanmış satırı geri çekmemeli.
+      expect(py, contains('.lt("planlanan", an)'));
+    });
+  });
 }

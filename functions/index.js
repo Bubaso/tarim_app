@@ -2439,3 +2439,133 @@ export const indexNowPing = onSchedule(
     }
   },
 );
+
+// ═══════════════════════════════════════════════════════════════════════════
+//  SOSYAL KUYRUK TETİĞİ — zamanlamayı GitHub'dan Cloud Scheduler'a taşıyan
+//  köprü
+// ───────────────────────────────────────────────────────────────────────────
+//  NEDEN VAR. Sosyal kuyruğunu boşaltan iş `tarim_ai_pipeline` deposunda,
+//  GitHub Actions'ta koşuyor — Python, Pillow, gömülü font ve Graph kapısı
+//  orada. Sorun o iş değil, onu BAŞLATAN şey.
+//
+//  GitHub'ın `schedule:` tetiği bu depoda güvenilir değil. ÖLÇÜLDÜ:
+//
+//    `haber-cekimi` cron'u 2 Eylül 2026'da `45 4 * * *` (04:45 UTC) olarak
+//    eklendi. İlk zamanlanmış koşu 3 KASIM'da geldi — iki ay sonra. Sonraki
+//    yedi gün koştu; gerçekleşen saatler 11:21, 12:23, 12:35, 12:45 ve
+//    13:24 UTC, yani 6,5–8,6 saat gecikmeli. Her gün.
+//
+//  `sosyal_yayin` iş akışı 3 Aralık 2026'da `7,22,37,52 * * * *` ile
+//  eklendi ve iki buçuk saatte TEK bir zamanlanmış koşu vermedi; aynı
+//  dakikada elle tetiklendiğinde anında koştu. Gecikip düşen şey yalnız
+//  `schedule:`; `workflow_dispatch` o kuyruğa hiç girmiyor.
+//
+//  Bu fonksiyon bu yüzden var ve TEK İŞİ tetiği çekmek. Ağır işin yeri
+//  değişmiyor.
+//
+//  NEDEN ÖNCE "İŞ VAR MI" DİYE SORUYOR. Her 15 dakikada koşu tetiklemek
+//  günde 96 Actions koşusu demek; özel depoda ayda ~2880 dakika, ücretsiz
+//  kota 2000. Gerçek hacim günde ~20-30 satır — yani koşuların çoğu boşa
+//  giderdi. Kapı `sosyal_kuyrukta_is_var()`: tek boolean, içerik sızdırmaz
+//  (anon anahtarı `sosyal_gonderiler`i okuyamıyor, ölçüldü).
+//
+//  TAVANA TAKILAN SATIR KAPIYI AÇIK TUTMUYOR. Gönderici günlük tavana
+//  takıldığında o mecranın kuyruktaki satırlarının `planlanan` zamanını
+//  pencerenin serbest kalacağı ana atıyor; kapı `planlanan <= now()`
+//  bakıyor. Yoksa tavanı dolmuş tek bir Instagram satırı gün boyu boşuna
+//  koşu tetiklerdi.
+//
+//  BELİRTEÇ SECRET MANAGER'DA, `config.js`TE DEĞİL. `tarim_app` HERKESE
+//  AÇIK bir depo; oraya yazılan bir GitHub belirteci yayımlanmış sayılır.
+//  Yetki en dar hâliyle yeter: yalnız `tarim_ai_pipeline` üzerinde
+//  "Actions: Read and write".
+//
+//  İŞ AKIŞINDAKİ `schedule:` KALDIRILMADI — bedava yedek. Saatler sonra da
+//  olsa ateşlenirse kuyruğu boşaltır; iş akışının `concurrency` grubu iki
+//  koşunun üst üste binmesini zaten engelliyor.
+// ═══════════════════════════════════════════════════════════════════════════
+
+const GITHUB_DEPO = 'Bubaso/tarim_ai_pipeline';
+const GITHUB_IS_AKISI = 'sosyal_yayin.yml';
+
+export const sosyalKuyrukTetigi = onSchedule(
+  {
+    schedule: '7,22,37,52 * * * *',
+    timeZone: 'Europe/Istanbul',
+    region: REGION,
+    secrets: ['GITHUB_ACTIONS_BELIRTECI'],
+  },
+  async () => {
+    const belirtec = process.env.GITHUB_ACTIONS_BELIRTECI;
+    if (!belirtec) {
+      // SESSİZ GEÇİLMEMELİ. Belirteç yoksa hiçbir gönderi gitmez ve bu
+      // hiçbir ekranda görünmez — panelde satırlar "kuyrukta" takılı kalır,
+      // sebebi burada yazar.
+      console.error(
+        'sosyalKuyrukTetigi: GITHUB_ACTIONS_BELIRTECI sırrı yok — ' +
+          'kuyruk boşaltılamıyor.',
+      );
+      return;
+    }
+
+    let isVar;
+    try {
+      isVar = await supabaseRpc('sosyal_kuyrukta_is_var');
+    } catch (hata) {
+      // Kapı okunamadıysa TETİKLE. Yanılmanın iki yönü eşit değil:
+      // boşuna koşu bir dakika Actions süresi, kaçırılan koşu ise
+      // gitmeyen bir gönderi.
+      console.warn('sosyalKuyrukTetigi: kapı okunamadı, yine de tetikleniyor:', hata);
+      isVar = true;
+    }
+    if (isVar !== true) return;
+
+    try {
+      const yanit = await fetch(
+        `https://api.github.com/repos/${GITHUB_DEPO}/actions/workflows/` +
+          `${GITHUB_IS_AKISI}/dispatches`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${belirtec}`,
+            Accept: 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28',
+            'Content-Type': 'application/json',
+            'User-Agent': 'tarim-portali-kuyruk-tetigi',
+          },
+          body: JSON.stringify({ ref: 'main' }),
+        },
+      );
+
+      // Başarıda GitHub 204 döndürüyor, gövde YOK.
+      if (yanit.status === 204) {
+        console.log('sosyalKuyrukTetigi: koşu tetiklendi.');
+        return;
+      }
+      if (yanit.status === 401 || yanit.status === 403) {
+        console.error(
+          `sosyalKuyrukTetigi: ${yanit.status} — belirteç süresi dolmuş ya ` +
+            'da "Actions: Read and write" yetkisi yok.',
+        );
+        return;
+      }
+      if (yanit.status === 404) {
+        // 404 yetkisiz belirteçte de dönüyor: GitHub özel depoyu YOK gibi
+        // gösteriyor. Yani bu satır "iş akışı silinmiş" demek zorunda değil.
+        console.error(
+          'sosyalKuyrukTetigi: 404 — iş akışı bulunamadı ya da belirtecin ' +
+            `${GITHUB_DEPO} deposuna erişimi yok.`,
+        );
+        return;
+      }
+      console.error(
+        `sosyalKuyrukTetigi: beklenmeyen yanıt ${yanit.status} ` +
+          `${(await yanit.text()).slice(0, 200)}`,
+      );
+    } catch (hata) {
+      // Kaybolan bir şey yok: satırlar kuyrukta duruyor, 15 dakika sonraki
+      // koşu aynı satırları yine bulur.
+      console.error('sosyalKuyrukTetigi hatası:', hata);
+    }
+  },
+);
