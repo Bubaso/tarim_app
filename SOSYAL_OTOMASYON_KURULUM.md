@@ -3,9 +3,9 @@
 Teklif: `SOSYAL_OTOMASYON_TEKLIFI.md`. Bu dosya kurulanın ne olduğunu,
 nasıl çalıştığını ve açılması için ne gerektiğini anlatıyor.
 
-**Durum: kod bitti, göçler UYGULANDI (3 Aralık 2026), sistem hâlâ kapalı.**
-Kalan iki iş aşağıda "Açma listesi" başlığında: depo sırları ve hat
-deposunun push'u. Panel çipleri de yeni derleme dağıtılınca görünür.
+**Durum: 3 Aralık 2026 — göçler uygulandı, panel dağıtıldı, hat push'landı.
+KALAN TEK İŞ: üç depo sırrı.** Sırlar eklenene kadar koşu hatayla düşüyor
+(bilerek: sessizce hiçbir şey yapmıyor).
 
 ---
 
@@ -135,6 +135,7 @@ Uygulama sonrası ölçüldü:
 | Ana sayfa sorgusu (42 sütun) | bozulmadı ✓ |
 | `sosyale_gonder` RPC | `gecersiz_mecra` / `haber_yok` doğru dönüyor ✓ |
 | `sosyal_kuyrugu_bosalt.py` kuru koşu | "kuyruk boş", tavan okunuyor ✓ |
+| Panel derlemesi (commit `6613ad5`) | dağıtıldı; canlı `main.dart.js` içinde `sosyal_instagram`, `sosyale_gonder` ve "İşaretlenmeden yayına girenler" var ✓ |
 
 **HENÜZ SINANMAYAN TEK ŞEY: tetikleyicinin gerçekten ateşlenmesi.**
 Sınamak için bir haberi `published` yapmak gerekiyor; bunu denemek için
@@ -148,7 +149,7 @@ doğrulamak gerekiyor.
 > için; burada sıra tersi ve zorunlu: önce göç, sonra dağıtım, çünkü yeni
 > derleme bu iki sütunu ADIYLA istiyor.
 
-**2. Depo sırlarını ekle** — `tarim_ai_pipeline` → Settings → Secrets and
+**2. Depo sırlarını ekle** ← **KALAN TEK İŞ** — `tarim_ai_pipeline` → Settings → Secrets and
 variables → Actions:
 
 | Sır | Değer |
@@ -162,20 +163,18 @@ variables → Actions:
 İş akışının ilk adımı sırların varlığını denetliyor: eksikse koşu
 **gürültüyle** düşüyor, sessizce hiçbir şey yapmıyor.
 
-**3. Hat deposunu commit'le ve push'la.** Yeni dosyalar:
+**3. ~~Hat deposunu push'la~~ — YAPILDI, 3 Aralık 2026**
 
-```
-.github/workflows/sosyal_yayin.yml
-sosyal_kuyrugu_bosalt.py
-src/sosyal_cikis/           (kapı, metin, kare, slayt, yayıncı)
-src/assets/fonts/Outfit-Bold.ttf          ← İZLENMİYOR, eklenmeli
-src/assets/fonts/Newsreader-Regular.ttf   ← İZLENMİYOR, eklenmeli
-src/assets/fonts/OFL-*.txt                (lisanslar)
-```
+`tarim_ai_pipeline` commit `f1ca91b`, **doğrudan `main`'e**. Yazı tipleri
+(Outfit-Bold + Newsreader-Regular, OFL lisanslarıyla) commit'e girdi;
+olmadan slayt üretici Actions'ta `ImageFont.truetype` ile düşerdi.
 
-> İki yazı tipi şu an git'te **yok**. Eklenmezse Actions koşusunda slayt
-> üretici `ImageFont.truetype` ile düşer ve her Instagram gönderisi hata
-> verir.
+> **NEDEN `main`, NEDEN ÇALIŞMA DALI DEĞİL.** GitHub Actions'ta
+> `schedule:` yalnız **varsayılan daldan** ateşleniyor. İş akışı bir
+> çalışma dalında kalsaydı push edilmiş olsa bile cron hiç çalışmazdı ve
+> bu sessiz olurdu — Actions sekmesinde hiçbir hata görünmez, yalnız koşu
+> olmaz. Yerel dal `origin/main` + tek commit'ten oluştuğu için başka
+> oturumun işi binmedi.
 
 `.gitignore`'a `.env.yedek*` ve `veri/` eklendi — `.env` yedekleri
 yoksayılmıyordu ve içlerinde çalışan belirteçler var.
