@@ -3,9 +3,12 @@
 Teklif: `SOSYAL_OTOMASYON_TEKLIFI.md`. Bu dosya kurulanın ne olduğunu,
 nasıl çalıştığını ve açılması için ne gerektiğini anlatıyor.
 
-**Durum: 3 Aralık 2026 — göçler uygulandı, panel dağıtıldı, hat push'landı.
-KALAN TEK İŞ: üç depo sırrı.** Sırlar eklenene kadar koşu hatayla düşüyor
-(bilerek: sessizce hiçbir şey yapmıyor).
+**Durum: 3 Aralık 2026 — SİSTEM AÇIK.** Göçler uygulandı, panel
+dağıtıldı, hat `main`'e push'landı, sırlar eklendi ve iş akışı **yeşil
+koştu**. Kuyruk şu an boş, yani koşular hiçbir şey yapmadan çıkıyor.
+
+Canlıda görülmemiş tek halka: **tetikleyicinin ateşlenmesi.** İlk gerçek
+onaydan sonra panelin Sosyal sekmesine bakılmalı.
 
 ---
 
@@ -149,7 +152,7 @@ doğrulamak gerekiyor.
 > için; burada sıra tersi ve zorunlu: önce göç, sonra dağıtım, çünkü yeni
 > derleme bu iki sütunu ADIYLA istiyor.
 
-**2. Depo sırlarını ekle** ← **KALAN TEK İŞ** — `tarim_ai_pipeline` → Settings → Secrets and
+**2. ~~Depo sırlarını ekle~~ — YAPILDI, 3 Aralık 2026** — `tarim_ai_pipeline` → Settings → Secrets and
 variables → Actions:
 
 | Sır | Değer |
@@ -161,7 +164,20 @@ variables → Actions:
 | `META_INSTAGRAM_KIMLIGI` | `17841479753717545` |
 
 İş akışının ilk adımı sırların varlığını denetliyor: eksikse koşu
-**gürültüyle** düşüyor, sessizce hiçbir şey yapmıyor.
+**gürültüyle** düşüyor, sessizce hiçbir şey yapmıyor. İlk kurulumda tam
+bu oldu ve işe yaradı — `SUPABASE_URL` ile `SUPABASE_KEY` hat deposunda
+hiç yoktu (hat elle koşuyordu, Actions'tan hiç Supabase'e bağlanmamıştı).
+
+**İKİ KOŞU DÜŞTÜ, İKİSİ DE ÖĞRETİCİ:**
+
+1. `setup-python` düştü: `ubuntu-latest` Ubuntu 26.04'e geçmiş ve o imaj
+   için Python 3.9 yapısı yayınlanmıyor. Koşucu `ubuntu-24.04`'e
+   sabitlendi (gerekçe ve ölçüm iş akışının içinde).
+   **`haber-cekimi.yml` AYNI KUSURU TAŞIYOR** — `ubuntu-latest` + 3.9.
+   Elle tetiklendiği için kimse görmemiş; bir sonraki tetiklemede düşer.
+2. Sır denetimi düştü: iki Supabase sırrı eksikti.
+
+Üçüncü koşu yeşil yandı.
 
 **3. ~~Hat deposunu push'la~~ — YAPILDI, 3 Aralık 2026**
 
