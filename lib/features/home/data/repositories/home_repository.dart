@@ -359,11 +359,20 @@ class HomeRepository {
   // AÇIKLAMA DİZENİN DIŞINDA: sütun listesini kaynaktan okuyan sınavlar
   // tanımı noktalı virgüle kadar ayrıştırıyor, yorumun içindeki bir noktalı
   // virgül listeyi ortadan kesiyor (15 Kasım 2026'da tam olarak bu oldu).
+  // SOSYAL İŞARETLER — `sosyal_instagram` / `sosyal_facebook` listenin
+  // sonunda. SIRA ZORUNLU: bu iki sütun `20261203173000_sosyal_isaretler.sql`
+  // ile geliyor. Göç uygulanmadan bu derleme yayına girerse PostgREST
+  // olmayan sütunu reddeder ve ONAY KUYRUĞU komple boş gelir.
+  //
+  // Yorumun dizenin DIŞINDA olmasının ikinci sebebi var: bu listeyi okuyan
+  // düzenli ifade (`inceleme_tam_satir_test.dart`) ardışık dizgi bekliyor,
+  // araya giren bir yorum satırı eşleşmeyi komple düşürüyor.
   static const String _kuyrukSutunlari =
       'id,title,summary,image_url,thumb_image_url,image_lqip,source_name,'
       'source_url,created_at,published_at,topic,region,category_id,'
       'hero_score,status,article_format,rejection_reason,rejected_at,'
-      'ozel_bolum,scheduled_at,story_image_url,title_en,is_hero,is_breaking';
+      'ozel_bolum,scheduled_at,story_image_url,title_en,is_hero,is_breaking,'
+      'sosyal_instagram,sosyal_facebook';
 
   // `reddedilenleriIzle` kaldırıldı (11 Kas 2026): red artık satırı siliyor,
   // `status = 'rejected'` diye bir kayıt oluşmuyor. Sorgu her zaman boş

@@ -94,6 +94,20 @@ class NewsArticle {
   /// taşımak gerekmemesinin sebebi bu.
   final String? ozelBolum;
 
+  /// SOSYAL MECRA İŞARETLERİ — onay anında okunuyor.
+  ///
+  /// Haber `published` olduğunda veritabanı tetikleyicisi bu iki bayrağa
+  /// bakıp `sosyal_gonderiler` kuyruğuna satır açıyor. Panelde onay
+  /// kuyruğundaki kartta iki çip olarak duruyorlar.
+  ///
+  /// VARSAYILANLAR AYRI, bilerek: Facebook açık, Instagram kapalı.
+  /// Facebook'ta bağlantı tıklanabiliyor, gönderi okura portalı açıyor ve
+  /// akışta birikmesinin bedeli yok. Instagram'da bağlantı ölü, gönderi
+  /// karosel üretiyor ve ızgara görünümü bozulabiliyor — o yüzden editörün
+  /// tek tek seçmesi gerekiyor (kullanıcı kararı, 3 Aralık 2026).
+  final bool? sosyalInstagram;
+  final bool? sosyalFacebook;
+
   /// Zamanlanmış yayın anı (madde 20).
   ///
   /// Dolu VE `status == 'reviewing'` ise haber kuyrukta bekliyor demektir;
@@ -183,6 +197,8 @@ class NewsArticle {
     this.expertInsightEn,
     this.turkiyePin,
     this.ozelBolum,
+    this.sosyalInstagram,
+    this.sosyalFacebook,
     this.scheduledAt,
     this.rejectedAt,
     this.rejectionReason,
@@ -263,6 +279,8 @@ class NewsArticle {
       expertInsightEn: json['expert_insight_en']?.toString(),
       turkiyePin: json['turkiye_pin'] as bool?,
       ozelBolum: json['ozel_bolum']?.toString(),
+      sosyalInstagram: json['sosyal_instagram'] as bool?,
+      sosyalFacebook: json['sosyal_facebook'] as bool?,
       scheduledAt: json['scheduled_at'] == null
           ? null
           : DateTime.tryParse(json['scheduled_at'].toString()),
@@ -319,6 +337,11 @@ class NewsArticle {
       'expert_insight_en': expertInsightEn,
       'turkiye_pin': turkiyePin,
       'ozel_bolum': ozelBolum,
+      // `sosyal_instagram` ve `sosyal_facebook` toJson'a BİLEREK
+      // girmiyor. İkisini de yazan tek yer `alanlariGuncelle`, o da
+      // alan alan yazıyor. Buraya koymak yazar formunun gönderdiği
+      // her insert'e iki sütun daha eklerdi; göç uygulanmadan önce
+      // çalışan bir uygulamada o insert komple düşerdi.
       'scheduled_at': scheduledAt?.toUtc().toIso8601String(),
       // `rejected_at` ve `rejection_reason` toJson'a BİLEREK girmiyor.
       // İkisini de yazan tek yer `haberiReddet` ve o alan alan yazıyor.
@@ -363,6 +386,8 @@ class NewsArticle {
     int? heroOrder,
     DateTime? heroPinnedAt,
     bool? isBreaking,
+    bool? sosyalInstagram,
+    bool? sosyalFacebook,
     String? spot,
     String? spotEn,
     List<String>? keyTakeaways,
@@ -402,6 +427,8 @@ class NewsArticle {
       heroOrder: heroOrder ?? this.heroOrder,
       heroPinnedAt: heroPinnedAt ?? this.heroPinnedAt,
       isBreaking: isBreaking ?? this.isBreaking,
+      sosyalInstagram: sosyalInstagram ?? this.sosyalInstagram,
+      sosyalFacebook: sosyalFacebook ?? this.sosyalFacebook,
       spot: spot ?? this.spot,
       spotEn: spotEn ?? this.spotEn,
       keyTakeaways: keyTakeaways ?? this.keyTakeaways,

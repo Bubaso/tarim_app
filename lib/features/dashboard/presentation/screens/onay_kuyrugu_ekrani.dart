@@ -343,6 +343,16 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
                           color: Colors.red, fontWeight: FontWeight.bold)),
                 ),
                 const SizedBox(width: 8),
+                TextButton.icon(
+                  onPressed: _islemde ? null : () => _topluSosyal(liste),
+                  icon: const Icon(Icons.camera_alt_rounded,
+                      color: Color(0xFFC13584), size: 20),
+                  label: Text('Instagram\'a işaretle',
+                      style: GoogleFonts.inter(
+                          color: const Color(0xFFC13584),
+                          fontWeight: FontWeight.bold)),
+                ),
+                const SizedBox(width: 8),
                 ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.green,
@@ -612,6 +622,8 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
           }),
           const SizedBox(height: 12),
           _yayinKararlari(article),
+          const SizedBox(height: 10),
+          _sosyalKararlari(article),
           const SizedBox(height: 12),
           Wrap(
             alignment: WrapAlignment.end,
@@ -892,6 +904,146 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
         ),
       ),
     );
+  }
+
+  // ══════════════════════════════════════════════════════════════════════
+  //  SOSYAL MECRA İŞARETLERİ
+  // ──────────────────────────────────────────────────────────────────────
+  //  İŞARET ONAYDAN ÖNCE KONULUYOR, gönderi onaydan SONRA gidiyor. Araya
+  //  ikinci bir ekran girmiyor: editör haberi onaylarken zaten görselini,
+  //  künyesini ve değerini tartıyor — sosyale değip değmediği de o anın
+  //  kararı. Yayına alınınca veritabanı tetikleyicisi kuyruğa satır açıyor.
+  //
+  //  VARSAYILANLAR AYRI. Facebook açık doğuyor (bağlantı tıklanabiliyor,
+  //  akışta birikmesinin bedeli yok), Instagram kapalı (günde 19 kare
+  //  ızgarayı çöplüğe çevirir; ayrıca her gönderi karosel üretiyor).
+  //
+  //  KÜNYESİZ HABER GİTMİYOR ve bu KAPALI DEĞİL, GÖRÜNÜR: çipler soluyor ve
+  //  sebebi yazılıyor. Sessizce atlanan bir işaret editöre "gitti" dedirtir.
+  //  Aynı şart tetikleyicinin içinde de var — ikisi birden.
+  Widget _sosyalKararlari(NewsArticle a) {
+    final kunyeVar = (a.imageUrl ?? '').trim().isNotEmpty &&
+        (a.imageCredit ?? '').trim().isNotEmpty;
+    final ig = a.sosyalInstagram == true;
+    // Varsayılan AÇIK: sütun `not null default true`, ama göç uygulanmadan
+    // çekilen eski bir nesnede null gelebilir. null'ı kapalı saymak
+    // "Facebook varsayılan açık" kuralını sessizce tersine çevirirdi.
+    final fb = a.sosyalFacebook != false;
+
+    // ÖNERİ, KARAR DEĞİL. Yüksek skorlu ve künyeli haberde Instagram'ı
+    // işaretlemek genelde doğru; ama kararı ajan vermiyor. Çip kapalıyken
+    // ve yalnız öneri varken çıkıyor, işaretlenince kayboluyor.
+    final onerilir = !ig && kunyeVar && (a.heroScore ?? 0) >= 8;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text('Sosyal:',
+                style: GoogleFonts.inter(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: _soluk)),
+            _kararCipi(
+              ikon: Icons.camera_alt_rounded,
+              etiket: 'Instagram',
+              acik: ig && kunyeVar,
+              renk: const Color(0xFFC13584),
+              degistir: kunyeVar
+                  ? () => _sosyalDegistir(a, 'instagram')
+                  : () => _bildir('Görseli ya da künyesi olmayan haber '
+                      'sosyale çıkmıyor.'),
+            ),
+            _kararCipi(
+              ikon: Icons.public_rounded,
+              etiket: 'Facebook',
+              acik: fb && kunyeVar,
+              renk: const Color(0xFF1877F2),
+              degistir: kunyeVar
+                  ? () => _sosyalDegistir(a, 'facebook')
+                  : () => _bildir('Görseli ya da künyesi olmayan haber '
+                      'sosyale çıkmıyor.'),
+            ),
+            if (onerilir)
+              Text('· skor ${a.heroScore} — Instagram\'a değer',
+                  style: GoogleFonts.inter(
+                      fontSize: 11.5,
+                      fontStyle: FontStyle.italic,
+                      color: const Color(0xFFC13584))),
+          ],
+        ),
+        if (!kunyeVar)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              (a.imageUrl ?? '').trim().isEmpty
+                  ? 'Görseli yok — sosyale çıkmaz.'
+                  : 'Görsel künyesi yok — sosyale çıkmaz.',
+              style: GoogleFonts.inter(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.orange.shade800),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Future<void> _sosyalDegistir(NewsArticle a, String mecra) async {
+    final instagram = mecra == 'instagram';
+    final yeni =
+        instagram ? !(a.sosyalInstagram == true) : !(a.sosyalFacebook != false);
+    final sutun = instagram ? 'sosyal_instagram' : 'sosyal_facebook';
+    setState(() => _islemde = true);
+    final ok = await ref
+        .read(homeRepositoryProvider)
+        .alanlariGuncelle(a.id, {sutun: yeni});
+    _tazele();
+    final ad = instagram ? 'Instagram' : 'Facebook';
+    _bildir(ok
+        ? (yeni
+            ? '$ad işaretlendi. Yayınlanınca gidecek.'
+            : '$ad işareti kaldırıldı.')
+        : 'Yazılamadı — yetki yok ya da sütun henüz açılmamış.');
+  }
+
+  /// Seçilenleri topluca Instagram'a işaretler.
+  ///
+  /// NEDEN YALNIZ INSTAGRAM. Facebook zaten varsayılan açık; toplu bir
+  /// düğmeye gerek yok. Toplu KALDIRMA da yok: işaretlemeyi geri almak tek
+  /// tık, kazara 30 haberin işaretini silmek ise sessiz bir kayıp.
+  Future<void> _topluSosyal(List<NewsArticle> liste) async {
+    final hedef = liste
+        .where((a) =>
+            _secili.contains(a.id) &&
+            (a.imageUrl ?? '').trim().isNotEmpty &&
+            (a.imageCredit ?? '').trim().isNotEmpty &&
+            a.sosyalInstagram != true)
+        .toList(growable: false);
+    final atlanan = _secili.length - hedef.length;
+    if (hedef.isEmpty) {
+      _bildir(atlanan > 0
+          ? 'İşaretlenecek haber yok: seçilenler ya zaten işaretli ya da '
+              'görseli/künyesi eksik.'
+          : 'Önce haber seç.');
+      return;
+    }
+
+    setState(() => _islemde = true);
+    var sayi = 0;
+    for (final a in hedef) {
+      final ok = await ref
+          .read(homeRepositoryProvider)
+          .alanlariGuncelle(a.id, {'sosyal_instagram': true});
+      if (ok) sayi++;
+    }
+    _tazele();
+    _bildir('$sayi haber Instagram\'a işaretlendi.'
+        '${atlanan > 0 ? ' $atlanan tanesi atlandı.' : ''}');
   }
 
   Future<void> _mansetAdayi(NewsArticle a) async {

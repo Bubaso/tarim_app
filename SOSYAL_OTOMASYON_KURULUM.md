@@ -1,0 +1,235 @@
+# Sosyal otomasyon — kurulum ve işletme
+
+Teklif: `SOSYAL_OTOMASYON_TEKLIFI.md`. Bu dosya kurulanın ne olduğunu,
+nasıl çalıştığını ve açılması için ne gerektiğini anlatıyor.
+
+**Durum: kod bitti, göçler UYGULANDI (3 Aralık 2026), sistem hâlâ kapalı.**
+Kalan iki iş aşağıda "Açma listesi" başlığında: depo sırları ve hat
+deposunun push'u. Panel çipleri de yeni derleme dağıtılınca görünür.
+
+---
+
+## Zincir
+
+```
+Panelde işaret          →  articles.sosyal_instagram / sosyal_facebook
+   (onay kuyruğu kartı)
+
+Haber yayına girer      →  DB tetikleyicisi  sosyal_kuyruga_al
+   (üç kapıdan biri)        · tek onay      approveArticle
+                            · toplu onay    topluOnayla
+                            · zamanlanmış   zamanlanmislari_yayinla()
+
+Kuyruk satırı açılır    →  sosyal_gonderiler  durum='kuyrukta'
+   planlanan = now()        BEKLEME YOK (kullanıcı kararı, 3 Ara 2026)
+
+GitHub Actions koşusu   →  sosyal_kuyrugu_bosalt.py --gercek
+   7-22-37-52            →  Graph API'ye gönderim
+                         →  satıra sonuç yazılır
+
+Panelde görünür         →  Sosyal sekmesi: kuyrukta / gitti / hata
+```
+
+### "Anında" ne demek
+
+Kuyruk satırı **anında** açılıyor; gönderi **ilk koşuda** gidiyor. Koşu
+15 dakikada bir, üstüne GitHub'ın kendi gecikmesi var. Yani onaydan
+gönderiye **0–20 dakika** geçiyor. Bunu sıfıra indirmenin tek yolu
+göndericiyi Cloud Functions'a taşımak; kare üretici Python + Pillow +
+gömülü font olduğu için o, çalışan bir şeyi yeniden yazmak demek.
+
+---
+
+## İşaretleme nerede, nasıl
+
+**Onay kuyruğu kartında**, "Manşet adayı / Son dakika" çiplerinin hemen
+altında iki çip:
+
+| | Varsayılan | Sebep |
+|---|---|---|
+| **Facebook** | AÇIK | Bağlantı tıklanabiliyor, okur portala geliyor. Günde 19 bağlantı paylaşmak bir haber sayfası için olağan. |
+| **Instagram** | KAPALI | Bağlantı ölü, her gönderi karosel üretiyor, günde 19 kare ızgarayı çöplüğe çevirir. Seçimi editör yapıyor. |
+
+Ek davranışlar:
+
+- **Künyesiz haber gidemiyor** ve bu görünür: çipler soluyor, altında
+  sebep yazıyor ("Görsel künyesi yok — sosyale çıkmaz"). Aynı şart
+  tetikleyicinin ve RPC'nin içinde de var — üç kapı, üçü de kendi başına
+  doğru.
+- **Öneri**: `hero_score ≥ 8` + künyeli + henüz işaretsizse Instagram
+  çipinin yanında *"skor 9 — Instagram'a değer"* çıkıyor. Öneri, karar
+  değil.
+- **Toplu işaretleme**: seçim çubuğunda "Instagram'a işaretle". Yalnız
+  Instagram var (Facebook zaten açık) ve yalnız işaretleme var — toplu
+  kaldırma yok, kazara 30 haberin işaretini silmek sessiz bir kayıp olur.
+
+### Sonradan işaretlemek
+
+Tetikleyici yayın anında **bir kez** ateşleniyor. Yayından sonra anahtarı
+açmak o haberi göndermiyor. Telafi: **Sosyal sekmesi → "İşaretlenmeden
+yayına girenler"**. Son yedi günün yayınları, iki düğmeyle kuyruğa
+atılıyor (`sosyale_gonder` RPC). Daha eskisi listede yok; onu paylaşmak
+haber değil arşiv paylaşmak olur.
+
+---
+
+## Hız sınırları — ölçülmüş
+
+3 Aralık 2026'da 18 karosel art arda gönderildi ve Meta'nın **uygulama
+istek sınırına** takıldı (`OAuthException 4`). Karosel başına ~10 Graph
+çağrısı gidiyor. Buradan:
+
+| | Koşu başına | Günlük tavan |
+|---|---|---|
+| Instagram | 1 | 3 |
+| Facebook | 6 | yok |
+
+Instagram'ın günlük 3'ü hız değil **görünüm** kararı. Tavan dolunca
+kuyruktaki satırlar düşmüyor, ertesi güne kalıyor.
+
+Günde ortalama 18,9 haber yayınlanıyor. Yani Facebook kuyruğu aynı gün
+boşalıyor, Instagram kuyruğu işaretlenen sayıya bağlı — günde 3'ten fazla
+işaretlenirse birikir.
+
+---
+
+## Çift gönderi neden olmuyor
+
+Dört duvar üst üste:
+
+1. `unique (haber_id, mecra)` — şemada.
+2. Tetikleyici `on conflict do nothing`.
+3. `zaten_gitti()` — `gonderildi` **ve** `gonderiliyor` satırını atlıyor.
+4. `_defter_ac()` Graph'a gitmeden ÖNCE satırı `gonderiliyor` yapıyor.
+   Süreç gönderim ortasında ölürse satır `gonderiliyor` kalıyor, kuyruk
+   sorgusu onu almıyor ve panelde insan görüyor.
+
+Dördüncüsü ölçülmüş bir olaydan geliyor: **Meta hata döndürdüğü hâlde
+gönderi yayınlanıyor** (3 Aralık 2026'da 13 gönderi hata verdi ve çıktı).
+Bu yüzden hata yolunda `_profilde_var()` ile profil kontrol ediliyor.
+
+---
+
+## Açma listesi
+
+Üçü de elle, sırayla.
+
+**1. ~~Göçleri uygula~~ — YAPILDI, 3 Aralık 2026**
+
+```
+20261203120000_sosyal_gonderiler.sql   ✓ uygulandı
+20261203173000_sosyal_isaretler.sql    ✓ uygulandı
+```
+
+`supabase db push` ile gitti; `--dry-run` önce yalnız bu ikisinin bekçide
+olduğunu doğruladı (başka oturumun bekleyen göçü yoktu).
+
+Uygulama sonrası ölçüldü:
+
+| Denetim | Sonuç |
+|---|---|
+| `sosyal_instagram` arşiv dağılımı | 1000/1000 `false` ✓ |
+| `sosyal_facebook` arşiv dağılımı | 1000/1000 `true` ✓ |
+| `sosyal_gonderiler` | tablo var, 0 satır ✓ |
+| Onay kuyruğu sorgusu (yeni sütunlarla) | çalışıyor ✓ |
+| Ana sayfa sorgusu (42 sütun) | bozulmadı ✓ |
+| `sosyale_gonder` RPC | `gecersiz_mecra` / `haber_yok` doğru dönüyor ✓ |
+| `sosyal_kuyrugu_bosalt.py` kuru koşu | "kuyruk boş", tavan okunuyor ✓ |
+
+**HENÜZ SINANMAYAN TEK ŞEY: tetikleyicinin gerçekten ateşlenmesi.**
+Sınamak için bir haberi `published` yapmak gerekiyor; bunu denemek için
+canlı portala çöp haber yayınlamak gerekirdi. Tetikleyicinin VARLIĞI
+kesin (göç `create trigger` ile hatasız geçti), DAVRANIŞI ilk gerçek
+onayda görülecek. O onaydan sonra Sosyal sekmesinde satırın açıldığını
+doğrulamak gerekiyor.
+
+> Göç **sütun ekliyor, düşürmüyor** — yani canlı derlemeyi bozmuyor.
+> `dagitim_sonrasi/OKU.md`'deki "önce dağıtım" kuralı düşürülen sütunlar
+> için; burada sıra tersi ve zorunlu: önce göç, sonra dağıtım, çünkü yeni
+> derleme bu iki sütunu ADIYLA istiyor.
+
+**2. Depo sırlarını ekle** — `tarim_ai_pipeline` → Settings → Secrets and
+variables → Actions:
+
+| Sır | Değer |
+|---|---|
+| `SUPABASE_URL` | var (haber çekimi kullanıyor) |
+| `SUPABASE_KEY` | var |
+| `META_SISTEM_BELIRTECI` | `.env` içindeki sistem kullanıcısı belirteci |
+| `META_SAYFA_KIMLIGI` | `1549242331599266` |
+| `META_INSTAGRAM_KIMLIGI` | `17841479753717545` |
+
+İş akışının ilk adımı sırların varlığını denetliyor: eksikse koşu
+**gürültüyle** düşüyor, sessizce hiçbir şey yapmıyor.
+
+**3. Hat deposunu commit'le ve push'la.** Yeni dosyalar:
+
+```
+.github/workflows/sosyal_yayin.yml
+sosyal_kuyrugu_bosalt.py
+src/sosyal_cikis/           (kapı, metin, kare, slayt, yayıncı)
+src/assets/fonts/Outfit-Bold.ttf          ← İZLENMİYOR, eklenmeli
+src/assets/fonts/Newsreader-Regular.ttf   ← İZLENMİYOR, eklenmeli
+src/assets/fonts/OFL-*.txt                (lisanslar)
+```
+
+> İki yazı tipi şu an git'te **yok**. Eklenmezse Actions koşusunda slayt
+> üretici `ImageFont.truetype` ile düşer ve her Instagram gönderisi hata
+> verir.
+
+`.gitignore`'a `.env.yedek*` ve `veri/` eklendi — `.env` yedekleri
+yoksayılmıyordu ve içlerinde çalışan belirteçler var.
+
+---
+
+## Zamanlama: depo kuralına istisna
+
+Bu depoda `haber-cekimi.yml` ve `telegram-gonderimi.yml` cron'u **bilerek
+kaldırmış**. Gerekçesi dosyada yazıyor: atıl bir cron GitHub tarafından
+hareketsizlikten devre dışı bırakılıyor, sonra yeni bir commit gelince
+yeniden etkinleşiyor ve kimsenin istemediği bir koşu kendiliğinden
+ateşleniyor.
+
+`sosyal_yayin.yml` o kuralın **tek istisnası**, çünkü durum tersi: bu işin
+tamamı zamanlamaya dayanıyor, atıl kalması diye bir hâli yok — kuyruk
+boşsa koşu saniyeler içinde hiçbir şey yapmadan çıkıyor.
+
+Ama aynı mekanizmanın öteki yüzü geçerli: **depoya 60 gün commit girmezse
+GitHub zamanlamayı susturuyor ve kimse haber vermiyor.** O gün gelirse
+panelde haberler "kuyrukta" takılı kalır. İlk bakılacak yer Actions
+sekmesi.
+
+---
+
+## Sorun giderme
+
+| Belirti | Bakılacak yer |
+|---|---|
+| Hiçbir gönderi gitmiyor, satırlar "kuyrukta" | Actions sekmesi: zamanlama susmuş olabilir (60 gün kuralı) ya da sır eksik |
+| Satır "hata", mesaj `OAuthException 4` | Uygulama istek sınırı. Kendiliğinden geçiyor; satır "Yeniden kuyruğa al" ile tekrar denenir |
+| Satır "gönderiliyor"da takılı | Koşu gönderim ortasında ölmüş. **Önce mecrada gerçekten var mı diye bak**, sonra karar ver |
+| Instagram günde 3'te duruyor | Tavan. `GUNLUK_TAVAN` içinde |
+| Çipler her haberde kapalı | Göç uygulanmamış ya da `_kuyrukSutunlari` sütunları çekmiyor |
+| Onay kuyruğu komple boş | Göç uygulanmadan dağıtım yapılmış. Göçü uygula |
+
+### Elle koşturma
+
+```
+cd ~/tarim_ai_pipeline
+python3 sosyal_kuyrugu_bosalt.py            # kuru koşu, hiçbir şey göndermez
+python3 sosyal_kuyrugu_bosalt.py --gercek   # gerçekten gönderir
+```
+
+Actions'tan: **Sosyal yayın → Run workflow**.
+
+---
+
+## Sınamalar
+
+`test/sosyal_yayin_test.dart` — 16 sınama. Zinciri denetliyor, görünümü
+değil: varsayılanların yönü, `toJson`'un işaretleri taşımaması, sütun
+listesi, tetikleyicinin üç yayın kapısını da yakalaması, künye şartı,
+iş akışının sırları.
+
+Bu otomasyonun kırılma biçimi sessiz: hiçbir ekran kararmıyor, hiçbir
+istek düşmüyor, yalnız gönderi gitmiyor. Sınamalar o yüzden metin okuyor.

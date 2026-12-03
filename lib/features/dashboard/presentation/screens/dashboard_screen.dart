@@ -21,6 +21,8 @@ import 'hikaye_yonetimi_ekrani.dart';
 import 'hat_ekrani.dart';
 import '../../../yapay_zeka/presentation/yz_panel_ekrani.dart';
 import '../../../tarladan_paylasim/presentation/paylasim_panel_ekrani.dart';
+import '../../../sosyal_yayin/presentation/sosyal_panel_ekrani.dart';
+import '../../../sosyal_yayin/sosyal_providers.dart';
 import '../../../tarladan_paylasim/paylasim_providers.dart';
 
 // Riverpod providers for categories and assignments
@@ -176,7 +178,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> with SingleTi
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 10, vsync: this);
+    // 11: Hat, Haberlerim, Onay, YZ, Hikâye, Hero, Video, Tarladan,
+    // SOSYAL, İstatistik, Yazarlar.
+    _tabController = TabController(length: 11, vsync: this);
   }
 
   @override
@@ -647,6 +651,40 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> with SingleTi
             },
           ),
         ),
+        // SOSYAL. Rozet "ilgi isteyen" satır sayısı: kuyrukta bekleyenler
+        // ARTI hatalılar. Bekleyen kendiliğinden gidiyor, hatalı gitmiyor;
+        // panele girenin görmesi gereken sayı ikisinin toplamı. Gönderimi
+        // GitHub Actions yapıyor, yani bu rozet otomasyonun tek görünen
+        // nabzı — sıfırda sessiz, doluysa bakılması gerek.
+        Tab(
+          height: 46,
+          child: Consumer(
+            builder: (context, ref, _) {
+              final sayi = ref
+                  .watch(sosyalIlgiSayisiProvider)
+                  .maybeWhen(data: (n) => n, orElse: () => 0);
+              const ad = 'Sosyal';
+              if (sayi == 0) return const Text(ad);
+              return Row(mainAxisSize: MainAxisSize.min, children: [
+                const Text(ad),
+                const SizedBox(width: 7),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primary,
+                    borderRadius: BorderRadius.circular(9),
+                  ),
+                  child: Text('$sayi',
+                      style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white)),
+                ),
+              ]);
+            },
+          ),
+        ),
         _sekme(loc.translate('dash_tab_stats')),
         _sekme(isEn ? 'Columnists' : 'Yazarlar'),
       ],
@@ -681,6 +719,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> with SingleTi
           const AdminHeroScreen(),
           const VideoOnayEkrani(),
           const PaylasimPanelEkrani(),
+          const SosyalPanelEkrani(),
           const AdminStatisticsScreen(),
           const AdminYazarlarScreen(),
         ],
