@@ -84,22 +84,46 @@ istek sınırına** takıldı (`OAuthException 4`). Karosel başına ~10 Graph
 
 | | Koşu başına | Günlük tavan |
 |---|---|---|
-| Instagram | 1 | **5** |
+| Instagram | **2** | **6** |
 | Facebook | 6 | yok |
 
-Instagram'ın günlük tavanı hız değil **görünüm** kararı. 3 Aralık
-2026'da 3 olarak kondu, aynı gün 5'e çıkarıldı: ilk gerçek koşuda üç
-haberin ikisi kuyrukta kaldı ve sınır fazla dar bulundu.
+3 Aralık 2026'da önce 1/3 kondu, aynı gün 2/6 yapıldı (kullanıcı kararı).
 
-**Hız sınırı değişmedi** — koşu başına hâlâ 1 gönderi. Yani 5 kare en
-erken beş koşuda, ~75 dakikada çıkıyor; Meta'nın istek sınırına yaklaşan
-bir şey olmuyor.
+### Bu ayar sınıra değiyor — bilerek
 
-Tavan dolunca kuyruktaki satırlar düşmüyor: `planlanan` zamanları
-pencerenin serbest kalacağı ana atılıyor ve sonra gidiyorlar.
+Koddan sayıldı, tahmin değil:
 
-Günde ortalama 18,9 haber yayınlanıyor. Yani Facebook kuyruğu aynı gün
-boşalıyor, Instagram kuyruğu işaretlenen sayıya bağlı — günde 5'ten fazla
+| | Graph çağrısı |
+|---|---|
+| Instagram haberi (3 slaytlık karosel) | 3 çocuk kap + 3 yoklama + 1 karosel + 1 yoklama + 1 yayın ≈ **10** |
+| Facebook haberi | **1** |
+| Instagram Story | **3** |
+| Facebook Story | **2** |
+
+Dört kuyruğun dördü de dolu bir koşu:
+
+```
+2×10 + 6×1 + 4×3 + 4×2 ≈ 46 çağrı   →   saatte dört koşu ≈ 184
+```
+
+Ölçülmüş kırılma noktası **~180** (18 karosel art arda, `OAuthException 4`).
+Yani en kötü senaryo tam sınırın üstünde. Her koşuda dört kuyruğun birden
+dolu olması nadir — ama olduğu gün yalnız Instagram değil **Facebook ve
+Story'ler de** düşerdi.
+
+**Bu yüzden sınıra takılan satır artık `hata` işaretlenmiyor.** Kuyruğa
+geri dönüyor, `planlanan` zamanı 45 dakika ileri atılıyor ve kendiliğinden
+yeniden deneniyor. Koşu da kırmızı yanmıyor: ekranda
+`N satır istek sınırına takıldı, kuyrukta bekliyor` yazıyor. Ayrım
+`yayinci.kisitlama_mi` içinde ve yalnız Meta'nın sınır kodlarını (#4,
+#17, #32) tanıyor — içerik hatası ertelenmiyor, yoksa bozuk bir satır
+sonsuza kadar kuyrukta dönerdi.
+
+Günlük tavan dolunca da satırlar düşmüyor: `planlanan` zamanları kayan
+24 saatlik pencerenin serbest kalacağı ana atılıyor.
+
+Günde ortalama 18,9 haber yayınlanıyor. Facebook kuyruğu aynı gün
+boşalıyor, Instagram kuyruğu işaretlenen sayıya bağlı — günde 6'dan fazla
 işaretlenirse birikir.
 
 ---
@@ -280,7 +304,8 @@ sekmesi.
 | Hiçbir gönderi gitmiyor, satırlar "kuyrukta" | Actions sekmesi: zamanlama susmuş olabilir (60 gün kuralı) ya da sır eksik |
 | Satır "hata", mesaj `OAuthException 4` | Uygulama istek sınırı. Kendiliğinden geçiyor; satır "Yeniden kuyruğa al" ile tekrar denenir |
 | Satır "gönderiliyor"da takılı | Koşu gönderim ortasında ölmüş. **Önce mecrada gerçekten var mı diye bak**, sonra karar ver |
-| Instagram günde 5'te duruyor | Tavan. `GUNLUK_TAVAN` içinde |
+| Instagram günde 6'da duruyor | Tavan. `GUNLUK_TAVAN` içinde |
+| Satırda "istek sınırı" yazıyor | Hata değil. 45 dk sonra kendiliğinden gider |
 | Çipler her haberde kapalı | Göç uygulanmamış ya da `_kuyrukSutunlari` sütunları çekmiyor |
 | Onay kuyruğu komple boş | Göç uygulanmadan dağıtım yapılmış. Göçü uygula |
 
