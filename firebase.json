@@ -49,6 +49,20 @@
         }
       },
       {
+        "source": "/mazot",
+        "function": {
+          "functionId": "fuelRenderer",
+          "region": "europe-west1"
+        }
+      },
+      {
+        "source": "/mazot/**",
+        "function": {
+          "functionId": "fuelRenderer",
+          "region": "europe-west1"
+        }
+      },
+      {
         "source": "/rss.xml",
         "function": {
           "functionId": "rss",

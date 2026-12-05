@@ -653,7 +653,7 @@ else
 
   ornek_haber=$(curl -fsS --max-time 25 "${CANLI_ADRES}/sitemap.xml" 2>/dev/null \
     | grep -oE "${CANLI_ADRES}/haber/[^<]+" | head -1 || true)
-  ssr_adresler="${CANLI_ADRES}/kategori/turkiye"
+  ssr_adresler="${CANLI_ADRES}/kategori/turkiye ${CANLI_ADRES}/mazot"
   [[ -n "$ornek_haber" ]] && ssr_adresler="$ssr_adresler $ornek_haber"
 
   eski_kabuk=""

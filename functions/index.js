@@ -1086,6 +1086,347 @@ export const categoryRenderer = onRequest(
   },
 );
 
+// ─── /mazot ────────────────────────────────────────────────────────────────
+
+/// Motorin (mazot) pompa fiyatı sayfası — ülke geneli ve il bazında.
+///
+/// NEDEN RENDERER, UYGULAMA İÇİ ROTA DEĞİL. Bu sayfanın bütün amacı ARAMADA
+/// bulunmak: "mazot fiyatı" ve "<il> mazot fiyatı" çiftçinin en çok aradığı
+/// kelimeler. Uygulama içi bir rota olsaydı CanvasKit yüzünden hiç
+/// indekslenmezdi.
+///
+/// SAYFA FLUTTER AÇILMADAN TAM CEVAP VERİYOR. Tek bir rakam için 1,8 MB JS
+/// indirmeyi bekleyen okur geri gider; rakam `<h1>`de ve `#ssr-content`te.
+///
+/// İL ADLARI ÖNCEDEN HESAPLANMIŞ TABLODA, çalışma anında Türkçe küçültme
+/// YAPILMIYOR. JavaScript'in `toLowerCase()`u 'I' → 'i' çeviriyor; 'IĞDIR'
+/// doğru slug olan 'igdir' yerine 'ığdır' üzerinden bozuk bir sonuç verirdi.
+/// Tablo `lib/features/yapay_zeka/data/yz_atlas.g.dart`teki doğrulanmış 81
+/// ilden üretildi (plaka kodları OPET'in `provinceCode` alanıyla 81/81
+/// uyuştu), slug kuralı haber sluglarıyla aynı — 82/82 doğrulandı.
+///
+/// İSTANBUL İKİ SATIR. OPET Anadolu (34) ve Avrupa (934) yakasını ayrı
+/// fiyatlıyor; ikisi ayrı sayfa, `/mazot/istanbul` ikisini birden gösteriyor.
+///
+/// FİYAT İLAN FİYATI, BORSA FİYATI DEĞİL: yürürlüğe girdiği gün yazılıyor ve
+/// bir sonraki ilana kadar geçerli. "2 gündür yürürlükte" bayatlık değil,
+/// bilginin kendisi. Ölçüldü (Konya, 2022–2026, 752 nokta): ardışık değişim
+/// arası ortanca 2 gün, en uzun boşluk 10 gün.
+///
+/// RAKAM TEK DAĞITICIDAN, KÜNYELİ. Ölçüldü: iller arası fark 2,92 TL/L,
+/// OPET ile Petrol Ofisi arası 0,054 TL/L — il, dağıtıcıdan ~50 kat önemli.
+/// Birden çok dağıtıcının ortalamasını almak kimsenin ödemediği bir rakam
+/// üretirdi; sayfa OPET'in ilan fiyatını adıyla, saatiyle ve kendi
+/// sayfasına bağlantısıyla veriyor.
+
+const MAZOT_ILLERI = {
+  1: { ad: "Adana", slug: 'adana' },
+  2: { ad: "Adıyaman", slug: 'adiyaman' },
+  3: { ad: "Afyonkarahisar", slug: 'afyonkarahisar' },
+  4: { ad: "Ağrı", slug: 'agri' },
+  5: { ad: "Amasya", slug: 'amasya' },
+  6: { ad: "Ankara", slug: 'ankara' },
+  7: { ad: "Antalya", slug: 'antalya' },
+  8: { ad: "Artvin", slug: 'artvin' },
+  9: { ad: "Aydın", slug: 'aydin' },
+  10: { ad: "Balıkesir", slug: 'balikesir' },
+  11: { ad: "Bilecik", slug: 'bilecik' },
+  12: { ad: "Bingöl", slug: 'bingol' },
+  13: { ad: "Bitlis", slug: 'bitlis' },
+  14: { ad: "Bolu", slug: 'bolu' },
+  15: { ad: "Burdur", slug: 'burdur' },
+  16: { ad: "Bursa", slug: 'bursa' },
+  17: { ad: "Çanakkale", slug: 'canakkale' },
+  18: { ad: "Çankırı", slug: 'cankiri' },
+  19: { ad: "Çorum", slug: 'corum' },
+  20: { ad: "Denizli", slug: 'denizli' },
+  21: { ad: "Diyarbakır", slug: 'diyarbakir' },
+  22: { ad: "Edirne", slug: 'edirne' },
+  23: { ad: "Elazığ", slug: 'elazig' },
+  24: { ad: "Erzincan", slug: 'erzincan' },
+  25: { ad: "Erzurum", slug: 'erzurum' },
+  26: { ad: "Eskişehir", slug: 'eskisehir' },
+  27: { ad: "Gaziantep", slug: 'gaziantep' },
+  28: { ad: "Giresun", slug: 'giresun' },
+  29: { ad: "Gümüşhane", slug: 'gumushane' },
+  30: { ad: "Hakkari", slug: 'hakkari' },
+  31: { ad: "Hatay", slug: 'hatay' },
+  32: { ad: "Isparta", slug: 'isparta' },
+  33: { ad: "Mersin", slug: 'mersin' },
+  34: { ad: "İstanbul (Anadolu)", slug: 'istanbul-anadolu' },
+  934: { ad: "İstanbul (Avrupa)", slug: 'istanbul-avrupa' },
+  35: { ad: "İzmir", slug: 'izmir' },
+  36: { ad: "Kars", slug: 'kars' },
+  37: { ad: "Kastamonu", slug: 'kastamonu' },
+  38: { ad: "Kayseri", slug: 'kayseri' },
+  39: { ad: "Kırklareli", slug: 'kirklareli' },
+  40: { ad: "Kırşehir", slug: 'kirsehir' },
+  41: { ad: "Kocaeli", slug: 'kocaeli' },
+  42: { ad: "Konya", slug: 'konya' },
+  43: { ad: "Kütahya", slug: 'kutahya' },
+  44: { ad: "Malatya", slug: 'malatya' },
+  45: { ad: "Manisa", slug: 'manisa' },
+  46: { ad: "Kahramanmaraş", slug: 'kahramanmaras' },
+  47: { ad: "Mardin", slug: 'mardin' },
+  48: { ad: "Muğla", slug: 'mugla' },
+  49: { ad: "Muş", slug: 'mus' },
+  50: { ad: "Nevşehir", slug: 'nevsehir' },
+  51: { ad: "Niğde", slug: 'nigde' },
+  52: { ad: "Ordu", slug: 'ordu' },
+  53: { ad: "Rize", slug: 'rize' },
+  54: { ad: "Sakarya", slug: 'sakarya' },
+  55: { ad: "Samsun", slug: 'samsun' },
+  56: { ad: "Siirt", slug: 'siirt' },
+  57: { ad: "Sinop", slug: 'sinop' },
+  58: { ad: "Sivas", slug: 'sivas' },
+  59: { ad: "Tekirdağ", slug: 'tekirdag' },
+  60: { ad: "Tokat", slug: 'tokat' },
+  61: { ad: "Trabzon", slug: 'trabzon' },
+  62: { ad: "Tunceli", slug: 'tunceli' },
+  63: { ad: "Şanlıurfa", slug: 'sanliurfa' },
+  64: { ad: "Uşak", slug: 'usak' },
+  65: { ad: "Van", slug: 'van' },
+  66: { ad: "Yozgat", slug: 'yozgat' },
+  67: { ad: "Zonguldak", slug: 'zonguldak' },
+  68: { ad: "Aksaray", slug: 'aksaray' },
+  69: { ad: "Bayburt", slug: 'bayburt' },
+  70: { ad: "Karaman", slug: 'karaman' },
+  71: { ad: "Kırıkkale", slug: 'kirikkale' },
+  72: { ad: "Batman", slug: 'batman' },
+  73: { ad: "Şırnak", slug: 'sirnak' },
+  74: { ad: "Bartın", slug: 'bartin' },
+  75: { ad: "Ardahan", slug: 'ardahan' },
+  76: { ad: "Iğdır", slug: 'igdir' },
+  77: { ad: "Yalova", slug: 'yalova' },
+  78: { ad: "Karabük", slug: 'karabuk' },
+  79: { ad: "Kilis", slug: 'kilis' },
+  80: { ad: "Osmaniye", slug: 'osmaniye' },
+  81: { ad: "Düzce", slug: 'duzce' },
+};
+
+const MAZOT_KAYNAK = 'opet';
+const MAZOT_KAYNAK_ADI = 'OPET';
+const MAZOT_URUN = 'motorin';
+
+/// Fiyatın kaç gün yürürlükte kaldığı bundan fazlaysa sayfa rakamı
+/// göstermiyor. 14 gün ölçülmüş bir eşik: beş yılda en uzun boşluk 10 gündü,
+/// aşılması hattın durduğu anlamına gelir. Yanlış fiyat göstermektense hiç
+/// göstermemek doğru.
+const MAZOT_EN_FAZLA_GUN = 14;
+
+function tlYaz(n) {
+  return Number(n).toFixed(2).replace('.', ',');
+}
+
+/// `91,22 TL/L` — birim metinde sabit, veriden gelmiyor; tablo yalnızca
+/// motorin tutuyor.
+function mazotFiyatYaz(n) {
+  return `${tlYaz(n)} TL/L`;
+}
+
+function mazotIlBul(slug) {
+  for (const [kod, il] of Object.entries(MAZOT_ILLERI)) {
+    if (il.slug === slug) return { kod: Number(kod), ...il };
+  }
+  return null;
+}
+
+/// Buğday paritesi: bir ton buğday kaç litre mazot alıyor.
+///
+/// İki GERÇEK kaynaktan türetiliyor — buğday Polatlı Ticaret Borsası
+/// (`commodity_latest_prices`), mazot OPET ilanı. Uydurma değil hesap, ve
+/// iki kaynak da künyede görünüyor. Buğday verisi yoksa blok hiç
+/// çizilmiyor: eksik bir paritenin yerine tahmin konmuyor.
+async function mazotParitesi(fiyat) {
+  try {
+    const satir = await supabaseGet(
+      'commodity_latest_prices?slug=eq.bugday&select=avg_price,price_date,source_label,staleness_days&limit=1',
+    );
+    const b = Array.isArray(satir) ? satir[0] : null;
+    if (!b?.avg_price || Number(b.staleness_days) > 14) return '';
+    const litre = Math.round((Number(b.avg_price) * 1000) / Number(fiyat));
+    return (
+      `<p>Bir ton buğday <strong>${litre} litre</strong> mazot alıyor ` +
+      `(buğday ${tlYaz(b.avg_price)} TL/kg, ${escapeHtml(b.source_label ?? '')}).</p>`
+    );
+  } catch (err) {
+    console.error('mazotParitesi', err);
+    return '';
+  }
+}
+
+function mazotKunye(satir) {
+  const gun = Number(satir.yurudugu_gun);
+  const sure =
+    gun <= 0 ? 'bugün yürürlüğe girdi' : `${gun} gündür yürürlükte`;
+  const bag = satir.kaynak_url
+    ? ` <a href="${escapeHtml(satir.kaynak_url)}" rel="nofollow noopener">${escapeHtml(MAZOT_KAYNAK_ADI)} sayfası</a>`
+    : '';
+  return (
+    `<p>Kaynak: ${escapeHtml(MAZOT_KAYNAK_ADI)} ilan fiyatı, ` +
+    `${escapeHtml(String(satir.gecerlilik))} tarihinden beri ${sure} (il merkezi).${bag}</p>`
+  );
+}
+
+function mazotIlListesi(satirlar) {
+  const ogeler = satirlar
+    .map((s) => {
+      const il = MAZOT_ILLERI[s.il_kodu];
+      if (!il) return '';
+      return (
+        `<li><a href="${escapeHtml(`${SITE_ORIGIN}/mazot/${il.slug}`)}">` +
+        `${escapeHtml(il.ad)}</a> — ${escapeHtml(mazotFiyatYaz(s.fiyat))}</li>`
+      );
+    })
+    .filter(Boolean)
+    .join('');
+  return ogeler ? `<ul>${ogeler}</ul>` : '';
+}
+
+export const fuelRenderer = onRequest(
+  { region: REGION, memory: '256MiB', maxInstances: 10, invoker: 'public' },
+  async (req, res) => {
+    res.set('Content-Type', 'text/html; charset=utf-8');
+    res.set('Cache-Control', ARTICLE_CACHE);
+
+    try {
+      const parcalar = req.path.split('/').filter(Boolean); // ['mazot'] | ['mazot','konya']
+      const slug = parcalar.length > 1 ? parcalar[1] : '';
+
+      let satirlar;
+      try {
+        satirlar = await supabaseGet(
+          `yakit_son_fiyatlar?dagitici=eq.${MAZOT_KAYNAK}&urun=eq.${MAZOT_URUN}` +
+            `&select=il_kodu,il_adi,fiyat,gecerlilik,kaynak_url,yurudugu_gun` +
+            `&order=il_kodu.asc`,
+        );
+      } catch (err) {
+        // Fiyat okunamadıysa 200 ile boş bir sayfa vermek, Google'a "bu
+        // adreste fiyat yok" demek olurdu. Kabuk gidiyor, durum 503.
+        console.error('fuelRenderer veri', err);
+        kesinti(res, SHELL);
+        return;
+      }
+
+      const taze = (Array.isArray(satirlar) ? satirlar : []).filter(
+        (s) => s?.fiyat && Number(s.yurudugu_gun) <= MAZOT_EN_FAZLA_GUN,
+      );
+      if (!taze.length) {
+        console.error('fuelRenderer: taze fiyat yok');
+        kesinti(res, SHELL);
+        return;
+      }
+
+      // ── Tek il ──────────────────────────────────────────────────────
+      if (slug) {
+        // `/mazot/istanbul` iki yakayı birden gösteriyor.
+        const istanbul = slug === 'istanbul';
+        const il = istanbul ? null : mazotIlBul(slug);
+        if (!il && !istanbul) {
+          // Tanımsız slug: kabuk 200 ile dönüyor, uygulama kendi 404'ünü çiziyor.
+          res.status(200).send(SHELL);
+          return;
+        }
+
+        const secili = istanbul
+          ? taze.filter((s) => s.il_kodu === 34 || s.il_kodu === 934)
+          : taze.filter((s) => s.il_kodu === il.kod);
+        if (!secili.length) {
+          res.status(200).send(SHELL);
+          return;
+        }
+
+        const ad = istanbul ? 'İstanbul' : il.ad;
+        const bas = secili[0];
+        const baslik = istanbul
+          ? `İstanbul mazot fiyatı: ${mazotFiyatYaz(bas.fiyat)}`
+          : `${ad} mazot fiyatı: ${mazotFiyatYaz(bas.fiyat)}`;
+        const aciklama =
+          `${ad} motorin (mazot) pompa fiyatı ${mazotFiyatYaz(bas.fiyat)}. ` +
+          `${MAZOT_KAYNAK_ADI} ilan fiyatı, ${bas.gecerlilik} tarihinden beri yürürlükte.`;
+        const url = `${SITE_ORIGIN}/mazot/${istanbul ? 'istanbul' : il.slug}`;
+
+        const block = metaTags({
+          title: baslik,
+          documentTitle: `${baslik} | ${SITE_NAME}`,
+          description: aciklama,
+          image: FALLBACK_IMAGE,
+          url,
+          type: 'website',
+        });
+
+        const yakalar = istanbul
+          ? `<ul>${secili
+              .map(
+                (s) =>
+                  `<li>${escapeHtml(MAZOT_ILLERI[s.il_kodu]?.ad ?? '')}: ` +
+                  `${escapeHtml(mazotFiyatYaz(s.fiyat))}</li>`,
+              )
+              .join('')}</ul>`
+          : '';
+
+        const parite = await mazotParitesi(bas.fiyat);
+        const digerleri = taze.filter((s) => !secili.includes(s)).slice(0, 81);
+
+        const ssr =
+          `<div id="ssr-content">` +
+          `<h1>${escapeHtml(baslik)}</h1>` +
+          yakalar +
+          `<p>${escapeHtml(aciklama)}</p>` +
+          mazotKunye(bas) +
+          parite +
+          `<h2>Diğer illerde mazot fiyatı</h2>` +
+          mazotIlListesi(digerleri) +
+          navBloku() +
+          `</div>`;
+
+        res.status(200).send(injectSsr(inject(SHELL, block), ssr));
+        return;
+      }
+
+      // ── Ülke geneli ─────────────────────────────────────────────────
+      const sirali = [...taze].sort((a, b) => Number(a.fiyat) - Number(b.fiyat));
+      const ucuz = sirali[0];
+      const pahali = sirali[sirali.length - 1];
+      const ucuzAd = MAZOT_ILLERI[ucuz.il_kodu]?.ad ?? '';
+      const pahaliAd = MAZOT_ILLERI[pahali.il_kodu]?.ad ?? '';
+
+      const baslik = 'Mazot fiyatları — il il motorin fiyatı';
+      const aciklama =
+        `Türkiye'de motorin (mazot) pompa fiyatı ${mazotFiyatYaz(ucuz.fiyat)} ile ` +
+        `${mazotFiyatYaz(pahali.fiyat)} arasında. En ucuz ${ucuzAd}, en pahalı ${pahaliAd}. ` +
+        `${MAZOT_KAYNAK_ADI} ilan fiyatı, ${ucuz.gecerlilik} tarihinden beri yürürlükte.`;
+      const url = `${SITE_ORIGIN}/mazot`;
+
+      const block = metaTags({
+        title: baslik,
+        documentTitle: `${baslik} | ${SITE_NAME}`,
+        description: aciklama,
+        image: FALLBACK_IMAGE,
+        url,
+        type: 'website',
+      });
+
+      const parite = await mazotParitesi(ucuz.fiyat);
+      const ssr =
+        `<div id="ssr-content">` +
+        `<h1>${escapeHtml(baslik)}</h1>` +
+        `<p>${escapeHtml(aciklama)}</p>` +
+        mazotKunye(ucuz) +
+        parite +
+        `<h2>İllere göre mazot fiyatı</h2>` +
+        mazotIlListesi(taze) +
+        navBloku() +
+        `</div>`;
+
+      res.status(200).send(injectSsr(inject(SHELL, block), ssr));
+    } catch (err) {
+      console.error('fuelRenderer', err);
+      kesinti(res, SHELL);
+    }
+  },
+);
+
 // ─── /tarladan ─────────────────────────────────────────────────────────────
 
 /// Tarladan Paylaşım köşesinin paylaşım kartı ve sekme başlığı.
@@ -1385,6 +1726,9 @@ const STATIC_ROUTES = [
   // Arşiv 28 günde bir büyüyor; aylık tarama yeni dosyayı ortalama iki hafta
   // geç görürdü.
   { path: '/ulkeler', priority: '0.7', changefreq: 'weekly' },
+  // Fiyat günde bir değişebiliyor (ölçüldü: ardışık değişim arası
+  // ortanca 2 gün), üstelik aranma hacmi yüksek.
+  { path: '/mazot', priority: '0.9', changefreq: 'daily' },
   { path: '/hakkimizda', priority: '0.5', changefreq: 'monthly' },
   { path: '/kunye', priority: '0.4', changefreq: 'yearly' },
   { path: '/iletisim', priority: '0.4', changefreq: 'yearly' },
@@ -1549,6 +1893,23 @@ export const sitemap = onRequest(
           loc: `${SITE_ORIGIN}/kategori/${slug}`,
           changefreq: 'daily',
           priority: '0.8',
+        }),
+      );
+    }
+
+    // İl bazlı mazot sayfaları. Uzun kuyruğun tamamı burada: "konya mazot
+    // fiyatı" gibi aramalar jenerik "mazot fiyatı"ndan çok daha az rekabetli
+    // ve arayan kişi tartışmasız çiftçi. 82 giriş (81 il + İstanbul'un iki
+    // yakası; OPET iki yakayı ayrı fiyatlıyor).
+    //
+    // `/mazot/istanbul` BİLEREK YOK: o adres iki yakayı birden gösteren bir
+    // takma ad, sitemap'e konsaydı aynı içerik üç adreste bildirilirdi.
+    for (const il of Object.values(MAZOT_ILLERI)) {
+      entries.push(
+        urlEntry({
+          loc: `${SITE_ORIGIN}/mazot/${il.slug}`,
+          changefreq: 'daily',
+          priority: '0.7',
         }),
       );
     }

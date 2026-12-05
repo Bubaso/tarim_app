@@ -50,6 +50,7 @@ import '../../features/yapay_zeka/presentation/yz_erteli.dart';
 import '../../features/yapay_zeka/presentation/yz_sekme_basligi.dart';
 import '../../features/yapay_zeka/presentation/yz_yollar.dart';
 import '../../features/yapay_zeka/data/yz_iskelet.g.dart';
+import '../../features/yakit/presentation/screens/mazot_ekrani.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  Uygulama yönlendirmesi (Router API)
@@ -79,6 +80,13 @@ String weekPath(IsoWeek week) => '/hafta/${week.slug}';
 
 /// Emtia fiyat detayı — `/emtia/bugday`. Slug veritabanındaki ürün anahtarı.
 String commodityPath(String slug) => '/emtia/$slug';
+
+/// Mazot (motorin) pompa fiyatı — `/mazot` ve `/mazot/konya`.
+///
+/// Slug ÜRETİLMİYOR, tabloda duruyor: Dart'ın `toLowerCase()`u 'I' → 'i'
+/// çeviriyor ve 'IĞDIR' bozuluyor (bkz. mazot_illeri.g.dart).
+String mazotPath([String? ilSlug]) =>
+    ilSlug == null ? '/mazot' : '/mazot/$ilSlug';
 
 /// Ülke dosyası — `/ulke/hollanda`.
 ///
@@ -339,6 +347,22 @@ final GoRouter appRouter = sayfaGorunumunuIzle(GoRouter(
       pageBuilder: (context, state) => _fadePage(
         state,
         CommodityDetailScreen(slug: state.pathParameters['slug']!),
+      ),
+    ),
+
+    // Mazot fiyatı — ülke geneli ve il. Sunucu tarafı aynı adresleri
+    // `fuelRenderer` ile HTML olarak da veriyor; rota OLMADAN Flutter
+    // açılınca sayfa `onException` ile ana sayfaya düşerdi (`/piyasalar`
+    // dersi). Tanımsız il slug'ı da aynı yoldan ana sayfaya gidiyor.
+    GoRoute(
+      path: '/mazot',
+      pageBuilder: (context, state) => _fadePage(state, const MazotEkrani()),
+    ),
+    GoRoute(
+      path: '/mazot/:il',
+      pageBuilder: (context, state) => _fadePage(
+        state,
+        MazotEkrani(ilSlug: state.pathParameters['il']),
       ),
     ),
 
