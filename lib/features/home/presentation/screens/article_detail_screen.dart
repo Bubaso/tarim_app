@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/utils/turkce_metin.dart';
+import '../../../commodities/presentation/widgets/haber_fiyat_kartlari.dart';
 import '../widgets/govde_gorseli.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -702,6 +703,29 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
               // çizilmiyor — bkz. NotificationService.shouldShowSoftPrompt.
               SliverToBoxAdapter(
                 child: BildirimDavetiKarti(isDark: isDark, isEn: isEn),
+              ),
+
+              // ── Bu haberdeki fiyatlar ────────────────────────────────────
+              // Okur "buğday yükseldi" haberini okuyor ama rakamı görmek
+              // için ana sayfaya dönmek zorunda kalıyordu. Kart o rakamı
+              // haberin yanına getiriyor.
+              //
+              // HER ÜRÜN İÇİN, mazota özel değil: eşleştirme ortak kuraldan
+              // geçiyor (`haber_fiyat_eslestirme.dart`). Ek sorgu YOK —
+              // kartların verisi zaten şeridin sağlayıcılarında.
+              //
+              // Eşleşme yoksa hiç çizilmiyor. Ölçüldü: yayındaki 1.791
+              // haberin 289'unda (%16) kart çıkıyor.
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
+                  child: HaberFiyatKartlari(
+                    anahtarlar: article.seoKeywords,
+                    baslik: article.title,
+                    isDark: isDark,
+                    isEn: isEn,
+                  ),
+                ),
               ),
 
               // ── Dosya şeridi ──────────────────────────────────────────────

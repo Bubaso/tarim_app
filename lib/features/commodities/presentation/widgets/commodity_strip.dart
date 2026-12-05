@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:go_router/go_router.dart';
+
 import '../../../../core/utils/fade_page_route.dart';
 import '../../../../core/utils/localization_helper.dart';
 import '../../../../core/utils/responsive_breakpoints.dart';
 import '../../../../core/widgets/section_container.dart';
+import '../../../yakit/providers/mazot_providers.dart';
 import '../../providers/commodity_providers.dart';
 import '../screens/commodity_detail_screen.dart';
 import 'commodity_card.dart';
@@ -91,10 +94,22 @@ class _CommodityStripState extends ConsumerState<CommodityStrip> {
     final egriler = ref.watch(commoditySparkProvider).valueOrNull ??
         const <String, List<CommodityPricePoint>>{};
 
+    // MAZOT ŞERİDE KART OLARAK GİRİYOR (5 Aralık 2026 kararı).
+    //
+    // Anasayfaya ikinci bir fiyat şeridi eklenmiyor — "fazla olur". Var olan
+    // şerit girdi fiyatlarını da alıyor ve başlığı ona göre değişti. Mazot
+    // `commodities` tablosunda DEĞİL: değeri il kırılımında, tek bir ulusal
+    // satırda değil (bkz. mazotKartiProvider).
+    //
+    // BAŞA KONUYOR: şerit ilk kartı kendiliğinden açıyor ve en çok aranan
+    // rakam bu. Gelmezse şerit eskisi gibi, hiç olmamış gibi davranıyor.
+    final mazot = ref.watch(mazotKartiProvider).valueOrNull;
+    final kartlar = <CommodityPrice>[if (mazot != null) mazot, ...prices];
+
     // Yükleme ve hata durumunda iskelet ya da hata kutusu YOK. Bu şerit ana
     // sayfanın ana işi değil; boş bir kutu ya da kırmızı bir uyarı manşetten
     // dikkat çalar. Veri gelmezse bölüm hiç olmamış gibi davranıyor.
-    if (prices.isEmpty) return const SizedBox.shrink();
+    if (kartlar.isEmpty) return const SizedBox.shrink();
 
     // Fiyatlar sonradan geliyor; initState'te açılacak kart henüz belli değil.
     // İlk listeyi gördüğümüz karede baştaki kartı açıyoruz. Burada
@@ -102,7 +117,7 @@ class _CommodityStripState extends ConsumerState<CommodityStrip> {
     // `isExpanded` bu değeri aynı karede okuyor.
     if (!_seededFirstCard) {
       _seededFirstCard = true;
-      _expandedSlug = prices.first.slug;
+      _expandedSlug = kartlar.first.slug;
     }
 
     final isEn = Localizations.localeOf(context).languageCode == 'en';
@@ -129,7 +144,9 @@ class _CommodityStripState extends ConsumerState<CommodityStrip> {
     return Column(
       children: [
         SectionContainer(
-          title: isEn ? 'COMMODITY PRICES' : 'EMTİA FİYATLARI',
+          title: isEn
+              ? 'COMMODITY & INPUT PRICES'
+              : 'EMTİA VE GİRDİ FİYATLARI',
           // Yardımcı şerit (Ö8).
           kademe: BolumKademesi.yardimci,
           icon: Icons.agriculture_rounded,
@@ -140,10 +157,10 @@ class _CommodityStripState extends ConsumerState<CommodityStrip> {
               controller: _controller,
               scrollDirection: Axis.horizontal,
               clipBehavior: Clip.none,
-              itemCount: prices.length,
+              itemCount: kartlar.length,
               separatorBuilder: (_, __) => const SizedBox(width: 12),
               itemBuilder: (context, i) {
-                final price = prices[i];
+                final price = kartlar[i];
                 final isExpanded = _expandedSlug == price.slug;
                 final key = _cardKeys.putIfAbsent(price.slug, GlobalKey.new);
 
@@ -168,12 +185,17 @@ class _CommodityStripState extends ConsumerState<CommodityStrip> {
                       isExpanded: isExpanded,
                       isCompact: isCompact,
                       onTap: () => _ac(price.slug),
-                      onOpenDetail: () => isWide
-                          ? showCommodityDetailDialog(context, price.slug)
-                          : pushScreen(
-                              context,
-                              CommodityDetailScreen(slug: price.slug),
-                            ),
+                      // Mazotun ayrıntısı emtia detayı DEĞİL: o ekran
+                      // `commodity_price_history`den çiziyor ve mazotun
+                      // asıl içeriği olan 82 illik kırılımı gösteremez.
+                      onOpenDetail: () => price.slug == kMazotKartSlug
+                          ? context.go('/mazot')
+                          : isWide
+                              ? showCommodityDetailDialog(context, price.slug)
+                              : pushScreen(
+                                  context,
+                                  CommodityDetailScreen(slug: price.slug),
+                                ),
                     ),
                   ),
                 );

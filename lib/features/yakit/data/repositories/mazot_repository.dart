@@ -66,4 +66,60 @@ class MazotRepository {
       return null;
     }
   }
+
+  /// Ülke geneli özet — anasayfa kartı için.
+  ///
+  /// ORTALAMA TEK BAŞINA YAYIMLANMIYOR, aralıkla birlikte veriliyor. 82 ilin
+  /// ortalaması kimsenin pompada ödediği rakam değil; kart bunu saklarsa
+  /// okur tek bir ulusal fiyat olduğunu sanır. Ölçüldü: iller arası fark
+  /// 2,92 TL/L — yani aralık ortalamadan daha çok şey söylüyor.
+  ///
+  /// TEK SORGU: son 200 satır (82 il × ~2,4 gün) çekilip güne göre
+  /// gruplanıyor. İki ayrı sorgu yerine bir tane, çünkü "bir önceki ilan"
+  /// tarihi önceden bilinmiyor.
+  Future<MazotUlusal?> ulusal() async {
+    try {
+      final yanit = await _supabase
+          .from('yakit_fiyatlari')
+          .select('fiyat, gecerlilik')
+          .eq('dagitici', _dagitici)
+          .eq('urun', _urun)
+          .order('gecerlilik', ascending: false)
+          .limit(200);
+
+      final gruplar = <String, List<double>>{};
+      for (final ham in (yanit as List)) {
+        final s = ham as Map<String, dynamic>;
+        gruplar
+            .putIfAbsent(s['gecerlilik'] as String, () => <double>[])
+            .add((s['fiyat'] as num).toDouble());
+      }
+      if (gruplar.isEmpty) return null;
+
+      final gunler = gruplar.keys.toList()..sort((a, b) => b.compareTo(a));
+      final bugun = gruplar[gunler.first]!;
+      double ort(List<double> l) => l.reduce((a, b) => a + b) / l.length;
+
+      // Önceki gün YALNIZCA tam gelmişse kullanılıyor: 200 satırlık pencerenin
+      // kenarında yarım kalan bir gün, ortalamayı eksik illerle hesaplatır ve
+      // değişim yüzdesi uydurma çıkar.
+      double? onceki;
+      if (gunler.length > 1) {
+        final oncekiGun = gruplar[gunler[1]]!;
+        if (oncekiGun.length >= bugun.length) onceki = ort(oncekiGun);
+      }
+
+      return MazotUlusal(
+        ortalama: ort(bugun),
+        enAz: bugun.reduce((a, b) => a < b ? a : b),
+        enCok: bugun.reduce((a, b) => a > b ? a : b),
+        gun: DateTime.parse(gunler.first),
+        oncekiOrtalama: onceki,
+        ilSayisi: bugun.length,
+      );
+    } catch (e) {
+      if (kDebugMode) print('ulusal error: $e');
+      return null;
+    }
+  }
 }

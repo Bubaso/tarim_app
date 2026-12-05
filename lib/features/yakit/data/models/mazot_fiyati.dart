@@ -54,3 +54,34 @@ class MazotDegisim {
   final double onceki;
   final DateTime oncekiGun;
 }
+
+/// Ülke geneli özet — anasayfa kartının verisi.
+///
+/// Ortalama ve ARALIK birlikte taşınıyor; kart ikisini birden gösteriyor.
+class MazotUlusal {
+  const MazotUlusal({
+    required this.ortalama,
+    required this.enAz,
+    required this.enCok,
+    required this.gun,
+    required this.ilSayisi,
+    this.oncekiOrtalama,
+  });
+
+  final double ortalama;
+  final double enAz;
+  final double enCok;
+  final DateTime gun;
+  final int ilSayisi;
+
+  /// Bir önceki ilanın ortalaması; eksik gün varsa null.
+  final double? oncekiOrtalama;
+
+  double? get degisimYuzde {
+    final o = oncekiOrtalama;
+    if (o == null || o == 0) return null;
+    return (ortalama - o) / o * 100;
+  }
+
+  int get yurudugu => DateTime.now().difference(gun).inDays;
+}
