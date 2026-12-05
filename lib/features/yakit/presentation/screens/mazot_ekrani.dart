@@ -22,7 +22,7 @@ import '../widgets/mazot_haritasi.dart';
 //  atıyor; rota olmadan sunucunun çizdiği sayfa Flutter açılır açılmaz
 //  kaybolurdu (`/piyasalar` dersi).
 //
-//  SIRALAMA: önce aranan rakam, sonra harita, en sonda liste. 82 ili düz
+//  SIRALAMA: önce aranan rakam, sonra harita, en sonda liste. 81 ili düz
 //  liste olarak açmak okuru kaydırmaya mahkûm ediyordu; harita bir bakışta
 //  "benim bölgem pahalı mı" sorusunu yanıtlıyor. Liste KAPALI geliyor ve
 //  kendi arama kutusunu taşıyor — ili bilen yazıp buluyor, bilmeyen
@@ -52,14 +52,19 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
 
   static String fiyatYaz(double n) => '${_tl.format(n)} TL/L';
 
-  /// Türkiye ortalaması — 82 satırın düz ortalaması.
+  /// Türkiye ortalaması — 81 İLİN düz ortalaması.
+  ///
+  /// Satırların değil İLLERİN ortalaması: `illereIndirge` İstanbul'un iki
+  /// yakasını tek satıra indiriyor, yoksa İstanbul iki kez sayılırdı.
   ///
   /// Kimsenin pompada ödediği rakam DEĞİL; o yüzden hiçbir yerde tek
   /// başına durmuyor, yanında hep aralık ya da ilin kendi fiyatı var.
-  static double _ortalama(List<MazotFiyati> hepsi) =>
-      hepsi.map((f) => f.fiyat).reduce((a, b) => a + b) / hepsi.length;
+  static double _ortalama(List<MazotFiyati> iller) => _duz(iller);
 
-  /// Liste KAPALI başlıyor: harita zaten cevap veriyor, 82 satır açılışta
+  static double _duz(List<MazotFiyati> l) =>
+      l.map((f) => f.fiyat).reduce((a, b) => a + b) / l.length;
+
+  /// Liste KAPALI başlıyor: harita zaten cevap veriyor, 81 satır açılışta
   /// sayfayı boğardı.
   bool _listeAcik = false;
   final _aramaKtrl = TextEditingController();
@@ -132,6 +137,8 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
         error: (_, __) => _bos(tema),
         data: (hepsi) {
           if (hepsi.isEmpty) return _bos(tema);
+          // LİSTE VE ORTALAMA İL BAZINDA, satır bazında değil.
+          final iller = illereIndirge(hepsi);
           final secili = istanbul
               ? hepsi.where((f) => f.ilKodu == 34 || f.ilKodu == 934).toList()
               : il == null
@@ -160,9 +167,9 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
                 padding: EdgeInsets.fromLTRB(yan, 16, yan, 56),
                 children: [
                   if (secili.isNotEmpty)
-                    ..._ilBolumu(tema, baslik, secili, hepsi)
+                    ..._ilBolumu(tema, koyu, baslik, secili, iller)
                   else
-                    ..._ulkeBolumu(tema, koyu, hepsi),
+                    ..._ulkeBolumu(tema, koyu, iller),
                   const SizedBox(height: 28),
                   _parite(
                       tema, (secili.isNotEmpty ? secili : hepsi).first.fiyat),
@@ -181,8 +188,16 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
                     seciliPlaka: secili.isNotEmpty ? secili.first.ilKodu : null,
                     onSec: _haritadanSec,
                   ),
+                  const SizedBox(height: 16),
+                  // ORTALAMA HARİTANIN ALTINDA DA DURUYOR. Okur haritaya
+                  // bakarken manşetteki rakam ekranın dışında kalıyor;
+                  // "koyu mu açık mı" sorusunun karşılığı olan sayı
+                  // bakılan yerde olmalı.
+                  _ortalamaSeridi(tema, koyu, iller,
+                      ad: secili.isEmpty ? null : baslik,
+                      fiyat: secili.isEmpty ? null : _duz(secili)),
                   const SizedBox(height: 24),
-                  _katlanirListe(tema, koyu, hepsi, secili),
+                  _katlanirListe(tema, koyu, iller, secili),
                 ],
               );
             }),
@@ -193,11 +208,11 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
   }
 
   // ── Ülke geneli ────────────────────────────────────────────────────────
-  List<Widget> _ulkeBolumu(ThemeData tema, bool koyu, List<MazotFiyati> hepsi) {
-    final sirali = [...hepsi]..sort((a, b) => a.fiyat.compareTo(b.fiyat));
+  List<Widget> _ulkeBolumu(ThemeData tema, bool koyu, List<MazotFiyati> iller) {
+    final sirali = [...iller]..sort((a, b) => a.fiyat.compareTo(b.fiyat));
     final ucuz = sirali.first;
     final pahali = sirali.last;
-    final ort = _ortalama(hepsi);
+    final ort = _ortalama(iller);
     return [
       // TÜRKİYE ORTALAMASI MANŞETTE. Sayfaya gelen okurun ilk sorusu "mazot
       // ne kadar"; önce tek bir rakam, hemen altında o rakamın neyin
@@ -212,7 +227,7 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
       ),
       const SizedBox(height: 2),
       Text(
-        'Türkiye ortalaması · ${hepsi.length} il · '
+        'Türkiye ortalaması · ${iller.length} il · '
         '${fiyatYaz(ucuz.fiyat)} – ${fiyatYaz(pahali.fiyat)} arası',
         style: tema.textTheme.bodyMedium,
       ),
@@ -229,7 +244,7 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
 
   Widget _uc(ThemeData tema, bool koyu, String etiket, MazotFiyati f) {
     return InkWell(
-      onTap: () => _git(f.il?.slug ?? ''),
+      onTap: () => _git(f.gidilecekSlug),
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
@@ -252,11 +267,9 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
   }
 
   // ── Tek il ─────────────────────────────────────────────────────────────
-  List<Widget> _ilBolumu(ThemeData tema, String baslik,
-      List<MazotFiyati> secili, List<MazotFiyati> hepsi) {
+  List<Widget> _ilBolumu(ThemeData tema, bool koyu, String baslik,
+      List<MazotFiyati> secili, List<MazotFiyati> iller) {
     final bas = secili.first;
-    final ort = _ortalama(hepsi);
-    final fark = bas.fiyat - ort;
     return [
       Text(fiyatYaz(bas.fiyat),
           style: tema.textTheme.displaySmall?.copyWith(
@@ -273,20 +286,67 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
                   style: tema.textTheme.bodyMedium),
             )),
       ],
-      const SizedBox(height: 6),
-      Text(
-        fark.abs() < 0.005
-            ? 'Türkiye ortalamasıyla aynı (${fiyatYaz(ort)}).'
-            : 'Türkiye ortalaması ${fiyatYaz(ort)} — bu il '
-                '${_tl.format(fark.abs())} TL '
-                '${fark > 0 ? 'üstünde' : 'altında'}.',
-        style: tema.textTheme.bodySmall?.copyWith(color: tema.hintColor),
-      ),
       const SizedBox(height: 10),
       _degisim(tema, bas),
+      const SizedBox(height: 14),
+      // ORTALAMA SOLUK BİR CÜMLE DEĞİL. Önce ipucu renginde tek satırdı ve
+      // gözden kaçıyordu (6 Aralık 2026'da canlıda görüldü); okurun ikinci
+      // sorusu "pahalı mı" ve karşılaştıracağı rakam bu.
+      _ortalamaSeridi(tema, koyu, iller, ad: baslik, fiyat: _duz(secili)),
       const SizedBox(height: 12),
       _kunye(tema, bas),
     ];
+  }
+
+  // ── Türkiye ortalaması şeridi ──────────────────────────────────────────
+
+  /// Ortalama her iki ekranda, hem manşetin yanında hem haritanın altında.
+  ///
+  /// Tek başına kimsenin ödediği rakam değil; bu yüzden il sayısı ve —
+  /// bir il seçiliyse — o ilin ortalamaya göre yeri hep yanında yazıyor.
+  Widget _ortalamaSeridi(
+    ThemeData tema,
+    bool koyu,
+    List<MazotFiyati> iller, {
+    String? ad,
+    double? fiyat,
+  }) {
+    final ort = _ortalama(iller);
+    final fark = fiyat == null ? null : fiyat - ort;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: koyu ? Colors.white10 : AppColors.creamBackground,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: AppColors.wheat, width: 1.4),
+      ),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('TÜRKİYE ORTALAMASI',
+              style: tema.textTheme.labelSmall
+                  ?.copyWith(letterSpacing: 1.1, color: tema.hintColor)),
+          const SizedBox(height: 2),
+          Text(fiyatYaz(ort),
+              style: tema.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  height: 1.1,
+                  fontFeatures: const [FontFeature.tabularFigures()])),
+        ]),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Text(
+            fark == null
+                ? '${iller.length} ilin ilan fiyatı'
+                : fark.abs() < 0.005
+                    ? '$ad ortalamayla aynı'
+                    : '$ad bu ortalamanın ${_tl.format(fark.abs())} TL '
+                        '${fark > 0 ? 'üstünde' : 'altında'}',
+            textAlign: TextAlign.end,
+            style: tema.textTheme.bodySmall?.copyWith(color: tema.hintColor),
+          ),
+        ),
+      ]),
+    );
   }
 
   Widget _degisim(ThemeData tema, MazotFiyati f) {
@@ -316,14 +376,18 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
   /// olsa da yazmayabilir; ikisi de bulmalı. Küçültme projenin kendi
   /// yardımcısından: `'İSTANBUL'.toLowerCase()` iki kod noktalı bir dizge
   /// üretiyor ve hiçbir şeyle eşleşmiyor.
-  Widget _katlanirListe(ThemeData tema, bool koyu, List<MazotFiyati> hepsi,
+  Widget _katlanirListe(ThemeData tema, bool koyu, List<MazotFiyati> iller,
       List<MazotFiyati> secili) {
     // SEÇİLİ İL DE LİSTEDE. Önce süzülüyordu; okur haritadan bir il seçip
     // listeyi açtığında onu bulamıyor, "eksik mi" diye arıyordu. Artık
     // duruyor ve işaretli.
-    final digerleri = hepsi;
+    //
+    // SAYI 81. Liste `illereIndirge`den geliyor: İstanbul iki satır değil
+    // tek il. Başlıkta "82" yazıyordu ve okur haklı olarak takıldı.
+    final digerleri = iller;
     if (digerleri.isEmpty) return const SizedBox.shrink();
-    final seciliKodlar = secili.map((f) => f.ilKodu).toSet();
+    final seciliKodlar =
+        secili.map((f) => f.ilKodu == 934 ? 34 : f.ilKodu).toSet();
 
     final sorgu = _arama.trim();
     final suzulmus = sorgu.isEmpty
@@ -402,20 +466,29 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
   }
 
   Widget _ilSatiri(ThemeData tema, MazotFiyati f, bool secili) {
-    final il = f.il;
-    if (il == null) return const SizedBox.shrink();
+    if (f.il == null) return const SizedBox.shrink();
     return InkWell(
-      onTap: () => _git(il.slug),
+      onTap: () => _git(f.gidilecekSlug),
       child: Container(
         color: secili ? AppColors.wheat.withValues(alpha: 0.22) : null,
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
         child: Row(children: [
           Expanded(
-            child: Text(
-              il.ad,
-              style: tema.textTheme.bodyMedium
-                  ?.copyWith(fontWeight: secili ? FontWeight.w700 : null),
-            ),
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                f.adi,
+                style: tema.textTheme.bodyMedium
+                    ?.copyWith(fontWeight: secili ? FontWeight.w700 : null),
+              ),
+              // İstanbul'un rakamı iki yakanın ortalaması; satırda
+              // söylenmezse okur il sayfasındaki iki ayrı fiyatı
+              // görünce hangisinin doğru olduğunu bilemez.
+              if (f.birlesik)
+                Text('iki yaka ortalaması',
+                    style: tema.textTheme.labelSmall
+                        ?.copyWith(color: tema.hintColor)),
+            ]),
           ),
           Text(fiyatYaz(f.fiyat),
               style: tema.textTheme.bodyMedium?.copyWith(

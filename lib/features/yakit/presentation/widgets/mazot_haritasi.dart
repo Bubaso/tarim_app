@@ -270,7 +270,11 @@ class _MazotHaritasiState extends ConsumerState<MazotHaritasi> {
     final fiyat = _plakayaFiyat();
     if (fiyat.isEmpty) return const SizedBox.shrink();
 
-    final ham = widget.fiyatlar.map((f) => f.fiyat).toList()..sort();
+    // ÖLÇEK HARİTADA ÇİZİLEN RAKAMLARDAN. Önce ham satırlardan alınıyordu
+    // ve uçtaki değer (91,22 İstanbul Anadolu) hiçbir ilin rengine denk
+    // gelmiyordu: İstanbul haritada iki yakanın ortalamasıyla (91,28)
+    // boyanıyor, nokta da ölçeğin ucuna hiç ulaşamıyordu.
+    final ham = fiyat.values.toList()..sort();
     final enAz = ham.first;
     final enCok = ham.last;
     final aralik = enCok - enAz;
@@ -414,21 +418,37 @@ class _MazotHaritasiState extends ConsumerState<MazotHaritasi> {
             if (oran != null && seciliAd.isNotEmpty) ...[
               const SizedBox(height: 3),
               SizedBox(
-                height: 14,
+                height: 28,
                 child: Stack(clipBehavior: Clip.none, children: [
                   // Ad noktanın altında ama ekranın dışına taşmıyor:
                   // uçlardaki illerde (İstanbul, Hakkâri) hizalama kayıyor.
+                  //
+                  // ADIN ALTINDA FİYATI DA VAR: nokta "ucuz tarafta mı"
+                  // sorusunu yanıtlıyor, ama "ne kadar" sorusunun karşılığı
+                  // yalnız uçlarda yazıyordu ve okur aradaki ilin rakamını
+                  // gözle kestiremiyordu.
                   Positioned(
-                    left: (oran * en - 40).clamp(0.0, (en - 80).clamp(0.0, en)),
-                    width: 80,
-                    child: Text(
-                      seciliAd,
-                      textAlign: TextAlign.center,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: tema.textTheme.labelSmall
-                          ?.copyWith(fontWeight: FontWeight.w700),
-                    ),
+                    left: (oran * en - 44).clamp(0.0, (en - 88).clamp(0.0, en)),
+                    width: 88,
+                    child: Column(children: [
+                      Text(
+                        seciliAd,
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: tema.textTheme.labelSmall
+                            ?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                      Text(
+                        yaz(seciliFiyat!),
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        style: tema.textTheme.labelSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: murekkep,
+                            fontFeatures: const [FontFeature.tabularFigures()]),
+                      ),
+                    ]),
                   ),
                 ]),
               ),

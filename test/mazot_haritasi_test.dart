@@ -155,9 +155,9 @@ void main() {
       expect(find.byType(CustomPaint).evaluate().length, lessThan(3));
     });
 
-    testWidgets('efsane ölçeği HAM listeden alıyor', (t) async {
-      // İstanbul iki yaka haritada tek il ve ortalanıyor (91,28). Efsane
-      // o ortalamayı DEĞİL gerçek en düşüğü (91,22) göstermeli.
+    testWidgets('efsane ölçeği HARİTADAKİ rakamlardan alıyor', (t) async {
+      // İstanbul iki yaka haritada tek il ve ortalanıyor (91,28). Ölçeğin
+      // ucu o ortalama olmalı: 91,22 hiçbir ilin rengine denk gelmiyor.
       await t.pumpWidget(_sar(
         MazotHaritasi(
           fiyatlar: [_f(34, 91.22), _f(934, 91.34), _f(30, 94.14)],
@@ -167,8 +167,23 @@ void main() {
         700,
       ));
       await t.pumpAndSettle();
-      expect(find.text('91,22 TL/L'), findsOneWidget);
+      expect(find.text('91,28 TL/L'), findsOneWidget);
       expect(find.text('94,14 TL/L'), findsOneWidget);
+    });
+
+    testWidgets('seçili ilin fiyatı efsanede adının altında', (t) async {
+      await t.pumpWidget(_sar(
+        MazotHaritasi(
+          fiyatlar: [_f(42, 93.57), _f(34, 91.22), _f(30, 94.14)],
+          isDark: false,
+          seciliPlaka: 42,
+          onSec: (_) {},
+        ),
+        700,
+      ));
+      await t.pumpAndSettle();
+      expect(find.text('Konya'), findsWidgets);
+      expect(find.text('93,57 TL/L'), findsOneWidget);
     });
 
     testWidgets('dar haritada ad yerine plaka yazılıyor', (t) async {

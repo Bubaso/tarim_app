@@ -69,10 +69,14 @@ class MazotRepository {
 
   /// Ülke geneli özet — anasayfa kartı için.
   ///
-  /// ORTALAMA TEK BAŞINA YAYIMLANMIYOR, aralıkla birlikte veriliyor. 82 ilin
+  /// ORTALAMA TEK BAŞINA YAYIMLANMIYOR, aralıkla birlikte veriliyor. 81 ilin
   /// ortalaması kimsenin pompada ödediği rakam değil; kart bunu saklarsa
   /// okur tek bir ulusal fiyat olduğunu sanır. Ölçüldü: iller arası fark
   /// 2,92 TL/L — yani aralık ortalamadan daha çok şey söylüyor.
+  ///
+  /// SAYIM İL BAZINDA: tablo İstanbul'u iki yaka olarak tutuyor, günde 82
+  /// satır geliyor ama Türkiye'de 81 il var. İki yaka tek ile indiriliyor,
+  /// yoksa kart "82 il ortalaması" yazıyor ve İstanbul iki kez sayılıyordu.
   ///
   /// TEK SORGU: son 200 satır (82 il × ~2,4 gün) çekilip güne göre
   /// gruplanıyor. İki ayrı sorgu yerine bir tane, çünkü "bir önceki ilan"
@@ -81,23 +85,29 @@ class MazotRepository {
     try {
       final yanit = await _supabase
           .from('yakit_fiyatlari')
-          .select('fiyat, gecerlilik')
+          .select('il_kodu, fiyat, gecerlilik')
           .eq('dagitici', _dagitici)
           .eq('urun', _urun)
           .order('gecerlilik', ascending: false)
           .limit(200);
 
-      final gruplar = <String, List<double>>{};
+      final gruplar = <String, Map<int, List<double>>>{};
       for (final ham in (yanit as List)) {
         final s = ham as Map<String, dynamic>;
+        final kod = (s['il_kodu'] as num).toInt();
         gruplar
-            .putIfAbsent(s['gecerlilik'] as String, () => <double>[])
+            .putIfAbsent(s['gecerlilik'] as String, () => <int, List<double>>{})
+            .putIfAbsent(kod == 934 ? 34 : kod, () => <double>[])
             .add((s['fiyat'] as num).toDouble());
       }
       if (gruplar.isEmpty) return null;
 
+      List<double> iller(Map<int, List<double>> g) => [
+            for (final l in g.values) l.reduce((a, b) => a + b) / l.length,
+          ];
+
       final gunler = gruplar.keys.toList()..sort((a, b) => b.compareTo(a));
-      final bugun = gruplar[gunler.first]!;
+      final bugun = iller(gruplar[gunler.first]!);
       double ort(List<double> l) => l.reduce((a, b) => a + b) / l.length;
 
       // Önceki gün YALNIZCA tam gelmişse kullanılıyor: 200 satırlık pencerenin
@@ -105,7 +115,7 @@ class MazotRepository {
       // değişim yüzdesi uydurma çıkar.
       double? onceki;
       if (gunler.length > 1) {
-        final oncekiGun = gruplar[gunler[1]]!;
+        final oncekiGun = iller(gruplar[gunler[1]]!);
         if (oncekiGun.length >= bugun.length) onceki = ort(oncekiGun);
       }
 

@@ -48,7 +48,7 @@ const String kMazotKartSlug = 'mazot';
 /// `/mazot`a gidiliyor.
 ///
 /// ORTALAMA ARALIKLA BİRLİKTE. Kart `minPrice`–`maxPrice` bandını da
-/// çiziyor; 82 ilin ortalaması tek başına kimsenin ödediği rakam değil.
+/// çiziyor; 81 ilin ortalaması tek başına kimsenin ödediği rakam değil.
 final mazotKartiProvider = FutureProvider<CommodityPrice?>((ref) async {
   final u = await ref.watch(mazotRepositoryProvider).ulusal();
   if (u == null) return null;

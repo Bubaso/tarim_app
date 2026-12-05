@@ -35,8 +35,10 @@ import '../../features/settings/presentation/screens/settings_screen.dart';
 import '../utils/erteli_sayfa.dart';
 import 'gezinti_derinligi.dart';
 import '../../features/stories/presentation/screens/hikaye_arsivi_ekrani.dart';
-import '../../features/sergi/presentation/screens/sergi_ekrani.dart';
-import '../../features/sergi/presentation/screens/sergi_izleyici.dart';
+// Ekranlar ERTELİ: sergi ekranı ve tek kare izleyicisi ilk yükte değil,
+// sergiye giren okur indiriyor (bkz. sergi_ekranlar.dart).
+import '../../features/sergi/presentation/sergi_ekranlar.dart'
+    deferred as sergi_ekranlar;
 import '../../features/turkuaz_nexus/presentation/screens/tni_ekrani.dart';
 // Ekran ERTELİ: bölümün 322 KB'lık veri katmanı ilk yükte değil, bölüme
 // giren okur indiriyor (bkz. uzay_ekrani.dart, uzayEkrani).
@@ -202,7 +204,8 @@ Object? _resolveExtra(GoRouterState state) {
   final key = state.uri.path;
   final extra = state.extra;
   if (extra != null) {
-    if (!_extraCache.containsKey(key) && _extraCache.length >= _extraCacheLimit) {
+    if (!_extraCache.containsKey(key) &&
+        _extraCache.length >= _extraCacheLimit) {
       _extraCache.remove(_extraCache.keys.first);
     }
     _extraCache[key] = extra;
@@ -233,398 +236,425 @@ CustomTransitionPage<void> _fadePage(GoRouterState state, Widget child) {
 // DİNLEYİCİSİNDEN (bkz. lib/core/analitik/sayfa_gorunumu.dart). Gözlemci
 // yalnız adı olan rotada `screen_view` yazıyor; bugünkü davranışı
 // korunuyor, yalnız ölçüm örneğini paylaşıyor (`send_page_view: false`).
-final GoRouter appRouter = sayfaGorunumunuIzle(GoRouter(
-  initialLocation: '/',
-  observers: [
-    if (analitikOrnegi() case final analitik?)
-      FirebaseAnalyticsObserver(analytics: analitik),
-    // Ana sayfa düğmesinin eşiği buradan besleniyor: sayfanın yığındaki
-    // yerini yalnızca bir gözlemci görebiliyor.
-    GezintiDerinligi(),
-  ],
-  onException: (context, state, router) => router.go('/'),
-  routes: [
-    GoRoute(
-      path: '/',
-      builder: (context, state) => const HomeScreen(),
-    ),
-
-    // Haber detayı — paylaşılabilir kalıcı adres.
-    GoRoute(
-      path: '/haber/:id',
-      pageBuilder: (context, state) {
-        final cached = _resolveExtra(state);
-        // GÖVDE SINANIYOR, nesnenin varlığı değil (§20.2). Liste sorgusu
-        // ağır sütunları taşımıyor (`_listeSutunlari`); listeden gelen nesne
-        // doğru ama EKSİK. Yalnızca türüne bakılsaydı her haber BOŞ METİNLE
-        // çizilirdi — üstelik sessizce, hiçbir hata vermeden.
-        if (cached is NewsArticle && cached.content.trim().isNotEmpty) {
-          return _fadePage(state, ArticleDetailScreen(article: cached));
-        }
-        return _fadePage(state, _ArticleLoader(id: state.pathParameters['id']!));
-      },
-    ),
-
-    // Yazar köşesi — yazar listesi kod içinde sabit, adresten doğrudan çözülür.
-    GoRoute(
-      path: '/yazar/:name',
-      redirect: (context, state) =>
-          _findColumnist(state.pathParameters['name']!) == null
-              ? '/yazarlar'
-              : null,
-      pageBuilder: (context, state) => _fadePage(
-        state,
-        AuthorArticleDetailScreen(
-          columnist: _findColumnist(state.pathParameters['name']!)!,
+final GoRouter appRouter = sayfaGorunumunuIzle(
+    GoRouter(
+      initialLocation: '/',
+      observers: [
+        if (analitikOrnegi() case final analitik?)
+          FirebaseAnalyticsObserver(analytics: analitik),
+        // Ana sayfa düğmesinin eşiği buradan besleniyor: sayfanın yığındaki
+        // yerini yalnızca bir gözlemci görebiliyor.
+        GezintiDerinligi(),
+      ],
+      onException: (context, state, router) => router.go('/'),
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (context, state) => const HomeScreen(),
         ),
-      ),
-    ),
 
-    // Kategori listesi — slug'dan yeniden kurulabilir: `extra` (uygulama içi
-    // hazır liste) yoksa ekran slug'a bakıp veriyi kendi çeker. Paylaşılan
-    // `/kategori/hayvancilik` bağlantısı doğrudan açılır.
-    // Etiket sayfası — `/etiket/<slug>` (denetim M4).
-    //
-    // Haber sayfasındaki `seo_keywords` çipleri çiziliyordu ama tıklanmıyordu:
-    // ekranda yer kaplayan, hiçbir yere götürmeyen bir süs. Slug ASCII (§2.1);
-    // eşleştirmeyi `haberler_etikete_gore` sunucuda yapıyor.
-    //
-    // Başlık `extra` ile taşınıyor: çipten gelindiğinde etiketin ÖZGÜN hâli
-    // ("süt üretimi") elimizde. Adresle doğrudan gelindiğinde slug'dan
-    // türetiliyor — Türkçe harfler geri gelmiyor ama boş başlıktan iyi.
-    GoRoute(
-      path: '/etiket/:slug',
-      pageBuilder: (context, state) {
-        final slug = state.pathParameters['slug']!;
-        final extra = _resolveExtra(state);
-        final baslik = extra is String && extra.trim().isNotEmpty
-            ? extra
-            : slug.replaceAll('-', ' ');
-        return _fadePage(
-          state,
-          CategoryArticlesScreen(tagSlug: slug, title: baslik),
-        );
-      },
-    ),
-
-    GoRoute(
-      path: '/kategori/:slug',
-      pageBuilder: (context, state) {
-        final slug = state.pathParameters['slug']!;
-        final args = _resolveExtra(state);
-        if (args is CategoryArgs) {
-          return _fadePage(
-            state,
-            CategoryArticlesScreen(
-                slug: args.slug, title: args.title, articles: args.articles),
-          );
-        }
-        return _fadePage(state, CategoryArticlesScreen(slug: slug));
-      },
-    ),
-
-    // Haftalık özet — kategori listelerinin aksine adresten TAMAMEN yeniden
-    // kurulabilir: `2026-W33` haftanın hangi yedi gün olduğunu tek başına
-    // söylüyor, ekran veriyi kendi çekiyor. Haftalık bildirim buraya iniyor ve
-    // bildirime tıklayan okuyucunun uygulaması kapalı olabilir; önbelleğe bağlı
-    // bir rota o durumda ana sayfaya düşerdi.
-    GoRoute(
-      path: '/hafta/:slug',
-      redirect: (context, state) =>
-          IsoWeek.parse(state.pathParameters['slug']!) == null ? '/' : null,
-      pageBuilder: (context, state) => _fadePage(
-        state,
-        WeeklyRecapScreen(week: IsoWeek.parse(state.pathParameters['slug']!)!),
-      ),
-    ),
-
-    // Emtia fiyat detayı. Haftalık özet gibi adresten tamamen yeniden
-    // kurulabilir: ekran slug ile kendi verisini çekiyor, önbelleğe bağlı
-    // değil. Bilinmeyen slug'da ekranın kendisi "ürün bulunamadı" gösteriyor;
-    // burada redirect yok çünkü ürün listesi sunucuda, elde değil.
-    GoRoute(
-      path: '/emtia/:slug',
-      pageBuilder: (context, state) => _fadePage(
-        state,
-        CommodityDetailScreen(slug: state.pathParameters['slug']!),
-      ),
-    ),
-
-    // Mazot fiyatı — ülke geneli ve il. Sunucu tarafı aynı adresleri
-    // `fuelRenderer` ile HTML olarak da veriyor; rota OLMADAN Flutter
-    // açılınca sayfa `onException` ile ana sayfaya düşerdi (`/piyasalar`
-    // dersi). Tanımsız il slug'ı da aynı yoldan ana sayfaya gidiyor.
-    GoRoute(
-      path: '/mazot',
-      pageBuilder: (context, state) => _fadePage(state, const MazotEkrani()),
-    ),
-    GoRoute(
-      path: '/mazot/:il',
-      pageBuilder: (context, state) => _fadePage(
-        state,
-        MazotEkrani(ilSlug: state.pathParameters['il']),
-      ),
-    ),
-
-    // Ülke dosyası. Emtia rotasıyla aynı kurulum ve aynı sebeple: slug tek
-    // başına sayfayı yeniden kurmaya yetiyor, ekran veriyi kendi çekiyor.
-    // Önbelleğe bağlanamazdı — dosyanın en çok kullanılacak girişi paylaşılan
-    // bir bağlantı olacak ve o okuyucu uygulamayı ilk kez açıyor.
-    //
-    // Bilinmeyen slug'da redirect yok: dosya listesi sunucuda ve ekran
-    // "Dosya bulunamadı" durumunu zaten kendi çiziyor. Burada yönlendirme
-    // olsaydı yavaş bağlantıda henüz gelmemiş bir dosya "yok" sayılırdı.
-    GoRoute(
-      path: '/ulke/:slug',
-      pageBuilder: (context, state) => _fadePage(
-        state,
-        CountryDossierScreen(slug: state.pathParameters['slug']!),
-      ),
-    ),
-
-    // Kurum Dosyası — ayrı adres, AYNI ekran.
-    //
-    // İki dizi de aynı tabloyu, aynı bölüm yapısını ve aynı grafik tiplerini
-    // kullanıyor; ayıran tek şey `tur` ve tema. Ekranı ikiye ayırmak her
-    // düzeltmeyi iki yerde yapmak demek olurdu.
-    //
-    // Adres yine ASCII: mesajlaşma uygulamaları Türkçe karakteri yüzde
-    // kodlamasına çeviriyor ve dosya paylaşılmak üzere duruyor.
-    GoRoute(
-      path: '/kurum/:slug',
-      pageBuilder: (context, state) => _fadePage(
-        state,
-        CountryDossierScreen(slug: state.pathParameters['slug']!, tur: 'kurum'),
-      ),
-    ),
-    GoRoute(
-      path: '/kurumlar',
-      pageBuilder: (context, state) =>
-          _fadePage(state, const DossierIndexScreen(tur: 'kurum')),
-    ),
-
-    // Arşiv. Şeritten düşen dosyaların tek girişi.
-    GoRoute(
-      path: dossierIndexPath,
-      pageBuilder: (context, state) =>
-          _fadePage(state, const DossierIndexScreen()),
-    ),
-
-    GoRoute(
-      path: '/hava-durumu',
-      pageBuilder: (context, state) {
-        final cached = _resolveExtra(state);
-        if (cached is WeatherInfo) {
-          return _fadePage(state, WeatherDetailScreen(weather: cached));
-        }
-        return _fadePage(state, const _WeatherLoader());
-      },
-    ),
-
-    GoRoute(
-      path: '/yazarlar',
-      pageBuilder: (context, state) =>
-          _fadePage(state, const AllColumnistsScreen()),
-    ),
-    // Kısa haberlerin günlük bülteni. Adresten tamamen yeniden kurulabiliyor:
-    // ekran hiçbir argüman almıyor, listeyi kendi süzüyor.
-    // Hikâye arşivi paylaşılabilir bir adres: "dün ne oldu" sorusunun
-    // cevabı bir bağlantıyla verilebilmeli.
-    GoRoute(
-      path: '/hikaye-arsivi',
-      builder: (context, state) => const HikayeArsiviEkrani(),
-    ),
-
-    GoRoute(
-      path: '/kisa-kisa',
-      pageBuilder: (context, state) => _fadePage(state, const KisaKisaScreen()),
-    ),
-    GoRoute(
-      path: '/yyt-dosyasi',
-      pageBuilder: (context, state) =>
-          _fadePage(state, const YYTDosyasiScreen()),
-    ),
-
-    // Turkuaz Bağlantısallık Girişimi. Ekran hiçbir argüman almıyor: gömülü
-    // veri katmanı derlemenin içinde, canlı örtü Supabase'den geliyor. Yani
-    // adres tek başına sayfayı tam olarak kuruyor ve paylaşılabilir.
-    GoRoute(
-      path: turkuazPath,
-      pageBuilder: (context, state) => _fadePage(state, const TniEkrani()),
-    ),
-
-    // Uzayda Tarım. Ekran hiçbir argüman almıyor: veri katmanı derlemede
-    // gömülü, yani adres tek başına sayfayı tam kuruyor ve paylaşılabilir.
-    //
-    // Ekran ERTELİ pakette: rota önce paketi indiriyor, sonra ekranı kuruyor.
-    // Bölüme geçiş yalnız ADRESLE (`context.push(uzayTarimiPath)`); sayfa
-    // nesnesi olarak hiçbir yere itilmediği için `_pathOf`ta da yok.
-    GoRoute(
-      path: uzayTarimiPath,
-      pageBuilder: (context, state) => _fadePage(
-        state,
-        ErteliSayfa(
-          kimlik: 'uzayda-tarim',
-          yukle: () => uzay_ekran.loadLibrary(),
-          kur: () => uzay_ekran.uzayEkrani(),
+        // Haber detayı — paylaşılabilir kalıcı adres.
+        GoRoute(
+          path: '/haber/:id',
+          pageBuilder: (context, state) {
+            final cached = _resolveExtra(state);
+            // GÖVDE SINANIYOR, nesnenin varlığı değil (§20.2). Liste sorgusu
+            // ağır sütunları taşımıyor (`_listeSutunlari`); listeden gelen nesne
+            // doğru ama EKSİK. Yalnızca türüne bakılsaydı her haber BOŞ METİNLE
+            // çizilirdi — üstelik sessizce, hiçbir hata vermeden.
+            if (cached is NewsArticle && cached.content.trim().isNotEmpty) {
+              return _fadePage(state, ArticleDetailScreen(article: cached));
+            }
+            return _fadePage(
+                state, _ArticleLoader(id: state.pathParameters['id']!));
+          },
         ),
-      ),
-    ),
 
-    // Yapay Zeka ve Dijital Tarım — merkez sayfa ve başlık sayfaları
-    // (karar 8). Ekranlar argüman almıyor ya da yalnız adresi alıyor:
-    // iskelet ve metinler derlemede gömülü, haber akışı veritabanından.
-    // Adres tek başına sayfayı kuruyor ve paylaşılabilir.
-    //
-    // OKURA KAPALI (kYzOkuraAcik, yayin.json): kullanıcı kararı — bölüm 30
-    // başlığın TAMAMI yazılınca açılır. Sabit derleme anında `false` olduğu
-    // için rotalar kurulmuyor ve okur ekranları pakete girmiyor.
-    //
-    // OKURA AÇIK (18 Kasım 2026): ekranlar erteli pakette. Rota önce paketi
-    // indiriyor (YzErteliSayfa), sonra ekranı kuruyor.
-    if (kYzOkuraAcik) ...[
-      GoRoute(
-        path: yzPath,
-        pageBuilder: (context, state) => _fadePage(
+        // Yazar köşesi — yazar listesi kod içinde sabit, adresten doğrudan çözülür.
+        GoRoute(
+          path: '/yazar/:name',
+          redirect: (context, state) =>
+              _findColumnist(state.pathParameters['name']!) == null
+                  ? '/yazarlar'
+                  : null,
+          pageBuilder: (context, state) => _fadePage(
             state,
-            YzErteliSayfa(
-                yukle: () => yz_ekranlar.loadLibrary(),
-                kur: () => yz_ekranlar.merkezEkrani())),
-      ),
-      GoRoute(
-        path: yzAramaPath,
-        pageBuilder: (context, state) => _fadePage(
+            AuthorArticleDetailScreen(
+              columnist: _findColumnist(state.pathParameters['name']!)!,
+            ),
+          ),
+        ),
+
+        // Kategori listesi — slug'dan yeniden kurulabilir: `extra` (uygulama içi
+        // hazır liste) yoksa ekran slug'a bakıp veriyi kendi çeker. Paylaşılan
+        // `/kategori/hayvancilik` bağlantısı doğrudan açılır.
+        // Etiket sayfası — `/etiket/<slug>` (denetim M4).
+        //
+        // Haber sayfasındaki `seo_keywords` çipleri çiziliyordu ama tıklanmıyordu:
+        // ekranda yer kaplayan, hiçbir yere götürmeyen bir süs. Slug ASCII (§2.1);
+        // eşleştirmeyi `haberler_etikete_gore` sunucuda yapıyor.
+        //
+        // Başlık `extra` ile taşınıyor: çipten gelindiğinde etiketin ÖZGÜN hâli
+        // ("süt üretimi") elimizde. Adresle doğrudan gelindiğinde slug'dan
+        // türetiliyor — Türkçe harfler geri gelmiyor ama boş başlıktan iyi.
+        GoRoute(
+          path: '/etiket/:slug',
+          pageBuilder: (context, state) {
+            final slug = state.pathParameters['slug']!;
+            final extra = _resolveExtra(state);
+            final baslik = extra is String && extra.trim().isNotEmpty
+                ? extra
+                : slug.replaceAll('-', ' ');
+            return _fadePage(
+              state,
+              CategoryArticlesScreen(tagSlug: slug, title: baslik),
+            );
+          },
+        ),
+
+        GoRoute(
+          path: '/kategori/:slug',
+          pageBuilder: (context, state) {
+            final slug = state.pathParameters['slug']!;
+            final args = _resolveExtra(state);
+            if (args is CategoryArgs) {
+              return _fadePage(
+                state,
+                CategoryArticlesScreen(
+                    slug: args.slug,
+                    title: args.title,
+                    articles: args.articles),
+              );
+            }
+            return _fadePage(state, CategoryArticlesScreen(slug: slug));
+          },
+        ),
+
+        // Haftalık özet — kategori listelerinin aksine adresten TAMAMEN yeniden
+        // kurulabilir: `2026-W33` haftanın hangi yedi gün olduğunu tek başına
+        // söylüyor, ekran veriyi kendi çekiyor. Haftalık bildirim buraya iniyor ve
+        // bildirime tıklayan okuyucunun uygulaması kapalı olabilir; önbelleğe bağlı
+        // bir rota o durumda ana sayfaya düşerdi.
+        GoRoute(
+          path: '/hafta/:slug',
+          redirect: (context, state) =>
+              IsoWeek.parse(state.pathParameters['slug']!) == null ? '/' : null,
+          pageBuilder: (context, state) => _fadePage(
             state,
-            YzErteliSayfa(
-                yukle: () => yz_ekranlar.loadLibrary(),
-                kur: () => yz_ekranlar
-                    .aramaEkrani(state.uri.queryParameters['q'] ?? ''))),
-      ),
-      GoRoute(
-        path: '$yzPath/teknoloji/:kod',
-        pageBuilder: (context, state) => _fadePage(
+            WeeklyRecapScreen(
+                week: IsoWeek.parse(state.pathParameters['slug']!)!),
+          ),
+        ),
+
+        // Emtia fiyat detayı. Haftalık özet gibi adresten tamamen yeniden
+        // kurulabilir: ekran slug ile kendi verisini çekiyor, önbelleğe bağlı
+        // değil. Bilinmeyen slug'da ekranın kendisi "ürün bulunamadı" gösteriyor;
+        // burada redirect yok çünkü ürün listesi sunucuda, elde değil.
+        GoRoute(
+          path: '/emtia/:slug',
+          pageBuilder: (context, state) => _fadePage(
             state,
-            YzErteliSayfa(
-                yukle: () => yz_ekranlar.loadLibrary(),
-                kur: () => yz_ekranlar
-                    .teknolojiEkrani(state.pathParameters['kod'] ?? ''))),
-      ),
-      // Türkiye Dijital Tarım Atlası — `:slug`'dan ÖNCE (yoksa "atlas" bir
-      // başlığın adresi sanılır ve "bulunamadı" açılır).
-      GoRoute(
-        path: yzAtlasPath,
-        pageBuilder: (context, state) => _fadePage(
+            CommodityDetailScreen(slug: state.pathParameters['slug']!),
+          ),
+        ),
+
+        // Mazot fiyatı — ülke geneli ve il. Sunucu tarafı aynı adresleri
+        // `fuelRenderer` ile HTML olarak da veriyor; rota OLMADAN Flutter
+        // açılınca sayfa `onException` ile ana sayfaya düşerdi (`/piyasalar`
+        // dersi). Tanımsız il slug'ı da aynı yoldan ana sayfaya gidiyor.
+        GoRoute(
+          path: '/mazot',
+          pageBuilder: (context, state) =>
+              _fadePage(state, const MazotEkrani()),
+        ),
+        GoRoute(
+          path: '/mazot/:il',
+          pageBuilder: (context, state) => _fadePage(
             state,
-            YzErteliSayfa(
-                yukle: () => yz_ekranlar.loadLibrary(),
-                kur: () => yz_ekranlar.atlasEkrani())),
-      ),
-      // Sahadan galerisi — `:slug`'dan ÖNCE (atlasla aynı gerekçe).
-      GoRoute(
-        path: yzSahadanPath,
-        pageBuilder: (context, state) => _fadePage(
+            MazotEkrani(ilSlug: state.pathParameters['il']),
+          ),
+        ),
+
+        // Ülke dosyası. Emtia rotasıyla aynı kurulum ve aynı sebeple: slug tek
+        // başına sayfayı yeniden kurmaya yetiyor, ekran veriyi kendi çekiyor.
+        // Önbelleğe bağlanamazdı — dosyanın en çok kullanılacak girişi paylaşılan
+        // bir bağlantı olacak ve o okuyucu uygulamayı ilk kez açıyor.
+        //
+        // Bilinmeyen slug'da redirect yok: dosya listesi sunucuda ve ekran
+        // "Dosya bulunamadı" durumunu zaten kendi çiziyor. Burada yönlendirme
+        // olsaydı yavaş bağlantıda henüz gelmemiş bir dosya "yok" sayılırdı.
+        GoRoute(
+          path: '/ulke/:slug',
+          pageBuilder: (context, state) => _fadePage(
             state,
-            YzErteliSayfa(
-                yukle: () => yz_ekranlar.loadLibrary(),
-                kur: () => yz_ekranlar.sahadanEkrani())),
-      ),
-      GoRoute(
-        path: '$yzPath/:slug',
-        pageBuilder: (context, state) => _fadePage(
+            CountryDossierScreen(slug: state.pathParameters['slug']!),
+          ),
+        ),
+
+        // Kurum Dosyası — ayrı adres, AYNI ekran.
+        //
+        // İki dizi de aynı tabloyu, aynı bölüm yapısını ve aynı grafik tiplerini
+        // kullanıyor; ayıran tek şey `tur` ve tema. Ekranı ikiye ayırmak her
+        // düzeltmeyi iki yerde yapmak demek olurdu.
+        //
+        // Adres yine ASCII: mesajlaşma uygulamaları Türkçe karakteri yüzde
+        // kodlamasına çeviriyor ve dosya paylaşılmak üzere duruyor.
+        GoRoute(
+          path: '/kurum/:slug',
+          pageBuilder: (context, state) => _fadePage(
             state,
-            YzErteliSayfa(
-                yukle: () => yz_ekranlar.loadLibrary(),
-                kur: () => yz_ekranlar
-                    .baslikEkrani(state.pathParameters['slug'] ?? ''))),
-      ),
-    ],
+            CountryDossierScreen(
+                slug: state.pathParameters['slug']!, tur: 'kurum'),
+          ),
+        ),
+        GoRoute(
+          path: '/kurumlar',
+          pageBuilder: (context, state) =>
+              _fadePage(state, const DossierIndexScreen(tur: 'kurum')),
+        ),
 
-    // FİNANS TERMİNALİ KALDIRILDI (25 Kasım 2026, kullanıcı kararı).
-    // Ekran /piyasalar adresinde duruyordu ama uygulamada ona giden tek bir
-    // bağlantı yoktu — ne menüde, ne kartta, ne çipte; yalnız adresi elle
-    // yazan ulaşıyordu. Kullanıcı artık kullanmadığını bildirdi.
-    //
-    // Emtia fiyatları BUNDAN AYRI ve duruyor: anasayfadaki CommodityStrip ve
-    // /emtia/<slug> detay sayfası `features/commodities/` altında, terminale
-    // hiç bağlı değildi.
-    //
-    // /piyasalar artık rota değil; `onException` onu ana sayfaya alıyor.
-    // Site haritasından da çıkarıldı (functions/index.js), yoksa Google
-    // günlük taramaya devam ederdi.
-    // Fotoğraf sergisi. Adresten tamamen yeniden kurulabiliyor: ekran
-    // hiçbir argüman almıyor, yarışma kodu varsayılandan geliyor. Anasayfa
-    // bandındaki "tümünü gör" buraya geliyor.
-    // Tarladan Paylaşım — sosyal medyada dönen tarım içeriğinin günlük
-    // derlemesi. Sayfa son yedi günü çiziyor; pencere sorguda.
-    GoRoute(
-      path: '/tarladan',
-      // KÖŞE KAPISI. Adres çubuğuna yazan da köşeyi göremiyor; şeride
-      // kapı koymak tek başına yetmezdi çünkü rota tanımlı.
-      // Gerekçe `features/tarladan_paylasim/kose_kapisi.dart` başında.
-      redirect: (context, state) => koseAcik ? null : '/',
-      pageBuilder: (context, state) =>
-          _fadePage(state, const TarladanPaylasimEkrani()),
-    ),
+        // Arşiv. Şeritten düşen dosyaların tek girişi.
+        GoRoute(
+          path: dossierIndexPath,
+          pageBuilder: (context, state) =>
+              _fadePage(state, const DossierIndexScreen()),
+        ),
 
-    GoRoute(
-      path: '/sergi',
-      pageBuilder: (context, state) => _fadePage(state, const SergiEkrani()),
-    ),
+        GoRoute(
+          path: '/hava-durumu',
+          pageBuilder: (context, state) {
+            final cached = _resolveExtra(state);
+            if (cached is WeatherInfo) {
+              return _fadePage(state, WeatherDetailScreen(weather: cached));
+            }
+            return _fadePage(state, const _WeatherLoader());
+          },
+        ),
 
-    // TEK KARE. Paylaşılabilir adres: /sergi/eser/odul-01
-    //
-    // ANAHTAR SABİT, `state.pageKey` DEĞİL. İzleyici kareler arasında
-    // gezinirken adresi `replace` ile güncelliyor; anahtar adresten
-    // türeseydi her kaydırmada sayfa kimliği değişir, PageView yeniden
-    // kurulur ve kaydırma animasyonu kopardı. Sabit anahtarla sayfa aynı
-    // kalıyor, yalnız `kod` değişiyor.
-    GoRoute(
-      path: '/sergi/eser/:kod',
-      pageBuilder: (context, state) => CustomTransitionPage<void>(
-        key: const ValueKey('sergi-izleyici'),
-        child: SergiIzleyici(kod: state.pathParameters['kod'] ?? ''),
-        transitionDuration: const Duration(milliseconds: 140),
-        reverseTransitionDuration: const Duration(milliseconds: 120),
-        transitionsBuilder: (_, animation, __, child) =>
-            FadeTransition(opacity: animation, child: child),
-      ),
-    ),
+        GoRoute(
+          path: '/yazarlar',
+          pageBuilder: (context, state) =>
+              _fadePage(state, const AllColumnistsScreen()),
+        ),
+        // Kısa haberlerin günlük bülteni. Adresten tamamen yeniden kurulabiliyor:
+        // ekran hiçbir argüman almıyor, listeyi kendi süzüyor.
+        // Hikâye arşivi paylaşılabilir bir adres: "dün ne oldu" sorusunun
+        // cevabı bir bağlantıyla verilebilmeli.
+        GoRoute(
+          path: '/hikaye-arsivi',
+          builder: (context, state) => const HikayeArsiviEkrani(),
+        ),
 
-    GoRoute(
-      path: '/hakkimizda',
-      pageBuilder: (context, state) => _fadePage(state, const AboutScreen()),
-    ),
+        GoRoute(
+          path: '/kisa-kisa',
+          pageBuilder: (context, state) =>
+              _fadePage(state, const KisaKisaScreen()),
+        ),
+        GoRoute(
+          path: '/yyt-dosyasi',
+          pageBuilder: (context, state) =>
+              _fadePage(state, const YYTDosyasiScreen()),
+        ),
 
-    // Bildirim tercihleri ve dil. Adresten tamamen yeniden kurulabiliyor:
-    // ekran hiçbir argüman almıyor, durumu diskten okuyor.
-    GoRoute(
-      path: '/ayarlar',
-      pageBuilder: (context, state) => _fadePage(state, const SettingsScreen()),
-    ),
+        // Turkuaz Bağlantısallık Girişimi. Ekran hiçbir argüman almıyor: gömülü
+        // veri katmanı derlemenin içinde, canlı örtü Supabase'den geliyor. Yani
+        // adres tek başına sayfayı tam olarak kuruyor ve paylaşılabilir.
+        GoRoute(
+          path: turkuazPath,
+          pageBuilder: (context, state) => _fadePage(state, const TniEkrani()),
+        ),
 
-    // Künye, iletişim ve yasal metinler. Rotalar içerik haritasından üretilir;
-    // yeni bir belge eklemek için yalnızca `legalDocs`'a kayıt eklemek yeterli.
-    // Bu sayfalar adresten tamamen yeniden kurulabildiği için (kategori
-    // listelerinin aksine) yenilemede kaybolmaz.
-    for (final doc in legalDocs.values)
-      GoRoute(
-        path: legalPath(doc.slug),
-        pageBuilder: (context, state) =>
-            _fadePage(state, LegalPageScreen(doc: doc)),
-      ),
+        // Uzayda Tarım. Ekran hiçbir argüman almıyor: veri katmanı derlemede
+        // gömülü, yani adres tek başına sayfayı tam kuruyor ve paylaşılabilir.
+        //
+        // Ekran ERTELİ pakette: rota önce paketi indiriyor, sonra ekranı kuruyor.
+        // Bölüme geçiş yalnız ADRESLE (`context.push(uzayTarimiPath)`); sayfa
+        // nesnesi olarak hiçbir yere itilmediği için `_pathOf`ta da yok.
+        GoRoute(
+          path: uzayTarimiPath,
+          pageBuilder: (context, state) => _fadePage(
+            state,
+            ErteliSayfa(
+              kimlik: 'uzayda-tarim',
+              yukle: () => uzay_ekran.loadLibrary(),
+              kur: () => uzay_ekran.uzayEkrani(),
+            ),
+          ),
+        ),
 
-    GoRoute(
-      path: '/giris',
-      pageBuilder: (context, state) => _fadePage(state, const LoginScreen()),
+        // Yapay Zeka ve Dijital Tarım — merkez sayfa ve başlık sayfaları
+        // (karar 8). Ekranlar argüman almıyor ya da yalnız adresi alıyor:
+        // iskelet ve metinler derlemede gömülü, haber akışı veritabanından.
+        // Adres tek başına sayfayı kuruyor ve paylaşılabilir.
+        //
+        // OKURA KAPALI (kYzOkuraAcik, yayin.json): kullanıcı kararı — bölüm 30
+        // başlığın TAMAMI yazılınca açılır. Sabit derleme anında `false` olduğu
+        // için rotalar kurulmuyor ve okur ekranları pakete girmiyor.
+        //
+        // OKURA AÇIK (18 Kasım 2026): ekranlar erteli pakette. Rota önce paketi
+        // indiriyor (YzErteliSayfa), sonra ekranı kuruyor.
+        if (kYzOkuraAcik) ...[
+          GoRoute(
+            path: yzPath,
+            pageBuilder: (context, state) => _fadePage(
+                state,
+                YzErteliSayfa(
+                    yukle: () => yz_ekranlar.loadLibrary(),
+                    kur: () => yz_ekranlar.merkezEkrani())),
+          ),
+          GoRoute(
+            path: yzAramaPath,
+            pageBuilder: (context, state) => _fadePage(
+                state,
+                YzErteliSayfa(
+                    yukle: () => yz_ekranlar.loadLibrary(),
+                    kur: () => yz_ekranlar
+                        .aramaEkrani(state.uri.queryParameters['q'] ?? ''))),
+          ),
+          GoRoute(
+            path: '$yzPath/teknoloji/:kod',
+            pageBuilder: (context, state) => _fadePage(
+                state,
+                YzErteliSayfa(
+                    yukle: () => yz_ekranlar.loadLibrary(),
+                    kur: () => yz_ekranlar
+                        .teknolojiEkrani(state.pathParameters['kod'] ?? ''))),
+          ),
+          // Türkiye Dijital Tarım Atlası — `:slug`'dan ÖNCE (yoksa "atlas" bir
+          // başlığın adresi sanılır ve "bulunamadı" açılır).
+          GoRoute(
+            path: yzAtlasPath,
+            pageBuilder: (context, state) => _fadePage(
+                state,
+                YzErteliSayfa(
+                    yukle: () => yz_ekranlar.loadLibrary(),
+                    kur: () => yz_ekranlar.atlasEkrani())),
+          ),
+          // Sahadan galerisi — `:slug`'dan ÖNCE (atlasla aynı gerekçe).
+          GoRoute(
+            path: yzSahadanPath,
+            pageBuilder: (context, state) => _fadePage(
+                state,
+                YzErteliSayfa(
+                    yukle: () => yz_ekranlar.loadLibrary(),
+                    kur: () => yz_ekranlar.sahadanEkrani())),
+          ),
+          GoRoute(
+            path: '$yzPath/:slug',
+            pageBuilder: (context, state) => _fadePage(
+                state,
+                YzErteliSayfa(
+                    yukle: () => yz_ekranlar.loadLibrary(),
+                    kur: () => yz_ekranlar
+                        .baslikEkrani(state.pathParameters['slug'] ?? ''))),
+          ),
+        ],
+
+        // FİNANS TERMİNALİ KALDIRILDI (25 Kasım 2026, kullanıcı kararı).
+        // Ekran /piyasalar adresinde duruyordu ama uygulamada ona giden tek bir
+        // bağlantı yoktu — ne menüde, ne kartta, ne çipte; yalnız adresi elle
+        // yazan ulaşıyordu. Kullanıcı artık kullanmadığını bildirdi.
+        //
+        // Emtia fiyatları BUNDAN AYRI ve duruyor: anasayfadaki CommodityStrip ve
+        // /emtia/<slug> detay sayfası `features/commodities/` altında, terminale
+        // hiç bağlı değildi.
+        //
+        // /piyasalar artık rota değil; `onException` onu ana sayfaya alıyor.
+        // Site haritasından da çıkarıldı (functions/index.js), yoksa Google
+        // günlük taramaya devam ederdi.
+        // Fotoğraf sergisi. Adresten tamamen yeniden kurulabiliyor: ekran
+        // hiçbir argüman almıyor, yarışma kodu varsayılandan geliyor. Anasayfa
+        // bandındaki "tümünü gör" buraya geliyor.
+        // Tarladan Paylaşım — sosyal medyada dönen tarım içeriğinin günlük
+        // derlemesi. Sayfa son yedi günü çiziyor; pencere sorguda.
+        GoRoute(
+          path: '/tarladan',
+          // KÖŞE KAPISI. Adres çubuğuna yazan da köşeyi göremiyor; şeride
+          // kapı koymak tek başına yetmezdi çünkü rota tanımlı.
+          // Gerekçe `features/tarladan_paylasim/kose_kapisi.dart` başında.
+          redirect: (context, state) => koseAcik ? null : '/',
+          pageBuilder: (context, state) =>
+              _fadePage(state, const TarladanPaylasimEkrani()),
+        ),
+
+        GoRoute(
+          path: '/sergi',
+          pageBuilder: (context, state) => _fadePage(
+            state,
+            ErteliSayfa(
+              kimlik: 'sergi',
+              yukle: () => sergi_ekranlar.loadLibrary(),
+              kur: () => sergi_ekranlar.sergiEkrani(),
+            ),
+          ),
+        ),
+
+        // TEK KARE. Paylaşılabilir adres: /sergi/eser/odul-01
+        //
+        // ANAHTAR SABİT, `state.pageKey` DEĞİL. İzleyici kareler arasında
+        // gezinirken adresi `replace` ile güncelliyor; anahtar adresten
+        // türeseydi her kaydırmada sayfa kimliği değişir, PageView yeniden
+        // kurulur ve kaydırma animasyonu kopardı. Sabit anahtarla sayfa aynı
+        // kalıyor, yalnız `kod` değişiyor.
+        GoRoute(
+          path: '/sergi/eser/:kod',
+          pageBuilder: (context, state) => CustomTransitionPage<void>(
+            key: const ValueKey('sergi-izleyici'),
+            child: ErteliSayfa(
+              kimlik: 'sergi',
+              yukle: () => sergi_ekranlar.loadLibrary(),
+              kur: () => sergi_ekranlar
+                  .sergiIzleyici(state.pathParameters['kod'] ?? ''),
+            ),
+            transitionDuration: const Duration(milliseconds: 140),
+            reverseTransitionDuration: const Duration(milliseconds: 120),
+            transitionsBuilder: (_, animation, __, child) =>
+                FadeTransition(opacity: animation, child: child),
+          ),
+        ),
+
+        GoRoute(
+          path: '/hakkimizda',
+          pageBuilder: (context, state) =>
+              _fadePage(state, const AboutScreen()),
+        ),
+
+        // Bildirim tercihleri ve dil. Adresten tamamen yeniden kurulabiliyor:
+        // ekran hiçbir argüman almıyor, durumu diskten okuyor.
+        GoRoute(
+          path: '/ayarlar',
+          pageBuilder: (context, state) =>
+              _fadePage(state, const SettingsScreen()),
+        ),
+
+        // Künye, iletişim ve yasal metinler. Rotalar içerik haritasından üretilir;
+        // yeni bir belge eklemek için yalnızca `legalDocs`'a kayıt eklemek yeterli.
+        // Bu sayfalar adresten tamamen yeniden kurulabildiği için (kategori
+        // listelerinin aksine) yenilemede kaybolmaz.
+        for (final doc in legalDocs.values)
+          GoRoute(
+            path: legalPath(doc.slug),
+            pageBuilder: (context, state) =>
+                _fadePage(state, LegalPageScreen(doc: doc)),
+          ),
+
+        GoRoute(
+          path: '/giris',
+          pageBuilder: (context, state) =>
+              _fadePage(state, const LoginScreen()),
+        ),
+        GoRoute(
+          path: '/panel',
+          redirect: (context, state) =>
+              Supabase.instance.client.auth.currentSession == null
+                  ? '/giris'
+                  : null,
+          pageBuilder: (context, state) =>
+              _fadePage(state, const DashboardScreen()),
+        ),
+      ],
     ),
-    GoRoute(
-      path: '/panel',
-      redirect: (context, state) =>
-          Supabase.instance.client.auth.currentSession == null ? '/giris' : null,
-      pageBuilder: (context, state) => _fadePage(state, const DashboardScreen()),
-    ),
-  ],
-), sekmeAdi: yzSekmeAdi);
+    sekmeAdi: yzSekmeAdi);
 
 /// Doğrudan `/haber/:id` adresiyle açıldığında makaleyi kimliğinden çeker.
 class _ArticleLoader extends ConsumerWidget {

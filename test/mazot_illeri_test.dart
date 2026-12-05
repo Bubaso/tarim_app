@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tarim_app/features/yakit/data/models/mazot_fiyati.dart';
 import 'package:tarim_app/features/yakit/data/models/mazot_illeri.g.dart';
 import 'package:tarim_app/features/yapay_zeka/data/yz_atlas.g.dart';
 
@@ -78,15 +79,52 @@ void main() {
       }
     });
 
-
-
-
-
     test('iki yön haritası da eksiksiz', () {
       expect(kMazotIlPlakaya.length, 82);
       expect(kMazotIlSluga.length, 82);
       expect(kMazotIlSluga['konya']?.plaka, 42);
       expect(kMazotIlPlakaya[42]?.ad, 'Konya');
+    });
+  });
+
+  // ── 82 satır → 81 il ────────────────────────────────────────────────
+  //
+  // Tabloda 82 giriş var ÇÜNKÜ İstanbul iki yaka. Ekranda il sayısı 81
+  // olmalı: canlıda "Bütün iller (82)" yazıyordu ve Türkiye'de 81 il var.
+  group('illereIndirge', () {
+    MazotFiyati f(int kod, double fiyat) => MazotFiyati(
+          ilKodu: kod,
+          fiyat: fiyat,
+          gecerlilik: DateTime(2026, 12, 3),
+          yurudugu: 2,
+        );
+
+    test('İstanbul tek satıra iniyor, ortalamasıyla', () {
+      final out = illereIndirge([f(34, 91.22), f(42, 93.57), f(934, 91.34)]);
+      expect(out.length, 2);
+      final ist = out.firstWhere((e) => e.ilKodu == 34);
+      expect(ist.birlesik, isTrue);
+      expect(ist.fiyat, closeTo(91.28, 0.0001));
+      expect(ist.adi, 'İstanbul');
+      expect(ist.gidilecekSlug, 'istanbul');
+    });
+
+    test('birleşik satır 34in yerinde kalıyor', () {
+      final out = illereIndirge([f(33, 1), f(34, 2), f(35, 3), f(934, 4)]);
+      expect(out.map((e) => e.ilKodu).toList(), [33, 34, 35]);
+    });
+
+    test('tek yaka varsa liste bozulmuyor', () {
+      final giris = [f(34, 91.22), f(42, 93.57)];
+      expect(illereIndirge(giris), same(giris));
+    });
+
+    test('82 satır 81 ile iniyor', () {
+      final satirlar = [
+        for (final p in kMazotIlPlakaya.keys) f(p, 90 + p % 5),
+      ];
+      expect(satirlar.length, 82);
+      expect(illereIndirge(satirlar).length, 81);
     });
   });
 }
