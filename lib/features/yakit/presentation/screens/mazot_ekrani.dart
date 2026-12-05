@@ -68,8 +68,7 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
 
   /// Haritadan seçim. İstanbul ızgarada tek hücre; iki yakayı birden
   /// gösteren sayfaya gidiyor.
-  void _haritadanSec(MazotIl il) =>
-      _git(il.plaka == 34 ? 'istanbul' : il.slug);
+  void _haritadanSec(MazotIl il) => _git(il.plaka == 34 ? 'istanbul' : il.slug);
 
   @override
   Widget build(BuildContext context) {
@@ -104,32 +103,45 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
 
           return RefreshIndicator(
             onRefresh: () async => ref.invalidate(mazotFiyatlariProvider),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 56),
-              children: [
-                if (secili.isNotEmpty)
-                  ..._ilBolumu(tema, baslik, secili)
-                else
-                  ..._ulkeBolumu(tema, koyu, hepsi),
-                const SizedBox(height: 28),
-                _parite(tema, (secili.isNotEmpty ? secili : hepsi).first.fiyat),
-                const SizedBox(height: 28),
-                _baslik(tema, 'İllere göre mazot fiyatı'),
-                const SizedBox(height: 4),
-                Text(
-                  'Koyulaştıkça pahalı. Bir ile dokun, o ilin sayfası açılsın.',
-                  style: tema.textTheme.bodySmall?.copyWith(color: tema.hintColor),
+            // İÇERİK SÜTUNU SINIRLI VE ORTALI. Masaüstünde 1.400 piksellik
+            // bir ekranda satırları uçtan uca yaymak okunmaz yapıyor;
+            // sitenin kendi kuralı bu (haber sayfası 800). Harita geniş
+            // kalsın diye 900 seçildi — tabloya benzer bir sayfa, düz
+            // metin değil.
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 900),
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 56),
+                  children: [
+                    if (secili.isNotEmpty)
+                      ..._ilBolumu(tema, baslik, secili)
+                    else
+                      ..._ulkeBolumu(tema, koyu, hepsi),
+                    const SizedBox(height: 28),
+                    _parite(
+                        tema, (secili.isNotEmpty ? secili : hepsi).first.fiyat),
+                    const SizedBox(height: 28),
+                    _baslik(tema, 'İllere göre mazot fiyatı'),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Koyulaştıkça pahalı. Bir ile dokun, o ilin sayfası açılsın.',
+                      style: tema.textTheme.bodySmall
+                          ?.copyWith(color: tema.hintColor),
+                    ),
+                    const SizedBox(height: 12),
+                    MazotHaritasi(
+                      fiyatlar: hepsi,
+                      isDark: koyu,
+                      seciliPlaka:
+                          secili.isNotEmpty ? secili.first.ilKodu : null,
+                      onSec: _haritadanSec,
+                    ),
+                    const SizedBox(height: 24),
+                    _katlanirListe(tema, koyu, hepsi, secili),
+                  ],
                 ),
-                const SizedBox(height: 12),
-                MazotHaritasi(
-                  fiyatlar: hepsi,
-                  isDark: koyu,
-                  seciliPlaka: secili.isNotEmpty ? secili.first.ilKodu : null,
-                  onSec: _haritadanSec,
-                ),
-                const SizedBox(height: 24),
-                _katlanirListe(tema, koyu, hepsi, secili),
-              ],
+              ),
             ),
           );
         },
@@ -184,7 +196,8 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
   }
 
   // ── Tek il ─────────────────────────────────────────────────────────────
-  List<Widget> _ilBolumu(ThemeData tema, String baslik, List<MazotFiyati> secili) {
+  List<Widget> _ilBolumu(
+      ThemeData tema, String baslik, List<MazotFiyati> secili) {
     final bas = secili.first;
     return [
       Text(fiyatYaz(bas.fiyat),
@@ -222,8 +235,8 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
       'Bir önceki ilana göre ${_tl.format(fark.abs())} TL '
       '${artti ? 'arttı' : 'azaldı'} (${_tarih.format(onceki.oncekiGun)}: '
       '${fiyatYaz(onceki.onceki)}).',
-      style: tema.textTheme.bodySmall
-          ?.copyWith(color: artti ? AppColors.alertRed : AppColors.primaryGreen),
+      style: tema.textTheme.bodySmall?.copyWith(
+          color: artti ? AppColors.alertRed : AppColors.primaryGreen),
     );
   }
 
@@ -265,7 +278,9 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
                         ?.copyWith(fontWeight: FontWeight.w700)),
               ),
               Icon(
-                _listeAcik ? Icons.expand_less_rounded : Icons.expand_more_rounded,
+                _listeAcik
+                    ? Icons.expand_less_rounded
+                    : Icons.expand_more_rounded,
                 color: tema.hintColor,
               ),
             ]),
@@ -304,7 +319,8 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 16),
               child: Text('"$sorgu" ile eşleşen il yok.',
-                  style: tema.textTheme.bodyMedium?.copyWith(color: tema.hintColor)),
+                  style: tema.textTheme.bodyMedium
+                      ?.copyWith(color: tema.hintColor)),
             )
           else
             ...suzulmus.map((f) => _ilSatiri(tema, f)),

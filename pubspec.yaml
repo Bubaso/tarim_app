@@ -58,6 +58,11 @@ flutter:
     # (Aile-Kalınlık.ttf); yalnız bölümün kullandığı kalınlıklar. Lisanslar
     # (OFL) yanında. Öteki aile ve kalınlıklar eskisi gibi ağdan iner.
     - assets/google_fonts/
+    # İl sınırları (mazot ısı haritası). VARLIK olarak duruyor, pakete
+    # gömülmüyor: dağıtımın JS tavanı dar ve bu dosya 96 KB. Varlık yalnız
+    # /mazot sayfasını açan okur tarafından indiriliyor (gzip ~28 KB).
+    # Kaynak ve lisans: assets/harita/KAYNAK.md (Apache-2.0).
+    - assets/harita/
     # assets/videos/ kaldırıldı: dizin yok ve kodda hiçbir yerde yerel
     # video açılmıyor (videolar ağdan geliyor). Flutter her derlemede
     # "unable to find directory entry" hatası basıyordu; derleme yine de

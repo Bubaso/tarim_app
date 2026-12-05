@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/supabase_client.dart';
 import '../../commodities/data/models/commodity_price.dart';
+import '../data/mazot_sinirlar.dart';
 import '../data/models/mazot_fiyati.dart';
 import '../data/repositories/mazot_repository.dart';
 
@@ -70,4 +71,14 @@ final mazotKartiProvider = FutureProvider<CommodityPrice?>((ref) async {
     // geçerli. `traded` olsaydı kart iki gün sonra "bayat" rozeti takardı.
     priceKind: 'administered',
   );
+});
+
+/// İl sınırları. Varlık bir kez okunup bellekte tutuluyor; sayfa her
+/// açıldığında yeniden çözülmüyor.
+///
+/// `keepAlive` YOK: Riverpod sağlayıcıyı dinleyen kalmayınca atıyor ve
+/// 96 KB'lık çözülmüş geometri bellekte asılı kalmasın. Sayfaya dönüşte
+/// varlık tarayıcı önbelleğinden geliyor.
+final mazotSinirlariProvider = FutureProvider<MazotSinirlar>((ref) {
+  return mazotSinirlariniYukle();
 });
