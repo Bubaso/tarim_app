@@ -13,6 +13,8 @@
 /// gerekçesi bu.
 library;
 
+import 'package:tarim_app/core/constants/sosyal_hesaplar.dart';
+
 class SosyalGonderi {
   const SosyalGonderi({
     required this.id,
@@ -100,11 +102,18 @@ class SosyalGonderi {
   ///
   /// STORY'DE HİÇ YOK: Story'nin kalıcı bir genel adresi yok, 24 saat sonra
   /// siliniyor. Her iki mecrada da profil/sayfa açılıyor.
+  ///
+  /// ADRESLER [SosyalHesaplar]'DAN GELİYOR. 5 Aralık 2026'ya kadar burada
+  /// `instagram.com/tarimportali` ve `facebook.com/tarimportali` yazıyordu;
+  /// ikisi de yanlıştı — bizim Instagram kullanıcı adımız `tarimportali_net`
+  /// ve o ad başkasına ait, Facebook sayfasının ise kullanıcı adı hiç yok,
+  /// `facebook.com/tarimportali` de bir başka sayfaya gidiyor. Panelden
+  /// "gönderiyi gör"e basan yabancı hesaplara düşüyordu.
   String? get adres {
     final k = disKimlik;
     if (k == null || k.isEmpty) return null;
-    if (instagram) return 'https://www.instagram.com/tarimportali/';
-    if (hikaye) return 'https://www.facebook.com/tarimportali/';
+    if (instagram) return SosyalHesaplar.instagram;
+    if (hikaye) return SosyalHesaplar.facebook;
     return 'https://www.facebook.com/${k.replaceAll('_', '/posts/')}';
   }
 

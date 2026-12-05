@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tarim_app/core/constants/sosyal_hesaplar.dart';
 import 'package:tarim_app/features/home/data/models/news_article.dart';
 import 'package:tarim_app/features/sosyal_yayin/data/sosyal_modelleri.dart';
 
@@ -98,8 +99,15 @@ void main() {
       // Graph yayımda yalnız medya kimliği döndürüyor; `permalink` ayrı bir
       // çağrı ve gönderim anında hız sınırına yakın çalışıyoruz. Uydurma
       // bir /p/ adresi üretmek 404'e götürürdü.
+      //
+      // ADRES SABİT YAZILMIYOR (6 Aralık 2026). Bu sınama eskiden
+      // `instagram.com/tarimportali` bekliyordu — yani HATAYI sabitliyordu;
+      // o ad bizim değil, başkasının. Beklenen değer artık tek kaynaktan,
+      // `SosyalHesaplar`dan okunuyor: kullanıcı adı değişirse sınama
+      // kendiliğinden doğru kalır, yanlış bir adresi de onaylamaz.
       final s = g({'mecra': 'instagram', 'dis_kimlik': '178000111'});
-      expect(s.adres, 'https://www.instagram.com/tarimportali/');
+      expect(s.adres, SosyalHesaplar.instagram);
+      expect(s.adres, contains('tarimportali_net'));
     });
 
     test('kimlik yoksa adres yok', () {
@@ -294,9 +302,9 @@ void main() {
       // Facebook akış gönderisinde kullanılan `_` → `/posts/` çevirisini
       // Story kimliğine uygulamak 404'e götürürdü.
       final f = h({'mecra': 'facebook_story', 'dis_kimlik': '123_456'});
-      expect(f.adres, 'https://www.facebook.com/tarimportali/');
+      expect(f.adres, SosyalHesaplar.facebook);
       final i = h({'mecra': 'instagram_story', 'dis_kimlik': '178000111'});
-      expect(i.adres, 'https://www.instagram.com/tarimportali/');
+      expect(i.adres, SosyalHesaplar.instagram);
     });
 
     test('mecra adları okunur', () {

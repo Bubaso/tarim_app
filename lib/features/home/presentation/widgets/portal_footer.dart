@@ -1,3 +1,4 @@
+import 'package:tarim_app/core/constants/sosyal_hesaplar.dart';
 import 'package:tarim_app/core/theme/app_colors.dart';
 import 'package:tarim_app/core/theme/brand_icons.dart';
 import 'package:flutter/material.dart';
@@ -304,27 +305,29 @@ class PortalFooter extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
+        // ADRESLER [SosyalHesaplar]'DAN GELİYOR, BURAYA YAZILMIYOR.
+        // 5 Aralık 2026'ya kadar burada `https://facebook.com` ve
+        // `https://instagram.com` yazıyordu — yani platformların ANA
+        // SAYFALARI. Portalın en ucuz takipçi kaynağı, okuru yabancı bir
+        // giriş ekranına göndererek kapalı duruyordu.
+        //
+        // X İKONU KALDIRILDI: hesabımız yok, ikon `x.com` ana sayfasına
+        // gidiyordu. Hesap açılınca [SosyalHesaplar.x] doldurulur ve ikon
+        // buraya geri eklenir.
         Row(
           children: [
             _SocialIcon(
               icon: BrandIcons.facebook,
               label: 'Facebook',
               color: iconColor,
-              url: 'https://facebook.com',
+              url: SosyalHesaplar.facebook,
             ),
             const SizedBox(width: 8),
             _SocialIcon(
               icon: BrandIcons.instagram,
               label: 'Instagram',
               color: iconColor,
-              url: 'https://instagram.com',
-            ),
-            const SizedBox(width: 8),
-            _SocialIcon(
-              icon: BrandIcons.x,
-              label: 'X (Twitter)',
-              color: iconColor,
-              url: 'https://x.com',
+              url: SosyalHesaplar.instagram,
             ),
           ],
         ),

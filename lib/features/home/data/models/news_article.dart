@@ -108,6 +108,19 @@ class NewsArticle {
   final bool? sosyalInstagram;
   final bool? sosyalFacebook;
 
+  /// Reels işareti — ÜÇ DEĞERLİ, iki değil.
+  ///
+  /// `null`  hat kendi seçsin (günlük tavan içinde, dolgunluğa göre)
+  /// `true`  editör işaretledi: TAVANIN DIŞINDA, kesin çıkar
+  /// `false` editör bakıp hayır dedi: hat seçse bile çıkmaz
+  ///
+  /// NEDEN `sosyal_instagram`DAN AYRI. İkisi farklı karar: bir haber
+  /// karosel olarak uygun olup videoya değmeyebilir, ya da tersi.
+  /// Paneldeki çip şimdilik yalnız `null` ile `true` arasında gidip
+  /// geliyor; `false` sütunda duruyor ama arayüzde yok, çünkü
+  /// istenen şey "bu kesin çıksın"dı (kullanıcı kararı, 6 Aralık 2026).
+  final bool? sosyalReels;
+
   /// Zamanlanmış yayın anı (madde 20).
   ///
   /// Dolu VE `status == 'reviewing'` ise haber kuyrukta bekliyor demektir;
@@ -199,6 +212,7 @@ class NewsArticle {
     this.ozelBolum,
     this.sosyalInstagram,
     this.sosyalFacebook,
+    this.sosyalReels,
     this.scheduledAt,
     this.rejectedAt,
     this.rejectionReason,
@@ -281,6 +295,7 @@ class NewsArticle {
       ozelBolum: json['ozel_bolum']?.toString(),
       sosyalInstagram: json['sosyal_instagram'] as bool?,
       sosyalFacebook: json['sosyal_facebook'] as bool?,
+      sosyalReels: json['sosyal_reels'] as bool?,
       scheduledAt: json['scheduled_at'] == null
           ? null
           : DateTime.tryParse(json['scheduled_at'].toString()),
@@ -337,11 +352,12 @@ class NewsArticle {
       'expert_insight_en': expertInsightEn,
       'turkiye_pin': turkiyePin,
       'ozel_bolum': ozelBolum,
-      // `sosyal_instagram` ve `sosyal_facebook` toJson'a BİLEREK
-      // girmiyor. İkisini de yazan tek yer `alanlariGuncelle`, o da
-      // alan alan yazıyor. Buraya koymak yazar formunun gönderdiği
-      // her insert'e iki sütun daha eklerdi; göç uygulanmadan önce
-      // çalışan bir uygulamada o insert komple düşerdi.
+      // `sosyal_instagram`, `sosyal_facebook` ve `sosyal_reels`
+      // toJson'a BİLEREK girmiyor. Üçünü de yazan tek yer
+      // `alanlariGuncelle`, o da alan alan yazıyor. Buraya koymak
+      // yazar formunun gönderdiği her insert'e üç sütun daha
+      // eklerdi; göç uygulanmadan önce çalışan bir uygulamada o
+      // insert komple düşerdi.
       'scheduled_at': scheduledAt?.toUtc().toIso8601String(),
       // `rejected_at` ve `rejection_reason` toJson'a BİLEREK girmiyor.
       // İkisini de yazan tek yer `haberiReddet` ve o alan alan yazıyor.
@@ -388,6 +404,7 @@ class NewsArticle {
     bool? isBreaking,
     bool? sosyalInstagram,
     bool? sosyalFacebook,
+    bool? sosyalReels,
     String? spot,
     String? spotEn,
     List<String>? keyTakeaways,
@@ -429,6 +446,7 @@ class NewsArticle {
       isBreaking: isBreaking ?? this.isBreaking,
       sosyalInstagram: sosyalInstagram ?? this.sosyalInstagram,
       sosyalFacebook: sosyalFacebook ?? this.sosyalFacebook,
+      sosyalReels: sosyalReels ?? this.sosyalReels,
       spot: spot ?? this.spot,
       spotEn: spotEn ?? this.spotEn,
       keyTakeaways: keyTakeaways ?? this.keyTakeaways,

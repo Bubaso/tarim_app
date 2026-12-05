@@ -929,6 +929,11 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
     // çekilen eski bir nesnede null gelebilir. null'ı kapalı saymak
     // "Facebook varsayılan açık" kuralını sessizce tersine çevirirdi.
     final fb = a.sosyalFacebook != false;
+    // ÜÇ DEĞERLİ SÜTUN, İKİ DEĞERLİ ÇİP. `null` "hat kendi seçsin",
+    // `true` "kesin çıksın". Çip `false`u yazmıyor (sütunda duruyor,
+    // ileride "hat seçse bile çıkmasın" için).
+    final reels = a.sosyalReels == true;
+    final dolgunVar = (a.keyTakeaways ?? const []).any((m) => m.trim().isNotEmpty);
 
     // ÖNERİ, KARAR DEĞİL. Yüksek skorlu ve künyeli haberde Instagram'ı
     // işaretlemek genelde doğru; ama kararı ajan vermiyor. Çip kapalıyken
@@ -968,6 +973,28 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
                   : () => _bildir('Görseli ya da künyesi olmayan haber '
                       'sosyale çıkmıyor.'),
             ),
+            // REELS AYRI BİR KARAR, Instagram çipinin alt kümesi değil.
+            // İşaretlenmemiş haberi de hat kendi seçebiliyor (günde 3,
+            // dolgunluğa göre); bu çip "bunu KESİN video yap" diyor ve
+            // o haber günlük tavanın DIŞINDA kalıyor.
+            //
+            // VİDEO EN AZ BİR SLAYT İSTİYOR. Maddesiz/rakamsız/alıntısız
+            // bir haberden kapak + kapanış kalıyor, yani ~10 saniyelik
+            // video; Reels akışında bitmeden kaydırılıyor. Çip o yüzden
+            // künye kadar DOLGUNLUĞA da bakıyor.
+            _kararCipi(
+              ikon: Icons.play_circle_fill_rounded,
+              etiket: 'Reels',
+              acik: reels && kunyeVar && dolgunVar,
+              renk: const Color(0xFF833AB4),
+              degistir: !kunyeVar
+                  ? () => _bildir('Görseli ya da künyesi olmayan haber '
+                      'sosyale çıkmıyor.')
+                  : !dolgunVar
+                      ? () => _bildir('Bu haberin öne çıkan maddesi yok — '
+                          'videosu 10 saniye sürer, akışta izlenmez.')
+                      : () => _sosyalDegistir(a, 'reels'),
+            ),
             if (onerilir)
               Text('· skor ${a.heroScore} — Instagram\'a değer',
                   style: GoogleFonts.inter(
@@ -994,20 +1021,40 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
   }
 
   Future<void> _sosyalDegistir(NewsArticle a, String mecra) async {
-    final instagram = mecra == 'instagram';
-    final yeni =
-        instagram ? !(a.sosyalInstagram == true) : !(a.sosyalFacebook != false);
-    final sutun = instagram ? 'sosyal_instagram' : 'sosyal_facebook';
+    // REELS'TE KAPATMAK `false` DEĞİL `null` YAZIYOR. `false` "hat seçse
+    // bile çıkmasın" demek; editör çipi kapattığında kastettiği bu değil,
+    // "işaretimi geri alıyorum, hat bilsin" — yani `null`.
+    final Object? yeni;
+    final String sutun;
+    final String ad;
+    switch (mecra) {
+      case 'instagram':
+        yeni = !(a.sosyalInstagram == true);
+        sutun = 'sosyal_instagram';
+        ad = 'Instagram';
+      case 'reels':
+        yeni = a.sosyalReels == true ? null : true;
+        sutun = 'sosyal_reels';
+        ad = 'Reels';
+      default:
+        yeni = !(a.sosyalFacebook != false);
+        sutun = 'sosyal_facebook';
+        ad = 'Facebook';
+    }
     setState(() => _islemde = true);
     final ok = await ref
         .read(homeRepositoryProvider)
         .alanlariGuncelle(a.id, {sutun: yeni});
     _tazele();
-    final ad = instagram ? 'Instagram' : 'Facebook';
+    final acildi = yeni == true;
     _bildir(ok
-        ? (yeni
-            ? '$ad işaretlendi. Yayınlanınca gidecek.'
-            : '$ad işareti kaldırıldı.')
+        ? (acildi
+            ? (mecra == 'reels'
+                ? 'Reels işaretlendi. Günlük tavandan bağımsız, kesin çıkacak.'
+                : '$ad işaretlendi. Yayınlanınca gidecek.')
+            : (mecra == 'reels'
+                ? 'Reels işareti kaldırıldı. Hat kendi seçimine bırakıldı.'
+                : '$ad işareti kaldırıldı.'))
         : 'Yazılamadı — yetki yok ya da sütun henüz açılmamış.');
   }
 
