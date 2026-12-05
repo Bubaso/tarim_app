@@ -51,7 +51,8 @@ class HaberFiyatKartlari extends ConsumerWidget {
     final sluglar = haberinFiyatKartlari(ak, baslik);
     if (sluglar.isEmpty) return const SizedBox.shrink();
 
-    final emtia = ref.watch(latestCommodityPricesProvider).valueOrNull ?? const [];
+    final emtia =
+        ref.watch(latestCommodityPricesProvider).valueOrNull ?? const [];
     final mazot = ref.watch(mazotKartiProvider).valueOrNull;
     final egriler = ref.watch(commoditySparkProvider).valueOrNull ?? const {};
 
@@ -114,9 +115,11 @@ class HaberFiyatKartlari extends ConsumerWidget {
   }
 
   void _ac(BuildContext context, String slug) {
+    // `push`, `go` DEĞİL: `go` yığını sıfırlayıp altındaki sayfayı yok
+    // ediyor ve geri dönen okur başa düşüyor.
     // Mazotun ayrıntısı emtia detayı değil: asıl içeriği 82 illik kırılım.
     if (slug == kMazotKartSlug) {
-      context.go('/mazot');
+      context.push('/mazot');
       return;
     }
     pushScreen(context, CommodityDetailScreen(slug: slug));

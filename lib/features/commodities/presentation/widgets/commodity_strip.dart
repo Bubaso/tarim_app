@@ -29,7 +29,8 @@ class CommodityStrip extends ConsumerStatefulWidget {
   /// kalmasın, sayfa eskisiyle birebir aynı görünsün diye.
   final double spacing;
 
-  const CommodityStrip({super.key, required this.isDark, required this.spacing});
+  const CommodityStrip(
+      {super.key, required this.isDark, required this.spacing});
 
   @override
   ConsumerState<CommodityStrip> createState() => _CommodityStripState();
@@ -144,9 +145,7 @@ class _CommodityStripState extends ConsumerState<CommodityStrip> {
     return Column(
       children: [
         SectionContainer(
-          title: isEn
-              ? 'COMMODITY & INPUT PRICES'
-              : 'EMTİA VE GİRDİ FİYATLARI',
+          title: isEn ? 'COMMODITY & INPUT PRICES' : 'EMTİA VE GİRDİ FİYATLARI',
           // Yardımcı şerit (Ö8).
           kademe: BolumKademesi.yardimci,
           icon: Icons.agriculture_rounded,
@@ -185,11 +184,15 @@ class _CommodityStripState extends ConsumerState<CommodityStrip> {
                       isExpanded: isExpanded,
                       isCompact: isCompact,
                       onTap: () => _ac(price.slug),
+                      // `push`, `go` DEĞİL: `go` yığını sıfırlayıp ana
+                      // sayfayı yok ediyor ve geri dönen okur sayfanın
+                      // BAŞINA düşüyordu. `push` ile ana sayfa altta canlı
+                      // kalıyor, dönüşte kaldığı yerden devam ediyor.
                       // Mazotun ayrıntısı emtia detayı DEĞİL: o ekran
                       // `commodity_price_history`den çiziyor ve mazotun
                       // asıl içeriği olan 82 illik kırılımı gösteremez.
                       onOpenDetail: () => price.slug == kMazotKartSlug
-                          ? context.go('/mazot')
+                          ? context.push('/mazot')
                           : isWide
                               ? showCommodityDetailDialog(context, price.slug)
                               : pushScreen(

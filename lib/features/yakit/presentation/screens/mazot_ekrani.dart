@@ -52,6 +52,13 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
 
   static String fiyatYaz(double n) => '${_tl.format(n)} TL/L';
 
+  /// Türkiye ortalaması — 82 satırın düz ortalaması.
+  ///
+  /// Kimsenin pompada ödediği rakam DEĞİL; o yüzden hiçbir yerde tek
+  /// başına durmuyor, yanında hep aralık ya da ilin kendi fiyatı var.
+  static double _ortalama(List<MazotFiyati> hepsi) =>
+      hepsi.map((f) => f.fiyat).reduce((a, b) => a + b) / hepsi.length;
+
   /// Liste KAPALI başlıyor: harita zaten cevap veriyor, 82 satır açılışta
   /// sayfayı boğardı.
   bool _listeAcik = false;
@@ -64,7 +71,18 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
     super.dispose();
   }
 
-  void _git(String slug) => context.go('/mazot/$slug');
+  /// `replace`, `go` DEĞİL.
+  ///
+  /// `go` her il için tarayıcı geçmişine yeni bir adım ekliyordu: okur
+  /// haritadan beş ile baktıysa ana sayfaya dönmek için geri tuşuna beş kez
+  /// basmak zorundaydı. `replace` yığının tepesini değiştiriyor — adres yine
+  /// o ilin adresi (paylaşılabilir, yer imine konabilir) ama geçmiş
+  /// büyümüyor; geri tuşu okuru mazot sayfasına GELMEDEN önceki yere
+  /// götürüyor.
+  ///
+  /// Doğrudan aramadan gelen okurun geri basacağı bir yer olmayabilir;
+  /// başlıktaki ana sayfa düğmesi tam bunun için HER ZAMAN duruyor.
+  void _git(String slug) => context.replace('/mazot/$slug');
 
   /// Haritadan seçim. İstanbul ızgarada tek hücre; iki yakayı birden
   /// gösteren sayfaya gidiyor.
@@ -82,6 +100,27 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
 
     return Scaffold(
       appBar: AppBar(
+        // ÖNCE POP, YOKSA ANA SAYFA.
+        //
+        // Ortak `AnaSayfaIkonu` her zaman `go('/')` yapıyor; burada o doğru
+        // değil. Okur ana sayfadan geldiyse `pop` onu ana sayfanın KALDIĞI
+        // YERE döndürüyor — altındaki sayfa canlı duruyor ve kaydırma
+        // konumu korunuyor. `go('/')` ise ana sayfayı baştan kurup okuru
+        // en başa atıyordu.
+        //
+        // Aramadan doğrudan gelen okurun yığınında bir şey yok; orada
+        // `go('/')` devreye giriyor. Düğme her iki durumda da duruyor,
+        // çünkü il sayfaları `replace` ile açılıyor ve derinlik hep 1.
+        leading: IconButton(
+          onPressed: () => context.canPop() ? context.pop() : context.go('/'),
+          icon: Icon(
+            Icons.arrow_back_rounded,
+            size: 21,
+            color:
+                tema.appBarTheme.foregroundColor ?? tema.colorScheme.onSurface,
+          ),
+          tooltip: 'Geri',
+        ),
         title: Text(il != null || istanbul ? '$baslik mazot fiyatı' : baslik),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(3),
@@ -121,7 +160,7 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
                 padding: EdgeInsets.fromLTRB(yan, 16, yan, 56),
                 children: [
                   if (secili.isNotEmpty)
-                    ..._ilBolumu(tema, baslik, secili)
+                    ..._ilBolumu(tema, baslik, secili, hepsi)
                   else
                     ..._ulkeBolumu(tema, koyu, hepsi),
                   const SizedBox(height: 28),
@@ -158,13 +197,26 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
     final sirali = [...hepsi]..sort((a, b) => a.fiyat.compareTo(b.fiyat));
     final ucuz = sirali.first;
     final pahali = sirali.last;
+    final ort = _ortalama(hepsi);
     return [
+      // TÜRKİYE ORTALAMASI MANŞETTE. Sayfaya gelen okurun ilk sorusu "mazot
+      // ne kadar"; önce tek bir rakam, hemen altında o rakamın neyin
+      // ortalaması olduğu ve gerçek aralık.
       Text(
-        'Motorin ${fiyatYaz(ucuz.fiyat)} ile ${fiyatYaz(pahali.fiyat)} arasında',
-        style: tema.textTheme.headlineSmall
-            ?.copyWith(fontWeight: FontWeight.w600, height: 1.2),
+        fiyatYaz(ort),
+        style: tema.textTheme.displaySmall?.copyWith(
+          fontWeight: FontWeight.w700,
+          height: 1.05,
+          fontFeatures: const [FontFeature.tabularFigures()],
+        ),
       ),
-      const SizedBox(height: 12),
+      const SizedBox(height: 2),
+      Text(
+        'Türkiye ortalaması · ${hepsi.length} il · '
+        '${fiyatYaz(ucuz.fiyat)} – ${fiyatYaz(pahali.fiyat)} arası',
+        style: tema.textTheme.bodyMedium,
+      ),
+      const SizedBox(height: 14),
       Row(children: [
         Expanded(child: _uc(tema, koyu, 'En ucuz', ucuz)),
         const SizedBox(width: 12),
@@ -200,9 +252,11 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
   }
 
   // ── Tek il ─────────────────────────────────────────────────────────────
-  List<Widget> _ilBolumu(
-      ThemeData tema, String baslik, List<MazotFiyati> secili) {
+  List<Widget> _ilBolumu(ThemeData tema, String baslik,
+      List<MazotFiyati> secili, List<MazotFiyati> hepsi) {
     final bas = secili.first;
+    final ort = _ortalama(hepsi);
+    final fark = bas.fiyat - ort;
     return [
       Text(fiyatYaz(bas.fiyat),
           style: tema.textTheme.displaySmall?.copyWith(
@@ -219,6 +273,15 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
                   style: tema.textTheme.bodyMedium),
             )),
       ],
+      const SizedBox(height: 6),
+      Text(
+        fark.abs() < 0.005
+            ? 'Türkiye ortalamasıyla aynı (${fiyatYaz(ort)}).'
+            : 'Türkiye ortalaması ${fiyatYaz(ort)} — bu il '
+                '${_tl.format(fark.abs())} TL '
+                '${fark > 0 ? 'üstünde' : 'altında'}.',
+        style: tema.textTheme.bodySmall?.copyWith(color: tema.hintColor),
+      ),
       const SizedBox(height: 10),
       _degisim(tema, bas),
       const SizedBox(height: 12),
@@ -255,8 +318,12 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
   /// üretiyor ve hiçbir şeyle eşleşmiyor.
   Widget _katlanirListe(ThemeData tema, bool koyu, List<MazotFiyati> hepsi,
       List<MazotFiyati> secili) {
-    final digerleri = hepsi.where((f) => !secili.contains(f)).toList();
+    // SEÇİLİ İL DE LİSTEDE. Önce süzülüyordu; okur haritadan bir il seçip
+    // listeyi açtığında onu bulamıyor, "eksik mi" diye arıyordu. Artık
+    // duruyor ve işaretli.
+    final digerleri = hepsi;
     if (digerleri.isEmpty) return const SizedBox.shrink();
+    final seciliKodlar = secili.map((f) => f.ilKodu).toSet();
 
     final sorgu = _arama.trim();
     final suzulmus = sorgu.isEmpty
@@ -327,21 +394,29 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
                       ?.copyWith(color: tema.hintColor)),
             )
           else
-            ...suzulmus.map((f) => _ilSatiri(tema, f)),
+            ...suzulmus.map(
+                (f) => _ilSatiri(tema, f, seciliKodlar.contains(f.ilKodu))),
         ],
       ],
     );
   }
 
-  Widget _ilSatiri(ThemeData tema, MazotFiyati f) {
+  Widget _ilSatiri(ThemeData tema, MazotFiyati f, bool secili) {
     final il = f.il;
     if (il == null) return const SizedBox.shrink();
     return InkWell(
       onTap: () => _git(il.slug),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Container(
+        color: secili ? AppColors.wheat.withValues(alpha: 0.22) : null,
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
         child: Row(children: [
-          Expanded(child: Text(il.ad, style: tema.textTheme.bodyMedium)),
+          Expanded(
+            child: Text(
+              il.ad,
+              style: tema.textTheme.bodyMedium
+                  ?.copyWith(fontWeight: secili ? FontWeight.w700 : null),
+            ),
+          ),
           Text(fiyatYaz(f.fiyat),
               style: tema.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w600,

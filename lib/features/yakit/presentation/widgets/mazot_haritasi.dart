@@ -75,7 +75,6 @@ class _MazotHaritasiState extends ConsumerState<MazotHaritasi> {
   Map<int, Offset>? _merkezler;
   Map<int, _Etiket>? _etiketler;
   Size? _yolBoyutu;
-  int? _uzerinde;
 
   /// İstanbul ızgarada değil veritabanında iki satır: iki yaka ayrı
   /// fiyatlanıyor, haritada tek il. Ortalama alınıyor.
@@ -174,12 +173,17 @@ class _MazotHaritasiState extends ConsumerState<MazotHaritasi> {
           textDirection: TextDirection.ltr,
         )..layout();
 
+    /// Yazı ilin sınır kutusuna sığıyor mu.
+    ///
+    /// Dört köşenin de poligon İÇİNDE olmasını aramak denendi ve fazla
+    /// sert çıktı: 900 pikselde sığan ad 81'den 40'a düşüyor, 17 il yazısız
+    /// kalıyordu. Kutu ölçüsü 81'in 81'ini sığdırıyor. Gözle görülen tek
+    /// taşma "İstanbul (Anadolu)" idi; onu adın kendisi çözdü.
     bool sigar(TextPainter o, Rect kutu) =>
         o.width <= kutu.width - 4 && o.height <= kutu.height - 2;
 
     // Çapalar ve kutular bir kez hesaplanıyor.
     final capa = <int, Offset>{};
-    final kutular = <int, Rect>{};
     yollar.forEach((plaka, yol) {
       final kutu = yol.getBounds();
       // Yazının yeri: sınır kutusunun ortası — ama o nokta ilin DIŞINA
@@ -192,7 +196,6 @@ class _MazotHaritasiState extends ConsumerState<MazotHaritasi> {
         nokta = yedek;
       }
       capa[plaka] = nokta;
-      kutular[plaka] = kutu;
     });
 
     // AD MI PLAKA MI — HARİTANIN TAMAMI İÇİN TEK KARAR.
@@ -203,26 +206,33 @@ class _MazotHaritasiState extends ConsumerState<MazotHaritasi> {
     // anlamsız. Bu yüzden eşik: adların %70'i sığmıyorsa harita TAMAMEN
     // plakaya geçiyor. Masaüstünde adlar, telefonda numaralar; arada kalan
     // birkaç küçük il (Yalova, Kırıkkale) plakaya düşüyor.
+    /// Haritadaki ad. İstanbul veritabanında iki yaka ama haritada TEK il;
+    /// orada "İstanbul (Anadolu)" yazmak yanlış olurdu.
+    String haritaAdi(int plaka) =>
+        plaka == 34 ? 'İstanbul' : (kMazotIlPlakaya[plaka]?.ad ?? '');
+
     var sigan = 0;
-    for (final g in kutular.entries) {
-      final il = kMazotIlPlakaya[g.key];
-      if (il == null) continue;
-      if (sigar(boya(il.ad, Colors.white), g.value)) sigan++;
+    for (final g in capa.entries) {
+      if (sigar(
+          boya(haritaAdi(g.key), Colors.white), yollar[g.key]!.getBounds())) {
+        sigan++;
+      }
     }
-    final adlarKullanilsin =
-        kutular.isNotEmpty && sigan / kutular.length >= 0.70;
+    final adlarKullanilsin = capa.isNotEmpty && sigan / capa.length >= 0.70;
 
     final out = <int, _Etiket>{};
-    for (final g in kutular.entries) {
+    for (final g in capa.entries) {
       final plaka = g.key;
-      final il = kMazotIlPlakaya[plaka];
-      if (il == null) continue;
-      final adaylar = adlarKullanilsin ? [il.ad, '$plaka'] : ['$plaka'];
+      final yol = yollar[plaka]!;
+      // Plaka İKİ HANELİ yazılıyor: Türkiye'de kural bu — 06 Ankara,
+      // 34 İstanbul. Tek hane "6" yazmak plaka gibi okunmuyor.
+      final kod = plaka.toString().padLeft(2, '0');
+      final adaylar = adlarKullanilsin ? [haritaAdi(plaka), kod] : [kod];
       for (final aday in adaylar) {
+        if (aday.isEmpty) continue;
         final o = boya(aday, Colors.white);
-        if (sigar(o, g.value)) {
-          out[plaka] =
-              _Etiket(capa[plaka]!, boya(aday, const Color(0xFF3B1A12)), o);
+        if (sigar(o, yol.getBounds())) {
+          out[plaka] = _Etiket(g.value, boya(aday, const Color(0xFF3B1A12)), o);
           break;
         }
       }
@@ -291,45 +301,38 @@ class _MazotHaritasiState extends ConsumerState<MazotHaritasi> {
             final boy = en / s.oran;
             final boyut = Size(en, boy);
             _yollariKur(s, boyut);
-            return MouseRegion(
-              onHover: (o) {
-                final p = _plakaBul(o.localPosition);
-                if (p != _uzerinde) setState(() => _uzerinde = p);
+            // Fare-üstü vurgusu KALDIRILDI: il adları artık haritanın
+            // üstünde yazıyor, üstüne gelince çerçevelemenin söyleyeceği
+            // yeni bir şey kalmadı. Telefonda zaten fare yok.
+            return GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTapUp: (d) {
+                final p = _plakaBul(d.localPosition);
+                final il = p == null ? null : kMazotIlPlakaya[p];
+                if (il != null) widget.onSec(il);
               },
-              onExit: (_) => setState(() => _uzerinde = null),
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTapUp: (d) {
-                  final p = _plakaBul(d.localPosition);
-                  final il = p == null ? null : kMazotIlPlakaya[p];
-                  if (il != null) widget.onSec(il);
-                },
-                child: SizedBox(
-                  // Sınav bu anahtarla haritanın dikdörtgenini bulup
-                  // içine dokunuyor; CustomPaint'i türle aramak Flutter'ın
-                  // kendi iç çizimlerine denk geliyordu.
-                  key: const ValueKey('mazot-harita'),
-                  width: en,
-                  height: boy,
-                  child: CustomPaint(
-                    painter: _Cizer(
-                      yollar: _yollar!,
-                      etiketler: _etiketler ?? const {},
-                      fiyat: fiyat,
-                      enAz: enAz,
-                      aralik: aralik,
-                      renk: _renk,
-                      zemin: tema.scaffoldBackgroundColor,
-                      bosRenk: widget.isDark
-                          ? const Color(0xFF2A2A26)
-                          : const Color(0xFFEDE7DA),
-                      secili:
-                          widget.seciliPlaka == 934 ? 34 : widget.seciliPlaka,
-                      uzerinde: _uzerinde,
-                      vurgu: widget.isDark
-                          ? Colors.white
-                          : const Color(0xFF253B24),
-                    ),
+              child: SizedBox(
+                // Sınav bu anahtarla haritanın dikdörtgenini bulup
+                // içine dokunuyor; CustomPaint'i türle aramak Flutter'ın
+                // kendi iç çizimlerine denk geliyordu.
+                key: const ValueKey('mazot-harita'),
+                width: en,
+                height: boy,
+                child: CustomPaint(
+                  painter: _Cizer(
+                    yollar: _yollar!,
+                    etiketler: _etiketler ?? const {},
+                    fiyat: fiyat,
+                    enAz: enAz,
+                    aralik: aralik,
+                    renk: _renk,
+                    zemin: tema.scaffoldBackgroundColor,
+                    bosRenk: widget.isDark
+                        ? const Color(0xFF2A2A26)
+                        : const Color(0xFFEDE7DA),
+                    secili: widget.seciliPlaka == 934 ? 34 : widget.seciliPlaka,
+                    vurgu:
+                        widget.isDark ? Colors.white : const Color(0xFF253B24),
                   ),
                 ),
               ),
@@ -337,7 +340,7 @@ class _MazotHaritasiState extends ConsumerState<MazotHaritasi> {
           }),
         ),
         SizedBox(height: MediaQuery.of(context).size.width < 420 ? 10 : 14),
-        _efsane(tema, enAz, enCok),
+        _efsane(tema, enAz, enCok, fiyat),
         // Fare-üstü yazısı KALDIRILDI: adlar artık haritanın üstünde
         // duruyor, altta ikinci kez yazmak gereksizdi. Telefonda zaten
         // fare yok. Üzerine gelince ilin çerçevelenmesi duruyor.
@@ -348,23 +351,95 @@ class _MazotHaritasiState extends ConsumerState<MazotHaritasi> {
   /// Efsane iki UÇTA GERÇEK RAKAM yazıyor: ölçek dar bir aralığa geriliyor
   /// (iller arası fark ~3 TL), renk tek başına "ne kadar pahalı" sorusunu
   /// yanıtlamıyor.
-  Widget _efsane(ThemeData tema, double enAz, double enCok) {
+  ///
+  /// BİR İL SEÇİLİYSE ÖLÇEKTE NOKTA OLARAK İŞARETLENİYOR, adı da altında.
+  /// Rengin hangi tona denk geldiğini gözle kestirmek zor; nokta "bu il
+  /// ucuz tarafta mı pahalı tarafta mı" sorusunu tek bakışta yanıtlıyor.
+  Widget _efsane(
+      ThemeData tema, double enAz, double enCok, Map<int, double> fiyat) {
     String yaz(double n) => '${n.toStringAsFixed(2).replaceAll('.', ',')} TL/L';
     final stil = tema.textTheme.labelSmall?.copyWith(color: tema.hintColor);
-    return Row(children: [
-      Text(yaz(enAz), style: stil),
+
+    final secili = widget.seciliPlaka == 934 ? 34 : widget.seciliPlaka;
+    final seciliFiyat = secili == null ? null : fiyat[secili];
+    final aralik = enCok - enAz;
+    final oran = (seciliFiyat == null || aralik <= 0)
+        ? null
+        : ((seciliFiyat - enAz) / aralik).clamp(0.0, 1.0);
+    final seciliAd = secili == null
+        ? ''
+        : (secili == 34 ? 'İstanbul' : (kMazotIlPlakaya[secili]?.ad ?? ''));
+    final murekkep = widget.isDark ? Colors.white : const Color(0xFF253B24);
+
+    return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Padding(
+          padding: const EdgeInsets.only(top: 1),
+          child: Text(yaz(enAz), style: stil)),
       const SizedBox(width: 8),
       Expanded(
-        child: Container(
-          height: 8,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4),
-            gradient: LinearGradient(colors: [_renk(0), _renk(1)]),
-          ),
-        ),
+        child: LayoutBuilder(builder: (context, kis) {
+          final en = kis.maxWidth;
+          return Column(mainAxisSize: MainAxisSize.min, children: [
+            SizedBox(
+              height: 10,
+              child: Stack(clipBehavior: Clip.none, children: [
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 1,
+                  child: Container(
+                    height: 8,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4),
+                      gradient: LinearGradient(colors: [_renk(0), _renk(1)]),
+                    ),
+                  ),
+                ),
+                if (oran != null)
+                  Positioned(
+                    left: (oran * en - 5).clamp(0.0, en - 10),
+                    top: 0,
+                    child: Container(
+                      width: 10,
+                      height: 10,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: _renk(oran),
+                        border: Border.all(color: murekkep, width: 1.6),
+                      ),
+                    ),
+                  ),
+              ]),
+            ),
+            if (oran != null && seciliAd.isNotEmpty) ...[
+              const SizedBox(height: 3),
+              SizedBox(
+                height: 14,
+                child: Stack(clipBehavior: Clip.none, children: [
+                  // Ad noktanın altında ama ekranın dışına taşmıyor:
+                  // uçlardaki illerde (İstanbul, Hakkâri) hizalama kayıyor.
+                  Positioned(
+                    left: (oran * en - 40).clamp(0.0, (en - 80).clamp(0.0, en)),
+                    width: 80,
+                    child: Text(
+                      seciliAd,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: tema.textTheme.labelSmall
+                          ?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ]),
+              ),
+            ],
+          ]);
+        }),
       ),
       const SizedBox(width: 8),
-      Text(yaz(enCok), style: stil),
+      Padding(
+          padding: const EdgeInsets.only(top: 1),
+          child: Text(yaz(enCok), style: stil)),
     ]);
   }
 }
@@ -381,7 +456,6 @@ class _Cizer extends CustomPainter {
     required this.bosRenk,
     required this.vurgu,
     this.secili,
-    this.uzerinde,
   });
 
   final Map<int, Path> yollar;
@@ -390,7 +464,7 @@ class _Cizer extends CustomPainter {
   final double enAz, aralik;
   final Color Function(double) renk;
   final Color zemin, bosRenk, vurgu;
-  final int? secili, uzerinde;
+  final int? secili;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -427,7 +501,7 @@ class _Cizer extends CustomPainter {
       );
     }
 
-    for (final plaka in [uzerinde, secili]) {
+    for (final plaka in [secili]) {
       if (plaka == null) continue;
       final y = yollar[plaka];
       if (y == null) continue;
@@ -435,7 +509,7 @@ class _Cizer extends CustomPainter {
         y,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = plaka == secili ? 2.2 : 1.6
+          ..strokeWidth = 2.2
           ..color = vurgu,
       );
     }
@@ -447,6 +521,5 @@ class _Cizer extends CustomPainter {
       eski.etiketler != etiketler ||
       eski.fiyat != fiyat ||
       eski.secili != secili ||
-      eski.uzerinde != uzerinde ||
       eski.zemin != zemin;
 }
