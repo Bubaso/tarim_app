@@ -103,46 +103,50 @@ class _MazotEkraniState extends ConsumerState<MazotEkrani> {
 
           return RefreshIndicator(
             onRefresh: () async => ref.invalidate(mazotFiyatlariProvider),
-            // İÇERİK SÜTUNU SINIRLI VE ORTALI. Masaüstünde 1.400 piksellik
-            // bir ekranda satırları uçtan uca yaymak okunmaz yapıyor;
-            // sitenin kendi kuralı bu (haber sayfası 800). Harita geniş
-            // kalsın diye 900 seçildi — tabloya benzer bir sayfa, düz
-            // metin değil.
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 900),
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 56),
-                  children: [
-                    if (secili.isNotEmpty)
-                      ..._ilBolumu(tema, baslik, secili)
-                    else
-                      ..._ulkeBolumu(tema, koyu, hepsi),
-                    const SizedBox(height: 28),
-                    _parite(
-                        tema, (secili.isNotEmpty ? secili : hepsi).first.fiyat),
-                    const SizedBox(height: 28),
-                    _baslik(tema, 'İllere göre mazot fiyatı'),
-                    const SizedBox(height: 4),
-                    Text(
-                      'Koyulaştıkça pahalı. Bir ile dokun, o ilin sayfası açılsın.',
-                      style: tema.textTheme.bodySmall
-                          ?.copyWith(color: tema.hintColor),
-                    ),
-                    const SizedBox(height: 12),
-                    MazotHaritasi(
-                      fiyatlar: hepsi,
-                      isDark: koyu,
-                      seciliPlaka:
-                          secili.isNotEmpty ? secili.first.ilKodu : null,
-                      onSec: _haritadanSec,
-                    ),
-                    const SizedBox(height: 24),
-                    _katlanirListe(tema, koyu, hepsi, secili),
-                  ],
-                ),
-              ),
-            ),
+            // İÇERİK SÜTUNU SINIRLI AMA LİSTE TAM GENİŞLİK.
+            //
+            // Önce `Center(ConstrainedBox(maxWidth: 900, child: ListView))`
+            // yazılmıştı ve masaüstünde SAYFA YALNIZ ORTA SÜTUNDAN
+            // kaydırılıyordu: ListView 900 piksele daralınca kenarlardaki
+            // boşluk kaydırılabilir alanın dışında kalıyor, tekerlek orada
+            // hiçbir şey yapmıyordu (5 Aralık 2026'da canlıda görüldü).
+            //
+            // Doğrusu: liste tam genişlikte kalıyor, sütunu DOLGU
+            // daraltıyor. Böylece kaydırma ekranın her yerinden çalışıyor,
+            // içerik yine 900'de ortalı duruyor.
+            child: LayoutBuilder(builder: (context, kis) {
+              final yan =
+                  ((kis.maxWidth - 900) / 2).clamp(16.0, double.infinity);
+              return ListView(
+                padding: EdgeInsets.fromLTRB(yan, 16, yan, 56),
+                children: [
+                  if (secili.isNotEmpty)
+                    ..._ilBolumu(tema, baslik, secili)
+                  else
+                    ..._ulkeBolumu(tema, koyu, hepsi),
+                  const SizedBox(height: 28),
+                  _parite(
+                      tema, (secili.isNotEmpty ? secili : hepsi).first.fiyat),
+                  const SizedBox(height: 28),
+                  _baslik(tema, 'İllere göre mazot fiyatı'),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Koyulaştıkça pahalı. Bir ile dokun, o ilin sayfası açılsın.',
+                    style: tema.textTheme.bodySmall
+                        ?.copyWith(color: tema.hintColor),
+                  ),
+                  const SizedBox(height: 12),
+                  MazotHaritasi(
+                    fiyatlar: hepsi,
+                    isDark: koyu,
+                    seciliPlaka: secili.isNotEmpty ? secili.first.ilKodu : null,
+                    onSec: _haritadanSec,
+                  ),
+                  const SizedBox(height: 24),
+                  _katlanirListe(tema, koyu, hepsi, secili),
+                ],
+              );
+            }),
           );
         },
       ),

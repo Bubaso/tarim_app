@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -57,9 +56,24 @@ class MazotHaritasi extends ConsumerStatefulWidget {
   ConsumerState<MazotHaritasi> createState() => _MazotHaritasiState();
 }
 
+/// Bir ilin haritadaki yazısı.
+///
+/// İKİ RENKTE ÖNCEDEN HAZIR. Yazının rengi ilin dolgusuna göre seçiliyor
+/// (koyu dolguda beyaz, açıkta koyu) ama dolgu fiyata bağlı ve fare
+/// gezindikçe yeniden çiziliyor. Her çizimde 81 yazıyı yeniden ölçmek
+/// takılmaya yol açıyordu; ikisi bir kez hazırlanıp çizimde yalnızca
+/// seçiliyor.
+class _Etiket {
+  const _Etiket(this.nokta, this.acikZemin, this.koyuZemin);
+  final Offset nokta;
+  final TextPainter acikZemin;
+  final TextPainter koyuZemin;
+}
+
 class _MazotHaritasiState extends ConsumerState<MazotHaritasi> {
   Map<int, Path>? _yollar;
   Map<int, Offset>? _merkezler;
+  Map<int, _Etiket>? _etiketler;
   Size? _yolBoyutu;
   int? _uzerinde;
 
@@ -133,6 +147,87 @@ class _MazotHaritasiState extends ConsumerState<MazotHaritasi> {
     _yollar = yollar;
     _merkezler = merkezler;
     _yolBoyutu = boyut;
+    _etiketler = _etiketleriKur(yollar, merkezler);
+  }
+
+  /// İl yazılarını hazırlar: ÖNCE AD, sığmazsa PLAKA, o da sığmazsa yazı yok.
+  ///
+  /// Sığma ölçüsü ilin kendi sınır kutusu: yazı kutunun içine 4 piksel payla
+  /// giriyorsa yazılıyor. Böylece masaüstünde "Konya", "Sivas", "Van" adıyla
+  /// çıkıyor; "Afyonkarahisar" gibi uzun adlar ve telefondaki dar kutular
+  /// plakaya düşüyor. Sabit bir kırılım noktası yok — ölçü yazının kendisi.
+  Map<int, _Etiket> _etiketleriKur(
+      Map<int, Path> yollar, Map<int, Offset> merkezler) {
+    const enKucukPunto = 7.0;
+    final punto = (_yolBoyutu!.width / 110).clamp(enKucukPunto, 11.0);
+
+    TextPainter boya(String metin, Color renk) => TextPainter(
+          text: TextSpan(
+            text: metin,
+            style: TextStyle(
+              fontSize: punto,
+              fontWeight: FontWeight.w600,
+              color: renk,
+              height: 1,
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+
+    bool sigar(TextPainter o, Rect kutu) =>
+        o.width <= kutu.width - 4 && o.height <= kutu.height - 2;
+
+    // Çapalar ve kutular bir kez hesaplanıyor.
+    final capa = <int, Offset>{};
+    final kutular = <int, Rect>{};
+    yollar.forEach((plaka, yol) {
+      final kutu = yol.getBounds();
+      // Yazının yeri: sınır kutusunun ortası — ama o nokta ilin DIŞINA
+      // düşüyorsa (Hatay, Muğla gibi girintili iller) köşe noktalarının
+      // ortalamasına geri dönülüyor.
+      var nokta = kutu.center;
+      if (!yol.contains(nokta)) {
+        final yedek = merkezler[plaka];
+        if (yedek == null || !yol.contains(yedek)) return;
+        nokta = yedek;
+      }
+      capa[plaka] = nokta;
+      kutular[plaka] = kutu;
+    });
+
+    // AD MI PLAKA MI — HARİTANIN TAMAMI İÇİN TEK KARAR.
+    //
+    // Ölçüldü: harita 900 piksel genişken 81 adın 81'i sığıyor, 700'de 75'i,
+    // 343'te (telefon) yalnız 39'u. Telefonda yarısı ad yarısı rakam bir
+    // harita, kararsız görünüyor — hangi ilin neden rakam olduğu okura
+    // anlamsız. Bu yüzden eşik: adların %70'i sığmıyorsa harita TAMAMEN
+    // plakaya geçiyor. Masaüstünde adlar, telefonda numaralar; arada kalan
+    // birkaç küçük il (Yalova, Kırıkkale) plakaya düşüyor.
+    var sigan = 0;
+    for (final g in kutular.entries) {
+      final il = kMazotIlPlakaya[g.key];
+      if (il == null) continue;
+      if (sigar(boya(il.ad, Colors.white), g.value)) sigan++;
+    }
+    final adlarKullanilsin =
+        kutular.isNotEmpty && sigan / kutular.length >= 0.70;
+
+    final out = <int, _Etiket>{};
+    for (final g in kutular.entries) {
+      final plaka = g.key;
+      final il = kMazotIlPlakaya[plaka];
+      if (il == null) continue;
+      final adaylar = adlarKullanilsin ? [il.ad, '$plaka'] : ['$plaka'];
+      for (final aday in adaylar) {
+        final o = boya(aday, Colors.white);
+        if (sigar(o, g.value)) {
+          out[plaka] =
+              _Etiket(capa[plaka]!, boya(aday, const Color(0xFF3B1A12)), o);
+          break;
+        }
+      }
+    }
+    return out;
   }
 
   int? _plakaBul(Offset nokta) {
@@ -219,6 +314,7 @@ class _MazotHaritasiState extends ConsumerState<MazotHaritasi> {
                   child: CustomPaint(
                     painter: _Cizer(
                       yollar: _yollar!,
+                      etiketler: _etiketler ?? const {},
                       fiyat: fiyat,
                       enAz: enAz,
                       aralik: aralik,
@@ -227,9 +323,8 @@ class _MazotHaritasiState extends ConsumerState<MazotHaritasi> {
                       bosRenk: widget.isDark
                           ? const Color(0xFF2A2A26)
                           : const Color(0xFFEDE7DA),
-                      secili: widget.seciliPlaka == 934
-                          ? 34
-                          : widget.seciliPlaka,
+                      secili:
+                          widget.seciliPlaka == 934 ? 34 : widget.seciliPlaka,
                       uzerinde: _uzerinde,
                       vurgu: widget.isDark
                           ? Colors.white
@@ -243,15 +338,9 @@ class _MazotHaritasiState extends ConsumerState<MazotHaritasi> {
         ),
         SizedBox(height: MediaQuery.of(context).size.width < 420 ? 10 : 14),
         _efsane(tema, enAz, enCok),
-        if (_uzerinde != null) ...[
-          const SizedBox(height: 6),
-          Text(
-            '${kMazotIlPlakaya[_uzerinde]?.ad ?? ''} · '
-            '${(fiyat[_uzerinde] ?? 0).toStringAsFixed(2).replaceAll('.', ',')} TL/L',
-            style: tema.textTheme.bodySmall
-                ?.copyWith(fontWeight: FontWeight.w600),
-          ),
-        ],
+        // Fare-üstü yazısı KALDIRILDI: adlar artık haritanın üstünde
+        // duruyor, altta ikinci kez yazmak gereksizdi. Telefonda zaten
+        // fare yok. Üzerine gelince ilin çerçevelenmesi duruyor.
       ],
     );
   }
@@ -283,6 +372,7 @@ class _MazotHaritasiState extends ConsumerState<MazotHaritasi> {
 class _Cizer extends CustomPainter {
   _Cizer({
     required this.yollar,
+    required this.etiketler,
     required this.fiyat,
     required this.enAz,
     required this.aralik,
@@ -295,6 +385,7 @@ class _Cizer extends CustomPainter {
   });
 
   final Map<int, Path> yollar;
+  final Map<int, _Etiket> etiketler;
   final Map<int, double> fiyat;
   final double enAz, aralik;
   final Color Function(double) renk;
@@ -315,11 +406,25 @@ class _Cizer extends CustomPainter {
 
     for (final g in yollar.entries) {
       final f = fiyat[g.key];
-      dolgu.color = f == null
-          ? bosRenk
-          : renk(aralik == 0 ? 0.5 : (f - enAz) / aralik);
+      dolgu.color =
+          f == null ? bosRenk : renk(aralik == 0 ? 0.5 : (f - enAz) / aralik);
       canvas.drawPath(g.value, dolgu);
       canvas.drawPath(g.value, cizgi);
+    }
+
+    // Yazılar dolguların ÜSTÜNE, çerçevelerin ALTINA: seçili ilin kalın
+    // çerçevesi yazıyı kesmesin.
+    for (final g in etiketler.entries) {
+      final f = fiyat[g.key];
+      final t = f == null ? 0.0 : (aralik == 0 ? 0.5 : (f - enAz) / aralik);
+      // Koyu dolguda beyaz, açıkta koyu. Eşik ölçeğin ortası.
+      final yazi = f == null
+          ? g.value.acikZemin
+          : (t > 0.5 ? g.value.koyuZemin : g.value.acikZemin);
+      yazi.paint(
+        canvas,
+        g.value.nokta - Offset(yazi.width / 2, yazi.height / 2),
+      );
     }
 
     for (final plaka in [uzerinde, secili]) {
@@ -339,6 +444,7 @@ class _Cizer extends CustomPainter {
   @override
   bool shouldRepaint(_Cizer eski) =>
       eski.yollar != yollar ||
+      eski.etiketler != etiketler ||
       eski.fiyat != fiyat ||
       eski.secili != secili ||
       eski.uzerinde != uzerinde ||

@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../yakit/providers/mazot_providers.dart';
 import '../../data/models/commodity_price.dart';
 import 'fiyat_egrisi.dart';
 
@@ -363,7 +364,11 @@ class _Details extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  isEn ? 'Chart' : 'Grafik',
+                  // Mazotun ayrıntısı grafik DEĞİL, il il harita: kartın
+                  // götürdüğü yer /mazot. Etiket gittiği yeri söylemeli.
+                  price.slug == kMazotKartSlug
+                      ? (isEn ? 'Map' : 'Harita')
+                      : (isEn ? 'Chart' : 'Grafik'),
                   style: GoogleFonts.inter(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,

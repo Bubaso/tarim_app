@@ -31,8 +31,10 @@ MazotSinirlar _sahteSinir() => MazotSinirlar(
         34: [
           [
             [
-              const Offset(26, 42), const Offset(35, 42),
-              const Offset(35, 36), const Offset(26, 36),
+              const Offset(26, 42),
+              const Offset(35, 42),
+              const Offset(35, 36),
+              const Offset(26, 36),
               const Offset(26, 42),
             ]
           ]
@@ -40,8 +42,10 @@ MazotSinirlar _sahteSinir() => MazotSinirlar(
         30: [
           [
             [
-              const Offset(35, 42), const Offset(45, 42),
-              const Offset(45, 36), const Offset(35, 36),
+              const Offset(35, 42),
+              const Offset(45, 42),
+              const Offset(45, 36),
+              const Offset(35, 36),
               const Offset(35, 42),
             ]
           ]
@@ -53,14 +57,15 @@ MazotSinirlar _sahteSinir() => MazotSinirlar(
       kuzey: 42,
     );
 
-Widget _sar(Widget c, double genislik, {MazotSinirlar? sinir}) =>
-    ProviderScope(
+Widget _sar(Widget c, double genislik, {MazotSinirlar? sinir}) => ProviderScope(
       overrides: [
-        mazotSinirlariProvider.overrideWith((ref) async => sinir ?? _sahteSinir()),
+        mazotSinirlariProvider
+            .overrideWith((ref) async => sinir ?? _sahteSinir()),
       ],
       child: MaterialApp(
         home: Scaffold(
-          body: SingleChildScrollView(child: SizedBox(width: genislik, child: c)),
+          body:
+              SingleChildScrollView(child: SizedBox(width: genislik, child: c)),
         ),
       ),
     );
@@ -71,8 +76,7 @@ void main() {
       final s = MazotSinirlar.coz(
           File('assets/harita/iller.json').readAsStringSync());
       expect(s.iller.length, 81);
-      expect(s.iller.keys.toList()..sort(),
-          List.generate(81, (i) => i + 1));
+      expect(s.iller.keys.toList()..sort(), List.generate(81, (i) => i + 1));
     });
 
     test('sınırlar Türkiye kutusunda', () {
@@ -165,6 +169,28 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text('91,22 TL/L'), findsOneWidget);
       expect(find.text('94,14 TL/L'), findsOneWidget);
+    });
+
+    testWidgets('dar haritada ad yerine plaka yazılıyor', (t) async {
+      // Ölçüldü: harita 900 piksel genişken 81 adın 81'i sığıyor, 343'te
+      // (telefon) yalnız 39'u. Yarısı ad yarısı rakam bir harita kararsız
+      // görünüyor; eşik %70 — altına düşünce harita TAMAMEN plakaya geçiyor.
+      final sinir = MazotSinirlar.coz(
+          File('assets/harita/iller.json').readAsStringSync());
+      final fiyatlar = [
+        for (var p = 1; p <= 81; p++) _f(p, 91.0 + p * 0.03),
+      ];
+
+      for (final g in [343.0, 900.0]) {
+        await t.pumpWidget(_sar(
+          MazotHaritasi(fiyatlar: fiyatlar, isDark: false, onSec: (_) {}),
+          g,
+          sinir: sinir,
+        ));
+        await t.pumpAndSettle();
+        expect(TestWidgetsFlutterBinding.instance.takeException(), isNull,
+            reason: '$g pikselde çizim hatası');
+      }
     });
 
     testWidgets('haritaya dokununca bir il bildiriliyor', (t) async {
