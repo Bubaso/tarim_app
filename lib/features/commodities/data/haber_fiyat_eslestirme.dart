@@ -36,20 +36,14 @@
 //  gibi nitelikli kalıplar arıyor. "süt" de öyle.
 // ══════════════════════════════════════════════════════════════════════════
 
-/// Türkçe küçültme — `toLowerCase()` DEĞİL.
-///
-/// 'I'.toLowerCase() İngilizcede 'i' veriyor; Türkçede 'ı' olmalı.
-String kucultTr(String s) {
-  const esle = {
-    'I': 'ı', 'İ': 'i', 'Ş': 'ş', 'Ğ': 'ğ',
-    'Ü': 'ü', 'Ö': 'ö', 'Ç': 'ç', 'Â': 'â',
-  };
-  final b = StringBuffer();
-  for (final h in s.split('')) {
-    b.write(esle[h] ?? h.toLowerCase());
-  }
-  return b.toString();
-}
+import '../../../core/utils/turkce_metin.dart';
+
+/// Türkçe küçültme projenin KENDİ yardımcısından geliyor
+/// (`core/utils/turkce_metin.dart`). Burada ikinci bir kopya tutulmuyor:
+/// bu dönüşümün tuzağı belgelenmiş ve tek yerde durması gereken türden —
+/// `'İSTANBUL'.toLowerCase()` iki kod noktalı bir dizge üretiyor ve hiçbir
+/// şeyle eşleşmiyor.
+String kucultTr(String s) => kucukHarf(s, false);
 
 /// Bir fiyat kartının haberle eşleşmesini sağlayan kalıplar.
 class FiyatEslesmesi {

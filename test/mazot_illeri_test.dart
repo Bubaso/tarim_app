@@ -78,6 +78,39 @@ void main() {
       }
     });
 
+    test('ızgarada 81 hücre var, İstanbul tek kare', () {
+      final haritada = kMazotIlleri.where((i) => i.haritada).toList();
+      expect(haritada.length, 81);
+      // İstanbul Avrupa ızgaraya GİRMİYOR: iki yaka ayrı fiyatlanıyor ama
+      // haritada bir kare.
+      expect(kMazotIlPlakaya[934]!.haritada, isFalse);
+      expect(kMazotIlPlakaya[34]!.haritada, isTrue);
+    });
+
+    test('ızgarada çakışan hücre yok', () {
+      final yerler = <String>{};
+      for (final il in kMazotIlleri.where((i) => i.haritada)) {
+        final anahtar = '${il.sutun},${il.satir}';
+        expect(yerler.add(anahtar), isTrue, reason: '$anahtar çakışıyor');
+      }
+      expect(kMazotIzgara.length, 81);
+    });
+
+    test('ızgara sınırları sabitlerle uyumlu', () {
+      for (final il in kMazotIlleri.where((i) => i.haritada)) {
+        expect(il.sutun, inInclusiveRange(0, kMazotIzgaraSutun - 1));
+        expect(il.satir, inInclusiveRange(0, kMazotIzgaraSatir - 1));
+      }
+    });
+
+    test('ızgara yerleri atlasla birebir', () {
+      final atlas = {for (final i in kYzAtlasIller) i.plaka: (i.sutun, i.satir)};
+      for (final il in kMazotIlleri.where((i) => i.haritada)) {
+        expect((il.sutun, il.satir), atlas[il.plaka],
+            reason: '${il.ad} ızgara yeri ayrışmış');
+      }
+    });
+
     test('iki yön haritası da eksiksiz', () {
       expect(kMazotIlPlakaya.length, 82);
       expect(kMazotIlSluga.length, 82);
