@@ -890,12 +890,16 @@ bool raporAktif([DateTime? simdi]) =>
 /// ise tam da kapandıktan SONRA o arşivi gösteriyor. Aynı sağlayıcıyı
 /// kullansaydı sayfa boş açılırdı — raporun varlık sebebi o arşiv.
 ///
-/// Sınır 200: işaretli haber 54, ama rapor 5 Aralık'a kadar yayında ve
-/// işaretlenen yeni haber olursa listeden düşmesin.
+/// Sınır 200: işaretli haber 56, ama sayfa kalıcı ve sonradan işaretlenen
+/// haber olursa listeden düşmesin.
+///
+/// 6 ARALIK 2026 DÜZELTMESİ: burada `raporAktif` kapısı vardı ve 5 Aralık'ta
+/// kapanınca SAYFA BOŞALDI — başlıklar çiziliyor, altlarındaki her satır
+/// `bul(haberId) != null` koşuluna takılıp düşüyordu. Kapı yalnız anasayfa
+/// kartına ait ve o kart kendi kapısını zaten taşıyor
+/// (`cop31_rapor_seridi.dart`). BURAYA KAPI KONULMAZ: üst çubuktaki COP31
+/// düğmesinin tarih sınırı yok, sayfa her zaman açılabilir olmalı.
 final cop31RaporAkisiProvider = StreamProvider<List<NewsArticle>>((ref) {
-  if (!raporAktif(ref.watch(simdiProvider)())) {
-    return Stream.value(const <NewsArticle>[]);
-  }
   return ref
       .watch(homeRepositoryProvider)
       .ozelBolumuIzle(kOzelBolum, limit: 200);

@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tarim_app/features/home/data/cop31_rapor_verisi.dart';
 import 'package:tarim_app/features/home/data/models/news_article.dart';
+import 'package:tarim_app/features/home/data/repositories/home_repository.dart';
 import 'package:tarim_app/features/home/presentation/screens/cop31_rapor_ekrani.dart';
 import 'package:tarim_app/features/home/presentation/widgets/portal_sections/cop31_rapor_seridi.dart';
 import 'package:tarim_app/features/home/providers/home_providers.dart';
@@ -32,6 +34,23 @@ NewsArticle _h(String id, String baslik) => NewsArticle(
       topic: 'Genel',
       imageUrl: 'https://x/i.jpg',
     );
+
+/// Akışı GERÇEK sağlayıcıdan okuyan sınavlar için depo.
+///
+/// Ekran sınavları `cop31RaporAkisiProvider`'ı doğrudan eziyor; o yüzden
+/// sağlayıcının İÇİNDEKİ tarih kapısını hiçbiri görmedi ve sayfa 5 Aralık'ta
+/// sessizce boşaldı. Buradaki depo sağlayıcıyı kendi gövdesiyle çalıştırıyor.
+class _Depo extends HomeRepository {
+  _Depo(this.liste)
+      : super(SupabaseClient('http://localhost', 'anon',
+            authOptions: const AuthClientOptions(autoRefreshToken: false)));
+
+  final List<NewsArticle> liste;
+
+  @override
+  Stream<List<NewsArticle>> ozelBolumuIzle(String bolum, {int limit = 60}) =>
+      Stream.value(liste);
+}
 
 /// Hükmün ilk cümlesinin dayandığı haber.
 final _hukumHaberi = kRaporHukmu.first;
@@ -313,6 +332,67 @@ void main() {
       final yDusuk = tester.getTopLeft(find.text('Düşük puanlı')).dy;
       expect(yYuksek, lessThan(yDusuk),
           reason: 'sıralama editör puanından gelmeli, saatten değil');
+    });
+  });
+
+  group('sayfa kapıdan SONRA da dolu', () {
+    // 6 ARALIK 2026: kart 5 Aralık'ta kalkınca sayfa da boşaldı. Başlıklar
+    // çiziliyordu, altlarındaki her satır dayanağını bulamayıp düşüyordu —
+    // çünkü `cop31RaporAkisiProvider` kartın tarih kapısını da taşıyordu.
+    // Kapı yalnız karta ait; sayfanın girişi olan üst çubuk düğmesinin
+    // tarih sınırı yok.
+    ProviderContainer kap(DateTime simdi, List<NewsArticle> liste) {
+      final k = ProviderContainer(overrides: [
+        homeRepositoryProvider.overrideWith((ref) => _Depo(liste)),
+        simdiProvider.overrideWithValue(() => simdi),
+      ]);
+      addTearDown(k.dispose);
+      return k;
+    }
+
+    test('akış 5 Aralık\'tan sonra da haber veriyor', () async {
+      final k = kap(DateTime(2026, 12, 6),
+          [_h(_hukumHaberi.haberId, 'Zirve böyle bitti')]);
+      final liste = await k.read(cop31RaporAkisiProvider.future);
+      expect(liste, hasLength(1),
+          reason: 'sağlayıcıya tarih kapısı geri konmuş');
+    });
+
+    test('sayılar 5 Aralık\'tan sonra da hesaplanıyor', () async {
+      final k = kap(DateTime(2026, 12, 6),
+          [_h(_hukumHaberi.haberId, 'Zirve böyle bitti')]);
+      await k.read(cop31RaporAkisiProvider.future);
+      expect(k.read(cop31RaporSayilariProvider), isNotEmpty);
+    });
+
+    testWidgets('sayfa 6 Aralık\'ta başlığın ALTINI da çiziyor',
+        (tester) async {
+      tester.view.physicalSize = const Size(1200, 2400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          homeRepositoryProvider.overrideWith((ref) =>
+              _Depo([_h(_hukumHaberi.haberId, 'Zirve böyle bitti')])),
+          simdiProvider.overrideWithValue(() => DateTime(2026, 12, 6)),
+        ],
+        child: const MaterialApp(home: Cop31RaporEkrani()),
+      ));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(find.text('Zirve nasıl bitti'), findsOneWidget,
+          reason: 'başlık her hâlde duruyordu');
+      expect(find.textContaining(_hukumHaberi.metin.split(' ').first),
+          findsWidgets,
+          reason: 'başlığın altı boş kaldı — kapı sayfayı da kapatıyor');
+    });
+
+    testWidgets('anasayfa kartı 6 Aralık\'ta HÂLÂ kalkık', (tester) async {
+      // Sayfayı açarken kartı kazara geri getirmediğimizin kanıtı.
+      await _ciz(tester, _serit([_h(_hukumHaberi.haberId, 'Başlık')],
+          DateTime(2026, 12, 6)));
+      expect(find.textContaining('COP31'), findsNothing);
     });
   });
 }
