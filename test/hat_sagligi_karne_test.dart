@@ -48,7 +48,30 @@ final _karne = <String, dynamic>{
   },
 };
 
-Future<void> _ciz(WidgetTester t, Size boyut, {Map<String, dynamic>? karne}) async {
+// İl müdürlüğü seçimi: `secim_kararlari` satırları (sql/2026-12-08_zz_il_secimi.sql).
+Map<String, dynamic> _secimSatiri(String il, String baslik, String karar,
+        {String? program, String? gerekce, bool elle = false}) =>
+    {
+      'url': 'https://${il.toLowerCase()}.tarimorman.gov.tr/Haber/${baslik.hashCode}',
+      'il': il, 'baslik': baslik, 'karar': karar, 'program': program,
+      'gerekce': gerekce, 'elle': elle, 'zaman': '2026-12-09T09:00:00Z',
+    };
+
+final _secim = <Map<String, dynamic>>[
+  _secimSatiri('Kilis', 'Kırsal Kalkınmaya 124,5 Milyon TL Yatırım', 'masa'),
+  _secimSatiri('Ağrı', 'KASIM AYI İL KOORDİNASYON TOPLANTISI YAPILDI', 'raf',
+      gerekce: 'Rutin koordinasyon toplantısı; somut bir karar veya veri yok.'),
+  _secimSatiri('Iğdır', 'Sözleşmeli personele oryantasyon eğitimi', 'masa',
+      gerekce: 'Personele yönelik kurum içi eğitim.', elle: true),
+  for (final il in ['Bursa', 'Muğla', 'Konya'])
+    _secimSatiri(il, '$il\'da Lider Çocuk Tarım Kampı', 'seri',
+        program: 'Lider Çocuk Tarım Kampı'),
+  for (var i = 0; i < 9; i++)
+    _secimSatiri('Tekirdağ', 'Ziyaret haberi $i', 'raf', gerekce: 'Ziyaret.'),
+];
+
+Future<void> _ciz(WidgetTester t, Size boyut,
+    {Map<String, dynamic>? karne, List<Map<String, dynamic>>? secim}) async {
   t.view.physicalSize = boyut;
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
@@ -57,7 +80,7 @@ Future<void> _ciz(WidgetTester t, Size boyut, {Map<String, dynamic>? karne}) asy
       home: Scaffold(
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
-          child: HatSagligiPaneli(ornek: _ornek, ornekKarne: karne),
+          child: HatSagligiPaneli(ornek: _ornek, ornekKarne: karne, ornekSecim: secim),
         ),
       ),
     ),
@@ -74,10 +97,10 @@ void main() {
 
   testWidgets('il müdürlükleri ve kaynak tablosu', (t) async {
     await _ciz(t, const Size(1100, 2000), karne: _karne);
-    expect(find.text('İl müdürlükleri · kuru · son 7 gün'), findsOneWidget);
+    expect(find.text('İl müdürlükleri · son 7 gün'), findsOneWidget);
     expect(find.text('Haberli il 55/81'), findsOneWidget);
     expect(find.text('Tam metin %52,7'), findsOneWidget);
-    expect(find.textContaining('85 yeni kart · 3 olaya kaynak (1 güncelleme önerisi)'),
+    expect(find.textContaining('Açılmadan önceki kuru dönem: 85 yeni kart · 3 olaya kaynak (1 güncelleme önerisi)'),
         findsOneWidget);
     expect(find.textContaining('2 olayda ulusal kaynaklarımızdan önce'), findsOneWidget);
     expect(find.text('Okunamayan: Kars'), findsOneWidget);
@@ -90,6 +113,37 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
+  testWidgets('il seçimi: sayılar, seriler, raf listesi ve masaya alma', (t) async {
+    await _ciz(t, const Size(1100, 3000), karne: _karne, secim: _secim);
+    expect(find.text('Masaya 2   Rafa 10   Seride 3   '), findsOneWidget);
+    expect(find.text('Seriler (masada tek kart): Lider Çocuk Tarım Kampı · 3 il'),
+        findsOneWidget);
+    expect(find.textContaining('KASIM AYI İL KOORDİNASYON'), findsOneWidget);
+    expect(find.text('Rutin koordinasyon toplantısı; somut bir karar veya veri yok.'),
+        findsOneWidget);
+    // Iğdır'ı editör önceden almış; 8 satır görünür, kalan düğmenin ardında.
+    expect(find.text('Masaya alındı'), findsOneWidget);
+    expect(find.text('Masaya al'), findsNWidgets(7));
+    expect(find.text('Tümünü göster (11)'), findsOneWidget);
+
+    await t.tap(find.text('Masaya al').first);
+    await t.pumpAndSettle();
+    expect(find.text('Masaya alındı'), findsNWidgets(2));
+
+    await t.ensureVisible(find.text('Tümünü göster (11)'));
+    await t.tap(find.text('Tümünü göster (11)'));
+    await t.pumpAndSettle();
+    expect(find.text('Masaya al'), findsNWidgets(9));
+    expect(find.text('Daha az göster'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('il seçimi tablosu yoksa not çıkar', (t) async {
+    await _ciz(t, const Size(1100, 2400), karne: _karne);
+    expect(find.textContaining('Seçim kararları alınamadı'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
   testWidgets('karne yoksa not çıkar', (t) async {
     await _ciz(t, const Size(1100, 1600));
     expect(find.textContaining('Kaynak karnesi alınamadı'), findsOneWidget);
@@ -97,8 +151,9 @@ void main() {
   });
 
   testWidgets('telefonda taşma yok', (t) async {
-    await _ciz(t, const Size(380, 2600), karne: _karne);
+    await _ciz(t, const Size(380, 4000), karne: _karne, secim: _secim);
     expect(find.text('Kaynaklar · son 7 gün'), findsOneWidget);
+    expect(find.text('Rafta'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 }

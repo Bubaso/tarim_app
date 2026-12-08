@@ -33,6 +33,8 @@ const _asamalar = <String, String>{
   'red_hafizasi': 'Daha önce reddedilmiş',
   'mevcut': 'Zaten var',
   'mnt_kotasi': 'MNT kotası',
+  // Faz 2: il müdürlüğü seçimi (hattın src/il_secimi.py).
+  'raf': 'Rafa kondu (tören, toplantı)',
   'kopya': 'Kopya',
   'olaya_baglandi': 'Olaya bağlandı',
   'sinir': 'Koşu sınırı',
@@ -48,13 +50,14 @@ const _bagGerekcesi = <String, String>{
   'anlam': 'anlam yakın',
   'kanit': 'ortak sayı',
   'hakem': 'hakem',
+  'seri': 'aynı program (seri)',
 };
 
 const _aylar = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl',
   'Eki', 'Kas', 'Ara'];
 
 class HatSagligiPaneli extends ConsumerStatefulWidget {
-  const HatSagligiPaneli({super.key, this.ornek, this.ornekKarne});
+  const HatSagligiPaneli({super.key, this.ornek, this.ornekKarne, this.ornekSecim});
 
   /// Yalnız sınama için: veritabanı yerine bu `hat_sagligi()` cevabı çizilir.
   @visibleForTesting
@@ -64,6 +67,10 @@ class HatSagligiPaneli extends ConsumerStatefulWidget {
   /// veritabanına hiç gidilmez; bu boşsa karne "alınamadı" diye çizilir.
   @visibleForTesting
   final Map<String, dynamic>? ornekKarne;
+
+  /// Yalnız sınama için: `secim_kararlari` satırları (il müdürlüğü seçimi).
+  @visibleForTesting
+  final List<Map<String, dynamic>>? ornekSecim;
 
   @override
   ConsumerState<HatSagligiPaneli> createState() => _HatSagligiPaneliState();
@@ -95,6 +102,55 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
     } catch (_) {
       return null;
     }
+  }
+
+  /// Faz 2 · il müdürlüğü seçimi (hattın sql/2026-12-08_zz_il_secimi.sql):
+  /// son 7 günün kararları. Rafa kalkanlar buradan masaya alınır.
+  late final Future<List<Map<String, dynamic>>?> _secim = _secimGetir();
+  final _alinan = <String>{};
+  final _alinamayan = <String>{};
+  final _bekleyen = <String>{};
+  bool _tumRaf = false;
+
+  Future<List<Map<String, dynamic>>?> _secimGetir() async {
+    if (widget.ornek != null) return widget.ornekSecim;
+    try {
+      final v = await ref
+          .read(supabaseClientProvider)
+          .from('secim_kararlari')
+          .select('url,il,baslik,karar,program,gerekce,elle,zaman')
+          .eq('katman', 'il_mudurlugu')
+          .gte('zaman',
+              DateTime.now().toUtc().subtract(const Duration(days: 7)).toIso8601String())
+          .order('zaman', ascending: false)
+          .limit(1000);
+      return [for (final r in v) Map<String, dynamic>.from(r)];
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Rafdaki haberi masaya geri gönderir; hat sonraki çekimde getirir.
+  Future<void> _masayaAl(String url) async {
+    setState(() => _bekleyen.add(url));
+    var tamam = true;
+    if (widget.ornek == null) {
+      try {
+        await ref.read(supabaseClientProvider).rpc('rafdan_al', params: {'p_url': url});
+      } catch (_) {
+        tamam = false;
+      }
+    }
+    if (!mounted) return;
+    setState(() {
+      _bekleyen.remove(url);
+      if (tamam) {
+        _alinan.add(url);
+        _alinamayan.remove(url);
+      } else {
+        _alinamayan.add(url);
+      }
+    });
   }
 
   static const _metin = Colors.black87;
@@ -478,8 +534,9 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _baslik('İl müdürlükleri · kuru · son $gun gün'),
+              _baslik('İl müdürlükleri · son $gun gün'),
               ..._ilMudurlukleri(_harita(k['il_mudurlugu'])),
+              _secimBolumu(),
               const SizedBox(height: 20),
               _baslik('Kaynaklar · son $gun gün'),
               ..._kaynaklar(k['kaynaklar']),
@@ -506,8 +563,10 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
       ('Tam metin', _yuzde(_int(m['tam']), _int(m['tam']) + _int(m['kisa']))),
     ];
     return [
-      Text('Haberler kaydediliyor, masaya kart düşmüyor. Aşağıdaki sayılar '
-          '"masaya açık olsaydı ne olurdu" sorusunun cevabı.',
+      Text('Haberler masaya açık. Makine tören, toplantı, ziyaret ve eğitim '
+          'haberlerini rafa kaldırır; aynı programın en az üç ildeki haberleri '
+          'masada tek kart olur. Rafta haber görürseniz "Masaya al" deyin, '
+          'sonraki çekimde gelir.',
           style: GoogleFonts.inter(fontSize: 11.5, color: _soluk, height: 1.4)),
       const SizedBox(height: 8),
       Wrap(
@@ -527,16 +586,146 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
             ])),
         ],
       ),
-      _altSatir('Masaya açık olsaydı: ${_sayi(_int(m['kuru_yeni_kart']))} yeni kart · '
-          '${_sayi(_int(m['kuru_olaya']))} olaya kaynak'
-          '${guncelleme > 0 ? ' ($guncelleme güncelleme önerisi)' : ''} · '
-          '${_sayi(_int(m['kuru_birbirine']))} kendi aralarında bağlanırdı'),
+      if (_int(m['kuru_karar']) > 0)
+        _altSatir('Açılmadan önceki kuru dönem: ${_sayi(_int(m['kuru_yeni_kart']))} yeni kart · '
+            '${_sayi(_int(m['kuru_olaya']))} olaya kaynak'
+            '${guncelleme > 0 ? ' ($guncelleme güncelleme önerisi)' : ''} · '
+            '${_sayi(_int(m['kuru_birbirine']))} kendi aralarında bağlanırdı'),
       if (onde > 0)
         _altSatir('$onde olayda ulusal kaynaklarımızdan önce yayımladı.'),
       if (hatalilar.isNotEmpty)
         _altSatir('Okunamayan: ${hatalilar.join(', ')}',
             renk: Colors.red.shade700),
     ];
+  }
+
+  Widget _secimBolumu() => FutureBuilder<List<Map<String, dynamic>>?>(
+        future: _secim,
+        builder: (context, d) {
+          if (d.connectionState != ConnectionState.done) return const SizedBox.shrink();
+          final satirlar = d.data;
+          if (satirlar == null) {
+            return _not('Seçim kararları alınamadı. Göç '
+                '(sql/2026-12-08_zz_il_secimi.sql) uygulanmamış olabilir.');
+          }
+          if (satirlar.isEmpty) return const SizedBox.shrink();
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: _secim7g(satirlar),
+          );
+        },
+      );
+
+  static const _rafIlk = 8;
+
+  List<Widget> _secim7g(List<Map<String, dynamic>> satirlar) {
+    int say(String k) => satirlar.where((r) => r['karar'] == k).length;
+    final seriIl = <String, Set<String>>{};
+    for (final r in satirlar) {
+      if (r['karar'] == 'seri' && r['program'] != null) {
+        seriIl.putIfAbsent('${r['program']}', () => <String>{}).add('${r['il']}');
+      }
+    }
+    final seriler = seriIl.entries.toList()
+      ..sort((a, b) => b.value.length.compareTo(a.value.length));
+    final raf = [
+      for (final r in satirlar)
+        if (r['karar'] == 'raf' || r['elle'] == true) r,
+    ];
+    final gorunen = _tumRaf ? raf : raf.take(_rafIlk).toList();
+
+    return [
+      const SizedBox(height: 10),
+      Text.rich(TextSpan(children: [
+        for (final (ad, k) in [('Masaya', 'masa'), ('Rafa', 'raf'), ('Seride', 'seri')]) ...[
+          TextSpan(
+              text: '$ad ',
+              style: GoogleFonts.inter(fontSize: 12.5, color: _soluk)),
+          TextSpan(
+              text: '${_sayi(say(k))}   ',
+              style: GoogleFonts.outfit(
+                  fontSize: 16, fontWeight: FontWeight.w800, color: _metin)),
+        ],
+      ])),
+      if (seriler.isNotEmpty)
+        _altSatir('Seriler (masada tek kart): ${[
+          for (final e in seriler) '${e.key} · ${e.value.length} il'
+        ].join('; ')}'),
+      if (raf.isNotEmpty) ...[
+        const SizedBox(height: 12),
+        Text('Rafta',
+            style: GoogleFonts.inter(
+                fontSize: 13, fontWeight: FontWeight.w700, color: _metin)),
+        for (final r in gorunen) _rafSatiri(r),
+        if (raf.length > _rafIlk)
+          TextButton(
+            onPressed: () => setState(() => _tumRaf = !_tumRaf),
+            child: Text(_tumRaf ? 'Daha az göster' : 'Tümünü göster (${raf.length})'),
+          ),
+      ],
+    ];
+  }
+
+  Widget _rafSatiri(Map<String, dynamic> r) {
+    final url = '${r['url']}';
+    final alindi = r['elle'] == true || _alinan.contains(url);
+    final bekliyor = _bekleyen.contains(url);
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      decoration: const BoxDecoration(
+          border: Border(bottom: BorderSide(color: Color(0x0F000000)))),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text.rich(
+                  TextSpan(children: [
+                    TextSpan(
+                        text: '${r['il'] ?? ''} · ',
+                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                    TextSpan(text: '${r['baslik'] ?? ''}'),
+                  ]),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.inter(fontSize: 12.5, color: _metin, height: 1.35),
+                ),
+                if ((r['gerekce'] ?? '').toString().isNotEmpty)
+                  Text('${r['gerekce']}',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.inter(fontSize: 11.5, color: _soluk, height: 1.35)),
+                if (_alinamayan.contains(url))
+                  Text('Masaya alınamadı; yeniden deneyin.',
+                      style: GoogleFonts.inter(
+                          fontSize: 11.5,
+                          color: Colors.red.shade700,
+                          fontWeight: FontWeight.w600)),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          alindi
+              ? Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Text('Masaya alındı',
+                      style: GoogleFonts.inter(
+                          fontSize: 12,
+                          color: AppColors.primaryGreen,
+                          fontWeight: FontWeight.w700)),
+                )
+              : TextButton(
+                  onPressed: bekliyor ? null : () => _masayaAl(url),
+                  style: TextButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      padding: const EdgeInsets.symmetric(horizontal: 8)),
+                  child: Text(bekliyor ? '…' : 'Masaya al'),
+                ),
+        ],
+      ),
+    );
   }
 
   static const _sutunlar = [
