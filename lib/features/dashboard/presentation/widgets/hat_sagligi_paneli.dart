@@ -7,7 +7,7 @@ import '../../../../core/theme/app_colors.dart';
 import 'red_gerekcesi.dart';
 
 // ══════════════════════════════════════════════════════════════════════════
-//  Hat sağlığı panosu — haber hattı Faz 0 · Görünürlük
+//  Hat sağlığı panosu — haber hattı Faz 0 · Görünürlük (+ Faz 1 olay ölçüleri)
 // ──────────────────────────────────────────────────────────────────────────
 //  Vizyon belgesi (8 Aralık 2026): "Pano her sabah tek ekranda üç soruyu
 //  cevaplar: neyi kaçırdık, neyi iki kez verdik, hat çalışıyor mu."
@@ -40,11 +40,23 @@ const _asamalar = <String, String>{
   'onaya_dustu': 'Kuyruğa düştü',
 };
 
+/// Olay modelinin bağlama gerekçeleri (src/olaylastirma.py).
+const _bagGerekcesi = <String, String>{
+  'metin': 'aynı metin',
+  'anlam': 'anlam yakın',
+  'kanit': 'ortak sayı',
+  'hakem': 'hakem',
+};
+
 const _aylar = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl',
   'Eki', 'Kas', 'Ara'];
 
 class HatSagligiPaneli extends ConsumerStatefulWidget {
-  const HatSagligiPaneli({super.key});
+  const HatSagligiPaneli({super.key, this.ornek});
+
+  /// Yalnız sınama için: veritabanı yerine bu `hat_sagligi()` cevabı çizilir.
+  @visibleForTesting
+  final Map<String, dynamic>? ornek;
 
   @override
   ConsumerState<HatSagligiPaneli> createState() => _HatSagligiPaneliState();
@@ -54,6 +66,7 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
   late final Future<Map<String, dynamic>?> _veri = _getir();
 
   Future<Map<String, dynamic>?> _getir() async {
+    if (widget.ornek != null) return widget.ornek;
     try {
       final v = await ref.read(supabaseClientProvider).rpc('hat_sagligi');
       return v == null ? null : Map<String, dynamic>.from(v as Map);
@@ -101,20 +114,29 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
     final redToplam = cipler.values.fold<int>(0, (t, n) => t + _int(n));
     final gerekcesiz = _int(cipler['gerekcesiz']);
 
+    final olcum = _harita(v['olay_olcumu']);
+    final kararlar = _int(olcum?['karar_toplam']);
+    final kopya = _int(olcum?['kopya']);
+    final cifte = _int(olcum?['cifte_yayin']);
+
     final kutular = <Widget>[
       _oranKutusu('Ulusal yakalama', denetim, 'ulusal_yakalanan', 'ulusal_toplam',
           hedef: 'hedef %90', alarm: 0.8),
       _oranKutusu('Yerel yakalama', denetim, 'yerel_yakalanan', 'yerel_toplam',
           hedef: 'hedef %60', alarm: 0.4),
+      // Faz 1 geçiş ölçütü. Hat hesaplıyor (src/olay_olcumu.py): taban
+      // ölçüt + bağımsız denetçi + editörün "Zaten yayında" çipi.
       _kutu(
-        'Kopya (30 gün)',
-        denetim == null || _int(denetim['kuyruk_toplam']) == 0
-            ? '—'
-            : _yuzde(_int(denetim['kuyruk_kopya']), _int(denetim['kuyruk_toplam'])),
+        'Kopya · Faz 1',
+        kararlar == 0 ? '—' : '$kopya/$kararlar · ${_yuzde(kopya, kararlar)}',
         'hedef %5 altı',
-        uyari: denetim != null &&
-            _int(denetim['kuyruk_toplam']) > 0 &&
-            _int(denetim['kuyruk_kopya']) / _int(denetim['kuyruk_toplam']) > 0.05,
+        uyari: kararlar > 0 && kopya / kararlar > 0.05,
+      ),
+      _kutu(
+        'Çifte yayın',
+        olcum == null ? '—' : _sayi(cifte),
+        olcum == null ? 'hedef 0' : '${_sayi(_int(olcum['yayin_toplam']))} yayında · hedef 0',
+        uyari: cifte > 0,
       ),
       _kutu(
         'Gerekçeli red (7 gün)',
@@ -126,12 +148,12 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
 
     return [
       GridView.count(
-        crossAxisCount: dar ? 2 : 4,
+        crossAxisCount: dar ? 2 : 5,
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         mainAxisSpacing: 10,
         crossAxisSpacing: 10,
-        childAspectRatio: dar ? 1.6 : 1.7,
+        childAspectRatio: dar ? 1.6 : 1.5,
         children: kutular,
       ),
       if (denetim == null)
@@ -141,13 +163,17 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
         _altSatir('Son denetim ${_tarih(denetim['olusturuldu'])} · pencere '
             '${_tarih(denetim['pencere_basi'], saat: false)} – '
             '${_tarih(denetim['pencere_sonu'], saat: false)}'
-            '${_int(denetim['elle_bakilacak']) > 0 ? ' · ${denetim['elle_bakilacak']} olay elle bakılacak' : ''}'),
+            '${_int(denetim['elle_bakilacak']) > 0 ? ' · ${denetim['elle_bakilacak']} olay elle bakılacak' : ''}'
+            '${_int(denetim['kuyruk_toplam']) > 0 ? ' · taban ölçütle 30 günlük kopya ${_yuzde(_int(denetim['kuyruk_kopya']), _int(denetim['kuyruk_toplam']))}' : ''}'),
       const SizedBox(height: 20),
       _baslik('Son koşu'),
       if (kosu == null)
         _not('Henüz koşu kaydı yok; ilk çekimden sonra dolacak.')
       else
         ..._kosu(kosu),
+      const SizedBox(height: 20),
+      _baslik('Olaylar · son 7 gün'),
+      ..._olaylar(_harita(v['olaylar_7g']), olcum, v['son_baglar']),
       const SizedBox(height: 20),
       _baslik('Red çipleri · son 7 gün'),
       if (redToplam == 0)
@@ -225,6 +251,117 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
             style: GoogleFonts.inter(fontSize: 12, color: Colors.red.shade700)),
       ],
     ];
+  }
+
+  /// Faz 1 · olay modeli: huni, kopya kümeleri, son bağlananlar.
+  List<Widget> _olaylar(
+      Map<String, dynamic>? o, Map<String, dynamic>? olcum, dynamic baglar) {
+    if (o == null) {
+      return [_not('Olay verisi yok. Göç (sql/2026-12-08_olay_olcumu.sql) '
+          'uygulanmamış olabilir.')];
+    }
+    final parcalar = [
+      ('Yeni olay', _int(o['yeni'])),
+      ('tarım dışı kapanan', _int(o['tarim_disi'])),
+      ('olaya bağlanan kaynak', _int(o['baglanan'])),
+      ('yayındaki olaya bağlanan', _int(o['yayina_baglanan'])),
+      ('güncelleme bekleyen', _int(o['guncelleme_bekleyen'])),
+      ('güncellenen', _int(o['guncellenen'])),
+      ('yeni bilgiyle dönen', _int(o['donen'])),
+      ('bekletilen', _int(o['bekletilen'])),
+    ];
+    final sonrasi = _int(olcum?['yayin_sonrasi_kopya']);
+    final kumeler = (olcum?['kumeler'] is List) ? olcum!['kumeler'] as List : const [];
+    final bagListe = (baglar is List) ? baglar : const [];
+    return [
+      Text(parcalar.map((p) => '${p.$1} ${_sayi(p.$2)}').join(' · '),
+          style: GoogleFonts.inter(fontSize: 12.5, color: _metin, height: 1.5)),
+      if (olcum == null)
+        _not('Henüz Faz 1 ölçümü yok. Hat her koşunun başında, dinleyici açıkken '
+            'saatte bir ölçer; elle: `python -m src.olay_olcumu`.')
+      else ...[
+        _altSatir('Son ölçüm ${_tarih(olcum['olusturuldu'])} · '
+            '${_tarih(olcum['pencere_basi'], saat: false)} tarihinden bu yana karar gören '
+            '${_sayi(_int(olcum['karar_toplam']))} kart'),
+        if (sonrasi > 0)
+          _altSatir('Yayındaki olaya sonradan düşen ikinci kart: $sonrasi. '
+              'Bu olaylar güncelleme olarak gelmeliydi.',
+              renk: Colors.orange.shade800),
+      ],
+      if (kumeler.isNotEmpty) ...[
+        const SizedBox(height: 12),
+        Text('Kopyalar',
+            style: GoogleFonts.inter(
+                fontSize: 12.5, fontWeight: FontWeight.w700, color: _metin)),
+        const SizedBox(height: 4),
+        for (final k in kumeler.whereType<Map>()) _kopyaKumesi(k),
+      ],
+      if (bagListe.isNotEmpty) ...[
+        const SizedBox(height: 12),
+        Text('Son bağlananlar',
+            style: GoogleFonts.inter(
+                fontSize: 12.5, fontWeight: FontWeight.w700, color: _metin)),
+        const SizedBox(height: 2),
+        Text('Yanlış bağlama burada görünür: başka bir haber, başka bir olayın '
+            'kaynağı olmuşsa ayrı kart açmadı demektir.',
+            style: GoogleFonts.inter(fontSize: 11.5, color: _soluk, height: 1.4)),
+        const SizedBox(height: 6),
+        for (final b in bagListe.whereType<Map>()) _bag(b),
+      ],
+    ];
+  }
+
+  Widget _kopyaKumesi(Map k) {
+    final kartlar = (k['kartlar'] is List) ? (k['kartlar'] as List).whereType<Map>() : const <Map>[];
+    String durum(Map x) => x['durum'] == 'yayin'
+        ? 'yayında'
+        : 'red${x['cip'] != null ? ': ${RedGerekcesi.etiketi('${x['cip']}')}' : ''}';
+    final kenar = kartlar.map((x) => x['kenar']).whereType<String>().toSet().join(', ');
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Text.rich(TextSpan(children: [
+        for (final (i, x) in kartlar.indexed) ...[
+          if (i > 0)
+            TextSpan(text: '  ⟷  ', style: GoogleFonts.inter(fontSize: 12, color: _soluk)),
+          TextSpan(
+              text: '${x['baslik']}',
+              style: GoogleFonts.inter(
+                  fontSize: 12.5, fontWeight: FontWeight.w600, color: _metin)),
+          TextSpan(
+              text: ' (${durum(x)})',
+              style: GoogleFonts.inter(fontSize: 12, color: _soluk)),
+        ],
+        if (kenar.isNotEmpty)
+          TextSpan(
+              text: ' · $kenar',
+              style: GoogleFonts.inter(fontSize: 11.5, color: _soluk)),
+      ])),
+    );
+  }
+
+  Widget _bag(Map b) {
+    final benzerlik = b['benzerlik'] is num
+        ? ' ${(b['benzerlik'] as num).toStringAsFixed(2).replaceAll('.', ',')}'
+        : '';
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Text.rich(TextSpan(children: [
+        TextSpan(
+            text: '${b['baslik']}',
+            style: GoogleFonts.inter(
+                fontSize: 12.5, fontWeight: FontWeight.w600, color: _metin)),
+        TextSpan(
+            text: ' — ${b['kaynak'] ?? '?'}  →  ',
+            style: GoogleFonts.inter(fontSize: 12, color: _soluk)),
+        TextSpan(
+            text: '${b['olay']}',
+            style: GoogleFonts.inter(fontSize: 12.5, color: _metin)),
+        TextSpan(
+            text: ' · ${_bagGerekcesi[b['bag_gerekcesi']] ?? b['bag_gerekcesi'] ?? '?'}$benzerlik'
+                ' · ${_tarih(b['zaman'])}',
+            style: GoogleFonts.inter(fontSize: 11.5, color: _soluk)),
+      ])),
+    );
   }
 
   List<Widget> _cipler(Map<String, dynamic> cipler, int toplam) {
