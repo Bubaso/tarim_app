@@ -22,6 +22,8 @@ import 'red_gerekcesi.dart';
 /// AKIBET_SIRASI; burada yalnız gösterim için.
 const _asamalar = <String, String>{
   'kara_liste': 'Kara liste',
+  // Faz 2: il müdürlükleri gibi kuru kaynaklar kaydedilir, masaya açılmaz.
+  'kuru': 'Kuru kaynak (masaya kapalı)',
   'anahtar_kelime': 'Anahtar kelime yok',
   'eski': 'Eski (besleme tarihi)',
   'eksik_alan': 'Eksik alan',
@@ -52,11 +54,16 @@ const _aylar = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl',
   'Eki', 'Kas', 'Ara'];
 
 class HatSagligiPaneli extends ConsumerStatefulWidget {
-  const HatSagligiPaneli({super.key, this.ornek});
+  const HatSagligiPaneli({super.key, this.ornek, this.ornekKarne});
 
   /// Yalnız sınama için: veritabanı yerine bu `hat_sagligi()` cevabı çizilir.
   @visibleForTesting
   final Map<String, dynamic>? ornek;
+
+  /// Yalnız sınama için: `kaynak_karnesi()` cevabı. `ornek` verilmişse
+  /// veritabanına hiç gidilmez; bu boşsa karne "alınamadı" diye çizilir.
+  @visibleForTesting
+  final Map<String, dynamic>? ornekKarne;
 
   @override
   ConsumerState<HatSagligiPaneli> createState() => _HatSagligiPaneliState();
@@ -69,6 +76,21 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
     if (widget.ornek != null) return widget.ornek;
     try {
       final v = await ref.read(supabaseClientProvider).rpc('hat_sagligi');
+      return v == null ? null : Map<String, dynamic>.from(v as Map);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Faz 2 · kaynak karnesi (hattın sql/2026-12-08_z_kaynak_karnesi.sql).
+  late final Future<Map<String, dynamic>?> _karne = _karneGetir();
+
+  Future<Map<String, dynamic>?> _karneGetir() async {
+    if (widget.ornek != null) return widget.ornekKarne;
+    try {
+      final v = await ref
+          .read(supabaseClientProvider)
+          .rpc('kaynak_karnesi', params: {'p_gun': 7});
       return v == null ? null : Map<String, dynamic>.from(v as Map);
     } catch (_) {
       return null;
@@ -185,6 +207,8 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
         _baslik('Kaçan olaylar · son denetim'),
         ..._kacanlar(denetim['kacanlar']),
       ],
+      const SizedBox(height: 20),
+      _karneBolumu(),
       const SizedBox(height: 14),
       _altSatir('Ham öğe kaydı: son 7 günde '
           '${_sayi((_harita(v['huni_7g']) ?? const {}).values.fold<int>(0, (t, n) => t + _int(n)))} '
@@ -434,6 +458,197 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
             ]),
           ),
         ),
+    ];
+  }
+
+  // ── Faz 2 · kaynak karnesi ──────────────────────────────────────────────
+
+  Widget _karneBolumu() => FutureBuilder<Map<String, dynamic>?>(
+        future: _karne,
+        builder: (context, d) {
+          if (d.connectionState != ConnectionState.done) {
+            return const LinearProgressIndicator(minHeight: 2);
+          }
+          final k = d.data;
+          if (k == null) {
+            return _not('Kaynak karnesi alınamadı. Göç '
+                '(sql/2026-12-08_z_kaynak_karnesi.sql) uygulanmamış olabilir.');
+          }
+          final gun = _int(k['pencere_gun']);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _baslik('İl müdürlükleri · kuru · son $gun gün'),
+              ..._ilMudurlukleri(_harita(k['il_mudurlugu'])),
+              const SizedBox(height: 20),
+              _baslik('Kaynaklar · son $gun gün'),
+              ..._kaynaklar(k['kaynaklar']),
+            ],
+          );
+        },
+      );
+
+  List<Widget> _ilMudurlukleri(Map<String, dynamic>? m) {
+    if (m == null || (_int(m['tekil']) == 0 && _int(m['kuru_karar']) == 0)) {
+      return [_not('Bu pencerede il müdürlüklerinden haber yok.')];
+    }
+    final hatalilar = (m['hatalilar'] is List)
+        ? [
+            for (final h in m['hatalilar'] as List)
+              '$h'.replaceAll(' İl Tarım ve Orman Müdürlüğü', '')
+          ]
+        : const <String>[];
+    final guncelleme = _int(m['kuru_guncelleme']);
+    final onde = _int(m['kuru_onde']);
+    final rakamlar = [
+      ('Haberli il', '${_int(m['haberli_il'])}/${_int(m['il'])}'),
+      ('Haber', _sayi(_int(m['tekil']))),
+      ('Tam metin', _yuzde(_int(m['tam']), _int(m['tam']) + _int(m['kisa']))),
+    ];
+    return [
+      Text('Haberler kaydediliyor, masaya kart düşmüyor. Aşağıdaki sayılar '
+          '"masaya açık olsaydı ne olurdu" sorusunun cevabı.',
+          style: GoogleFonts.inter(fontSize: 11.5, color: _soluk, height: 1.4)),
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 16,
+        runSpacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          for (final r in rakamlar)
+            Text.rich(TextSpan(children: [
+              TextSpan(
+                  text: '${r.$1} ',
+                  style: GoogleFonts.inter(fontSize: 12.5, color: _soluk)),
+              TextSpan(
+                  text: r.$2,
+                  style: GoogleFonts.outfit(
+                      fontSize: 16, fontWeight: FontWeight.w800, color: _metin)),
+            ])),
+        ],
+      ),
+      _altSatir('Masaya açık olsaydı: ${_sayi(_int(m['kuru_yeni_kart']))} yeni kart · '
+          '${_sayi(_int(m['kuru_olaya']))} olaya kaynak'
+          '${guncelleme > 0 ? ' ($guncelleme güncelleme önerisi)' : ''} · '
+          '${_sayi(_int(m['kuru_birbirine']))} kendi aralarında bağlanırdı'),
+      if (onde > 0)
+        _altSatir('$onde olayda ulusal kaynaklarımızdan önce yayımladı.'),
+      if (hatalilar.isNotEmpty)
+        _altSatir('Okunamayan: ${hatalilar.join(', ')}',
+            renk: Colors.red.shade700),
+    ];
+  }
+
+  static const _sutunlar = [
+    ('Kaynak', 210.0),
+    ('Yeni öğe', 72.0),
+    ('Kuyruk', 64.0),
+    ('Yayın', 56.0),
+    ('Tam metin', 80.0),
+    ('Öncü', 56.0),
+    ('Durum', 96.0),
+  ];
+
+  static const _katmanAdi = {'kurum': 'KURUM', 'dunya': 'DÜNYA'};
+
+  List<Widget> _kaynaklar(dynamic liste) {
+    final satirlar = (liste is List) ? liste.whereType<Map>().toList() : const <Map>[];
+    if (satirlar.isEmpty) return [_not('Bu pencerede kaynak kaydı yok.')];
+
+    Widget hucre(String metin,
+            {bool sag = true, Color? renk, FontWeight agirlik = FontWeight.w400}) =>
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 4),
+          child: Text(metin,
+              textAlign: sag ? TextAlign.right : TextAlign.left,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: GoogleFonts.inter(
+                  fontSize: 12, color: renk ?? _metin, fontWeight: agirlik)),
+        );
+
+    final sorunlar = <String>[];
+    final tablo = Table(
+      columnWidths: {
+        for (var i = 0; i < _sutunlar.length; i++)
+          i: FixedColumnWidth(_sutunlar[i].$2),
+      },
+      defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+      children: [
+        TableRow(
+          decoration: const BoxDecoration(
+              border: Border(bottom: BorderSide(color: _cizgi))),
+          children: [
+            for (final (i, s) in _sutunlar.indexed)
+              hucre(s.$1, sag: i > 0, renk: _soluk, agirlik: FontWeight.w600),
+          ],
+        ),
+        for (final s in satirlar)
+          () {
+            final durum = '${s['durum']}';
+            final oran = s['metin_orani'];
+            final alarm = s['metin_alarmi'] == true;
+            final cok = _int(s['cok_kaynakli']);
+            if (durum == 'hata') {
+              sorunlar.add('${s['kaynak']}: ${s['son_hata'] ?? 'okunamadı'}');
+            }
+            final katman = _katmanAdi[s['katman']];
+            return TableRow(
+              decoration: const BoxDecoration(
+                  border: Border(bottom: BorderSide(color: Color(0x0F000000)))),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 4),
+                  child: Text.rich(
+                    TextSpan(children: [
+                      TextSpan(text: '${s['kaynak']}'),
+                      if (katman != null)
+                        TextSpan(
+                            text: '  $katman',
+                            style: GoogleFonts.inter(
+                                fontSize: 9.5,
+                                fontWeight: FontWeight.w800,
+                                color: _soluk,
+                                letterSpacing: 0.5)),
+                    ]),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.inter(fontSize: 12, color: _metin),
+                  ),
+                ),
+                hucre(_sayi(_int(s['tekil']))),
+                hucre(_sayi(_int(s['kuyruk']))),
+                hucre(_sayi(_int(s['yayin']))),
+                hucre(
+                    oran is num ? _yuzde((oran * 100).round(), 100) : '—',
+                    renk: alarm ? Colors.orange.shade800 : null,
+                    agirlik: alarm ? FontWeight.w700 : FontWeight.w400),
+                hucre(cok > 0 ? '${_int(s['ilk_veren'])}/$cok' : '—'),
+                hucre(
+                    durum == 'hata'
+                        ? 'okunamıyor'
+                        : durum == 'sessiz'
+                            ? '3 gündür boş'
+                            : 'çalışıyor',
+                    renk: durum == 'hata'
+                        ? Colors.red.shade700
+                        : durum == 'sessiz'
+                            ? Colors.orange.shade800
+                            : _soluk,
+                    agirlik: durum == 'canli' ? FontWeight.w400 : FontWeight.w700),
+              ],
+            );
+          }(),
+      ],
+    );
+
+    return [
+      SingleChildScrollView(scrollDirection: Axis.horizontal, child: tablo),
+      _altSatir('Yeni öğe: pencerede ilk kez görülen haber. Öncü: birden çok '
+          'kaynağın verdiği olaylardan kaçını ilk bu kaynak getirdi. Tam metin: '
+          'sayfasından tam metni alınabilen haberlerin payı; turuncu ise bir '
+          'önceki haftaya göre 40 puandan fazla düştü.'),
+      for (final s in sorunlar) _altSatir(s, renk: Colors.red.shade700),
     ];
   }
 
