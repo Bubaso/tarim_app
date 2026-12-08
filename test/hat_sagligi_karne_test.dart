@@ -46,6 +46,33 @@ final _karne = <String, dynamic>{
     'tekil': 98, 'tam': 59, 'kisa': 53, 'kuru_karar': 98, 'kuru_yeni_kart': 85,
     'kuru_olaya': 3, 'kuru_guncelleme': 1, 'kuru_birbirine': 10, 'kuru_onde': 2,
   },
+  'yerel_basin': {'yayin_sayisi': 380, 'tekil': 150, 'yayin': 12, 'ilk_veren': 3},
+};
+
+// Yerel basın: secim_ozeti(7) ve raf satırları (sql/2026-12-08_zzz_yerel_basin.sql).
+final _yerel = <String, dynamic>{
+  'ozet': {
+    'pencere_gun': 7,
+    'katmanlar': {
+      'yerel_basin': {
+        'toplam': 2001, 'masa': 98, 'raf': 420, 'ulusal': 101, 'disi': 1289,
+        'tavan': 35, 'onem3': 40, 'seri': 52, 'elle': 1, 'kaynak': 412, 'il': 79,
+      },
+    },
+    'seriler': const [],
+  },
+  'raf': [
+    {
+      'url': 'https://yerel.example/1', 'il': 'Muş', 'kaynak': 'Muş Ekspres',
+      'baslik': 'Pancar tarlada kaldı', 'karar': 'raf', 'elle': false,
+      'gerekce': 'Günlük yerel tavanı (10) doldu. Yağış hasadı durdurdu.',
+    },
+    {
+      'url': 'https://yerel.example/2', 'il': 'Amasya', 'kaynak': 'Objektif Amasya',
+      'baslik': 'Ziraat Odası delege seçimi tamamlandı', 'karar': 'raf', 'elle': false,
+      'gerekce': 'Oda seçimi; somut bilgi yok.',
+    },
+  ],
 };
 
 // İl müdürlüğü seçimi: `secim_kararlari` satırları (sql/2026-12-08_zz_il_secimi.sql).
@@ -71,7 +98,9 @@ final _secim = <Map<String, dynamic>>[
 ];
 
 Future<void> _ciz(WidgetTester t, Size boyut,
-    {Map<String, dynamic>? karne, List<Map<String, dynamic>>? secim}) async {
+    {Map<String, dynamic>? karne,
+    List<Map<String, dynamic>>? secim,
+    Map<String, dynamic>? yerel}) async {
   t.view.physicalSize = boyut;
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
@@ -80,7 +109,8 @@ Future<void> _ciz(WidgetTester t, Size boyut,
       home: Scaffold(
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
-          child: HatSagligiPaneli(ornek: _ornek, ornekKarne: karne, ornekSecim: secim),
+          child: HatSagligiPaneli(
+              ornek: _ornek, ornekKarne: karne, ornekSecim: secim, ornekYerel: yerel),
         ),
       ),
     ),
@@ -150,10 +180,36 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
+  testWidgets('yerel basın: sayılar, raf ve masaya alma', (t) async {
+    await _ciz(t, const Size(1100, 3000), karne: _karne, yerel: _yerel);
+    expect(find.text('Yerel basın · son 7 gün'), findsOneWidget);
+    expect(find.text('Yayın 412'), findsOneWidget);
+    expect(find.text('İl 79'), findsOneWidget);
+    expect(find.text('Masaya 98'), findsOneWidget);
+    expect(find.text('Seride 52'), findsOneWidget);
+    expect(find.text('Yayımlanan 12'), findsOneWidget);
+    expect(find.text('Rafta 420 (35 günlük tavandan) · ulusal kopya 101 · tarım dışı 1.289'),
+        findsOneWidget);
+    expect(find.text('Muş · Muş Ekspres · Pancar tarlada kaldı'), findsOneWidget);
+    expect(find.text('Masaya al'), findsNWidgets(2));
+
+    await t.tap(find.text('Masaya al').first);
+    await t.pumpAndSettle();
+    expect(find.text('Masaya alındı'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('yerel basın özeti yoksa not çıkar', (t) async {
+    await _ciz(t, const Size(1100, 2400), karne: _karne);
+    expect(find.textContaining('Yerel basın özeti alınamadı'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
   testWidgets('telefonda taşma yok', (t) async {
-    await _ciz(t, const Size(380, 4000), karne: _karne, secim: _secim);
+    await _ciz(t, const Size(380, 5000), karne: _karne, secim: _secim, yerel: _yerel);
     expect(find.text('Kaynaklar · son 7 gün'), findsOneWidget);
     expect(find.text('Rafta'), findsOneWidget);
+    expect(find.text('Rafta · en yeni'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 }

@@ -57,7 +57,8 @@ const _aylar = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl',
   'Eki', 'Kas', 'Ara'];
 
 class HatSagligiPaneli extends ConsumerStatefulWidget {
-  const HatSagligiPaneli({super.key, this.ornek, this.ornekKarne, this.ornekSecim});
+  const HatSagligiPaneli(
+      {super.key, this.ornek, this.ornekKarne, this.ornekSecim, this.ornekYerel});
 
   /// Yalnız sınama için: veritabanı yerine bu `hat_sagligi()` cevabı çizilir.
   @visibleForTesting
@@ -71,6 +72,10 @@ class HatSagligiPaneli extends ConsumerStatefulWidget {
   /// Yalnız sınama için: `secim_kararlari` satırları (il müdürlüğü seçimi).
   @visibleForTesting
   final List<Map<String, dynamic>>? ornekSecim;
+
+  /// Yalnız sınama için: yerel basın, `{'ozet': secim_ozeti(), 'raf': [satırlar]}`.
+  @visibleForTesting
+  final Map<String, dynamic>? ornekYerel;
 
   @override
   ConsumerState<HatSagligiPaneli> createState() => _HatSagligiPaneliState();
@@ -128,6 +133,42 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
     } catch (_) {
       return null;
     }
+  }
+
+  /// Faz 2 · 3. basamak, yerel basın (hattın sql/2026-12-08_zzz_yerel_basin.sql).
+  /// Haftada ~2.000 karar: sayılar secim_ozeti()'nden, raf listesi en yeni 60.
+  late final Future<(Map<String, dynamic>?, List<Map<String, dynamic>>?)> _yerel =
+      _yerelGetir();
+  bool _tumYerelRaf = false;
+
+  Future<(Map<String, dynamic>?, List<Map<String, dynamic>>?)> _yerelGetir() async {
+    if (widget.ornek != null) {
+      final o = widget.ornekYerel;
+      return (
+        _harita(o?['ozet']),
+        (o?['raf'] as List?)?.map((r) => Map<String, dynamic>.from(r as Map)).toList(),
+      );
+    }
+    final db = ref.read(supabaseClientProvider);
+    Map<String, dynamic>? ozet;
+    List<Map<String, dynamic>>? raf;
+    try {
+      ozet = _harita(await db.rpc('secim_ozeti', params: {'p_gun': 7}));
+    } catch (_) {}
+    try {
+      final v = await db
+          .from('secim_kararlari')
+          .select('url,il,kaynak,baslik,karar,gerekce,elle,zaman')
+          .eq('katman', 'yerel_basin')
+          .inFilter('tur', ['haber', 'toren'])
+          .or('karar.eq.raf,elle.eq.true')
+          .gte('zaman',
+              DateTime.now().toUtc().subtract(const Duration(days: 7)).toIso8601String())
+          .order('zaman', ascending: false)
+          .limit(60);
+      raf = [for (final r in v) Map<String, dynamic>.from(r)];
+    } catch (_) {}
+    return (ozet, raf);
   }
 
   /// Rafdaki haberi masaya geri gönderir; hat sonraki çekimde getirir.
@@ -538,6 +579,9 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
               ..._ilMudurlukleri(_harita(k['il_mudurlugu'])),
               _secimBolumu(),
               const SizedBox(height: 20),
+              _baslik('Yerel basın · son $gun gün'),
+              _yerelBolumu(_harita(k['yerel_basin'])),
+              const SizedBox(height: 20),
               _baslik('Kaynaklar · son $gun gün'),
               ..._kaynaklar(k['kaynaklar']),
             ],
@@ -632,7 +676,6 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
       for (final r in satirlar)
         if (r['karar'] == 'raf' || r['elle'] == true) r,
     ];
-    final gorunen = _tumRaf ? raf : raf.take(_rafIlk).toList();
 
     return [
       const SizedBox(height: 10),
@@ -651,20 +694,84 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
         _altSatir('Seriler (masada tek kart): ${[
           for (final e in seriler) '${e.key} · ${e.value.length} il'
         ].join('; ')}'),
-      if (raf.isNotEmpty) ...[
-        const SizedBox(height: 12),
-        Text('Rafta',
-            style: GoogleFonts.inter(
-                fontSize: 13, fontWeight: FontWeight.w700, color: _metin)),
-        for (final r in gorunen) _rafSatiri(r),
-        if (raf.length > _rafIlk)
-          TextButton(
-            onPressed: () => setState(() => _tumRaf = !_tumRaf),
-            child: Text(_tumRaf ? 'Daha az göster' : 'Tümünü göster (${raf.length})'),
-          ),
-      ],
+      if (raf.isNotEmpty)
+        ..._rafListesi('Rafta', raf, _tumRaf, () => setState(() => _tumRaf = !_tumRaf)),
     ];
   }
+
+  List<Widget> _rafListesi(
+          String baslik, List<Map<String, dynamic>> raf, bool tum, VoidCallback degistir) =>
+      [
+        const SizedBox(height: 12),
+        Text(baslik,
+            style: GoogleFonts.inter(
+                fontSize: 13, fontWeight: FontWeight.w700, color: _metin)),
+        for (final r in tum ? raf : raf.take(_rafIlk)) _rafSatiri(r),
+        if (raf.length > _rafIlk)
+          TextButton(
+            onPressed: degistir,
+            child: Text(tum ? 'Daha az göster' : 'Tümünü göster (${raf.length})'),
+          ),
+      ];
+
+  Widget _yerelBolumu(Map<String, dynamic>? karne) =>
+      FutureBuilder<(Map<String, dynamic>?, List<Map<String, dynamic>>?)>(
+        future: _yerel,
+        builder: (context, d) {
+          if (d.connectionState != ConnectionState.done) return const SizedBox.shrink();
+          final (ozet, raf) = d.data ?? (null, null);
+          if (ozet == null) {
+            return _not('Yerel basın özeti alınamadı. Göç '
+                '(sql/2026-12-08_zzz_yerel_basin.sql) uygulanmamış olabilir.');
+          }
+          final y = _harita(_harita(ozet['katmanlar'])?['yerel_basin']);
+          if (y == null || _int(y['toplam']) == 0) {
+            return _not('Bu pencerede yerel basından haber yok.');
+          }
+          final rakamlar = [
+            ('Yayın', _sayi(_int(y['kaynak']))),
+            ('İl', '${_int(y['il'])}'),
+            ('Masaya', _sayi(_int(y['masa']))),
+            ('Seride', _sayi(_int(y['seri']))),
+            if (karne != null) ('Yayımlanan', _sayi(_int(karne['yayin']))),
+          ];
+          final tavan = _int(y['tavan']);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Yaklaşık 640 il gazetesi ve yerel haber sitesi. Makine yalnız o '
+                  'ilde olan haberi masaya gönderir: üreticiyi bugün vuran olay her '
+                  'zaman, öteki somut yerel haberler günde 10\'a kadar. Ülke çapı '
+                  'haberin yerel kopyası, tören ve tarım dışı rafa kalkar.',
+                  style: GoogleFonts.inter(fontSize: 11.5, color: _soluk, height: 1.4)),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 16,
+                runSpacing: 6,
+                children: [
+                  for (final r in rakamlar)
+                    Text.rich(TextSpan(children: [
+                      TextSpan(
+                          text: '${r.$1} ',
+                          style: GoogleFonts.inter(fontSize: 12.5, color: _soluk)),
+                      TextSpan(
+                          text: r.$2,
+                          style: GoogleFonts.outfit(
+                              fontSize: 16, fontWeight: FontWeight.w800, color: _metin)),
+                    ])),
+                ],
+              ),
+              _altSatir('Rafta ${_sayi(_int(y['raf']))}'
+                  '${tavan > 0 ? ' (${_sayi(tavan)} günlük tavandan)' : ''} · '
+                  'ulusal kopya ${_sayi(_int(y['ulusal']))} · '
+                  'tarım dışı ${_sayi(_int(y['disi']))}'),
+              if (raf != null && raf.isNotEmpty)
+                ..._rafListesi('Rafta · en yeni', raf, _tumYerelRaf,
+                    () => setState(() => _tumYerelRaf = !_tumYerelRaf)),
+            ],
+          );
+        },
+      );
 
   Widget _rafSatiri(Map<String, dynamic> r) {
     final url = '${r['url']}';
@@ -684,7 +791,8 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
                 Text.rich(
                   TextSpan(children: [
                     TextSpan(
-                        text: '${r['il'] ?? ''} · ',
+                        text: '${r['il'] ?? ''}'
+                            '${r['kaynak'] != null ? ' · ${r['kaynak']}' : ''} · ',
                         style: const TextStyle(fontWeight: FontWeight.w700)),
                     TextSpan(text: '${r['baslik'] ?? ''}'),
                   ]),
