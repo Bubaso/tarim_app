@@ -131,26 +131,23 @@ class LegalDoc {
 // künyedeki ve gizlilik metnindeki "kayıt süreci" paragrafları da
 // kaldırılmalı. `test/kunye_test.dart` ikisini birden bekçiliyor.
 const String kYayinAdi = 'Tarım Portalı';
-// 5 Kasım 2026: E-POSTA ADRESLERİ DE KALDIRILDI.
+// 5 Kasım 2026: E-POSTA ADRESLERİ KALDIRILMIŞTI. Beş adresin hepsi
+// @tarimportali.com uzantılıydı; yayının alan adı ise tarimportali.NET ve
+// .com bambaşka bir sunucudaydı. Okurun düzeltme talebi ve KVKK başvurusu
+// (kişisel veri) üçüncü bir tarafa giderdi.
 //
-// Burada beş adres vardı ve hepsi @tarimportali.com uzantılıydı. Oysa
-// yayının alan adı tarimportali.NET. DNS ikisinin AYRI olduğunu söylüyor:
-// .net Firebase'e bakıyor ve posta kaydı yok, .com ise bambaşka bir
-// sunucuda (153.56.184.199) ve kendi posta kaydı var.
-//
-// Yani künyedeki adresler yayının denetiminde olmayan bir alan adına
-// gidiyordu. Bu, uydurma bir ticari unvandan daha ağır bir sorun:
-// okurun düzeltme talebi ve KVKK başvurusu kişisel veri taşır ve
-// üçüncü bir tarafa ulaşırdı.
-//
-// Çalışan bir adres belirlendiğinde: buraya sabiti geri koymak ve ilgili
-// sayfalardaki `mailto` bloklarını yeniden eklemek yeterli. Metinlerde
-// kanalların "yayımlanacağı" söyleniyor; o paragraflar da güncellenmeli.
+// 8 Aralık 2026: TEK ADRES GERİ GELDİ, yayının kendi alanında. Kullanıcı
+// iletisim@tarimportali.net'i verdi; tarimportali.net'in posta kaydı artık
+// var (MX: mx.zoho.eu, SPF zohomail.eu). Bu adres İletişim, Künye (başvuru
+// ve düzeltme), Gizlilik (KVKK başvurusu) ve Çerezler metinlerinde geçer.
+// Başka bir alan adına giden adres eklenmez: `test/kunye_test.dart` bekçi.
+const String kIletisimEposta = 'iletisim@tarimportali.net';
 
 final DateTime _kLastReview = DateTime(2026, 11, 5);
 
-/// Gizlilik ve çerez metinlerine ölçümün eklendiği sürüm.
-final DateTime _kOlcumGuncellemesi = DateTime(2026, 11, 19);
+/// İletişim adresinin yayımlandığı sürüm (İletişim, Künye, Gizlilik, Çerezler).
+/// Gizlilik ve Çerezler'in önceki sürümü 19 Kasım 2026'ydı (ölçüm eklendi).
+final DateTime _kIletisimGuncellemesi = DateTime(2026, 12, 8);
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  KÜNYE
@@ -160,7 +157,7 @@ final LegalDoc _kunye = LegalDoc(
   slug: 'kunye',
   titleTr: 'Künye',
   titleEn: 'Imprint',
-  updatedAt: _kLastReview,
+  updatedAt: _kIletisimGuncellemesi,
   blocks: const [
     LegalBlock.paragraph(
       'Tarım Portalı, 5187 sayılı Basın Kanunu kapsamında yayın yapan bir '
@@ -176,6 +173,7 @@ final LegalDoc _kunye = LegalDoc(
         'Süreli yayın — internet haber sitesi'),
     LegalBlock.keyValue('Yayın Dili', 'Publication Language', 'Türkçe, İngilizce'),
     LegalBlock.keyValue('Yayın Adresi', 'Web Address', 'tarimportali.net'),
+    LegalBlock.mailto('İletişim', 'Contact', kIletisimEposta),
     LegalBlock.heading('Kayıt Süreci', 'Registration Status'),
     LegalBlock.paragraph(
       'Yayının tüzel kişiliğine, imtiyaz sahibine, tebligat adresine ve '
@@ -192,15 +190,10 @@ final LegalDoc _kunye = LegalDoc(
           'incomplete or unverified one.',
     ),
     LegalBlock.paragraph(
-      'Başvuru ve bildirim kanalları da aynı süreçte belirlenecek ve bu '
-          'sayfada yayımlanacaktır. Yayının denetiminde olmayan bir adresi '
-          'iletişim adresi olarak göstermemek için, kanal kurulana kadar '
-          'burada bir adres verilmemektedir.',
-      'The channels for enquiries and notifications will likewise be '
-          'determined in the same process and published on this page. So as '
-          'not to present an address outside the publication\'s control as a '
-          'point of contact, no address is given here until a channel is in '
-          'place.',
+      'Başvuru ve bildirimler, bu bilgiler yayımlanana kadar da yukarıdaki '
+          'iletişim adresinden yapılabilir.',
+      'Enquiries and notifications can be sent to the contact address above '
+          'in the meantime.',
     ),
     LegalBlock.heading('Yayın İlkeleri', 'Editorial Principles'),
     LegalBlock.paragraph(
@@ -235,12 +228,7 @@ final LegalDoc _kunye = LegalDoc(
           'days; corrections found justified are applied to the article with a '
           'timestamp.',
     ),
-    LegalBlock.paragraph(
-      'Düzeltme başvurusu kanalı, yukarıdaki kayıt süreciyle birlikte '
-          'belirlenip bu sayfada yayımlanacaktır.',
-      'The channel for correction requests will be determined together with '
-          'the registration process above and published on this page.',
-    ),
+    LegalBlock.mailto('Düzeltme başvurusu', 'Correction requests', kIletisimEposta),
   ],
 );
 
@@ -252,32 +240,27 @@ final LegalDoc _iletisim = LegalDoc(
   slug: 'iletisim',
   titleTr: 'İletişim',
   titleEn: 'Contact',
-  updatedAt: _kLastReview,
+  updatedAt: _kIletisimGuncellemesi,
   blocks: const [
-    // Bu sayfa 5 Kasım 2026'da boşaltıldı. Eskiden beş ayrı birime beş
-    // e-posta adresi veriyordu; hepsi yayının denetiminde olmayan bir alan
-    // adınaydı (ayrıntı dosya başındaki açıklamada).
-    //
-    // Sayfa KALDIRILMADI çünkü altbilgi ve Hakkımızda ekranı buraya
-    // bağlanıyor; kaldırmak iki ölü bağlantı bırakırdı. Bunun yerine
-    // durumu olduğu gibi söylüyor.
+    // 5 Kasım - 8 Aralık 2026 arası bu sayfa adres vermiyordu (eski
+    // adresler yayının denetiminde olmayan bir alan adınaydı). Adres artık
+    // yayının kendi alanında: ayrıntı dosya başındaki açıklamada.
     LegalBlock.paragraph(
-      'İletişim kanalları hazırlık aşamasındadır. Çalışır bir adres '
-          'belirlendiğinde bu sayfada ve Künye sayfasında yayımlanacaktır.',
-      'Our contact channels are being set up. Once a working address is in '
-          'place it will be published on this page and on the Imprint page.',
+      'Okur mektupları, haber önerileri, düzeltme ve yanıt hakkı başvuruları '
+          'ile kişisel verilerinize ilişkin talepleriniz için bize e-postayla '
+          'ulaşabilirsiniz.',
+      'For letters from readers, story tips, requests for correction or '
+          'reply, and requests concerning your personal data, you can reach '
+          'us by email.',
     ),
+    LegalBlock.mailto('E-posta', 'Email', kIletisimEposta),
     LegalBlock.paragraph(
-      'Bu tarihe kadar burada bir adres verilmemesi bilinçli bir tercihtir: '
-          'yayının denetiminde olmayan bir adresi iletişim adresi olarak '
-          'göstermek, başvurunuzun yanlış ele ulaşması anlamına gelirdi. '
-          'Düzeltme ve yanıt hakkına ilişkin usul ise Künye sayfasında '
-          'açıklanmıştır ve kanal açıldığında aynen işleyecektir.',
-      'The absence of an address here is deliberate: presenting an address '
-          'outside the publication\'s control as a point of contact would mean '
-          'your request reaching the wrong hands. The procedure for '
-          'corrections and the right of reply is set out on the Imprint page '
-          'and will apply as written once a channel is open.',
+      'Düzeltme ve yanıt hakkına ilişkin usul Künye sayfasında, kişisel '
+          'verilerinize ilişkin başvuru usulü Gizlilik Politikası\'nda '
+          'açıklanmıştır.',
+      'The procedure for corrections and the right of reply is set out on '
+          'the Imprint page, and the procedure for personal data requests in '
+          'the Privacy Policy.',
     ),
     LegalBlock.heading('Yayın', 'Publication'),
     LegalBlock.keyValue('Yayın Adı', 'Publication Name', kYayinAdi),
@@ -400,7 +383,7 @@ final LegalDoc _gizlilik = LegalDoc(
   slug: 'gizlilik',
   titleTr: 'Gizlilik Politikası',
   titleEn: 'Privacy Policy',
-  updatedAt: _kOlcumGuncellemesi,
+  updatedAt: _kIletisimGuncellemesi,
   blocks: const [
     LegalBlock.paragraph(
       'Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) md. 10 '
@@ -411,13 +394,13 @@ final LegalDoc _gizlilik = LegalDoc(
     LegalBlock.heading('1. Veri Sorumlusu', '1. Data Controller'),
     LegalBlock.keyValue('Veri sorumlusu', 'Data controller', kYayinAdi),
     LegalBlock.keyValue('Yayın adresi', 'Web address', 'tarimportali.net'),
+    LegalBlock.mailto('KVKK başvuruları', 'Data protection requests', kIletisimEposta),
     LegalBlock.paragraph(
-      'Veri sorumlusunun ticari unvanı, tebligat adresi, VERBİS kaydı ve '
-          'başvuru kanalı; kayıt süreci tamamlandığında Künye sayfasında '
-          'yayımlanacaktır.',
-      'The data controller\'s trade name, registered address, data registry '
-          'entry and the channel for requests will be published on the '
-          'Imprint page once the registration process is complete.',
+      'Veri sorumlusunun ticari unvanı, tebligat adresi ve VERBİS kaydı, '
+          'kayıt süreci tamamlandığında Künye sayfasında yayımlanacaktır.',
+      'The data controller\'s trade name, registered address and data '
+          'registry entry will be published on the Imprint page once the '
+          'registration process is complete.',
     ),
     LegalBlock.heading('2. İşlenen Veriler', '2. Data We Process'),
     LegalBlock.paragraph(
@@ -482,9 +465,9 @@ final LegalDoc _gizlilik = LegalDoc(
     ),
     LegalBlock.paragraph(
       'Bu sağlayıcıların güncel listesini ve aktarıma ilişkin ayrıntıları '
-          'KVKK başvuru adresimizden talep edebilirsiniz.',
+          'KVKK başvuru adresimizden ($kIletisimEposta) talep edebilirsiniz.',
       'You may request the current list of these providers and details of the '
-          'transfers from our data protection address.',
+          'transfers from our data protection address ($kIletisimEposta).',
     ),
     LegalBlock.heading('5. Saklama Süresi', '5. Retention'),
     LegalBlock.paragraph(
@@ -521,17 +504,14 @@ final LegalDoc _gizlilik = LegalDoc(
           'for any damage suffered.',
     ),
     LegalBlock.paragraph(
-      'Başvurular, kimliği tevsik edici bilgilerle birlikte yapılır ve en '
-          'geç otuz gün içinde sonuçlandırılır. Başvuru kanalı, yayının '
-          'kayıt süreci tamamlandığında Künye sayfasında yayımlanacaktır; '
-          'kanal açılana kadar bu haklar saklıdır ve süre, başvurunun '
+      'Başvurunuzu, kimliğinizi tevsik edici bilgilerle birlikte '
+          '$kIletisimEposta adresine e-postayla yapabilirsiniz. Başvurular '
+          'en geç otuz gün içinde sonuçlandırılır; süre, başvurunun '
           'yapıldığı tarihten itibaren işler.',
-      'Requests are made together with information verifying the applicant\'s '
-          'identity and are concluded within thirty days at the latest. The '
-          'channel for requests will be published on the Imprint page once '
-          'the publication\'s registration process is complete; until a '
-          'channel is open these rights are reserved, and the period runs '
-          'from the date a request is made.',
+      'You can send your request by email to $kIletisimEposta, together '
+          'with information verifying your identity. Requests are concluded '
+          'within thirty days at the latest, counted from the date the '
+          'request is made.',
     ),
   ],
 );
@@ -544,7 +524,7 @@ final LegalDoc _cerezler = LegalDoc(
   slug: 'cerezler',
   titleTr: 'Çerez Politikası',
   titleEn: 'Cookie Policy',
-  updatedAt: _kOlcumGuncellemesi,
+  updatedAt: _kIletisimGuncellemesi,
   blocks: const [
     LegalBlock.paragraph(
       'Bu sitede reklam çerezi kullanılmıyor. Sitenin çalışması ve '
@@ -614,9 +594,10 @@ final LegalDoc _cerezler = LegalDoc(
           'Measurement service (Google Analytics) — usage measurement; your IP address and browser information are transmitted to that provider in the process.',
     ),
     LegalBlock.paragraph(
-      'Bu hizmetlerin güncel listesi KVKK başvuru adresimizden talep edilebilir.',
+      'Bu hizmetlerin güncel listesi KVKK başvuru adresimizden '
+          '($kIletisimEposta) talep edilebilir.',
       'The current list of these services can be requested from our data '
-          'protection address.',
+          'protection address ($kIletisimEposta).',
     ),
     LegalBlock.heading('4. Uygulama Önbelleği', '4. App Cache'),
     LegalBlock.paragraph(

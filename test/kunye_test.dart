@@ -112,10 +112,13 @@ void main() {
     // göstermek, okurun düzeltme talebini ve KVKK başvurusunu — yani
     // kişisel verisini — üçüncü bir tarafa göndermek demekti.
 
-    test('hiçbir yasal metinde e-posta adresi geçmiyor', () {
+    // 8 Aralık 2026: tek adres geri geldi, yayının KENDİ alanında
+    // (tarimportali.net'in posta kaydı artık var: Zoho). Başka alana giden
+    // adres yine yasak.
+    test('yasal metinlerdeki her e-posta yayının kendi alanında', () {
       final eposta = RegExp(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}');
-      final bulunan = eposta.allMatches(_tumMetin).map((m) => m.group(0));
-      expect(bulunan, isEmpty, reason: 'bulundu: $bulunan');
+      final bulunan = eposta.allMatches(_tumMetin).map((m) => m.group(0)).toSet();
+      expect(bulunan, {'iletisim@tarimportali.net'});
     });
 
     test('tarimportali.com hiçbir yerde geçmiyor', () {
@@ -127,10 +130,15 @@ void main() {
       expect(_tumMetin.contains('tarimportali.net'), isTrue);
     });
 
-    test('hiçbir belgede mailto bloğu kalmadı', () {
+    test('mailto blokları yalnız yayının adresine gidiyor', () {
       for (final doc in legalDocs.values) {
-        expect(doc.blocks.any((b) => b.kind == LegalBlockKind.mailto), isFalse,
-            reason: doc.slug);
+        for (final b in doc.blocks.where((b) => b.kind == LegalBlockKind.mailto)) {
+          expect(b.value, kIletisimEposta, reason: doc.slug);
+        }
+      }
+      for (final slug in ['iletisim', 'kunye', 'gizlilik']) {
+        expect(legalDocs[slug]!.blocks.any((b) => b.kind == LegalBlockKind.mailto), isTrue,
+            reason: '$slug iletişim adresini göstermeli');
       }
     });
 
@@ -142,15 +150,15 @@ void main() {
       expect(iletisim!.blocks, isNotEmpty);
     });
 
-    test('adres yokluğu GEREKÇELİ — sessiz boşluk değil', () {
+    test('İletişim sayfası neye yazılacağını söylüyor', () {
       final metin = legalDocs['iletisim']!.blocks.map((b) => b.tr).join(' ');
-      expect(metin, contains('hazırlık aşamasındadır'));
-      expect(metin, contains('bilinçli bir tercihtir'));
+      expect(metin, contains('düzeltme ve yanıt hakkı'));
+      expect(metin, contains('kişisel verilerinize'));
     });
 
-    test('KVKK hakları adres yokken bile saklı tutuluyor', () {
+    test('KVKK başvurusu adresle ve otuz gün süreyle anlatılıyor', () {
       final metin = legalDocs['gizlilik']!.blocks.map((b) => b.tr).join(' ');
-      expect(metin, contains('bu haklar saklıdır'));
+      expect(metin, contains('$kIletisimEposta adresine'));
       expect(metin, contains('otuz gün'));
     });
   });
