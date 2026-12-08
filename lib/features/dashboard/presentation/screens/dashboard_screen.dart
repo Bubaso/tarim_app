@@ -19,6 +19,7 @@ import '../../../videos/presentation/screens/video_onay_ekrani.dart';
 import 'onay_kuyrugu_ekrani.dart';
 import 'hikaye_yonetimi_ekrani.dart';
 import 'hat_ekrani.dart';
+import '../widgets/red_gerekcesi.dart';
 import '../../../yapay_zeka/presentation/yz_panel_ekrani.dart';
 import '../../../tarladan_paylasim/presentation/paylasim_panel_ekrani.dart';
 import '../../../sosyal_yayin/presentation/sosyal_panel_ekrani.dart';
@@ -487,7 +488,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> with SingleTi
           sourceUrl: article.sourceUrl,
           sourceName: article.sourceName,
           lastStatus: article.status,
-          gerekce: 'panelden silindi',
         );
     if (!mounted) return;
     setState(() => _isSubmitting = false);
@@ -1460,6 +1460,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> with SingleTi
                                         // şeyi anlatıyordu.
                                         TextButton.icon(
                                           onPressed: () async {
+                                            // Gerekçe çipi reddin kendisi (Faz 0).
+                                            final secim = await redGerekcesiSor(context);
+                                            if (secim == null || !context.mounted) return;
                                             final repo = ref.read(homeRepositoryProvider);
                                             final ok = await repo.haberiReddet(
                                               id: article.id,
@@ -1467,6 +1470,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> with SingleTi
                                               sourceUrl: article.sourceUrl,
                                               sourceName: article.sourceName,
                                               lastStatus: article.status,
+                                              gerekce: secim.gerekce.kod,
+                                              gerekceNotu: secim.not,
                                             );
                                             if (!context.mounted) return;
                                             ScaffoldMessenger.of(context).showSnackBar(

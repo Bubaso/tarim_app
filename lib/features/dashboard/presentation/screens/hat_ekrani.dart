@@ -7,6 +7,8 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dark_mode.dart';
 import '../../../home/providers/home_providers.dart';
+// Ertelenmiş paket: pano ilk yüke girmiyor (deploy.sh JS_TAVAN).
+import '../widgets/hat_sagligi_paneli.dart' deferred as hat_sagligi;
 
 // ══════════════════════════════════════════════════════════════════════════
 //  Hat — "Haber çek" düğmesi, canlı günlük ve günün özeti
@@ -39,6 +41,8 @@ class _HatEkraniState extends ConsumerState<HatEkrani> {
   String? _izlenenIs;
   bool _baslatiliyor = false;
   Timer? _tazeleyici;
+  Future<void>? _panoPaketi;
+  int _panoSurumu = 0;
 
   bool get isDark => appIsDark;
   Color get _metin => isDark ? Colors.white : Colors.black87;
@@ -93,11 +97,14 @@ class _HatEkraniState extends ConsumerState<HatEkrani> {
         ref.invalidate(dinleyiciAcikProvider);
         ref.invalidate(hatIsleriProvider);
         ref.invalidate(panelSayaclariProvider);
+        setState(() => _panoSurumu++);
       },
       child: ListView(
         padding: EdgeInsets.fromLTRB(dar ? 16 : 24, 20, dar ? 16 : 24, 32),
         children: [
           _gununOzeti(dar),
+          const SizedBox(height: 24),
+          _hatSagligi(),
           const SizedBox(height: 24),
           _baslatmaKarti(acik, dar),
           const SizedBox(height: 24),
@@ -108,6 +115,32 @@ class _HatEkraniState extends ConsumerState<HatEkrani> {
           _sonKosular(),
         ],
       ),
+    );
+  }
+
+  // ── Hat sağlığı panosu (haber hattı Faz 0) ──────────────────────────────
+  //
+  // Pano ayrı bir pakette (`hat_sagligi_paneli.dart`); sekme ilk açıldığında
+  // iniyor, sonra tarayıcıda kalıyor. İndirme düşerse yeniden deneme düğmesi.
+  Widget _hatSagligi() {
+    _panoPaketi ??= hat_sagligi.loadLibrary();
+    return FutureBuilder<void>(
+      future: _panoPaketi,
+      builder: (context, durum) {
+        if (durum.connectionState != ConnectionState.done) {
+          return const SizedBox(
+              height: 60,
+              child: Center(child: CircularProgressIndicator(strokeWidth: 2)));
+        }
+        if (durum.hasError) {
+          return TextButton.icon(
+            onPressed: () => setState(() => _panoPaketi = null),
+            icon: const Icon(Icons.refresh_rounded),
+            label: const Text('Hat sağlığı panosu yüklenemedi, yeniden dene'),
+          );
+        }
+        return hat_sagligi.HatSagligiPaneli(key: ValueKey(_panoSurumu));
+      },
     );
   }
 

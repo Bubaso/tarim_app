@@ -728,8 +728,16 @@ class HomeRepository {
   /// BURADAN yazılmıyor — o tablo istemciye kapalı (RLS açık, politika yok);
   /// elle yazmaya çalışmak 42501 veriyordu.
   ///
-  /// `gerekce` artık hiçbir yere yazılmıyor (yazılacak satır kalmıyor), ama
-  /// çağıranları bozmamak için imzada duruyor.
+  /// **Gerekçe (Faz 0 · Görünürlük, 8 Aralık 2026).** `gerekce` red çipinin
+  /// kodu (`RedGerekcesi.kod`), `gerekceNotu` "Başka" çipinin kısa notu.
+  /// Silmeden HEMEN ÖNCE satırın `rejection_reason`/`rejection_note`
+  /// sütunlarına yazılıyor; `articles_karar_silme` (AFTER DELETE)
+  /// tetikleyicisi silinen satırdan okuyup kararı `decisions`'a geçiriyor.
+  /// Satır silindiği için başka bir yere yazmanın yolu yok, tetikleyici de
+  /// silme hangi yoldan gelirse gelsin çalışıyor.
+  ///
+  /// Gerekçe yazılamazsa (örneğin göç henüz uygulanmamışsa) red YİNE
+  /// yapılıyor: görünürlük katmanı editörün işini durdurmamalı.
   ///
   /// Silinen haberin görselleri depoda yetim kalıyor; onları süpürmek
   /// bakım betiğinin işi, panelin değil.
@@ -740,7 +748,19 @@ class HomeRepository {
     String? sourceName,
     String? lastStatus,
     String? gerekce,
+    String? gerekceNotu,
   }) async {
+    if (gerekce != null) {
+      try {
+        await _supabaseClient.from('articles').update({
+          'rejection_reason': gerekce,
+          'rejection_note': gerekceNotu,
+          'rejected_at': DateTime.now().toUtc().toIso8601String(),
+        }).eq('id', id);
+      } catch (e) {
+        if (kDebugMode) print('haberiReddet gerekçe yazılamadı: $e');
+      }
+    }
     try {
       // `.select()` şart: eşleşme olmayan bir silme de 200 + boş gövde
       // dönüyor. Onsuz "reddedildi" diyip hiçbir şey silmemiş olurduk.
@@ -761,7 +781,13 @@ class HomeRepository {
   /// Tek tek dönüyor çünkü biri patlarsa diğerleri yine de işlensin; geriye
   /// kaç tanesinin GERÇEKTEN reddedildiği dönüyor ki arayüz doğru sayı
   /// gösterebilsin ("3 haber reddedildi" deyip 1'ini yapmak yalan olurdu).
-  Future<int> topluReddet(List<Map<String, String?>> haberler) async {
+  ///
+  /// Seçilen gerekçe çipi bütün seçime uygulanıyor (vizyon belgesi).
+  Future<int> topluReddet(
+    List<Map<String, String?>> haberler, {
+    String? gerekce,
+    String? gerekceNotu,
+  }) async {
     var basarili = 0;
     for (final h in haberler) {
       final id = h['id'];
@@ -772,6 +798,8 @@ class HomeRepository {
         sourceUrl: h['source_url'],
         sourceName: h['source_name'],
         lastStatus: h['last_status'],
+        gerekce: gerekce,
+        gerekceNotu: gerekceNotu,
       );
       if (ok) basarili++;
     }

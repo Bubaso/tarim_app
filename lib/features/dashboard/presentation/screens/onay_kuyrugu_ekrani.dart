@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../widgets/red_gerekcesi.dart';
 import '../../../../core/theme/app_dark_mode.dart';
 import '../../../../core/utils/fade_page_route.dart';
 import '../../../home/data/models/news_article.dart';
@@ -1453,7 +1454,11 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
     _tazele();
   }
 
+  /// Tek haberi reddeder. Önce gerekçe çipleri açılır; çipe dokunmak reddin
+  /// kendisidir (haber hattı Faz 0, bkz. red_gerekcesi.dart).
   Future<void> _tekReddet(NewsArticle article) async {
+    final secim = await redGerekcesiSor(context);
+    if (secim == null || !mounted) return;
     setState(() => _islemde = true);
     final ok = await ref.read(homeRepositoryProvider).haberiReddet(
           id: article.id,
@@ -1461,6 +1466,8 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
           sourceUrl: article.sourceUrl,
           sourceName: article.sourceName,
           lastStatus: article.status,
+          gerekce: secim.gerekce.kod,
+          gerekceNotu: secim.not,
         );
     _secili.remove(article.id);
     if (ok) {
@@ -1498,28 +1505,10 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
         liste.where((a) => _secili.contains(a.id)).toList(growable: false);
     if (hedef.isEmpty) return;
 
-    final onay = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text('Toplu red',
-            style: GoogleFonts.outfit(fontWeight: FontWeight.bold)),
-        content: Text(
-          '${hedef.length} haber KALICI OLARAK SİLİNECEK. Geri alınamaz. '
-          'Adresleri kaydedilir, aynı haber tekrar kuyruğa düşmez.',
-          style: GoogleFonts.inter(),
-        ),
-        actions: [
-          TextButton(
-              onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('Vazgeç')),
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Reddet', style: TextStyle(color: Colors.red)),
-          ),
-        ],
-      ),
-    );
-    if (onay != true) return;
+    // Onay penceresinin yerini gerekçe çipleri aldı: çip seçmek reddi
+    // onaylamak demek, seçilen çip bütün seçime uygulanıyor (Faz 0).
+    final secim = await redGerekcesiSor(context, adet: hedef.length);
+    if (secim == null || !mounted) return;
 
     setState(() => _islemde = true);
     final sayi = await ref.read(homeRepositoryProvider).topluReddet(
@@ -1532,6 +1521,8 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
                     'last_status': a.status,
                   })
               .toList(),
+          gerekce: secim.gerekce.kod,
+          gerekceNotu: secim.not,
         );
     _secili.clear();
     _bildir(sayi == hedef.length
