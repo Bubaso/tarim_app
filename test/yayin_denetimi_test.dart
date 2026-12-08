@@ -189,6 +189,66 @@ void main() {
     });
   });
 
+  group('kaynağa sadakat (Faz 3)', () {
+    NewsArticle ile(Map<String, dynamic> sd) =>
+        _haber().copyWith(sadakat: sd);
+
+    test('temiz denetim uyarı üretmiyor', () {
+      final b = haberiDenetle(ile({
+        'bulunamayan': [],
+        'isaretli_cumle': [],
+        'duzeltilen': [],
+        'model_hatasi': '',
+      }));
+      expect(b, isEmpty);
+    });
+
+    test('bulunamayan öğe ve işaretli cümle ağır', () {
+      final b = haberiDenetle(ile({
+        'bulunamayan': [
+          {'tur': 'ad', 'ham': 'Çukurova'},
+          {'tur': 'sayi', 'ham': '4,5 milyar'},
+        ],
+        'isaretli_cumle': [
+          {'cumle': 'Sıcaklıklar sıfırın altına indi.'}
+        ],
+      }));
+      final oge = b.firstWhere((x) => x.anahtar == 'sadakat_oge');
+      expect(oge.agir, isTrue);
+      expect(oge.baslik, contains('Çukurova'));
+      expect(oge.baslik, contains('4,5 milyar'));
+      expect(b.firstWhere((x) => x.anahtar == 'sadakat_cumle').agir, isTrue);
+    });
+
+    test('kendiliğinden düzeltme yalnız bilgi', () {
+      final b = haberiDenetle(ile({
+        'duzeltilen': [
+          {'once': 'Damızlık 11 hayvan öldü.', 'sonra': '11 hayvan öldü.'},
+          {'once': 'Fiyatlar düşecek.', 'sonra': ''},
+        ],
+      }));
+      final d = b.single;
+      expect(d.anahtar, 'sadakat_duzeltildi');
+      expect(d.agir, isFalse);
+      expect(d.aciklama, contains('Çıkarıldı'));
+    });
+
+    test('elle düzenlenen gövdede bulgular ağır değil', () {
+      final b = haberiDenetle(ile({
+        'bulunamayan': [
+          {'tur': 'ad', 'ham': 'Çukurova'}
+        ],
+        'elle_duzenlendi': '2026-12-09T10:00:00Z',
+      }));
+      expect(b.single.agir, isFalse);
+      expect(b.single.baslik, contains('elle'));
+    });
+
+    test('denetimsiz eski haber uyarı üretmiyor', () {
+      expect(haberiDenetle(_haber()), isEmpty);
+    });
+  });
+
   group('sıralama', () {
     test('ağır bulgular listenin başında', () {
       final b = haberiDenetle(

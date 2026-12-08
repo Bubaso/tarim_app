@@ -224,6 +224,54 @@ List<DenetimBulgusu> haberiDenetle(
         'Çeviri yapılmamış olabilir.', DenetimAgirligi.uyari, 'ingilizce');
   }
 
+  // ── Kaynağa sadakat (Faz 3) ──────────────────────────────────────────
+  // Kuralı hat koyuyor (src/sadakat.py): metindeki sayı, tarih ve adlar
+  // kaynakta aranıyor, kaynaksız kısım siliniyor. Burada yalnız sonucu
+  // gösteriyoruz. Gövde elle düzenlendiyse bulgular eski metne ait:
+  // ağırlıkları düşüyor ama görünür kalıyor.
+  final sd = a.sadakat;
+  if (sd != null) {
+    final elle = sd['elle_duzenlendi'] != null;
+    final w = elle ? DenetimAgirligi.uyari : DenetimAgirligi.agir;
+    final not = elle ? ' (gövde sonradan elle düzenlendi)' : '';
+    final yok = (sd['bulunamayan'] as List?) ?? const [];
+    final cumle = (sd['isaretli_cumle'] as List?) ?? const [];
+    final duz = (sd['duzeltilen'] as List?) ?? const [];
+    if (yok.isNotEmpty) {
+      ekle(
+          'sadakat_oge',
+          'Kaynakta bulunamadı: ${yok.map((o) => (o as Map)['ham']).toSet().take(6).join(', ')}$not',
+          'Kaynakta karşılığı yoksa metinden çıkar.',
+          w,
+          'govde');
+    }
+    if (cumle.isNotEmpty) {
+      ekle(
+          'sadakat_cumle',
+          'Kaynakta olmayan cümle (${cumle.length})$not',
+          cumle.take(3).map((c) => '"${(c as Map)['cumle']}"').join('\n'),
+          w,
+          'govde');
+    }
+    if (duz.isNotEmpty) {
+      ekle(
+          'sadakat_duzeltildi',
+          '${duz.length} cümle kaynağa göre kısaltıldı',
+          duz.take(3).map((d) {
+            final m = d as Map;
+            final y = '${m['sonra'] ?? ''}';
+            return y.isEmpty ? 'Çıkarıldı: "${m['once']}"' : '"${m['once']}" → "$y"';
+          }).join('\n'),
+          DenetimAgirligi.uyari,
+          'govde');
+    }
+    if ('${sd['model_hatasi'] ?? ''}'.isNotEmpty) {
+      ekle('sadakat_eksik', 'Kaynak denetimi yarım kaldı',
+          'Model cevap vermedi; çeviri adlar bulunamadı görünebilir.',
+          DenetimAgirligi.uyari, 'govde');
+    }
+  }
+
   // ── Mükerrer ─────────────────────────────────────────────────────────
   final adres = (a.sourceUrl ?? '').trim();
   if (adres.isNotEmpty && yayindakiAdresler.contains(adres)) {

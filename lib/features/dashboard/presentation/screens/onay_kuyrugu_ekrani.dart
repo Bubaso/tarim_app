@@ -893,7 +893,14 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
     }
     setState(() => _islemde = true);
     final repo = ref.read(homeRepositoryProvider);
-    final ok = await repo.alanlariGuncelle(a.id, {alan: yeni});
+    // Gövde elle düzenlenince sadakat bulguları eski metne ait kalıyor;
+    // kayda düşülüyor ki kart onları ağır saymasın.
+    final sd = a.sadakat;
+    final ok = await repo.alanlariGuncelle(a.id, {
+      alan: yeni,
+      if (alan == 'content' && sd != null)
+        'sadakat': {...sd, 'elle_duzenlendi': DateTime.now().toUtc().toIso8601String()},
+    });
     // Tam satır sağlayıcısı önbellekli; yazdıktan sonra tazelenmeli yoksa
     // denetim eski metni görmeye devam eder.
     ref.invalidate(articleByIdProvider(a.id));
@@ -1475,8 +1482,18 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
   }
 
   Future<void> _topluOnayla(List<NewsArticle> liste) async {
-    final hedef =
-        liste.where((a) => _secili.contains(a.id)).toList(growable: false);
+    // Faz 3: kaynakta bulunamayan öğesi olan haber toplu onaya girmez; her
+    // biri tek tek açılıp bakılmalı (vizyon: eşleşmeyen sayı ya da ad
+    // yayına gözden geçmeden çıkmıyor).
+    final secili = liste.where((a) => _secili.contains(a.id));
+    final hedef = secili
+        .where((a) => !_bulgular(a).any((b) => b.agir && b.anahtar.startsWith('sadakat')))
+        .toList(growable: false);
+    final ayrilan = secili.length - hedef.length;
+    if (ayrilan > 0) {
+      _bildir('$ayrilan haber kaynak denetimi bulgusu yüzünden toplu onaydan '
+          'ayrıldı; tek tek bak.');
+    }
     if (hedef.isEmpty) return;
 
     // Onay SORULUYOR. Red geri alınabilir bir durum değişikliği; onay ise

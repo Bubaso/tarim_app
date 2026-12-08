@@ -150,6 +150,13 @@ class NewsArticle {
   final List<dynamic>? figures;
   final List<dynamic>? quotes;
 
+  /// Faz 3 · kaynağa sadakat denetiminin sonucu (`src/sadakat.py`).
+  ///
+  /// Hat yazar, panel okur; toJson'a BİLEREK girmiyor (red alanlarıyla aynı
+  /// sebep: yazmayan bir çağrı denetimin kaydını silmesin). null = denetim
+  /// öncesi haber ya da kuyruk akışının çekmediği satır.
+  final Map<String, dynamic>? sadakat;
+
   final Map<String, dynamic>? chartData;
 
   /// `chartData`'nın İngilizcesi. null ise İngilizce sayfa Türkçesini gösteriyor.
@@ -219,6 +226,7 @@ class NewsArticle {
     this.facts,
     this.figures,
     this.quotes,
+    this.sadakat,
     this.chartData,
     this.chartDataEn,
     this.articleFormat,
@@ -306,6 +314,7 @@ class NewsArticle {
       facts: json['facts'] as Map<String, dynamic>?,
       figures: json['figures'] as List<dynamic>?,
       quotes: json['quotes'] as List<dynamic>?,
+      sadakat: json['sadakat'] as Map<String, dynamic>?,
       chartData: json['chart_data'] as Map<String, dynamic>?,
       chartDataEn: json['chart_data_en'] as Map<String, dynamic>?,
       articleFormat: json['article_format']?.toString(),
@@ -374,6 +383,7 @@ class NewsArticle {
   }
 
   NewsArticle copyWith({
+    Map<String, dynamic>? sadakat,
     String? id,
     String? title,
     String? titleEn,
@@ -456,6 +466,7 @@ class NewsArticle {
       chartData: chartData ?? this.chartData,
       chartDataEn: chartDataEn ?? this.chartDataEn,
       articleFormat: articleFormat ?? this.articleFormat,
+      sadakat: sadakat ?? this.sadakat,
     );
   }
 }
