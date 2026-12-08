@@ -2930,3 +2930,156 @@ export const sosyalKuyrukTetigi = onSchedule(
     }
   },
 );
+
+// ═══════════════════════════════════════════════════════════════════════════
+//  MAZOT YOKLAMASI — OPET yeni ilan verince GitHub Actions `yakit.yml`
+//
+//  8 Aralık 2026: OPET 82 ilde 5,49 TL/L indirim ilan etti, `/mazot` 3 Aralık
+//  fiyatında kaldı — çekim hiç zamanlanmamıştı. Önce Mac'e launchd kuruldu,
+//  ama Mac uyurken ilan kaçıyordu (aynı akşam 17:36 → 23:20 tek koşu yok) ve
+//  zamlar çoğunlukla gece yarısı geliyor.
+//
+//  Neden burada, `sosyalKuyrukTetigi` ile aynı kalıpta:
+//    * GitHub'ın `schedule:`ı bu depoda ölçülmüş biçimde güvenilmez
+//      (6,5–8,6 saat gecikme; bkz. SOSYAL_OTOMASYON_KURULUM.md).
+//    * Her 15 dakikada Actions koşusu ayda ~2880 dakika; kota 2000.
+//  Bu yüzden ucuz soru burada soruluyor — OPET'in son ilan günü tablodaki
+//  son günden yeni mi? — ve Actions YALNIZ yeni ilan varsa tetikleniyor.
+//  Fiyat haftada 2-3 kez değişiyor; ayda birkaç dakika.
+//
+//  GERİ ÇEKİLME: son `yakit.yml` koşusu 60 dakikadan yeniyse tetiklenmiyor.
+//  Çapraz denetim ayrışırsa (Petrol Ofisi ile OPET tutmuyorsa) hat yazmıyor
+//  ve tablo geride kalıyor; geri çekilme olmasa her 15 dakikada boşuna koşu
+//  ateşlenirdi. Hattın kendi geri çekilmesi 45 dakika — bundan KISA olmak
+//  zorunda (runner.py, YOKLAMA_GERI_CEKILME_DK).
+//
+//  Belirteç `sosyalKuyrukTetigi` ile ortak (`GITHUB_ACTIONS_BELIRTECI`,
+//  yalnız `tarim_ai_pipeline` üzerinde "Actions: Read and write").
+// ═══════════════════════════════════════════════════════════════════════════
+
+const YAKIT_IS_AKISI = 'yakit.yml';
+const YAKIT_GERI_CEKILME_MS = 60 * 60 * 1000;
+const OPET_SON_ILAN = 'https://api.opet.com.tr/api/fuelprices/lastupdate';
+
+/// `{"lastUpdateDate":"08.12.2026"}` → `2026-12-08`. Biçim tutmazsa null:
+/// tahminle bir tarih üretmek yanlış koşuyu tetiklemekten beter.
+function opetIlanGunu(ham) {
+  const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(String(ham ?? '').trim());
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : null;
+}
+
+function githubBasliklari(belirtec) {
+  return {
+    Authorization: `Bearer ${belirtec}`,
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'User-Agent': 'tarim-portali-yakit-tetigi',
+  };
+}
+
+export const yakitYoklamaTetigi = onSchedule(
+  {
+    // Sosyal tetik 7·22·37·52'de; aynı dakikaya binmesin.
+    schedule: '3,18,33,48 * * * *',
+    timeZone: 'Europe/Istanbul',
+    region: REGION,
+    secrets: ['GITHUB_ACTIONS_BELIRTECI'],
+  },
+  async () => {
+    const belirtec = process.env.GITHUB_ACTIONS_BELIRTECI;
+    if (!belirtec) {
+      console.error('yakitYoklamaTetigi: GITHUB_ACTIONS_BELIRTECI sırrı yok.');
+      return;
+    }
+
+    // ── 1. OPET'in son ilan günü ─────────────────────────────────────────
+    let opetGun;
+    try {
+      const yanit = await fetch(OPET_SON_ILAN, {
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!yanit.ok) throw new Error(`HTTP ${yanit.status}`);
+      const ham = (await yanit.json())?.lastUpdateDate;
+      opetGun = opetIlanGunu(ham);
+      if (!opetGun) throw new Error(`tarih çözülemedi: ${JSON.stringify(ham)}`);
+    } catch (hata) {
+      // Tetiklenmiyor: OPET'e buradan ulaşılamıyorsa Actions'tan da büyük
+      // olasılıkla ulaşılamaz. 15 dakika sonra yeniden sorulur.
+      console.error('yakitYoklamaTetigi: OPET okunamadı:', hata);
+      return;
+    }
+
+    // ── 2. Tablodaki son gün ─────────────────────────────────────────────
+    let tabloGun;
+    try {
+      const satirlar = await supabaseGet(
+        `yakit_son_fiyatlar?dagitici=eq.${MAZOT_KAYNAK}&urun=eq.${MAZOT_URUN}` +
+          `&select=gecerlilik&order=gecerlilik.desc&limit=1`,
+      );
+      tabloGun = Array.isArray(satirlar) ? satirlar[0]?.gecerlilik : null;
+    } catch (hata) {
+      console.error('yakitYoklamaTetigi: tablo okunamadı:', hata);
+      return;
+    }
+    if (!tabloGun) {
+      // Boş tablo "her şey eski" demek değil, okuma arızası demek; tetiklemek
+      // her 15 dakikada boşuna koşu olurdu.
+      console.error('yakitYoklamaTetigi: tabloda son gün yok.');
+      return;
+    }
+
+    // İkisi de YYYY-AA-GG: metin karşılaştırması tarih karşılaştırması.
+    if (tabloGun >= opetGun) return;
+
+    // ── 3. Geri çekilme ──────────────────────────────────────────────────
+    try {
+      const yanit = await fetch(
+        `https://api.github.com/repos/${GITHUB_DEPO}/actions/workflows/` +
+          `${YAKIT_IS_AKISI}/runs?per_page=1`,
+        { headers: githubBasliklari(belirtec), signal: AbortSignal.timeout(10000) },
+      );
+      if (!yanit.ok) throw new Error(`HTTP ${yanit.status}`);
+      const son = (await yanit.json())?.workflow_runs?.[0];
+      const yas = son ? Date.now() - Date.parse(son.created_at) : Infinity;
+      if (yas < YAKIT_GERI_CEKILME_MS) {
+        console.log(
+          `yakitYoklamaTetigi: OPET ${opetGun}, tablo ${tabloGun}; son koşu ` +
+            `${Math.round(yas / 60000)} dk önce (${son.status}/${son.conclusion}), bekleniyor.`,
+        );
+        return;
+      }
+    } catch (hata) {
+      // Son koşu okunamadıysa TETİKLEME. Yanılmanın iki yönü eşit değil:
+      // bir yoklama kaçarsa 15 dakika gecikme, geri çekilme kör kalırsa
+      // ayrışma boyunca her 15 dakikada bir Actions dakikası.
+      console.error('yakitYoklamaTetigi: son koşu okunamadı, tetiklenmedi:', hata);
+      return;
+    }
+
+    // ── 4. Tetikle ───────────────────────────────────────────────────────
+    try {
+      const yanit = await fetch(
+        `https://api.github.com/repos/${GITHUB_DEPO}/actions/workflows/` +
+          `${YAKIT_IS_AKISI}/dispatches`,
+        {
+          method: 'POST',
+          headers: { ...githubBasliklari(belirtec), 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ref: 'main' }),
+          signal: AbortSignal.timeout(10000),
+        },
+      );
+      // Başarıda 204, gövde yok.
+      if (yanit.status === 204) {
+        console.log(`yakitYoklamaTetigi: yeni ilan ${opetGun} (tablo ${tabloGun}), koşu tetiklendi.`);
+        return;
+      }
+      console.error(
+        `yakitYoklamaTetigi: tetikleme ${yanit.status} ` +
+          `${(await yanit.text()).slice(0, 200)}`,
+      );
+    } catch (hata) {
+      console.error('yakitYoklamaTetigi hatası:', hata);
+    }
+  },
+);
