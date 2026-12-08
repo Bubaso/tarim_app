@@ -32,6 +32,7 @@ const _asamalar = <String, String>{
   'mevcut': 'Zaten var',
   'mnt_kotasi': 'MNT kotası',
   'kopya': 'Kopya',
+  'olaya_baglandi': 'Olaya bağlandı',
   'sinir': 'Koşu sınırı',
   'hata': 'Hata',
   'yazilamadi': 'Yazılamadı',

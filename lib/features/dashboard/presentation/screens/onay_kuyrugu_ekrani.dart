@@ -4,6 +4,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../widgets/red_gerekcesi.dart';
+import '../widgets/olay_masasi.dart' deferred as olay_masasi;
+import '../../../../core/network/supabase_client.dart';
 import '../../../../core/theme/app_dark_mode.dart';
 import '../../../../core/utils/fade_page_route.dart';
 import '../../../home/data/models/news_article.dart';
@@ -97,6 +99,46 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
   String? _acikDenetim;
 
   _Siralama _siralama = _Siralama.yeniOnce;
+
+  /// Olay masası (Faz 1) ayrı pakette; ilk kartla birlikte iner.
+  Future<void>? _masaPaketi;
+
+  /// Bekletilen olayların taslakları: vakti gelene kadar listede yok.
+  Set<String> _bekleyen = const {};
+  int _gizli = 0;
+
+  Future<void> _bekletilenleriOku() async {
+    try {
+      final v = await ref
+          .read(supabaseClientProvider)
+          .from('olaylar')
+          .select('article_id')
+          .gt('beklet_kadar', DateTime.now().toUtc().toIso8601String());
+      final s = {
+        for (final r in v as List)
+          if (r['article_id'] != null) r['article_id'] as String
+      };
+      if (mounted) setState(() => _bekleyen = s);
+    } catch (_) {}
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _bekletilenleriOku();
+  }
+
+  Widget _masa(Widget Function() kur) {
+    _masaPaketi ??= olay_masasi.loadLibrary();
+    return FutureBuilder<void>(
+      future: _masaPaketi,
+      builder: (context, d) =>
+          d.connectionState == ConnectionState.done && !d.hasError
+              ? kur()
+              : const SizedBox.shrink(),
+    );
+  }
+
   String? _kaynak;
   String? _konu;
   String? _bolge;
@@ -180,19 +222,28 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
           ),
         ),
       ),
-      data: (ham) {
+      data: (tum) {
+        final ham = [for (final a in tum) if (!_bekleyen.contains(a.id)) a];
+        _gizli = tum.length - ham.length;
         if (ham.isEmpty) {
-          return Center(
+          return ListView(children: [
+            _masa(() => olay_masasi.GuncellemeOnerileri()),
+            const SizedBox(height: 80),
+            Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(Icons.inbox_rounded, size: 44, color: _soluk),
                 const SizedBox(height: 12),
-                Text('Kuyruk boş — onay bekleyen haber yok.',
+                Text(
+                    tum.isEmpty
+                        ? 'Kuyruk boş — onay bekleyen haber yok.'
+                        : 'Kuyruk boş — ${tum.length} kart bekletiliyor.',
                     style: GoogleFonts.inter(fontSize: 15, color: _soluk)),
               ],
             ),
-          );
+            ),
+          ]);
         }
 
         final liste = _suz(ham);
@@ -203,6 +254,8 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
         return CustomScrollView(
           slivers: [
             SliverToBoxAdapter(child: _ustCubuk(ham, liste)),
+            SliverToBoxAdapter(
+                child: _masa(() => olay_masasi.GuncellemeOnerileri())),
             // Tembel: 39 kartın tamamını bir kerede kurmak, kuyruk
             // büyüdüğünde panelin açılışını kilitliyordu.
             SliverList.separated(
@@ -245,9 +298,10 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
               // iş görür.
               Expanded(
                 child: Text(
-                  liste.length == ham.length
-                      ? '${ham.length} haber karar bekliyor'
-                      : '${liste.length} / ${ham.length} haber',
+                  (liste.length == ham.length
+                          ? '${ham.length} haber karar bekliyor'
+                          : '${liste.length} / ${ham.length} haber') +
+                      (_gizli == 0 ? '' : ' · $_gizli bekletiliyor'),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   // Sayaç KÜÇÜLDÜ: bu bir bilgi satırı, başlık değil.
@@ -554,6 +608,14 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
+          // Olay şeridi (Faz 1): kaynak sayısı, Beklet, Derle.
+          _masa(() => olay_masasi.OlayEki(
+              key: ValueKey('olay-${article.id}'),
+              articleId: article.id,
+              degisti: () {
+                _bekletilenleriOku();
+                _tazele();
+              })),
           // COP31 kararı KARAR OLARAK soruluyor, düğme kalabalığının arasına
           // karışan bir seçenek olarak değil.
           //

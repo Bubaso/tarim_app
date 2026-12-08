@@ -127,6 +127,13 @@ class _RedGerekcesiSayfasiState extends State<_RedGerekcesiSayfasi> {
                 ),
             ],
           ),
+          // Faz 1 · olayın red hafızası (kullanıcı kararı, 8 Ara 2026).
+          const SizedBox(height: 10),
+          Text(
+            'Eski, Etkisi düşük, Kaynak zayıf: aynı olaya yeni bilgi gelirse '
+            'kart masaya döner. Ötekiler olayı kalıcı kapatır.',
+            style: tema.textTheme.bodySmall,
+          ),
           if (_notAcik) ...[
             const SizedBox(height: 14),
             TextField(
