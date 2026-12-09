@@ -1,0 +1,263 @@
+{
+ "_dosya": "ESK — galeri seçimi (gorsel_sec.py yazar)",
+ "_amac": "Bölüm görsellerinin dışındaki esk.gov.tr kareleri.",
+ "_eleme": "· 16455 Ramazan haberi (7 kare): metin \"Kaynak: (DHA)\" ile bitiyor.\n  · 15329 Kızılay konserve kareleri (3): dosya öneki ISCI, ESK_ değil;\n    ortak Kızılay etkinliği, fotoğrafçı Kızılay tarafından olabilir.\n    Ajans ya da başka kurum izi taşıyan kare ESK'ye atfedilmez.\n  · 16889_DSC_0503 / DSC_0501: müşteri yüzleri seçiliyor.\n  · 10413 Erzurum Yakutiye mağazası: 800 x 600, eşik altı.",
+ "kareler": [
+  {
+   "kimlik": "galeri_ithalat_ureticilere_besilik_danalar_teslim_05",
+   "kaynak": "kurum",
+   "dosya": "16469_ESK_9409.jpg",
+   "obek": "ithalat",
+   "adres": "https://www.esk.gov.tr/upload/Node/16469/xpics/ESK_9409.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_teslim_ureticilere_besilik_danalar_teslim_01",
+   "kaynak": "kurum",
+   "dosya": "16469_ESK_9402.jpg",
+   "obek": "teslim",
+   "adres": "https://www.esk.gov.tr/upload/Node/16469/xpics/ESK_9402.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_teslim_ureticilere_besilik_danalar_teslim_02",
+   "kaynak": "kurum",
+   "dosya": "16469_fee02215-1abe-4313-b93f-50eef4ef5dfa.jpg",
+   "obek": "teslim",
+   "adres": "https://www.esk.gov.tr/upload/Node/16469/xpics/fee02215-1abe-4313-b93f-50eef4ef5dfa.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_alim_deprem_bolgelerindeki_ureticilerimizin_yanindayiz_01",
+   "kaynak": "kurum",
+   "dosya": "15983_6a9b30af-5a2d-418b-b7ba-57b60b463328.jpg",
+   "obek": "alim",
+   "adres": "https://www.esk.gov.tr/upload/Node/15983/xpics/6a9b30af-5a2d-418b-b7ba-57b60b463328.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_alim_deprem_bolgelerindeki_ureticilerimizin_yanindayiz_02",
+   "kaynak": "kurum",
+   "dosya": "15983_b8313f67-0bfc-4d3a-9876-fc46e0b20ca7.jpg",
+   "obek": "alim",
+   "adres": "https://www.esk.gov.tr/upload/Node/15983/xpics/b8313f67-0bfc-4d3a-9876-fc46e0b20ca7.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_alim_deprem_bolgelerindeki_ureticilerimizin_yanindayiz_04",
+   "kaynak": "kurum",
+   "dosya": "15983_5f6084a7-f92a-4b8a-8f0a-cb04116b0a4a.jpg",
+   "obek": "alim",
+   "adres": "https://www.esk.gov.tr/upload/Node/15983/xpics/5f6084a7-f92a-4b8a-8f0a-cb04116b0a4a.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_kurban_kurumunda_kurban_bayrami_mesaisi_01",
+   "kaynak": "kurum",
+   "dosya": "15339_2b600af5-26de-448d-b322-406564b460f1.jpg",
+   "obek": "kurban",
+   "adres": "https://www.esk.gov.tr/upload/Node/15339/xpics/2b600af5-26de-448d-b322-406564b460f1.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_kurban_kurumunda_kurban_bayrami_mesaisi_02",
+   "kaynak": "kurum",
+   "dosya": "15339_8fbc2058-2836-46d3-a830-1e219623a0fa.jpg",
+   "obek": "kurban",
+   "adres": "https://www.esk.gov.tr/upload/Node/15339/xpics/8fbc2058-2836-46d3-a830-1e219623a0fa.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_kesimhane_deprem_bolgesinde_calismalarini_araliksiz_01",
+   "kaynak": "kurum",
+   "dosya": "15989_89ecc669-d00b-4bc4-ba1d-1e7357c6008d.jpg",
+   "obek": "kesimhane",
+   "adres": "https://www.esk.gov.tr/upload/Node/15989/xpics/89ecc669-d00b-4bc4-ba1d-1e7357c6008d.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_kesimhane_kurumunda_kurban_bayrami_mesaisi_01",
+   "kaynak": "kurum",
+   "dosya": "15339_WhatsApp_Image_2022-07-12_at_13_50_14.jpg",
+   "obek": "kesimhane",
+   "adres": "https://www.esk.gov.tr/upload/Node/15339/xpics/WhatsApp_Image_2022-07-12_at_13_50_14.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_isleme_yenilenen_sincan_kombinamizda_uretim_01",
+   "kaynak": "kurum",
+   "dosya": "14973_ESK_6281.jpg",
+   "obek": "isleme",
+   "adres": "https://www.esk.gov.tr/upload/Node/14973/xpics/ESK_6281.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_isleme_yenilenen_sincan_kombinamizda_uretim_02",
+   "kaynak": "kurum",
+   "dosya": "14973_ESK_6244.jpg",
+   "obek": "isleme",
+   "adres": "https://www.esk.gov.tr/upload/Node/14973/xpics/ESK_6244.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_soguk_depo_deprem_bolgesinde_calismalarini_araliksiz_01",
+   "kaynak": "kurum",
+   "dosya": "15989_2ecaeaeb-5e69-4aa2-bec7-79ecf54b5a0a.jpg",
+   "obek": "soguk_depo",
+   "adres": "https://www.esk.gov.tr/upload/Node/15989/xpics/2ecaeaeb-5e69-4aa2-bec7-79ecf54b5a0a.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_sevkiyat_deprem_bolgesinde_calismalarini_araliksiz_01",
+   "kaynak": "kurum",
+   "dosya": "15989_f6277d80-3669-416f-ba95-2fd7ddd674c3.jpg",
+   "obek": "sevkiyat",
+   "adres": "https://www.esk.gov.tr/upload/Node/15989/xpics/f6277d80-3669-416f-ba95-2fd7ddd674c3.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_magaza_yeni_satis_noktalari_hizmetinizde_01",
+   "kaynak": "kurum",
+   "dosya": "16890_ESK_4814.jpg",
+   "obek": "magaza",
+   "adres": "https://www.esk.gov.tr/upload/Node/16890/xpics/ESK_4814.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_magaza_yeni_satis_noktalari_hizmetinizde_02",
+   "kaynak": "kurum",
+   "dosya": "16890_WhatsApp_Image_2025-02-28_at_11_34_40.jpg",
+   "obek": "magaza",
+   "adres": "https://www.esk.gov.tr/upload/Node/16890/xpics/WhatsApp_Image_2025-02-28_at_11_34_40.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_magaza_yeni_satis_noktalari_hizmetinizde_03",
+   "kaynak": "kurum",
+   "dosya": "16890_WhatsApp_Image_2025-02-28_at_11_34_41.jpg",
+   "obek": "magaza",
+   "adres": "https://www.esk.gov.tr/upload/Node/16890/xpics/WhatsApp_Image_2025-02-28_at_11_34_41.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_magaza_urunleri_trabzon_tuketici_bulusuyor_01",
+   "kaynak": "kurum",
+   "dosya": "16793_WhatsApp_Image_2024-11-14_at_08_54_38.jpg",
+   "obek": "magaza",
+   "adres": "https://www.esk.gov.tr/upload/Node/16793/xpics/WhatsApp_Image_2024-11-14_at_08_54_38.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_magaza_urunleri_trabzon_tuketici_bulusuyor_02",
+   "kaynak": "kurum",
+   "dosya": "16793_WhatsApp_Image_2024-11-14_at_08_54_38_3_.jpg",
+   "obek": "magaza",
+   "adres": "https://www.esk.gov.tr/upload/Node/16793/xpics/WhatsApp_Image_2024-11-14_at_08_54_38_3_.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_magaza_izmir_satis_magazamiz_hizmete_01",
+   "kaynak": "kurum",
+   "dosya": "13782_islem.jpg",
+   "obek": "magaza",
+   "adres": "https://www.esk.gov.tr/upload/Node/13782/xpics/islem.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_magaza_aydin_incirliova_satis_magazasi_01",
+   "kaynak": "kurum",
+   "dosya": "17048_IPEKYOLU_MAGAZA.jpg",
+   "obek": "magaza",
+   "adres": "https://www.esk.gov.tr/upload/Node/17048/icons/IPEKYOLU_MAGAZA.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_magaza_van_ipekyolu_magazasi_01",
+   "kaynak": "kurum",
+   "dosya": "17047_WhatsApp_Image_2025-07-30_at_14_34_48.jpg",
+   "obek": "magaza",
+   "adres": "https://www.esk.gov.tr/upload/Node/17047/pics/WhatsApp_Image_2025-07-30_at_14_34_48.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_magaza_diyarbakir_kayapinar_satis_magazasi_01",
+   "kaynak": "kurum",
+   "dosya": "16076_DIYARBAKIR_KAYAPINAR_MAGAZA.jpg",
+   "obek": "magaza",
+   "adres": "https://www.esk.gov.tr/upload/Node/16076/icons/DIYARBAKIR_KAYAPINAR_MAGAZA.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_magaza_bingol_kombinasi_mudurlugu_satis_01",
+   "kaynak": "kurum",
+   "dosya": "10406_Bingol_Magaza.jpg",
+   "obek": "magaza",
+   "adres": "https://www.esk.gov.tr/upload/Node/10406/pics/Bingol_Magaza.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_magaza_adana_kombinasi_mudurlugu_satis_01",
+   "kaynak": "kurum",
+   "dosya": "10379_ESK_6075.jpg",
+   "obek": "magaza",
+   "adres": "https://www.esk.gov.tr/upload/Node/10379/pics/ESK_6075.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_kombina_trabzon_kombinasi_01",
+   "kaynak": "kurum",
+   "dosya": "15035_Trabzon_Kombina.jpg",
+   "obek": "kombina",
+   "adres": "https://www.esk.gov.tr/upload/Node/15035/pics/Trabzon_Kombina.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_kombina_erzincan_tavuk_kombinasi_01",
+   "kaynak": "kurum",
+   "dosya": "12756_pics_Erzincan_Kombinasi.jpg",
+   "obek": "kombina",
+   "adres": "https://www.esk.gov.tr/upload/Node/12756/pics/Erzincan_Kombinasi.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_kombina_istanbul_isletme_mudurlugu_01",
+   "kaynak": "kurum",
+   "dosya": "10240_DJI_0083.jpg",
+   "obek": "kombina",
+   "adres": "https://www.esk.gov.tr/upload/Node/10240/pics/DJI_0083.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_kombina_sakarya_kombinasi_01",
+   "kaynak": "kurum",
+   "dosya": "10236_pics_Sakarya_Kombinasi.jpg",
+   "obek": "kombina",
+   "adres": "https://www.esk.gov.tr/upload/Node/10236/pics/Sakarya_Kombinasi.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_kombina_denizli_kombinasi_01",
+   "kaynak": "kurum",
+   "dosya": "10233_pics_Denizli_Kombinasi.jpg",
+   "obek": "kombina",
+   "adres": "https://www.esk.gov.tr/upload/Node/10233/pics/Denizli_Kombinasi.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_kombina_bingol_kombinasi_01",
+   "kaynak": "kurum",
+   "dosya": "10232_Bingol_Kombinasi.jpg",
+   "obek": "kombina",
+   "adres": "https://www.esk.gov.tr/upload/Node/10232/icons/Bingol_Kombinasi.jpg",
+   "parti": 1
+  },
+  {
+   "kimlik": "galeri_kombina_agri_kombinasi_01",
+   "kaynak": "kurum",
+   "dosya": "10231_Agri_Kombinasi.jpg",
+   "obek": "kombina",
+   "adres": "https://www.esk.gov.tr/upload/Node/10231/icons/Agri_Kombinasi.jpg",
+   "parti": 1
+  }
+ ]
+}

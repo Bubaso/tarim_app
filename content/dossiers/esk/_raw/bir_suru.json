@@ -1,0 +1,42 @@
+{
+  "_kaynak": "ESK duyurusu 17456; HAYGEM haber 538 ve 553; HAYGEM 'Bir Sürü Olsun Projesi Etçi Irk Hayvan Tahsisi Başvuru ve Değerlendirme Talimatı (2027)'",
+  "_cekim": "2026-12-08",
+  "grup_disi_bas": 15,
+  "grup_erkek_bas": 1,
+  "grup_toplam_bas": 16,
+  "grup_en_az": 1,
+  "grup_en_fazla": 3,
+  "basvuru_baslangic": "2026-11-04",
+  "basvuru_bitis": "2026-11-13",
+  "kapasite_en_fazla_bas": 200,
+  "kayit_en_az_yil": 1,
+  "teminat_tl_hayvan_basi": 3000,
+  "teminat_grup_tl": [
+    48000,
+    96000,
+    144000
+  ],
+  "puan_yas_siniri": 41,
+  "puan_kucuk_isletme_bas": [
+    1,
+    20
+  ],
+  "sonuc_aciklandi": "2026-11-27",
+  "_dayanak": {
+    "esk_temin_eder": "Kurumumuzca gebe etçi ırk düve ve erkek hayvan temin edilecektir",
+    "grup": "bir grup on beş (15) baş gebe etçi ırk dişi ile bir (1) baş damızlık erkek olmak üzere toplam on altı (15+1) baş hayvandan oluşur",
+    "grup_sayisi": "Başvuru sahibi en az bir (1), en fazla üç (3) grup (paket) talep edebilir",
+    "basvuru": "Başvurular, 04.11.2026 – 13.11.2026 tarihleri arasında işletmenin bulunduğu yerdeki İl/İlçe Tarım ve Orman Müdürlüklerine dilekçe ile yapılacaktır",
+    "kapasite": "TÜRKVET'te kayıtlı işletme kapasitesi en fazla 200 baş olanlar",
+    "kayit_suresi": "İşletmesi en az 1 yıldır kendi adına TÜRKVET'te kayıtlı olanlar",
+    "teminat": "Teminat, başvurulan hayvan başına 3.000 (üç bin) Türk lirasıdır",
+    "puan_kadin_genc": "Kadın olmak veya 30.10.2026 tarihi itibarıyla 41 yaşından gün almamış olmak",
+    "puan_kucuk": "30.10.2026 tarihli TÜRKVET kayıtlarında 1–20 baş büyükbaş hayvan varlığına sahip olması",
+    "sonuc_tarihi_ilan": "Sonuçların (asil ve yedek listelerin) açıklanması: 30 Kasım 2026",
+    "sonuc": "değerlendirmeler tamamlanarak hak sahipleri listesi oluşturulmuştur. Açıklanan liste kesindir.",
+    "bedel": "Birim hayvan satış bedeli olarak, Kırsalda Bereket Hayvancılığa Destek Projesi için belirlenen bedel uygulanacaktır",
+    "kontenjan_ilan": "2027 yılı için tahsise ayrılacak toplam grup sayısı (kontenjan) ile birim hayvan bedeli, ESK tarafından belirlenerek kamuoyuna ilan edilir",
+    "ithalat_hali": "Hayvanların yurt dışından temin edilmesi hâlinde ESK"
+  },
+  "_eksik": "Kontenjan (grup sayısı) ve birim hayvan bedeli kaynakta sayıyla yok — metne sayı girmez."
+}

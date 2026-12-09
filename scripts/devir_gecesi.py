@@ -1,29 +1,39 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Devir gecesi — TİGEM'e arşiv etiketi, Türkşeker'e hikâye baloncuğu.
+"""Devir gecesi — Türkşeker'e arşiv etiketi, Et ve Süt Kurumu'na hikâye baloncuğu.
 
-26 Kasım 2026 00:00'da (TR) çalışmak üzere yazıldı.
+10 Aralık 2026 00:00'da (TR) çalışmak üzere yazıldı. Önceki devir (TİGEM →
+Türkşeker, 26 Kasım) aynı betikle yapıldı; değişen yalnız tarih ve iki ad.
 
 BU İŞ KRİTİK YOLDA DEĞİL. Devrin kendisi tarih sürücülü ve veritabanına
 yazılmış durumda:
 
-  · Türkşeker'in starts_at'i 2026-11-25T21:00Z — active görünümü o anda
+  · ESK'nin starts_at'i 2026-12-09T21:00Z — active görünümü o anda
     kendiliğinden ona döner.
-  · TİGEM'in ends_at'i aynı an — aynı anda şeritten düşer ve arşiv
+  · Türkşeker'in ends_at'i aynı an — aynı anda şeritten düşer ve arşiv
     listesine girer (country_dossier_index is_active'i tarihten hesaplıyor).
-  · "Yakında" kartı devir göçünde zaten Et ve Süt Kurumu'na çevrildi.
+  · "Yakında" kartı devir göçünde zaten TZOB / Ziraat Odaları'na çevrildi.
+
+  Bu üçü content/dossiers/esk/beklemede/ altındaki iki göçle yazılıyor.
+  Göçler uygulanmadan devir anı gelirse kurum şeridi boş kalır; betik o
+  durumda hiçbir şeyi arşivlemeden 1 ile çıkar (adım 1).
 
 Bu betik hiç koşmasa bile okurun gördüğü her şey doğru olur. Tamamladığı
 iki şey var:
 
-  1. TİGEM satırına 'archived' ETİKETİ. Pencere kapandığı için davranış
+  1. Türkşeker satırına 'archived' ETİKETİ. Pencere kapandığı için davranış
      zaten doğru; eksik olan yalnız etiket. CLAUDE.md §2.12 bunu şart
      koşuyor.
-  2. Türkşeker'in HİKÂYE BALONCUĞU. dosya_hikayeleri.py yalnız penceresi
-     AÇIK dosyalara baloncuk üretiyor; Türkşeker'in penceresi 00:00'dan
-     önce açık değil, o yüzden betik önceden koşturulamıyor.
+  2. ESK'nin HİKÂYE BALONCUĞU. dosya_hikayeleri.py yalnız penceresi
+     AÇIK dosyalara baloncuk üretiyor; ESK'nin penceresi 00:00'dan önce
+     açık değil, o yüzden betik önceden koşturulamıyor. Türkşeker'in
+     baloncuğu kendi penceresiyle (2026-12-09T21:00Z) düşüyor.
 
-ERKEN KOŞMAYA KARŞI KİLİT. Devir anından önce çalıştırılırsa TİGEM'i erken
+LAUNCHAGENT HER GÜN KOŞTURUYOR (00:01, 00:20, 01:00, 08:00 TR). Devirden
+sonraki koşular işi tekrarlamaz: arşivlenmiş satıra dokunulmaz, güncel
+hikâye yeniden yazılmaz. Devirden önceki koşular kilide takılır.
+
+ERKEN KOŞMAYA KARŞI KİLİT. Devir anından önce çalıştırılırsa Türkşeker'i erken
 arşivler ve kurum şeridi devre kadar BOŞ kalır. O yüzden saat sınanıyor ve
 erkense hiçbir şey yapılmadan çıkılıyor.
 
@@ -37,8 +47,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
-DEVIR = datetime(2026, 11, 25, 21, 0, 0, tzinfo=timezone.utc)
-ESKI, YENI = "tigem", "turkseker"
+DEVIR = datetime(2026, 12, 9, 21, 0, 0, tzinfo=timezone.utc)
+ESKI, YENI = "turkseker", "esk"
 
 
 def istemci():
@@ -70,8 +80,10 @@ def main():
     db = istemci()
 
     # ── 1 · yeni dosya gerçekten açıldı mı ───────────────────────────────
-    # ÖNCE SINA, SONRA ARŞİVLE. Türkşeker herhangi bir sebeple açılmadıysa
-    # TİGEM'i arşivlemek şeridi boşaltır; o hâlde dokunmamak daha iyi.
+    # ÖNCE SINA, SONRA ARŞİVLE. ESK herhangi bir sebeple açılmadıysa
+    # (göçler uygulanmadıysa) şerit zaten boştur ve çare Türkşeker'in
+    # penceresini uzatmaktır. Arşiv etiketi o çareyi engeller: active
+    # görünümü arşiv satırını almıyor. O hâlde dokunmamak daha iyi.
     aktif = (db.from_("active_country_dossier")
              .select("slug").eq("tur", "kurum").execute()).data or []
     if not aktif or aktif[0]["slug"] != YENI:

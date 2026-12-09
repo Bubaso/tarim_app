@@ -1,0 +1,459 @@
+{
+  "_dosya": "Et ve Süt Kurumu — Kurum Dosyası Sayı 08 · yayın künyesi",
+  "_amac": "Bölüm planı, grafik ve görsel eşlemesi, hikâye kartı. seed_dossier.mjs bunu okur.",
+  "slug": "esk",
+  "tur": "kurum",
+  "edition": 8,
+  "name_tr": "ESK — Et ve Süt Kurumu",
+  "name_en": "ESK — Meat and Milk Board",
+  "_name_en_notu": "İngilizce ad kurumun kendi sitesinden (esk.gov.tr/en, <title>Meat and Milk Board</title>). Çeviri uydurulmadı.",
+  "kurulus_belgesi": "Et ve Balık Kurumu · 1 Ekim 1952 — 3780 sayılı Milli Korunma Kanunu md. 6 · ve BKK 2013/4553 · RG 27/4/2013 · 28630",
+  "_kurulus_belgesi_notu": "İKİ AD, TEK KURUM. 1 Ekim 1952 kurumun kendi tarihçesindeki kuruluş günü (BKK 28/08/1952, 3/15557). 2013/4553 sayılı BKK kurumu Et ve Süt Kurumu adıyla yeniden teşkil etti (ana statü md. 1).",
+  "status": "published",
+  "pencere": {
+    "gun": 14,
+    "baslangic": "2026-12-09T21:00:00Z",
+    "_baslangic_notu": "Türkşeker'in penceresinin bittiği an (10 Aralık 00:00 Türkiye saati). Devir göçü Türkşeker'in ends_at'ını buna eşitler.",
+    "_bitis": "2026-12-23T21:00:00Z — 14 gün sonra, 24 Aralık 00:00 Türkiye saati."
+  },
+  "kapak": null,
+  "_kapak_notu": "Tipografik kapak asıl tasarım (§8.4). Kuruluş belgesinden kurulur; antet, mühür, arma TAKLİT EDİLMEZ.",
+  "video": {
+    "url": null,
+    "_notu": "null ise kapakta video bloğu hiç çizilmez."
+  },
+  "_iskelet_notu": "Eksen 'piyasanın iki kapısı' (kullanıcı kararı, 8 Ara 2026): kurum fazlada üreticiden alır, açıkta ithal eder. Ana statü md. 5/2 eksenin hukuki cümlesi. Tarih kısa (§2-§4), ağırlık bugünkü rolde (§5-§16).",
+  "bolum_turleri": {
+    "_amac": "Bölüm sırası → görsel ritim. anlati | belge | veri | akis | galeri.",
+    "1": "anlati",
+    "2": "belge",
+    "3": "belge",
+    "4": "veri",
+    "5": "veri",
+    "6": "anlati",
+    "7": "veri",
+    "8": "anlati",
+    "9": "veri",
+    "10": "belge",
+    "11": "veri",
+    "12": "akis",
+    "13": "veri",
+    "14": "veri",
+    "15": "anlati",
+    "16": "veri",
+    "17": "anlati",
+    "18": "veri",
+    "19": "galeri"
+  },
+  "_bolum_basliklari": {
+    "_notu": "Metinden okunur; metin_tr.md başlıklarıyla birebir.",
+    "1": "İki kapı",
+    "2": "1952: Milli Korunma'nın kurumu",
+    "3": "On üç yıl satış listesinde",
+    "4": "Balık gitti, süt geldi",
+    "5": "Birinci kapı: çiftçinin hayvanı",
+    "6": "Bayramdan sonra kalan kurbanlık",
+    "7": "Süt fazlası toza döner",
+    "8": "Yozgat'ta kurumun süt fabrikası",
+    "9": "İkinci kapı: ithalat",
+    "10": "2024: ithalat kurumun eline geçti",
+    "11": "Kim kaç dana alır",
+    "12": "Besilik dananın yolu",
+    "13": "Aynı danayı geri almak",
+    "14": "Danalar hangi ile gidiyor",
+    "15": "Damızlık ve tampon stok",
+    "16": "Kesimhaneden tezgâha",
+    "17": "AB'de aynı kapı: müdahale alımı",
+    "18": "Rakamlarla ESK 2025",
+    "19": "Galeri",
+    "20": "Kaynakça"
+  },
+  "_bes_kategori": {
+    "_amac": "§8.9 — kurum dosyasının beş anlatı kategorisi.",
+    "1_kurucu_kisi_ve_fikir": "§2 — 3780 sayılı Milli Korunma Kanunu md. 6; kurumun kendi tarihçesi kuruluşu özel sektörün gelişmediği döneme bağlıyor.",
+    "2_parayi_nereden_buldu": "§2 — 40 milyon TL sermaye, Ticaret Bakanlığına bağlı iktisadi devlet kuruluşu; bugünkü sermaye §18.",
+    "3_gundelik_karsilik": "§12-§13 — besicinin ESK ile imzaladığı geri alımlı/geri alımsız sözleşme; §6 bayram sonrası kurbanlık alımı.",
+    "4_dunyada_benzeri": "§17 — AB'nin kamu müdahale alımı (1308/2013) ve yağsız süt tozu stoku.",
+    "5_biraktigi_is": "§3-§4 — 1992-2005 özelleştirme kapsamı, balık işi; bugün 14 işyeri."
+  },
+  "bolum_grafikleri": {
+    "_amac": "Hangi bölümde hangi grafik. Kimlikler grafikler.json ile birebir eşleşmek zorunda.",
+    "_olcu_uyarisi": "İKİ AYRI 'PAY' VAR: dış alımın payı (§1, alım TUTARI üzerinden, 2025'te %85,0) ile program gerçekleşme oranı (§9, MİKTAR üzerinden, ithal canlı besilikte %112). Biri diğerinin yerine kullanılamaz; her grafiğin notu kendi ölçüsünü söyler.",
+    "1": [
+      "dis_alimin_payi"
+    ],
+    "4": [
+      "kesim_kapasitesi"
+    ],
+    "5": [
+      "yerli_alim"
+    ],
+    "6": [
+      "kurban_primi"
+    ],
+    "7": [
+      "sut_tozu_alimi"
+    ],
+    "9": [
+      "ithalat_2025"
+    ],
+    "11": [
+      "dagitim_orani",
+      "izin_listesi"
+    ],
+    "12": [
+      "besilik_yolu"
+    ],
+    "13": [
+      "besilik_fiyatlari"
+    ],
+    "14": [
+      "il_ilk_on"
+    ],
+    "15": [
+      "damizlik_ve_stok"
+    ],
+    "16": [
+      "musteri_payi"
+    ],
+    "17": [
+      "ab_mudahale"
+    ],
+    "18": [
+      "kunye_esk",
+      "net_satislar"
+    ]
+  },
+  "anahtar_kelimeler": [
+    "Et ve Süt Kurumu",
+    "Et ve Balık Kurumu",
+    "besilik sığır",
+    "kırmızı et",
+    "çiğ süt",
+    "karkas",
+    "Bir Sürü Olsun",
+    "TÜKETBİR"
+  ],
+  "_anahtar_kelimeler_notu": "§8.10/1 · ÖLÇÜLDÜ. 1.823 yayımlanmış habere karşı olc_anahtar.py (terim_geciyor, eşik 2): Et ve Süt Kurumu 17 · besilik sığır 14 · kırmızı et 27 · çiğ süt 22 · karkas 10 · Bir Sürü Olsun 8 · TÜKETBİR 2 · Et ve Balık Kurumu 0 → birleşim 73 haber. Ayrıntı _raw/anahtar_olcum.json.",
+  "_anahtar_kelimeler_elenenler": {
+    "et": "ELENDİ. 69 haber; et ürünü standardı, öğrenci gezisi, ırk haberi gibi gürültü.",
+    "süt": "ELENDİ. 80 haber; çoğu kurumla ilgisiz.",
+    "canlı hayvan": "ELENDİ. 13 haber; ABD vida kurdu, Kazakistan.",
+    "besici": "ELENDİ. 5 haberin üçü TMO arpa satışı.",
+    "besi": "ELENDİ. 14 haber; hibe haberi.",
+    "Kırsalda Bereket": "ELENDİ. 10 haber; ESK'nin bu projeyi yürüttüğüne dair kaynak yok, yalnız bedeli ortak.",
+    "ESK · kurbanlık · süt tozu": "0 haber."
+  },
+  "bolum_gorselleri": {
+    "_amac": "Grafik veriyi anlatır, görsel konuyu gösterir. Atıfsız görsel yayımlanmaz (§2.4).",
+    "_kaynak": "Hepsi esk.gov.tr — kurumun kendi yayını (kullanıcı kararı, 8 Ara 2026). Künye alanları gorsel_sec.py ile aday listesinden yazıldı, elle girilmedi.",
+    "_kural": "HER BÖLÜMDE BİR GÖRSEL — kullanıcı kuralı. dogrula_yayin.py boş bölümü hata sayıyor.",
+    "_altyazi_kurali": "Altyazı KÜNYEDİR: konu + yer + tarih. Fotoğrafın NE OLDUĞU yazılır, karede ne görüldüğü tahlil edilmez. Kullanıcı bu düzeltmeyi iki kez verdi (8 ve 12 Kasım 2026).",
+    "_yer_kurali": "Yer ve menşe yalnız HABER METNİNDEN alınır (_dayanak alıntılıyor); kareye bakılarak yer yazılmaz. İşyeri sayfası kareleri yalnız sayfanın adını taşır; tarih yok, 'tarih bilinmiyor' da yazılmaz — atıf satırı kurumu gösteriyor.",
+    "_gozle_dogrulama": "Bölüm görsellerinin hepsi paftalarda gözle seçildi (8 Ara 2026).",
+    "_kitlik": "esk.gov.tr'de kuruma atfedilebilir çiğ süt, süt tozu, Yozgat süt üretimi, kurbanlık alımı, TİGEM damızlık teslimi ya da sözleşme imzası karesi yok (ajans kareleri elendi; bkz. galeri_NOTLAR.md). Bu bölümler en yakın konulu kurum karesini taşıyor; altyazı karenin kendi haberini söylüyor.",
+    "_bos_birakilanlar": "YOK.",
+    "1": {
+      "url": "https://tarimportali.net/dosya/esk/esk_liman_gemi_2024.jpg",
+      "atif": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "alt_tr": "Uruguay'dan getirilen besilik danaların Mersin Taşucu Limanı'nda üreticilere teslimi, 24 Mart 2024.",
+      "alt_en": "Feeder calves brought from Uruguay being handed over to producers at Taşucu port, Mersin, 24 March 2024.",
+      "en_boy": 1.5031,
+      "_kimlik": "esk_liman_gemi_2024",
+      "_sayfa": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+      "_lisans_adresi": null,
+      "_gozle_dogrulandi": true,
+      "_dayanak": "esk.gov.tr haberi 16469 (https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI); haberin başlığı ('ÜRETİCİLERE BESİLİK DANALAR TESLİM EDİLMEYE BAŞLADI') ve tarihi; yer ve menşe haber metninden: 'Uruguay'dan getirilen ... nakliye işlemleri Mersin Taşucu Limanı'nda gerçekleştirildi'."
+    },
+    "2": {
+      "url": "https://tarimportali.net/dosya/esk/esk_diyarbakir_kombina.jpg",
+      "atif": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "alt_tr": "Diyarbakır Et Kombinası.",
+      "alt_en": "The Diyarbakır meat plant.",
+      "en_boy": 1.5063,
+      "_kimlik": "esk_diyarbakir_kombina",
+      "_sayfa": "https://www.esk.gov.tr/tr/10234/Diyarbakir-Et-Kombinasi",
+      "_lisans_adresi": null,
+      "_gozle_dogrulandi": true,
+      "_dayanak": "esk.gov.tr işyeri sayfası 10234 (https://www.esk.gov.tr/tr/10234/Diyarbakir-Et-Kombinasi); sayfanın başlığı: 'Diyarbakır Et Kombinası'."
+    },
+    "3": {
+      "url": "https://tarimportali.net/dosya/esk/esk_adana_kombina.jpg",
+      "atif": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "alt_tr": "Adana Et Kombinası.",
+      "alt_en": "The Adana meat plant.",
+      "en_boy": 1.5635,
+      "_kimlik": "esk_adana_kombina",
+      "_sayfa": "https://www.esk.gov.tr/tr/10230/Adana-Et-Kombinasi",
+      "_lisans_adresi": null,
+      "_gozle_dogrulandi": true,
+      "_dayanak": "esk.gov.tr işyeri sayfası 10230 (https://www.esk.gov.tr/tr/10230/Adana-Et-Kombinasi); sayfanın başlığı: 'Adana Et Kombinası'."
+    },
+    "4": {
+      "url": "https://tarimportali.net/dosya/esk/esk_sut_urunleri_balgat_2025.jpg",
+      "atif": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "alt_tr": "Et ve Süt Kurumu reyonlarının Türk Tarım A.Ş. Balgat Şubesinde hizmete açılması, Ankara, 28 Şubat 2025.",
+      "alt_en": "Meat and Milk Board counters opening at the Türk Tarım A.Ş. Balgat branch, Ankara, 28 February 2025.",
+      "en_boy": 1.511,
+      "_kimlik": "esk_sut_urunleri_balgat_2025",
+      "_sayfa": "https://www.esk.gov.tr/tr/16889/Et-ve-Sut-Kurumu-Satis-Noktalarini-Artiriyor",
+      "_lisans_adresi": null,
+      "_gozle_dogrulandi": true,
+      "_dayanak": "esk.gov.tr haberi 16889 (https://www.esk.gov.tr/tr/16889/Et-ve-Sut-Kurumu-Satis-Noktalarini-Artiriyor); haberin başlığı ('Et ve Süt Kurumu Satış Noktalarını Artırıyor') ve tarihi; yer haber metninden: 'Ankara Türk Tarım A.Ş. Balgat Şubesinde Et ve Süt Kurumu reyonları ... hizmete açıldı'."
+    },
+    "5": {
+      "url": "https://tarimportali.net/dosya/esk/esk_deprem_alim_2023.jpg",
+      "atif": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "alt_tr": "Depremden etkilenen üreticilerin hayvanlarının Et ve Süt Kurumunca yerinden alınması, 13 Şubat 2023.",
+      "alt_en": "The Meat and Milk Board collecting animals from earthquake-affected producers on site, 13 February 2023.",
+      "en_boy": 1.3333,
+      "_kimlik": "esk_deprem_alim_2023",
+      "_sayfa": "https://www.esk.gov.tr/tr/15983/Deprem-Bolgelerindeki-Ureticilerimizin-Yanindayiz",
+      "_lisans_adresi": null,
+      "_gozle_dogrulandi": true,
+      "_dayanak": "esk.gov.tr haberi 15983 (https://www.esk.gov.tr/tr/15983/Deprem-Bolgelerindeki-Ureticilerimizin-Yanindayiz); haberin başlığı ('Deprem Bölgelerindeki Üreticilerimizin Yanındayız') ve tarihi; konu haber metninden: 'sahipsiz kalmış veya bakım imkânı olmayan hayvanları, ET VE SÜT KURUMU tarafından mahallinden alınmakta'."
+    },
+    "6": {
+      "url": "https://tarimportali.net/dosya/esk/esk_kurban_mesaisi_2022.jpg",
+      "atif": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "alt_tr": "Et ve Süt Kurumunda Kurban Bayramı mesaisi: Türk Kızılay'a vekâletle bağışlanan kurbanlıkların kesimi, Temmuz 2022.",
+      "alt_en": "The Kurban Bayramı shift at the Meat and Milk Board: slaughter of animals donated by proxy to the Turkish Red Crescent, July 2022.",
+      "en_boy": 1.3333,
+      "_kimlik": "esk_kurban_mesaisi_2022",
+      "_sayfa": "https://www.esk.gov.tr/tr/15339/Et-ve-Sut-Kurumunda-Kurban-Bayrami-Mesaisi",
+      "_lisans_adresi": null,
+      "_gozle_dogrulandi": true,
+      "_dayanak": "esk.gov.tr haberi 15339 (https://www.esk.gov.tr/tr/15339/Et-ve-Sut-Kurumunda-Kurban-Bayrami-Mesaisi); haberin başlığı ('Et ve Süt Kurumunda Kurban Bayramı Mesaisi') ve tarihi; konu haber metninden: 'Türk Kızılay'a Vekâletle Kurban Kesim Kampanyası kapsamında bağışlanan kurbanlıkların kesimini ... gerçekleştirdi'. Tarih ay düzeyinde: haber 18 Temmuz 2022 tarihli, kesim 9–12 Temmuz 2022 Kurban Bayramı'nda (9 Ara 2026 son denetim)."
+    },
+    "7": {
+      "url": "https://tarimportali.net/dosya/esk/esk_tereyagi_2021.jpg",
+      "atif": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "alt_tr": "Et ve Süt Kurumu markalı tereyağının satışa çıkması, 18 Ekim 2021.",
+      "alt_en": "Meat and Milk Board-branded butter going on sale, 18 October 2021.",
+      "en_boy": 1.5484,
+      "_kimlik": "esk_tereyagi_2021",
+      "_sayfa": "https://www.esk.gov.tr/tr/14911/ET-VE-SUT-KURUMU-TEREYAGI-SATISINA-BASLADI",
+      "_lisans_adresi": null,
+      "_gozle_dogrulandi": true,
+      "_dayanak": "esk.gov.tr haberi 14911 (https://www.esk.gov.tr/tr/14911/ET-VE-SUT-KURUMU-TEREYAGI-SATISINA-BASLADI); haberin başlığı ('ET VE SÜT KURUMU TEREYAĞI SATIŞINA BAŞLADI') ve tarihi; haber metni: 'kendi markası ve ambalajı ile ürettirdiği tereyağını mağazalarında satışa sundu'."
+    },
+    "8": {
+      "url": "https://tarimportali.net/dosya/esk/esk_yozgat_kombina.jpg",
+      "atif": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "alt_tr": "Yozgat Et ve Süt Kombinası.",
+      "alt_en": "The Yozgat meat and dairy plant.",
+      "en_boy": 1.3333,
+      "_kimlik": "esk_yozgat_kombina",
+      "_sayfa": "https://www.esk.gov.tr/tr/10239/Yozgat-Et-ve-Sut-Kombinasi",
+      "_lisans_adresi": null,
+      "_gozle_dogrulandi": true,
+      "_dayanak": "esk.gov.tr işyeri sayfası 10239 (https://www.esk.gov.tr/tr/10239/Yozgat-Et-ve-Sut-Kombinasi); sayfanın başlığı: 'Yozgat Et ve Süt Kombinası'."
+    },
+    "9": {
+      "url": "https://tarimportali.net/dosya/esk/esk_mersin_liman_2017.jpg",
+      "atif": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "alt_tr": "Güney Amerika'dan getirilen besilik hayvanların Mersin Uluslararası Limanı'nda üreticilere teslimi, 4 Haziran 2017.",
+      "alt_en": "Feeder cattle brought from South America being handed over to producers at Mersin International Port, 4 June 2017.",
+      "en_boy": 1.7778,
+      "_kimlik": "esk_mersin_liman_2017",
+      "_sayfa": "https://www.esk.gov.tr/tr/13045/Ureticilere-2-ayda-185-bin-besilik-hayvan-dagitilacak",
+      "_lisans_adresi": null,
+      "_gozle_dogrulandi": true,
+      "_dayanak": "esk.gov.tr haberi 13045 (https://www.esk.gov.tr/tr/13045/Ureticilere-2-ayda-185-bin-besilik-hayvan-dagitilacak); haberin başlığı ('Üreticilere 2 ayda 185 bin besilik hayvan dağıtılacak') ve tarihi; yer ve menşe haber metninden: 'Mersin Uluslararası Limanına bir gemiyle Güney Amerika'dan getirilen ... teslimatına başlandı'."
+    },
+    "10": {
+      "url": "https://tarimportali.net/dosya/esk/esk_liman_gece_2024.jpg",
+      "atif": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "alt_tr": "Uruguay'dan getirilen besilik danaların Mersin Taşucu Limanı'nda üreticilere teslimi, 24 Mart 2024.",
+      "alt_en": "Feeder calves brought from Uruguay being handed over to producers at Taşucu port, Mersin, 24 March 2024.",
+      "en_boy": 1.5,
+      "_kimlik": "esk_liman_gece_2024",
+      "_sayfa": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+      "_lisans_adresi": null,
+      "_gozle_dogrulandi": true,
+      "_dayanak": "esk.gov.tr haberi 16469 (https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI); haberin başlığı ('ÜRETİCİLERE BESİLİK DANALAR TESLİM EDİLMEYE BAŞLADI') ve tarihi; yer ve menşe haber metninden: 'Uruguay'dan getirilen ... nakliye işlemleri Mersin Taşucu Limanı'nda gerçekleştirildi'."
+    },
+    "11": {
+      "url": "https://tarimportali.net/dosya/esk/esk_teslim_belge_2024.jpg",
+      "atif": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "alt_tr": "Uruguay'dan getirilen besilik danaların Mersin Taşucu Limanı'nda üreticilere teslimi, 24 Mart 2024.",
+      "alt_en": "Feeder calves brought from Uruguay being handed over to producers at Taşucu port, Mersin, 24 March 2024.",
+      "en_boy": 1.5,
+      "_kimlik": "esk_teslim_belge_2024",
+      "_sayfa": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+      "_lisans_adresi": null,
+      "_gozle_dogrulandi": true,
+      "_dayanak": "esk.gov.tr haberi 16469 (https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI); haberin başlığı ('ÜRETİCİLERE BESİLİK DANALAR TESLİM EDİLMEYE BAŞLADI') ve tarihi; yer ve menşe haber metninden: 'Uruguay'dan getirilen ... nakliye işlemleri Mersin Taşucu Limanı'nda gerçekleştirildi'."
+    },
+    "12": {
+      "url": "https://tarimportali.net/dosya/esk/esk_teslim_rampa_2024.jpg",
+      "atif": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "alt_tr": "Uruguay'dan getirilen besilik danaların Mersin Taşucu Limanı'nda üreticilere teslimi, 24 Mart 2024.",
+      "alt_en": "Feeder calves brought from Uruguay being handed over to producers at Taşucu port, Mersin, 24 March 2024.",
+      "en_boy": 1.4984,
+      "_kimlik": "esk_teslim_rampa_2024",
+      "_sayfa": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+      "_lisans_adresi": null,
+      "_gozle_dogrulandi": true,
+      "_dayanak": "esk.gov.tr haberi 16469 (https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI); haberin başlığı ('ÜRETİCİLERE BESİLİK DANALAR TESLİM EDİLMEYE BAŞLADI') ve tarihi; yer ve menşe haber metninden: 'Uruguay'dan getirilen ... nakliye işlemleri Mersin Taşucu Limanı'nda gerçekleştirildi'."
+    },
+    "13": {
+      "url": "https://tarimportali.net/dosya/esk/esk_sivas_kombina.jpg",
+      "atif": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "alt_tr": "Sivas Et Kombinası.",
+      "alt_en": "The Sivas meat plant.",
+      "en_boy": 1.6628,
+      "_kimlik": "esk_sivas_kombina",
+      "_sayfa": "https://www.esk.gov.tr/tr/12758/Sivas-Et-Kombinasi",
+      "_lisans_adresi": null,
+      "_gozle_dogrulandi": true,
+      "_dayanak": "esk.gov.tr işyeri sayfası 12758 (https://www.esk.gov.tr/tr/12758/Sivas-Et-Kombinasi); sayfanın başlığı: 'Sivas Et Kombinası'."
+    },
+    "14": {
+      "url": "https://tarimportali.net/dosya/esk/esk_liman_tirlar_2024.jpg",
+      "atif": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "alt_tr": "Uruguay'dan getirilen besilik danaların Mersin Taşucu Limanı'nda üreticilere teslimi, 24 Mart 2024.",
+      "alt_en": "Feeder calves brought from Uruguay being handed over to producers at Taşucu port, Mersin, 24 March 2024.",
+      "en_boy": 2.0601,
+      "_kimlik": "esk_liman_tirlar_2024",
+      "_sayfa": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+      "_lisans_adresi": null,
+      "_gozle_dogrulandi": true,
+      "_dayanak": "esk.gov.tr haberi 16469 (https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI); haberin başlığı ('ÜRETİCİLERE BESİLİK DANALAR TESLİM EDİLMEYE BAŞLADI') ve tarihi; yer ve menşe haber metninden: 'Uruguay'dan getirilen ... nakliye işlemleri Mersin Taşucu Limanı'nda gerçekleştirildi'."
+    },
+    "15": {
+      "url": "https://tarimportali.net/dosya/esk/esk_erzurum_kombina.jpg",
+      "atif": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "alt_tr": "Erzurum Et Kombinası.",
+      "alt_en": "The Erzurum meat plant.",
+      "en_boy": 1.3333,
+      "_kimlik": "esk_erzurum_kombina",
+      "_sayfa": "https://www.esk.gov.tr/tr/10235/Erzurum-Et-Kombinasi",
+      "_lisans_adresi": null,
+      "_gozle_dogrulandi": true,
+      "_dayanak": "esk.gov.tr işyeri sayfası 10235 (https://www.esk.gov.tr/tr/10235/Erzurum-Et-Kombinasi); sayfanın başlığı: 'Erzurum Et Kombinası'."
+    },
+    "16": {
+      "url": "https://tarimportali.net/dosya/esk/esk_sincan_parcalama_2021.jpg",
+      "atif": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "alt_tr": "Yenilenen Sincan Et Kombinası'nda üretim, 10 Aralık 2021.",
+      "alt_en": "Production at the renovated Sincan meat plant, 10 December 2021.",
+      "en_boy": 1.4984,
+      "_kimlik": "esk_sincan_parcalama_2021",
+      "_sayfa": "https://www.esk.gov.tr/tr/14973/Yenilenen-Sincan-Kombinamizda-Uretim-Hizla-Devam-Ediyor",
+      "_lisans_adresi": null,
+      "_gozle_dogrulandi": true,
+      "_dayanak": "esk.gov.tr haberi 14973 (https://www.esk.gov.tr/tr/14973/Yenilenen-Sincan-Kombinamizda-Uretim-Hizla-Devam-Ediyor); haberin başlığı ('Yenilenen Sincan Kombinamızda Üretim Hızla Devam Ediyor') ve tarihi."
+    },
+    "17": {
+      "url": "https://tarimportali.net/dosya/esk/esk_van_kombina.jpg",
+      "atif": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "alt_tr": "Van Et Kombinası.",
+      "alt_en": "The Van meat plant.",
+      "en_boy": 1.4008,
+      "_kimlik": "esk_van_kombina",
+      "_sayfa": "https://www.esk.gov.tr/tr/10238/Van-Et-Kombinasi",
+      "_lisans_adresi": null,
+      "_gozle_dogrulandi": true,
+      "_dayanak": "esk.gov.tr işyeri sayfası 10238 (https://www.esk.gov.tr/tr/10238/Van-Et-Kombinasi); sayfanın başlığı: 'Van Et Kombinası'."
+    },
+    "18": {
+      "url": "https://tarimportali.net/dosya/esk/esk_sincan_kombina.jpg",
+      "atif": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+      "alt_tr": "Sincan Et Kombinası.",
+      "alt_en": "The Sincan meat plant.",
+      "en_boy": 1.3333,
+      "_kimlik": "esk_sincan_kombina",
+      "_sayfa": "https://www.esk.gov.tr/tr/10237/Sincan-Et-Kombinasi",
+      "_lisans_adresi": null,
+      "_gozle_dogrulandi": true,
+      "_dayanak": "esk.gov.tr işyeri sayfası 10237 (https://www.esk.gov.tr/tr/10237/Sincan-Et-Kombinasi); sayfanın başlığı: 'Sincan Et Kombinası'."
+    }
+  },
+  "hikaye": {
+    "_amac": "Ana sayfadaki hikâye baloncuğu. Habere değil DOSYAYA çağırıyor.",
+    "_baslik_kurali": "KULLANICI KURALI (8 Kasım 2026): başlıklar VURUCU ve DOĞRUDAN. Bilmece yok, soru yok, uzun cümle yok. Her biri 60 karakterin altında.",
+    "_gorsel_kurali": "KULLANICI KURALI (8 Kasım 2026): her slayt AYRI görsel taşır.",
+    "grup_tr": "Kurum Dosyası",
+    "grup_en": "Institution Dossier",
+    "slaytlar": [
+      {
+        "ust": "İKİNCİ KAPI: İTHALAT",
+        "ust_en": "SECOND DOOR: IMPORTS",
+        "baslik": "ESK'nin alımlarının %85'i yurt dışından",
+        "baslik_en": "85% of ESK's purchases come from abroad",
+        "gorsel": "https://tarimportali.net/dosya/esk/esk_liman_gemi_2024.jpg",
+        "rakam": "425.751",
+        "rakam_en": "425,751",
+        "etiket": "baş besilik sığır ithal edildi, 2025",
+        "etiket_en": "head of feeder cattle imported, 2025"
+      },
+      {
+        "ust": "BİRİNCİ KAPI: ÜRETİCİ",
+        "ust_en": "FIRST DOOR: PRODUCERS",
+        "baslik": "Fazla olunca hayvanı çiftçiden alıyor",
+        "baslik_en": "In a glut it buys the farmer's animals",
+        "gorsel": "https://tarimportali.net/dosya/esk/esk_deprem_alim_2023.jpg",
+        "rakam": "242.049",
+        "rakam_en": "242,049",
+        "etiket": "baş sığır, 2019'da yurt içinden",
+        "etiket_en": "cattle bought at home, 2019"
+      },
+      {
+        "ust": "SÜT KAPISI",
+        "ust_en": "THE MILK DOOR",
+        "baslik": "Süt fazlasını toz olarak alıyor",
+        "baslik_en": "It buys surplus milk as powder",
+        "gorsel": "https://tarimportali.net/dosya/esk/esk_tereyagi_2021.jpg",
+        "rakam": "34,9 milyon",
+        "rakam_en": "34.9 million",
+        "etiket": "kg yağsız süt tozu, programın 17,5 katı",
+        "etiket_en": "kg of skimmed milk powder, 17.5× plan"
+      },
+      {
+        "ust": "İKİ KAPI TEK SÖZLEŞMEDE",
+        "ust_en": "TWO DOORS, ONE CONTRACT",
+        "baslik": "Sattığı danayı besiden sonra geri alıyor",
+        "baslik_en": "It buys back the calf it sold, once fattened",
+        "gorsel": "https://tarimportali.net/dosya/esk/esk_teslim_rampa_2024.jpg",
+        "rakam": "605",
+        "rakam_en": "605",
+        "etiket": "lira — karkas kilogramının geri alım fiyatı",
+        "etiket_en": "lira — buy-back price per kg of carcass"
+      },
+      {
+        "ust": "ÜÇ YILDA KATLANDI",
+        "ust_en": "MULTIPLIED IN 3 YEARS",
+        "baslik": "Ciro üç yılda 2,57 milyardan 71,8 milyara",
+        "baslik_en": "Sales: 2.57bn to 71.8bn lira in three years",
+        "gorsel": "https://tarimportali.net/dosya/esk/esk_sincan_kombina.jpg",
+        "rakam": "71,8 milyar",
+        "rakam_en": "71.8 billion",
+        "etiket": "lira net satış, 2025",
+        "etiket_en": "lira in net sales, 2025"
+      }
+    ],
+    "_akis": "Beş kanca eksenin kendi sırası: ikinci kapı (ithalat, bugünün ağırlığı) → birinci kapı (üreticiden alım) → süt kapısı → iki kapıyı birleştiren geri alımlı sözleşme → kurumun bugünkü ölçeği.",
+    "_kural": "Metin ELLE yazıldı, rakamlar data.json'dan OKUNDU: %85 (2025 dış alım payı) ve 425.751 baş besilik (2025); 242.049 baş (2019 yurt içi alım); 34,9 milyon kg süt tozu, programın 17,5 katı; 605 lira karkas geri alım (Aralık 2026); 2,57 → 71,8 milyar lira net satış."
+  },
+  "_galeri_notu": "Galeri 19. bölümün İÇİNDE çiziliyor: türü 'galeri' olan bölüm galeriyi açıyor.",
+  "_kisisel_veri": "HAYGEM izin listeleri ve ESK davet listeleri maskeli besici adı ve işletme numarası taşıyor. Yayına yalnız il ve dönem toplamı girer; dogrula_metin.py kural 5 bunu sınar."
+}

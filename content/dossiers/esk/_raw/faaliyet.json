@@ -1,0 +1,4025 @@
+{
+ "_dosya": "ESK (Et ve Süt Kurumu, önceki adı Et ve Balık Kurumu) faaliyet raporlarından yıllık veri katmanı — Kurum Dosyası Sayı 08, eksen 'Piyasanın iki kapısı' (kapi=1 yurt içi alım, kapi=2 ithalat).",
+ "_yontem": "Her değer kaynak_dosyalari/esk_faaliyet_YYYY.txt metninden düzenli ifadeyle ayrıştırıldı. Metin ve alıntı boşlukları tek boşluğa indirildi (\\xa0 dahil); PDF'ten gelen kelime içi boşluklar düzeltilmedi. Bir şablon farklı değerlerle birden çok yerde eşleşirse hata sayılır; aynı değerin tekrarları (yinelenen sayfalar) kabul edilir. Sayılar Türkçe biçimden Decimal ile çevrildi. 'turetilmis: toplam' olan değerler raporda tek tek yazan bileşenlerin toplamıdır; 'sifir_ifadesi' olanlar kelimeyle ifade edilmiş sıfırdır; 'yaklasik' kaynağın 'yaklaşık' dediği değerlerdir. Önceki yıl sütunu veren tablolar sonraki raporla otomatik karşılaştırıldı (TL'de kuruşsuz yazımlar ROUND_HALF_UP ile tam sayıya yuvarlanarak); farklar celiskiler'de, seride her yılın kendi raporu kullanıldı. Tanımı farklı rakamlar ayrı serilere konuldu.",
+ "_uretec": "faaliyet_ayikla.py",
+ "seriler": {
+  "ithal_kesimlik_sigir_bas": {
+   "birim": "baş",
+   "tanim": "İthal canlı kesimlik (kasaplık) sığır. 2016–2017 ithalat tablosu/verisi, 2018 ve 2023–2025 rapor metni; 2010–2012 Kurum alım tablosundaki ithal satırı (not alanına bakın).",
+   "kapi": 2,
+   "degerler": {
+    "2010": {
+     "kaynak": "esk_faaliyet_2010.txt",
+     "alinti": "CANLI İTHAL ALIMLAR ADET CANLI KG. CANLI KG TUTAR (TL) KASAPLIK BÜYÜKBAŞ 129.142 53.802.849 417 323.259.152,52",
+     "deger": 129142,
+     "sayi_metni": "129.142",
+     "not": "Kurumun ithal canlı alımı (alım tablosu)."
+    },
+    "2011": {
+     "kaynak": "esk_faaliyet_2011.txt",
+     "alinti": "Toplam İTHAL 39.488 15.235.656 3.399.850 118.934.382,01",
+     "deger": 39488,
+     "sayi_metni": "39.488",
+     "not": "Satır etiketi yalnız 'İTHAL'; kesimlik/besilik ayrımı yazmıyor. 2010'da aynı biçimli tabloda 'Toplam İTHAL' kasaplık satırına (129.142) eşitti."
+    },
+    "2012": {
+     "kaynak": "esk_faaliyet_2012.txt",
+     "alinti": "Toplam İTHAL 42.094 17.731.541 127.306.512,62",
+     "deger": 42094,
+     "sayi_metni": "42.094",
+     "not": "Satır etiketi yalnız 'İTHAL'; kesimlik/besilik ayrımı yazmıyor (2011 notu gibi)."
+    },
+    "2013": {
+     "kaynak": "esk_faaliyet_2013.txt",
+     "alinti": "SIĞIR İTHAL 61 26.291 192.031,87 0 0 0 0,00",
+     "deger": 0,
+     "sayi_metni": "0",
+     "not": "Hareket cetveli: yıl içi ithal sığır alımı 0; 61 baş önceki yıldan devir."
+    },
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "KES İMLİK GENEL TO PLAM 71.500 303 826 2.309 2.334 22.172 5.357 3.880 37.181",
+     "deger": 37181,
+     "sayi_metni": "37.181",
+     "not": "Tablo 26 (aylara göre ithalat, baş); 71.500 sözleşme/kontenjan sütunu. Alım tablosu 37.219 diyor (çelişkiler)."
+    },
+    "2017": {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "Kesimlik (Baş) Besilik (Baş) (Baş) T aze/Soğutulmuş kemiksiz sığır eti Don karkas sığır eti T aze/soğutulmuş karkas sığır eti 90.726 505.446 193.794 4.160 10.605 8.817",
+     "deger": 90726,
+     "sayi_metni": "90.726",
+     "not": "2017 ithalat verileri. Ek alım tablosu 94.711 diyor (çelişkiler)."
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "2018 yılı içerisinde; • 116.760 baş kesimlik sığır",
+     "deger": 116760,
+     "sayi_metni": "116.760",
+     "not": "Alım tablosu dipnotu: ithal canlı kesimlik sığır alımlarına kurbanlık dahil."
+    },
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "2019 yılında ithal canlı hayvan alımının yapılmadığı görülmektedir",
+     "deger": 0,
+     "sifir_ifadesi": "2019 yılında ithal canlı hayvan alımının yapılmadığı görülmektedir"
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "2020 yılında ithal canlı hayvan alımı yapılmamış olup",
+     "deger": 0,
+     "sifir_ifadesi": "2020 yılında ithal canlı hayvan alımı yapılmamış olup"
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "2021 yılında ithal canlı hayvan alımı yapılmamış olup",
+     "deger": 0,
+     "sifir_ifadesi": "2021 yılında ithal canlı hayvan alımı yapılmamış olup"
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "2022 yılında ithal canlı hayvan alımı yapılmamıştır.",
+     "deger": 0,
+     "sifir_ifadesi": "2022 yılında ithal canlı hayvan alımı yapılmamıştır."
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "Güney Amerika ülkelerinden 56.249 baş canlı kesimlik sığır, Avrupa ülkelerinden ise 18.305 baş canlı kesimlik sığır tedarik edilmiştir",
+     "deger": 74554,
+     "turetilmis": "toplam",
+     "bilesenler": [
+      {
+       "sayi_metni": "56.249",
+       "deger": 56249
+      },
+      {
+       "sayi_metni": "18.305",
+       "deger": 18305
+      }
+     ],
+     "not": "Raporda toplam yazmıyor; iki menşe toplanmıştır. Fiil 'tedarik'."
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Güney Amerika ülkelerinden 58.610 baş, Avrupa ülkelerinden ise 11.952 baş olmak üzere toplam 70.562 baş kesimlik hayvan",
+     "deger": 70562,
+     "sayi_metni": "70.562"
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "Güney Amerika ülkelerinden 130.884 baş canlı kesimlik sığır ithalatı",
+     "deger": 130884,
+     "sayi_metni": "130.884"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "2009 raporunda 'ithal' kelimesi 0 kez geçiyor; ithalat verisi yok.",
+    "2014": "Alım tablosunda (Tablo 14) ithal canlı satırı yok; yılın tek ithal kalemi taze kemiksiz et (kg).",
+    "2015": "Alım tablosunda (Tablo 13) ithal canlı satırı yok; ithalat tablosu (Tablo 23) yalnız et."
+   }
+  },
+  "ithal_besilik_sigir_bas": {
+   "birim": "baş",
+   "tanim": "İthal canlı besilik sığır (üreticiye verilmek üzere).",
+   "kapi": 2,
+   "degerler": {
+    "2010": {
+     "kaynak": "esk_faaliyet_2010.txt",
+     "alinti": "BESİLİK BÜYÜKBAŞ 3.138 899.750 287 5.630.362,85",
+     "deger": 3138,
+     "sayi_metni": "3.138",
+     "not": "Kurumun ithal canlı alım tablosu ('CANLI İTHAL ALIMLAR')."
+    },
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "BES İLİK GENEL TO PLAM 368.550 0 0 16.795 17.243 42.677 66.316 130.047 273.078",
+     "deger": 273078,
+     "sayi_metni": "273.078",
+     "not": "Tablo 26 (aylara göre ithalat); 368.550 sözleşme/kontenjan sütunu. Alım tablosu 273.177 diyor (çelişkiler)."
+    },
+    "2017": {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "Kesimlik (Baş) Besilik (Baş) (Baş) T aze/Soğutulmuş kemiksiz sığır eti Don karkas sığır eti T aze/soğutulmuş karkas sığır eti 90.726 505.446 193.794 4.160 10.605 8.817",
+     "deger": 505446,
+     "sayi_metni": "505.446",
+     "not": "2017 ithalat verileri. Ek alım tablosu 539.817 diyor (çelişkiler)."
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "baş kesimlik sığır • 210.806 baş besilik sığır",
+     "deger": 210806,
+     "sayi_metni": "210.806"
+    },
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "2019 yılında ithal canlı hayvan alımının yapılmadığı görülmektedir",
+     "deger": 0,
+     "sifir_ifadesi": "2019 yılında ithal canlı hayvan alımının yapılmadığı görülmektedir"
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "Kurumumuz tarafından 2020 yılında üreticilere yönelik besilik hayvan ithalatı ve sözleşme yapılmamıştır.",
+     "deger": 0,
+     "sifir_ifadesi": "Kurumumuz tarafından 2020 yılında üreticilere yönelik besilik hayvan ithalatı ve sözleşme yapılmamıştır."
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "2021 yılında ithal canlı hayvan alımı yapılmamış olup",
+     "deger": 0,
+     "sifir_ifadesi": "2021 yılında ithal canlı hayvan alımı yapılmamış olup"
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "2022 yılında ithal canlı hayvan alımı yapılmamıştır.",
+     "deger": 0,
+     "sifir_ifadesi": "2022 yılında ithal canlı hayvan alımı yapılmamıştır."
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "11.131 farklı üreticiye toplamda yaklaşık 545 bin baş besilik hayvan tedarik edilmiştir",
+     "deger": 545000,
+     "sayi_metni": "545 bin",
+     "yaklasik": true,
+     "not": "'yaklaşık 545 bin'; fiil 'tedarik'. Aynı yıl ithalat yetkisi ESK'ya verildi (olaylar)."
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "besici/üreticilere verilmek üzere 425.751 baş besilik sığır ithalatı",
+     "deger": 425751,
+     "sayi_metni": "425.751"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "2009 raporunda 'ithal' kelimesi 0 kez geçiyor; ithalat verisi yok.",
+    "2011": "Alım tablosunda yalnız 'İTHAL' satırı var; besilik ayrımı yazmıyor.",
+    "2012": "Alım tablosunda yalnız 'İTHAL' satırı var; besilik ayrımı yazmıyor.",
+    "2013": "Hareket cetvelinde yalnız 'SIĞIR İTHAL' satırı (yıl içi alım 0); besilik ayrımı yok.",
+    "2014": "Alım ve ithalat tablolarında canlı ithal satırı yok.",
+    "2015": "Alım ve ithalat tablolarında canlı ithal satırı yok.",
+    "2023": "Baş sayısı verilmiyor. Rapor yalnız depremzedelere dağıtılan 1.600 baş 'tedarik edilen' besilik sığırdan söz ediyor (menşe yazmıyor); 2024 raporu Tablo 7'de 2023 için ton cinsinden ithal besilik alımı var."
+   }
+  },
+  "ithal_damizlik_sigir_bas": {
+   "birim": "baş",
+   "tanim": "İthal damızlık sığır; alıcı kurum not alanında (TİGEM, TÜKETBİR).",
+   "kapi": 2,
+   "degerler": {
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Damızlık Düve Temini İşbirliği Protokolü” kapsamında 10.462 baş damızlık hayvan",
+     "deger": 10462,
+     "sayi_metni": "10.462",
+     "not": "TİGEM ile protokol kapsamında teslim. Cümlede 'ithal' kelimesi yok; 2025 raporu Tablo 7'de 2024 için 'Büyükbaş (İthal Damızlık)' alım tutarı var (474.345.806 TL)."
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "1985 baş damızlık sığır olmak üzere toplam 22.758 baş damızlık sığır ithalatı",
+     "deger": 22758,
+     "sayi_metni": "22.758",
+     "not": "TİGEM'e 20.772 + TÜKETBİR'e 1985 (kaynakta binlik ayraçsız) baş; bileşen toplamı 22.757 (çelişkiler)."
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Raporda damızlık sığır ithalatı için baş sayısı yok (2010 tarife kontenjanı kararları 'damızlık olmayan' sığır içindir).",
+    "2010": "Raporda damızlık sığır ithalatı için baş sayısı yok (2010 tarife kontenjanı kararları 'damızlık olmayan' sığır içindir).",
+    "2011": "Raporda damızlık sığır ithalatı için baş sayısı yok (2010 tarife kontenjanı kararları 'damızlık olmayan' sığır içindir).",
+    "2012": "Raporda damızlık sığır ithalatı için baş sayısı yok (2010 tarife kontenjanı kararları 'damızlık olmayan' sığır içindir).",
+    "2013": "Raporda damızlık sığır ithalatı için baş sayısı yok (2010 tarife kontenjanı kararları 'damızlık olmayan' sığır içindir).",
+    "2014": "Raporda damızlık sığır ithalatı için baş sayısı yok (2010 tarife kontenjanı kararları 'damızlık olmayan' sığır içindir).",
+    "2015": "Raporda damızlık sığır ithalatı için baş sayısı yok (2010 tarife kontenjanı kararları 'damızlık olmayan' sığır içindir).",
+    "2016": "Raporda damızlık sığır ithalatı için baş sayısı yok (2010 tarife kontenjanı kararları 'damızlık olmayan' sığır içindir).",
+    "2017": "Raporda damızlık sığır ithalatı için baş sayısı yok (2010 tarife kontenjanı kararları 'damızlık olmayan' sığır içindir).",
+    "2018": "Raporda damızlık sığır ithalatı için baş sayısı yok (2010 tarife kontenjanı kararları 'damızlık olmayan' sığır içindir).",
+    "2019": "Raporda damızlık sığır ithalatı için baş sayısı yok (2010 tarife kontenjanı kararları 'damızlık olmayan' sığır içindir).",
+    "2020": "Raporda damızlık sığır ithalatı için baş sayısı yok (2010 tarife kontenjanı kararları 'damızlık olmayan' sığır içindir).",
+    "2021": "Raporda damızlık sığır ithalatı için baş sayısı yok (2010 tarife kontenjanı kararları 'damızlık olmayan' sığır içindir).",
+    "2022": "Raporda damızlık sığır ithalatı için baş sayısı yok (2010 tarife kontenjanı kararları 'damızlık olmayan' sığır içindir).",
+    "2023": "Raporda damızlık sığır ithalatı için baş sayısı yok (2010 tarife kontenjanı kararları 'damızlık olmayan' sığır içindir)."
+   }
+  },
+  "ithal_kesimlik_kucukbas_bas": {
+   "birim": "baş",
+   "tanim": "İthal canlı kesimlik (kasaplık) küçükbaş (koyun/kuzu).",
+   "kapi": 2,
+   "degerler": {
+    "2017": {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "Kesimlik (Baş) Besilik (Baş) (Baş) T aze/Soğutulmuş kemiksiz sığır eti Don karkas sığır eti T aze/soğutulmuş karkas sığır eti 90.726 505.446 193.794 4.160 10.605 8.817",
+     "deger": 193794,
+     "sayi_metni": "193.794",
+     "not": "2017 raporu: 'kasaplık küçükbaş ithalatına başlanmıştır'."
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "213.097 baş küçükbaş koyun/kuzu",
+     "deger": 213097,
+     "sayi_metni": "213.097"
+    },
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "2019 yılında ithal canlı hayvan alımının yapılmadığı görülmektedir",
+     "deger": 0,
+     "sifir_ifadesi": "2019 yılında ithal canlı hayvan alımının yapılmadığı görülmektedir"
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "2020 yılında ithal canlı hayvan alımı yapılmamış olup",
+     "deger": 0,
+     "sifir_ifadesi": "2020 yılında ithal canlı hayvan alımı yapılmamış olup"
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "2021 yılında ithal canlı hayvan alımı yapılmamış olup",
+     "deger": 0,
+     "sifir_ifadesi": "2021 yılında ithal canlı hayvan alımı yapılmamış olup"
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "2022 yılında ithal canlı hayvan alımı yapılmamıştır.",
+     "deger": 0,
+     "sifir_ifadesi": "2022 yılında ithal canlı hayvan alımı yapılmamıştır."
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Küçükbaş ithalatı geçmiyor (2017 raporu ithalata 2017'de başlandığını yazıyor).",
+    "2010": "Küçükbaş ithalatı geçmiyor (2017 raporu ithalata 2017'de başlandığını yazıyor).",
+    "2011": "Küçükbaş ithalatı geçmiyor (2017 raporu ithalata 2017'de başlandığını yazıyor).",
+    "2012": "Küçükbaş ithalatı geçmiyor (2017 raporu ithalata 2017'de başlandığını yazıyor).",
+    "2013": "Küçükbaş ithalatı geçmiyor (2017 raporu ithalata 2017'de başlandığını yazıyor).",
+    "2014": "Küçükbaş ithalatı geçmiyor (2017 raporu ithalata 2017'de başlandığını yazıyor).",
+    "2015": "Küçükbaş ithalatı geçmiyor (2017 raporu ithalata 2017'de başlandığını yazıyor).",
+    "2016": "Küçükbaş ithalatı geçmiyor (2017 raporu ithalata 2017'de başlandığını yazıyor).",
+    "2023": "Raporda küçükbaş ithalatı için sayı yok.",
+    "2024": "Raporda küçükbaş ithalatı için sayı yok.",
+    "2025": "Raporda küçükbaş ithalatı için sayı yok."
+   }
+  },
+  "ithal_kemiksiz_sigir_eti_ton": {
+   "birim": "ton",
+   "tanim": "İthal taze/soğutulmuş kemiksiz (parça) sığır eti, rapordaki ton rakamı.",
+   "kapi": 2,
+   "degerler": {
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "TAZE KEMİKS İZ S IĞIR ETİ BOSNA HERS EK 5.700 1.035 736 794 608 841 862 786 5.662 TAZE/ S OĞUTULMUŞ KARKAS TOPLAM AVRUPA BİRLİĞİ TAZE/SOĞUTULMUŞ KARKAS TOPLAM 2016 YILI AYLARA GÖRE İTHAL EDİLEN KARKAS VE ET MİKTARI (Birim:ton)",
+     "deger": 5662,
+     "sayi_metni": "5.662",
+     "not": "Tablo 25, Bosna-Hersek; 5.700 sözleşme miktarı, son sütun toplam."
+    },
+    "2017": {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "Kesimlik (Baş) Besilik (Baş) (Baş) T aze/Soğutulmuş kemiksiz sığır eti Don karkas sığır eti T aze/soğutulmuş karkas sığır eti 90.726 505.446 193.794 4.160 10.605 8.817",
+     "deger": 4160,
+     "sayi_metni": "4.160"
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "baş küçükbaş koyun/kuzu • 9.682 ton taze/soğutulmuş kemiksiz sığır eti",
+     "deger": 9682,
+     "sayi_metni": "9.682"
+    },
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "2019 yılı içerisinde 2.567 ton taze/soğutulmuş kemiksiz sığır eti ithalatı gerçekleştirilmiştir",
+     "deger": 2567,
+     "sayi_metni": "2.567"
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "Sırbistan’dan 1.570 ton olmak üzere toplam 3.970 ton taze/soğutulmuş kemiksiz sığır eti ithalatı",
+     "deger": 3970,
+     "sayi_metni": "3.970",
+     "not": "Aynı rapor '4.012 ton ithal mezbuh alım' da diyor (çelişkiler)."
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "Bosna Hersek’ten yaklaşık 1.203 ton taze/soğutulmuş kemiksiz sığır eti ithalatı",
+     "deger": 1203,
+     "sayi_metni": "1.203",
+     "yaklasik": true
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "Bosna Hersek’den 398 ton Taze/Soğutulmuş Kemiksiz Sığır Eti tedarik edilmiştir.",
+     "deger": 398,
+     "sayi_metni": "398",
+     "not": "Fiil 'tedarik'; alım tablosunda 'İTHAL MEZBUH' 0 (çelişkiler)."
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "Bosna Hersek ’ten 801 ton olmak üzere 4.293 ton taze/soğutulmuş kemiksiz sığır eti",
+     "deger": 4293,
+     "sayi_metni": "4.293",
+     "not": "Bileşenler 3.481 + 801 (çelişkiler)."
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Ukrayna’dan 796 ton olmak üzere 10.740 ton taze/soğutulmuş kemiksiz sığır eti",
+     "deger": 10740,
+     "sayi_metni": "10.740"
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "toplam 7.144 ton taze/soğutulmuş kemiksiz sığır eti ve 49.978 ton",
+     "deger": 7144,
+     "sayi_metni": "7.144"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "2009 raporunda 'ithal' kelimesi 0 kez geçiyor; ithalat verisi yok.",
+    "2010": "Ton cinsinden et ithalatı verilmiyor; alım tablolarında ithal gövde/mezbuh sığır kg olarak var (ithal_mezbuh_alim_kg).",
+    "2011": "Ton cinsinden et ithalatı verilmiyor; alım tablolarında ithal gövde/mezbuh sığır kg olarak var (ithal_mezbuh_alim_kg).",
+    "2012": "Ton cinsinden et ithalatı verilmiyor; alım tablolarında ithal gövde/mezbuh sığır kg olarak var (ithal_mezbuh_alim_kg).",
+    "2013": "Ton cinsinden et ithalatı verilmiyor; alım tablolarında ithal gövde/mezbuh sığır kg olarak var (ithal_mezbuh_alim_kg).",
+    "2014": "Raporda kg cinsinden: ithal_kemiksiz_sigir_eti_kg serisine bakın.",
+    "2015": "Raporda kg cinsinden: ithal_kemiksiz_sigir_eti_kg serisine bakın."
+   }
+  },
+  "ithal_karkas_sigir_eti_ton": {
+   "birim": "ton",
+   "tanim": "İthal karkas sığır eti (taze/soğutulmuş; 2023–2025 'çeyrek karkas'; 2017'de don + taze toplamı), ton.",
+   "kapi": 2,
+   "degerler": {
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "15.000 0 1.129 1.508 1.332 1.648 1.658 2.002 9.277 TAZE KEMİKS İZ S IĞIR ETİ BOSNA HERS EK 5.700 1.035 736 794 608 841 862 786 5.662 TAZE/ S OĞUTULMUŞ KARKAS TOPLAM AVRUPA BİRLİĞİ TAZE/SOĞUTULMUŞ KARKAS TOPLAM 2016 YILI AYLARA GÖRE İTHAL EDİLEN KARKAS VE ET MİKTARI (Birim:ton)",
+     "deger": 9277,
+     "sayi_metni": "9.277",
+     "not": "Tablo 25: satır etiketleri metinde sayılardan sonra geliyor; 9.277 aylık değerlerin toplamı olan 'TAZE/SOĞUTULMUŞ KARKAS TOPLAM' satırıdır (15.000 sözleşme)."
+    },
+    "2017": {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "Kesimlik (Baş) Besilik (Baş) (Baş) T aze/Soğutulmuş kemiksiz sığır eti Don karkas sığır eti T aze/soğutulmuş karkas sığır eti 90.726 505.446 193.794 4.160 10.605 8.817",
+     "deger": 19422,
+     "turetilmis": "toplam",
+     "bilesenler": [
+      {
+       "sayi_metni": "10.605",
+       "deger": 10605
+      },
+      {
+       "sayi_metni": "8.817",
+       "deger": 8817
+      }
+     ],
+     "not": "Don karkas (10.605) + taze/soğutulmuş karkas (8.817) toplanmıştır."
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "ton taze/soğutulmuş kemiksiz sığır eti • 33.079 ton taze/soğutulmuş karkas sığır eti",
+     "deger": 33079,
+     "sayi_metni": "33.079"
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "ve 38.641 ton taze/soğutulmuş çeyrek karkas sığır eti",
+     "deger": 38641,
+     "sayi_metni": "38.641"
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "ile 66.081 ton taze/soğutulmuş çeyrek karkas sığır eti ithalatı",
+     "deger": 66081,
+     "sayi_metni": "66.081"
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "kemiksiz sığır eti ve 49.978 ton taze/soğutulmuş çeyrek karkas sığır eti ithalatı",
+     "deger": 49978,
+     "sayi_metni": "49.978"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "2009 raporunda 'ithal' kelimesi 0 kez geçiyor; ithalat verisi yok.",
+    "2010": "Ton cinsinden et ithalatı verilmiyor (ithal_mezbuh_alim_kg).",
+    "2011": "Ton cinsinden et ithalatı verilmiyor (ithal_mezbuh_alim_kg).",
+    "2012": "Ton cinsinden et ithalatı verilmiyor (ithal_mezbuh_alim_kg).",
+    "2013": "Ton cinsinden et ithalatı verilmiyor (ithal_mezbuh_alim_kg).",
+    "2014": "2014 et ithalatı yalnız taze kemiksiz (kg).",
+    "2015": "Raporda kg cinsinden: ithal_karkas_sigir_eti_kg serisine bakın.",
+    "2019": "Raporda karkas et ithalatı geçmiyor; yalnız kemiksiz et.",
+    "2020": "Raporda karkas et ithalatı geçmiyor; yalnız kemiksiz et.",
+    "2021": "Raporda karkas et ithalatı geçmiyor; yalnız kemiksiz et.",
+    "2022": "Raporda karkas et ithalatı geçmiyor; yalnız kemiksiz et."
+   }
+  },
+  "ithal_kemiksiz_sigir_eti_kg": {
+   "birim": "kg",
+   "tanim": "İthal taze kemiksiz/parça sığır eti, kg (yalnız kg veren 2014–2015 tabloları).",
+   "kapi": 2,
+   "degerler": {
+    "2014": {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "Taze Kemiksiz 06.11.2014 370 356.903 Toplam 730 519.096",
+     "deger": 519096,
+     "sayi_metni": "519.096",
+     "not": "Tablo 25: 26.09.2014 ve 06.11.2014 teslimleri; 730 sütunu ikinci bir miktar (birimi metinde yok)."
+    },
+    "2015": {
+     "kaynak": "esk_faaliyet_2015.txt",
+     "alinti": "2015 YILI KIRMIZI ET İTHALATIMIZ B.BAŞ BOSNA(Kg) AB(Kg) PARÇA TAZE KARKAS DON KARKAS DON KARKAS 6.327.067,05 407.737,00 2.004.515,00 8.708.665,80",
+     "deger": 6327067.05,
+     "sayi_metni": "6.327.067,05",
+     "not": "Tablo 23 sütun eşlemesi sıradan çıkarıldı: Bosna parça | Bosna taze karkas | Bosna don karkas | AB don karkas."
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Bu seri yalnız kg veren 2014–2015 ithalat tabloları içindir; diğer yıllar ton serisinde.",
+    "2010": "Bu seri yalnız kg veren 2014–2015 ithalat tabloları içindir; diğer yıllar ton serisinde.",
+    "2011": "Bu seri yalnız kg veren 2014–2015 ithalat tabloları içindir; diğer yıllar ton serisinde.",
+    "2012": "Bu seri yalnız kg veren 2014–2015 ithalat tabloları içindir; diğer yıllar ton serisinde.",
+    "2013": "Bu seri yalnız kg veren 2014–2015 ithalat tabloları içindir; diğer yıllar ton serisinde.",
+    "2016": "Bu seri yalnız kg veren 2014–2015 ithalat tabloları içindir; diğer yıllar ton serisinde.",
+    "2017": "Bu seri yalnız kg veren 2014–2015 ithalat tabloları içindir; diğer yıllar ton serisinde.",
+    "2018": "Bu seri yalnız kg veren 2014–2015 ithalat tabloları içindir; diğer yıllar ton serisinde.",
+    "2019": "Bu seri yalnız kg veren 2014–2015 ithalat tabloları içindir; diğer yıllar ton serisinde.",
+    "2020": "Bu seri yalnız kg veren 2014–2015 ithalat tabloları içindir; diğer yıllar ton serisinde.",
+    "2021": "Bu seri yalnız kg veren 2014–2015 ithalat tabloları içindir; diğer yıllar ton serisinde.",
+    "2022": "Bu seri yalnız kg veren 2014–2015 ithalat tabloları içindir; diğer yıllar ton serisinde.",
+    "2023": "Bu seri yalnız kg veren 2014–2015 ithalat tabloları içindir; diğer yıllar ton serisinde.",
+    "2024": "Bu seri yalnız kg veren 2014–2015 ithalat tabloları içindir; diğer yıllar ton serisinde.",
+    "2025": "Bu seri yalnız kg veren 2014–2015 ithalat tabloları içindir; diğer yıllar ton serisinde."
+   }
+  },
+  "ithal_karkas_sigir_eti_kg": {
+   "birim": "kg",
+   "tanim": "İthal karkas sığır eti, kg (2015 Tablo 23: Bosna taze + Bosna don + AB don karkas).",
+   "kapi": 2,
+   "degerler": {
+    "2015": {
+     "kaynak": "esk_faaliyet_2015.txt",
+     "alinti": "2015 YILI KIRMIZI ET İTHALATIMIZ B.BAŞ BOSNA(Kg) AB(Kg) PARÇA TAZE KARKAS DON KARKAS DON KARKAS 6.327.067,05 407.737,00 2.004.515,00 8.708.665,80",
+     "deger": 11120917.8,
+     "turetilmis": "toplam",
+     "bilesenler": [
+      {
+       "sayi_metni": "407.737,00",
+       "deger": 407737
+      },
+      {
+       "sayi_metni": "2.004.515,00",
+       "deger": 2004515
+      },
+      {
+       "sayi_metni": "8.708.665,80",
+       "deger": 8708665.8
+      }
+     ],
+     "not": "Sütun eşlemesi sıradan çıkarıldı (bkz. ithal_kemiksiz_sigir_eti_kg 2015)."
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Bu seri yalnız kg veren 2015 ithalat tablosu içindir; diğer yıllar ton serisinde.",
+    "2010": "Bu seri yalnız kg veren 2015 ithalat tablosu içindir; diğer yıllar ton serisinde.",
+    "2011": "Bu seri yalnız kg veren 2015 ithalat tablosu içindir; diğer yıllar ton serisinde.",
+    "2012": "Bu seri yalnız kg veren 2015 ithalat tablosu içindir; diğer yıllar ton serisinde.",
+    "2013": "Bu seri yalnız kg veren 2015 ithalat tablosu içindir; diğer yıllar ton serisinde.",
+    "2014": "Bu seri yalnız kg veren 2015 ithalat tablosu içindir; diğer yıllar ton serisinde.",
+    "2016": "Bu seri yalnız kg veren 2015 ithalat tablosu içindir; diğer yıllar ton serisinde.",
+    "2017": "Bu seri yalnız kg veren 2015 ithalat tablosu içindir; diğer yıllar ton serisinde.",
+    "2018": "Bu seri yalnız kg veren 2015 ithalat tablosu içindir; diğer yıllar ton serisinde.",
+    "2019": "Bu seri yalnız kg veren 2015 ithalat tablosu içindir; diğer yıllar ton serisinde.",
+    "2020": "Bu seri yalnız kg veren 2015 ithalat tablosu içindir; diğer yıllar ton serisinde.",
+    "2021": "Bu seri yalnız kg veren 2015 ithalat tablosu içindir; diğer yıllar ton serisinde.",
+    "2022": "Bu seri yalnız kg veren 2015 ithalat tablosu içindir; diğer yıllar ton serisinde.",
+    "2023": "Bu seri yalnız kg veren 2015 ithalat tablosu içindir; diğer yıllar ton serisinde.",
+    "2024": "Bu seri yalnız kg veren 2015 ithalat tablosu içindir; diğer yıllar ton serisinde.",
+    "2025": "Bu seri yalnız kg veren 2015 ithalat tablosu içindir; diğer yıllar ton serisinde."
+   }
+  },
+  "ithal_mezbuh_alim_kg": {
+   "birim": "kg",
+   "tanim": "Kurum alım tablolarında ithal mezbuh (gövde/parça) sığır eti alımı, kg. İthalat değil, Kurumun alımı.",
+   "kapi": 2,
+   "degerler": {
+    "2010": {
+     "kaynak": "esk_faaliyet_2010.txt",
+     "alinti": "GÖVDE SIĞIR (İTHAL) 12.229 4.362.770 39.177.724,02",
+     "deger": 4362770,
+     "sayi_metni": "4.362.770"
+    },
+    "2011": {
+     "kaynak": "esk_faaliyet_2011.txt",
+     "alinti": "İTHAL MEZBUH SIĞIR ADANA 836 291.594 2.734.765,53 AĞRI 650 220.872 2.003.132,72 BİNGÖL 152 59.228 538.758,51 D.BAKIR 772 298.405 2.837.435,24 ERZURUM 757 259.722 2.381.054,56 SAKARYA 3.482 1.244.539 10.765.963,99 SİNCAN 5.723 1.922.448 17.752.028,98 VAN 891 336.615 3.276.207,98 Toplam SIĞIR 13.263 4.633.423 42.289.347,51",
+     "deger": 4633423,
+     "sayi_metni": "4.633.423"
+    },
+    "2012": {
+     "kaynak": "esk_faaliyet_2012.txt",
+     "alinti": "İTHAL MEZBUH SIĞIR ADANA 2.092 725.120 6.686.623.99 AĞRI BİNGÖL D.BAKIR 869 296370 2.726.244,13 ERZURUM 1.062 363.000 3.339.592,36 SAKARYA 2.158 746.570 6.839.337,37 SİNCAN 1.790 618.740 6.695.623,87 VAN 1.188 406.000 3.732.374,21 TOPLAM SIĞIR 9.159 3.155.800 29.019.795,93",
+     "deger": 3155800,
+     "sayi_metni": "3.155.800"
+    },
+    "2014": {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "Tablo 16: 2014 Yılı İthal Mezbuh Alımlar Ayrım Alım Şekli Baş Adet Et Kg Tutar (TL) B. Baş Parça - 519.096,54 9.744.417,84",
+     "deger": 519096.54,
+     "sayi_metni": "519.096,54"
+    },
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "Toplam İthal Mezbuh 28.103 14.741.178 206.946.233",
+     "deger": 14741178,
+     "sayi_metni": "14.741.178",
+     "not": "Gövde 9.078.693 + parça 5.662.485."
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "Toplam İTHAL MEZBUH 94.115 42.761.302 950.452.407,90",
+     "deger": 42761302,
+     "sayi_metni": "42.761.302",
+     "not": "Gövde 33.079.280 + parça 9.682.022."
+    },
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "İTHAL MEZBUH B.BAŞ SIĞIR PARÇA 2.567.895 79.035.653",
+     "deger": 2567895,
+     "sayi_metni": "2.567.895"
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "İTHAL MEZBUH B.BAŞ SIĞIR 4.011.823 163.611.727",
+     "deger": 4011823,
+     "sayi_metni": "4.011.823"
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "İTHAL MEZBUH B.BAŞ SIĞIR 0 0 KURBANLIK B.BAŞ 5.000",
+     "deger": 0,
+     "sayi_metni": "0",
+     "not": "Tabloda 0; aynı rapor 398 ton kemiksiz et tedarikinden söz ediyor (çelişkiler)."
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "İthal Mezbuh Büyükbaş Sığır 42.587.072 Kurbanlık Büyükbaş 1.800",
+     "deger": 42587072,
+     "sayi_metni": "42.587.072"
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "(Gövde/Parça) 76.277.053 Kurbanlık Büyükbaş 2.000",
+     "deger": 76277053,
+     "sayi_metni": "76.277.053"
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "İthal Mezbuh Büyükbaş Sığır (Gövde/Parça) - 57.121.710",
+     "deger": 57121710,
+     "sayi_metni": "57.121.710",
+     "not": "Aynı sayfada 'yaklaşık 57.211 ton' yazıyor (çelişkiler)."
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "2009 raporunda 'ithal' kelimesi 0 kez geçiyor; ithalat verisi yok.",
+    "2013": "Hareket cetvelinde ithal mezbuh satırı yok.",
+    "2015": "Mezbuh alım tablosunda (Tablo 14) ithal satırı yok; ithalat kg olarak Tablo 23'te.",
+    "2017": "Kurum alım tablosu metinde yok (görsel olarak basılmış).",
+    "2021": "Alım tablosunda 'İTHAL MEZBUH' satırı boş; metin '1.202.987 ton (kemiksiz lop et)' diyor, birim hatalı (çelişkiler)."
+   }
+  },
+  "yurtici_buyukbas_alim_bas": {
+   "birim": "baş",
+   "tanim": "Kurumun yurt içinden büyükbaş alımı (canlı/et kg üzerinden). Manda, kurban, mezbuh kapsamı yıla göre değişir; not alanına bakın.",
+   "kapi": 1,
+   "degerler": {
+    "2009": {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "Genel Toplam 62.383 15.714.174 153.597.988 2009 yılında 62.383 adet büyükbaş alınmış",
+     "deger": 62383,
+     "sayi_metni": "62.383",
+     "not": "Mezbuh (2.985 baş) ve manda (240) dahil; kurban hariç (kurbanla 70.049)."
+    },
+    "2010": {
+     "kaynak": "esk_faaliyet_2010.txt",
+     "alinti": "ET KG. ÜZERİNDEN ALIMLAR ADET ET KG KARKAS KG TUTAR (TL) BÜYÜKBAŞ 31.492 8.241.009",
+     "deger": 31492,
+     "sayi_metni": "31.492",
+     "not": "Et kg üzerinden serbest alım; kombina toplamı 31.482 (çelişkiler)."
+    },
+    "2011": {
+     "kaynak": "esk_faaliyet_2011.txt",
+     "alinti": "Toplam SERBEST 45.040 13.639.133 11.345.755 148.942.337,41",
+     "deger": 45040,
+     "sayi_metni": "45.040",
+     "not": "'SERBEST' (yerli) alım satırı."
+    },
+    "2012": {
+     "kaynak": "esk_faaliyet_2012.txt",
+     "alinti": "Toplam SERBEST 70.356 27.801.568 17.172.140 230.105.062,09",
+     "deger": 70356,
+     "sayi_metni": "70.356",
+     "not": "'SERBEST' (yerli) alım satırı."
+    },
+    "2013": {
+     "kaynak": "esk_faaliyet_2013.txt",
+     "alinti": "SERBEST 0 0 0,00 87.627 38.466.374 22.462.309 331.993.013,20",
+     "deger": 87627,
+     "sayi_metni": "87.627",
+     "not": "Hareket cetveli, sığır; manda (106 baş) ayrı satırda."
+    },
+    "2014": {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "Toplam B. Baş 102.431 24.376.027 420.000.441,90",
+     "deger": 102431,
+     "sayi_metni": "102.431",
+     "not": "Tablo 14 dipnotu: kurban alımları hariç, manda dahil."
+    },
+    "2015": {
+     "kaynak": "esk_faaliyet_2015.txt",
+     "alinti": "Toplam B. Baş 60.568 14.963.343 314.781.896",
+     "deger": 60568,
+     "sayi_metni": "60.568",
+     "not": "Serbest 8.945 + sözleşmeli 51.623; kurban hariç, manda dahil."
+    },
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "Toplam B.Baş 81.133 22.604.443 37.262.067 522.428.657",
+     "deger": 81133,
+     "sayi_metni": "81.133",
+     "not": "Kurum alımı (tosun, inek, düve, manda, öküz)."
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "Toplam B.BAŞ 157.096 49.426.850 80.816.939 1.357.594.544,13",
+     "deger": 157096,
+     "sayi_metni": "157.096",
+     "not": "Kurum alımı (manda dahil)."
+    },
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "KURUM B.BAŞ SIĞIR BAŞ 242.049 75.506.625 2.175.821.781",
+     "deger": 242049,
+     "sayi_metni": "242.049",
+     "not": "Yalnız sığır; manda 505 baş ayrı satırda."
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "KURUM B.BAŞ SIĞIR MANDA 34.178* 8.298.802",
+     "deger": 34178,
+     "sayi_metni": "34.178",
+     "not": "Yıldızlı dipnot: kurbanlık alımlar dahil."
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "KURUM B.BAŞ SIĞIR, MANDA 32.511 6.910.710 13.209.921 202.649.408",
+     "deger": 32511,
+     "sayi_metni": "32.511",
+     "not": "Dipnot: kurbanlık alımlar dahil."
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "KURUM B.BAŞ SIĞIR, MANDA 44.902 13.407.609 1.067.793.857",
+     "deger": 44902,
+     "sayi_metni": "44.902"
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "Kurum Büyükbaş Sığır, Manda 43.516 12.070.608",
+     "deger": 43516,
+     "sayi_metni": "43.516"
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Kurum Büyükbaş Sığır, Manda 16.309 4.290.344",
+     "deger": 16309,
+     "sayi_metni": "16.309",
+     "not": "Tablo notu: Kızılay için üretilen emtialar dahil edilmemiştir."
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "Kurum Büyükbaş Sığır, Manda 19.912 5.175.876",
+     "deger": 19912,
+     "sayi_metni": "19.912"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2017": "Kurum alım tablosu metinde yok (görsel olarak basılmış)."
+   }
+  },
+  "yurtici_buyukbas_alim_et_kg": {
+   "birim": "kg",
+   "tanim": "Yurt içi büyükbaş alımı, sütun başlığı 'et kg' olan tablolar.",
+   "kapi": 1,
+   "degerler": {
+    "2010": {
+     "kaynak": "esk_faaliyet_2010.txt",
+     "alinti": "ET KG. ÜZERİNDEN ALIMLAR ADET ET KG KARKAS KG TUTAR (TL) BÜYÜKBAŞ 31.492 8.241.009 262",
+     "deger": 8241009,
+     "sayi_metni": "8.241.009"
+    },
+    "2014": {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "Toplam B. Baş 102.431 24.376.027 420.000.441,90",
+     "deger": 24376027,
+     "sayi_metni": "24.376.027",
+     "not": "Tablo 14 (Baş Adet / Et Kg / Tutar)."
+    },
+    "2015": {
+     "kaynak": "esk_faaliyet_2015.txt",
+     "alinti": "Ayrım Alım Şekli Baş Adet Et Kg Tutar (TL) B. Baş Serbest 8.945 1.923.610 29.927.274 Sözleşmeli 51.623 13.039.733 284.854.622 Toplam B. Baş 60.568 14.963.343 314.781.896",
+     "deger": 14963343,
+     "sayi_metni": "14.963.343"
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "TOPLAM ET (kg) TOPLAM SICAK TARTIM (kg) TOPLAM TUTAR KURUM B.BAŞ SIĞIR, MANDA 32.511 6.910.710 13.209.921",
+     "deger": 6910710,
+     "sayi_metni": "6.910.710"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Tabloda kg sütununun türü (et/canlı/karkas) metinden kesin okunamıyor ya da hücre eksik; birleştirilmedi.",
+    "2011": "Tabloda kg sütununun türü (et/canlı/karkas) metinden kesin okunamıyor ya da hücre eksik; birleştirilmedi.",
+    "2012": "Tabloda kg sütununun türü (et/canlı/karkas) metinden kesin okunamıyor ya da hücre eksik; birleştirilmedi.",
+    "2013": "Tabloda kg sütununun türü (et/canlı/karkas) metinden kesin okunamıyor ya da hücre eksik; birleştirilmedi.",
+    "2016": "Tabloda kg sütununun türü (et/canlı/karkas) metinden kesin okunamıyor ya da hücre eksik; birleştirilmedi.",
+    "2017": "Kurum alım tablosu metinde yok (görsel).",
+    "2018": "Tabloda kg sütununun türü (et/canlı/karkas) metinden kesin okunamıyor ya da hücre eksik; birleştirilmedi.",
+    "2019": "Tabloda kg sütununun türü (et/canlı/karkas) metinden kesin okunamıyor ya da hücre eksik; birleştirilmedi.",
+    "2020": "Tabloda kg sütununun türü (et/canlı/karkas) metinden kesin okunamıyor ya da hücre eksik; birleştirilmedi.",
+    "2022": "Bu yıllarda tablo 'sıcak tartım karkas kg' veriyor (ayrı seri).",
+    "2023": "Bu yıllarda tablo 'sıcak tartım karkas kg' veriyor (ayrı seri).",
+    "2024": "Bu yıllarda tablo 'sıcak tartım karkas kg' veriyor (ayrı seri).",
+    "2025": "Bu yıllarda tablo 'sıcak tartım karkas kg' veriyor (ayrı seri)."
+   }
+  },
+  "yurtici_buyukbas_alim_sicak_karkas_kg": {
+   "birim": "kg",
+   "tanim": "Yurt içi büyükbaş alımı, 'sıcak tartım karkas' kg.",
+   "kapi": 1,
+   "degerler": {
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "TOPLAM SICAK TARTIM KARKAS (kg) TOPLAM TUTAR KURUM B.BAŞ SIĞIR, MANDA 44.902 13.407.609",
+     "deger": 13407609,
+     "sayi_metni": "13.407.609"
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "Toplam Sıcak Tartım Karkas (Kg) Kurum Büyükbaş Sığır, Manda 43.516 12.070.608",
+     "deger": 12070608,
+     "sayi_metni": "12.070.608"
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Toplam Sıcak Tartım Karkas (Kg) Kurum Büyükbaş Sığır, Manda 16.309 4.290.344",
+     "deger": 4290344,
+     "sayi_metni": "4.290.344"
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "Toplam Sıcak Tartım Karkas (Kg) Kurum Büyükbaş Sığır, Manda 19.912 5.175.876",
+     "deger": 5175876,
+     "sayi_metni": "5.175.876"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Tabloda 'sıcak tartım karkas' sütunu yok.",
+    "2010": "Tabloda 'sıcak tartım karkas' sütunu yok.",
+    "2011": "Tabloda 'sıcak tartım karkas' sütunu yok.",
+    "2012": "Tabloda 'sıcak tartım karkas' sütunu yok.",
+    "2013": "Tabloda 'sıcak tartım karkas' sütunu yok.",
+    "2014": "Tabloda 'sıcak tartım karkas' sütunu yok.",
+    "2015": "Tabloda 'sıcak tartım karkas' sütunu yok.",
+    "2016": "Tabloda 'sıcak tartım karkas' sütunu yok.",
+    "2017": "Tabloda 'sıcak tartım karkas' sütunu yok.",
+    "2018": "Tabloda 'sıcak tartım karkas' sütunu yok.",
+    "2019": "Tabloda 'sıcak tartım karkas' sütunu yok.",
+    "2020": "Tabloda 'sıcak tartım karkas' sütunu yok.",
+    "2021": "2021 tablosunda 'TOPLAM SICAK TARTIM (kg)' var ama başlıkta 'karkas' yok; tanım farklı olabileceğinden birleştirilmedi."
+   }
+  },
+  "yurtici_kucukbas_alim_bas": {
+   "birim": "baş",
+   "tanim": "Kurumun yurt içinden küçükbaş alımı (koyun, kuzu, toklu, keçi).",
+   "kapi": 1,
+   "degerler": {
+    "2009": {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "Genel Toplam 9.805 235.829 3.173.574 Küçükbaş alımlarımızda mezbuh alım dâhil",
+     "deger": 9805,
+     "sayi_metni": "9.805",
+     "not": "Mezbuh alım dahil."
+    },
+    "2010": {
+     "kaynak": "esk_faaliyet_2010.txt",
+     "alinti": "KÜÇÜKBAŞ 3.557 104.655 29 1.884.133,05",
+     "deger": 3557,
+     "sayi_metni": "3.557"
+    },
+    "2011": {
+     "kaynak": "esk_faaliyet_2011.txt",
+     "alinti": "Toplam 12.853 651.569 330.432 6.023.260,50",
+     "deger": 12853,
+     "sayi_metni": "12.853"
+    },
+    "2012": {
+     "kaynak": "esk_faaliyet_2012.txt",
+     "alinti": "KOYUN 8.650 568.126 275.403 4.569.118,00 KUZU SERBEST ADANA 1.343 50.395 24.751 460.865,50 SAKARYA 22 665 329 6.415,50 YOZGAT 413 7.516 122.553,00 KUZU 1.778 51.060 32.596 589.834,00 619.186 307.999 5.158.952,00 TOPLAM KÜÇÜKBAŞ",
+     "deger": 10428,
+     "turetilmis": "toplam",
+     "bilesenler": [
+      {
+       "sayi_metni": "8.650",
+       "deger": 8650
+      },
+      {
+       "sayi_metni": "1.778",
+       "deger": 1778
+      }
+     ],
+     "not": "Tabloda baş toplamı yok; koyun + kuzu toplanmıştır."
+    },
+    "2013": {
+     "kaynak": "esk_faaliyet_2013.txt",
+     "alinti": "G.Koyun 12.862 413.749 32,17 6.546.038,15 6.546.038,15 15,82 G.Kuzu 3.178 60.010 18,88",
+     "deger": 16040,
+     "turetilmis": "toplam",
+     "bilesenler": [
+      {
+       "sayi_metni": "12.862",
+       "deger": 12862
+      },
+      {
+       "sayi_metni": "3.178",
+       "deger": 3178
+      }
+     ],
+     "not": "Hareket cetveli; koyun + kuzu toplanmıştır."
+    },
+    "2014": {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "K. Baş Et Kg 44.919 1.040.577 17.774.308,95",
+     "deger": 44919,
+     "sayi_metni": "44.919"
+    },
+    "2015": {
+     "kaynak": "esk_faaliyet_2015.txt",
+     "alinti": "K. Baş Serbest + Sözleşmeli 124.464 2.666.571 49.008.402",
+     "deger": 124464,
+     "sayi_metni": "124.464"
+    },
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "Toplam K.Baş 28.620 671.625 1.387.309 14.031.654",
+     "deger": 28620,
+     "sayi_metni": "28.620"
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "Toplam K.BAŞ 2.000 31.481 63.431",
+     "deger": 2000,
+     "sayi_metni": "2.000"
+    },
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "K.BAŞ BAŞ 420 8.051 177.273",
+     "deger": 420,
+     "sayi_metni": "420"
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "K.BAŞ 712 15.940 493.123",
+     "deger": 712,
+     "sayi_metni": "712"
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "K.BAŞ 11.970 310.146 615.007 12.878.602",
+     "deger": 11970,
+     "sayi_metni": "11.970"
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "K.BAŞ 78.256 1.932.985 143.516.667",
+     "deger": 78256,
+     "sayi_metni": "78.256"
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "Küçükbaş 37.543 925.649 Kanatlı",
+     "deger": 37543,
+     "sayi_metni": "37.543"
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Küçükbaş 9.851 285.390 Kanatlı",
+     "deger": 9851,
+     "sayi_metni": "9.851"
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "Küçükbaş 7.146 212.127 Kanatlı",
+     "deger": 7146,
+     "sayi_metni": "7.146"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2017": "Kurum alım tablosu metinde yok (görsel)."
+   }
+  },
+  "yurtici_kanatli_alim_adet": {
+   "birim": "adet",
+   "tanim": "Kurumun kanatlı (tavuk) alımı, tablo başlığı 'BAŞ (adet)'.",
+   "kapi": 1,
+   "degerler": {
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "KANATLI BAŞ 5.370.350 9.736.469 12.933.650 78.044.827",
+     "deger": 5370350,
+     "sayi_metni": "5.370.350"
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "KANATLI TAVUK 4.064.047 7.419.451 9.928.296 66.268.637",
+     "deger": 4064047,
+     "sayi_metni": "4.064.047"
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "KANATLI TAVUK 5.123.575 9.549.317 12.560.193 121.795.860",
+     "deger": 5123575,
+     "sayi_metni": "5.123.575"
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "KANATLI TAVUK 6.830.929 12.988.365 407.775.311",
+     "deger": 6830929,
+     "sayi_metni": "6.830.929"
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "Kanatlı Tavuk 7.279.996 18.312.145",
+     "deger": 7279996,
+     "sayi_metni": "7.279.996"
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Kanatlı Tavuk 6.841.270 12.769.443",
+     "deger": 6841270,
+     "sayi_metni": "6.841.270"
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "Kanatlı Tavuk 4.728.998 9.157.684",
+     "deger": 4728998,
+     "sayi_metni": "4.728.998"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Kanatlı satırı ya yok ya da sütun başlığı (adet/kg) metinde okunamıyor.",
+    "2010": "Kanatlı satırı ya yok ya da sütun başlığı (adet/kg) metinde okunamıyor.",
+    "2011": "Kanatlı satırı ya yok ya da sütun başlığı (adet/kg) metinde okunamıyor.",
+    "2012": "Kanatlı satırı ya yok ya da sütun başlığı (adet/kg) metinde okunamıyor.",
+    "2013": "Kanatlı satırı ya yok ya da sütun başlığı (adet/kg) metinde okunamıyor.",
+    "2014": "Kanatlı satırı ya yok ya da sütun başlığı (adet/kg) metinde okunamıyor.",
+    "2015": "Kanatlı satırı ya yok ya da sütun başlığı (adet/kg) metinde okunamıyor.",
+    "2016": "Kanatlı satırı ya yok ya da sütun başlığı (adet/kg) metinde okunamıyor.",
+    "2017": "Kanatlı satırı ya yok ya da sütun başlığı (adet/kg) metinde okunamıyor.",
+    "2018": "Kanatlı satırı ya yok ya da sütun başlığı (adet/kg) metinde okunamıyor."
+   }
+  },
+  "kurum_kurbanlik_alim_bas": {
+   "birim": "baş",
+   "tanim": "Kurumun kendi kurbanlık alımı (2009'da adak dahil). Bayram sonrası satılamayan hayvan alımı DEĞİLDİR.",
+   "kapi": 1,
+   "degerler": {
+    "2009": {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "Toplam ADAK KURBANI 277 50.372 515.588 Genel Toplam 7.666 1.084.832 12.308.848",
+     "deger": 7666,
+     "sayi_metni": "7.666",
+     "not": "Kurban 7.389 + adak kurbanı 277."
+    },
+    "2014": {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "KURBANLIK ALIMLARIMIZ Kombinalar Cinsi Baş Adedi Et Ton Karkas Birim Kg. Tutar ( Bin TL) Birim Fiyat (TL) Ağrı G. Sığır 762 123 160,88 2.120 17,29 Bingöl G. Sığır 388 62 159,45 1.039 16,79 Diyarbakır G. Sığır 375 58 155,48 1.008 17,29 Erzurum G. Sığır 975 151 154,84 2.606 17,26 Yozgat G. Sığır 30 5 152,03 78 17,30 Toplam 2.530 399 6.851",
+     "deger": 2530,
+     "sayi_metni": "2.530"
+    },
+    "2015": {
+     "kaynak": "esk_faaliyet_2015.txt",
+     "alinti": "YOZGAT G. Sığır 1.230 183 149,03 4.775 26,05 TOPLAM 2.703 411 9.780",
+     "deger": 2703,
+     "sayi_metni": "2.703",
+     "not": "Tablo başlığı metinde yok; kurbanlık olduğu toplam eşitliğinden okunmuştur (öz denetimde sınanır): kurban hariç alım 60.568 + 2.703 = kurbanlık dahil tablodaki sığır 63.119 + manda 152."
+    },
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "KURBANLIK ALIMLARIMIZ Kombinalar Cinsi Baş Adedi Canlı Birim Kg. Karkas Birim Kg. Tutar (TL.) Birim Fiyat (TL.) AĞRI G.Sığır 315 94.888 301,23 1.258.527,00 13,26 ERZURUM G.Sığır 604 198.509 328,66 2.516.514,00 12,68 DENİZLİ G.Sığır 450 147.156 327,01 1.829.520,00 12,43 YOZGAT G.Sığır 1.931 755.956 391,48 10.346.548,00 13,69 TOPLAM 3.300 1.196.509 15.951.109,00",
+     "deger": 3300,
+     "sayi_metni": "3.300"
+    },
+    "2017": {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "Toplam Kurbanlık B.Baş 4.484 1.828.268 25.717.153",
+     "deger": 4484,
+     "sayi_metni": "4.484"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2010": "Kurbanlık alım sayısı verilmiyor ('kurban' 0 kez geçiyor).",
+    "2011": "Kurbanlık alım sayısı verilmiyor ('kurban' 0 kez geçiyor).",
+    "2012": "Kurbanlık alım sayısı verilmiyor ('kurban' 0 kez geçiyor).",
+    "2013": "Kurbanlık alım sayısı verilmiyor ('kurban' 0 kez geçiyor).",
+    "2018": "Alım tablosu dipnotu: kurbanlık, ithal canlı kesimlik sığır alımına dahil edilmiş; ayrı sayı yok.",
+    "2019": "Kurbanlık alım sayısı verilmiyor ('kurban' 0 kez geçiyor).",
+    "2020": "Yalnız Kızılay adına vekâletle kurban alımı var (kizilay_vekaletle_kurban_bas).",
+    "2021": "Yalnız Kızılay adına vekâletle kurban alımı var (kizilay_vekaletle_kurban_bas).",
+    "2022": "Yalnız Kızılay adına vekâletle kurban alımı var (kizilay_vekaletle_kurban_bas).",
+    "2023": "Yalnız Kızılay adına vekâletle kurban alımı var (kizilay_vekaletle_kurban_bas).",
+    "2024": "Yalnız Kızılay adına vekâletle kurban alımı var (kizilay_vekaletle_kurban_bas).",
+    "2025": "Kurbanlık alım sayısı verilmiyor ('kurban' 1 kez geçiyor)."
+   }
+  },
+  "kizilay_vekaletle_kurban_bas": {
+   "birim": "adet",
+   "tanim": "Türk Kızılay adına vekâletle kurban kampanyası için alınan kurbanlık.",
+   "kapi": 1,
+   "degerler": {
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "Türk Kızılay Genel Müdürlüğü adına 6.925 adet Kurbanlık alımı",
+     "deger": 6925,
+     "sayi_metni": "6.925"
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "Kızılay adına 7.500 adet Kurbanlık hayvan temin edilerek",
+     "deger": 7500,
+     "sayi_metni": "7.500"
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "Türk Kızılay Genel Müdürlüğü adına 5.000 adet Kurbanlık alımı",
+     "deger": 5000,
+     "sayi_metni": "5.000"
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "Türk Kızılay Genel Müdürlüğü adına 1.800 adet Kurbanlık alımı",
+     "deger": 1800,
+     "sayi_metni": "1.800"
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Kızılay adına 2.000 adet kurbanlık büyükbaş hayvan temin edilerek",
+     "deger": 2000,
+     "sayi_metni": "2.000"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Kızılay adına kurbanlık alımı geçmiyor ('kızılay' 0 kez geçiyor).",
+    "2010": "Kızılay adına kurbanlık alımı geçmiyor ('kızılay' 0 kez geçiyor).",
+    "2011": "Kızılay adına kurbanlık alımı geçmiyor ('kızılay' 0 kez geçiyor).",
+    "2012": "Kızılay adına kurbanlık alımı geçmiyor ('kızılay' 0 kez geçiyor).",
+    "2013": "Kızılay adına kurbanlık alımı geçmiyor ('kızılay' 0 kez geçiyor).",
+    "2014": "Kızılay adına kurbanlık alımı geçmiyor ('kızılay' 1 kez geçiyor).",
+    "2015": "Kızılay adına kurbanlık alımı geçmiyor ('kızılay' 1 kez geçiyor).",
+    "2016": "Kızılay adına kurbanlık alımı geçmiyor ('kızılay' 1 kez geçiyor).",
+    "2017": "Kızılay adına kurbanlık alımı geçmiyor ('kızılay' 1 kez geçiyor).",
+    "2018": "Kızılay adına kurbanlık alımı geçmiyor ('kızılay' 1 kez geçiyor).",
+    "2019": "Kızılay adına kurbanlık alımı geçmiyor ('kızılay' 1 kez geçiyor).",
+    "2025": "Kızılay adına kurbanlık alımı geçmiyor ('kızılay' 1 kez geçiyor)."
+   }
+  },
+  "sut_regulasyon_cig_sut_ton": {
+   "birim": "ton",
+   "tanim": "Süt regülasyonu kapsamında süt tozuna işlenmek üzere alınan/gönderilen çiğ süt.",
+   "kapi": 1,
+   "degerler": {
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "yaklaşık olarak 238 bin ton çiğ süt alımı",
+     "deger": 238000,
+     "sayi_metni": "238 bin",
+     "yaklasik": true
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "yaklaşık 174.116 ton süt gönderilmiştir. 17 farklı tesiste",
+     "deger": 174116,
+     "sayi_metni": "174.116",
+     "yaklasik": true
+    },
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "yaklaşık 133.019 ton süt gönderilmiştir. 17 farklı tesiste",
+     "deger": 133019,
+     "sayi_metni": "133.019",
+     "yaklasik": true
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "süt regülasyon uygulama talimatı verilmemiştir",
+     "deger": 0,
+     "sifir_ifadesi": "süt regülasyon uygulama talimatı verilmemiştir"
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "yaklaşık 47.390 ton süt gönderilmiştir",
+     "deger": 47390,
+     "sayi_metni": "47.390",
+     "yaklasik": true
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "2022 yılında süt piyasalarında regülasyon ihtiyacı oluşmadığı için uygulanmamıştır.",
+     "deger": 0,
+     "sifir_ifadesi": "2022 yılında süt piyasalarında regülasyon ihtiyacı oluşmadığı için uygulanmamıştır."
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "yaklaşık 22.057 ton süt gönderilmiştir. 15 farklı tesiste",
+     "deger": 22057,
+     "sayi_metni": "22.057",
+     "yaklasik": true
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Süt regülasyonu yok; ilk resmi müdahale alımı 24.03.2016 (2016 raporu).",
+    "2010": "Süt regülasyonu yok; ilk resmi müdahale alımı 24.03.2016 (2016 raporu).",
+    "2011": "Süt regülasyonu yok; ilk resmi müdahale alımı 24.03.2016 (2016 raporu).",
+    "2012": "Süt regülasyonu yok; ilk resmi müdahale alımı 24.03.2016 (2016 raporu).",
+    "2013": "Süt regülasyonu yok; ilk resmi müdahale alımı 24.03.2016 (2016 raporu).",
+    "2014": "Süt regülasyonu yok; ilk resmi müdahale alımı 24.03.2016 (2016 raporu).",
+    "2015": "Süt regülasyonu yok; ilk resmi müdahale alımı 24.03.2016 (2016 raporu).",
+    "2017": "Çiğ süt miktarı verilmiyor; yalnız süt tozu alımı var.",
+    "2024": "Regülasyon için çiğ süt miktarı verilmiyor; yalnız ürün (süt tozu/krema/tereyağı) alımı var.",
+    "2025": "Regülasyon için çiğ süt miktarı verilmiyor; yalnız ürün (süt tozu/krema/tereyağı) alımı var."
+   }
+  },
+  "sut_regulasyon_yagsiz_sut_tozu_kg": {
+   "birim": "kg",
+   "tanim": "Süt regülasyonu kapsamında satın alınan yağsız süt tozu.",
+   "kapi": 1,
+   "degerler": {
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "SÜT TOZU ALIM TABLOSU Kombinalar Cinsi Süt Tozu (Kg) Tutar (TL.) Alım Gideri (TL) Birim Fiyat (TL.) ADANA Süt Tozu 1.574.150 14.931.565,00 410.392,84 9,75 DENİZLİ Süt Tozu 9.599.232 91.198.429,32 1.575.395,15 9,66 SAKARYA Süt Tozu 2.654.831 25.305.641,40 506.141,29 9,72 SİNCAN Süt Tozu 4.937.939 46.865.459,58 643.110,67 9,62 TOPLAM 18.766.151,92 178.301.095,30",
+     "deger": 18766151.92,
+     "sayi_metni": "18.766.151,92",
+     "not": "2016 regülasyonunda 20.072 ton üretimin 18.766 tonu 2016'da alındı, 1.306 tonu 2017'ye kaldı."
+    },
+    "2017": {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "2017 YILI SÜT TOZU ALIMLARI YIL KOMBİNA SÜT TOZU MİKTARI(KG) Tutar (TL) 2017 ADANA 5.721.950 59.977.214 DENİZLİ 12.147.027 126.838.743 SAKARYA 4.446.803 46.927.144 SİNCAN 26.183.453 274.967.268 Genel Toplam 48.499.233 508.710.369",
+     "deger": 48499233,
+     "sayi_metni": "48.499.233"
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "SİNCAN 8.514.125 89.202.040 GENEL TOPLAM 14.151.608 148.637.247",
+     "deger": 14151608,
+     "sayi_metni": "14.151.608",
+     "not": "Metin 'yaklaşık 14.153 ton' diyor (çelişkiler)."
+    },
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "SİNCAN 6.982.100 90.633.505 Toplam 10.911.252 140.819.114,75",
+     "deger": 10911252,
+     "sayi_metni": "10.911.252"
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "süt regülasyon uygulama talimatı verilmemiştir",
+     "deger": 0,
+     "sifir_ifadesi": "süt regülasyon uygulama talimatı verilmemiştir"
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "toplam yağsız süt tozu miktarı 3.842.199 kg",
+     "deger": 3842199,
+     "sayi_metni": "3.842.199"
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "2022 yılında süt piyasalarında regülasyon ihtiyacı oluşmadığı için uygulanmamıştır.",
+     "deger": 0,
+     "sifir_ifadesi": "2022 yılında süt piyasalarında regülasyon ihtiyacı oluşmadığı için uygulanmamıştır."
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "Sincan Et Kombinası Müdürlüğü Yağsız Süt Tozu 1.528.375 kg TOPLAM 1.783.080 kg",
+     "deger": 1783080,
+     "sayi_metni": "1.783.080"
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Sincan Et Kombinası Müdürlüğü Yağsız Süt Tozu 2.699.825 kg TOPLAM 3.608.804 kg",
+     "deger": 3608804,
+     "sayi_metni": "3.608.804"
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "Genel Toplam 34.926.356 3.673.946 4.369.865",
+     "deger": 34926356,
+     "sayi_metni": "34.926.356",
+     "not": "Tablo 27 (süt tozu | krema | tereyağı). Performans bölümü 34.020.890 kg diyor (çelişkiler)."
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Süt regülasyonu yok; ilk resmi müdahale alımı 24.03.2016 (2016 raporu).",
+    "2010": "Süt regülasyonu yok; ilk resmi müdahale alımı 24.03.2016 (2016 raporu).",
+    "2011": "Süt regülasyonu yok; ilk resmi müdahale alımı 24.03.2016 (2016 raporu).",
+    "2012": "Süt regülasyonu yok; ilk resmi müdahale alımı 24.03.2016 (2016 raporu).",
+    "2013": "Süt regülasyonu yok; ilk resmi müdahale alımı 24.03.2016 (2016 raporu).",
+    "2014": "Süt regülasyonu yok; ilk resmi müdahale alımı 24.03.2016 (2016 raporu).",
+    "2015": "Süt regülasyonu yok; ilk resmi müdahale alımı 24.03.2016 (2016 raporu)."
+   }
+  },
+  "sut_regulasyon_krema_kg": {
+   "birim": "kg",
+   "tanim": "Süt regülasyonu kapsamında satın alınan %65'lik pastörize krema.",
+   "kapi": 1,
+   "degerler": {
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "2019 % 65’lik Pastörize Krema DENİZLİ 18.861 339.498",
+     "deger": 18861,
+     "sayi_metni": "18.861",
+     "not": "Tablo 20; metnin bir yerinde 18.816 kg yazıyor (çelişkiler)."
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "süt regülasyon uygulama talimatı verilmemiştir",
+     "deger": 0,
+     "sifir_ifadesi": "süt regülasyon uygulama talimatı verilmemiştir"
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "%65’lik pastörize krema miktarı 1.430.259 kg",
+     "deger": 1430259,
+     "sayi_metni": "1.430.259"
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "2022 yılında süt piyasalarında regülasyon ihtiyacı oluşmadığı için uygulanmamıştır.",
+     "deger": 0,
+     "sifir_ifadesi": "2022 yılında süt piyasalarında regülasyon ihtiyacı oluşmadığı için uygulanmamıştır."
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "Genel Toplam 34.926.356 3.673.946 4.369.865",
+     "deger": 3673946,
+     "sayi_metni": "3.673.946"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Krema alımı yok; ilk krema alımı 2019 (2019 raporu: 'ilk defa').",
+    "2010": "Krema alımı yok; ilk krema alımı 2019 (2019 raporu: 'ilk defa').",
+    "2011": "Krema alımı yok; ilk krema alımı 2019 (2019 raporu: 'ilk defa').",
+    "2012": "Krema alımı yok; ilk krema alımı 2019 (2019 raporu: 'ilk defa').",
+    "2013": "Krema alımı yok; ilk krema alımı 2019 (2019 raporu: 'ilk defa').",
+    "2014": "Krema alımı yok; ilk krema alımı 2019 (2019 raporu: 'ilk defa').",
+    "2015": "Krema alımı yok; ilk krema alımı 2019 (2019 raporu: 'ilk defa').",
+    "2016": "Krema alımı yok; ilk krema alımı 2019 (2019 raporu: 'ilk defa').",
+    "2017": "Krema alımı yok; ilk krema alımı 2019 (2019 raporu: 'ilk defa').",
+    "2018": "Krema alımı yok; ilk krema alımı 2019 (2019 raporu: 'ilk defa').",
+    "2023": "Krema alım miktarı verilmiyor.",
+    "2024": "Krema alım miktarı verilmiyor."
+   }
+  },
+  "sut_regulasyon_tereyag_kg": {
+   "birim": "kg",
+   "tanim": "Süt regülasyonu kapsamında satın alınan tereyağı.",
+   "kapi": 1,
+   "degerler": {
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "süt regülasyon uygulama talimatı verilmemiştir",
+     "deger": 0,
+     "sifir_ifadesi": "süt regülasyon uygulama talimatı verilmemiştir"
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "2022 yılında süt piyasalarında regülasyon ihtiyacı oluşmadığı için uygulanmamıştır.",
+     "deger": 0,
+     "sifir_ifadesi": "2022 yılında süt piyasalarında regülasyon ihtiyacı oluşmadığı için uygulanmamıştır."
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "Genel Toplam 34.926.356 3.673.946 4.369.865",
+     "deger": 4369865,
+     "sayi_metni": "4.369.865"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Tereyağı alımı geçmiyor (yalnız 2025 tablosunda).",
+    "2010": "Tereyağı alımı geçmiyor (yalnız 2025 tablosunda).",
+    "2011": "Tereyağı alımı geçmiyor (yalnız 2025 tablosunda).",
+    "2012": "Tereyağı alımı geçmiyor (yalnız 2025 tablosunda).",
+    "2013": "Tereyağı alımı geçmiyor (yalnız 2025 tablosunda).",
+    "2014": "Tereyağı alımı geçmiyor (yalnız 2025 tablosunda).",
+    "2015": "Tereyağı alımı geçmiyor (yalnız 2025 tablosunda).",
+    "2016": "Tereyağı alımı geçmiyor (yalnız 2025 tablosunda).",
+    "2017": "Tereyağı alımı geçmiyor (yalnız 2025 tablosunda).",
+    "2018": "Tereyağı alımı geçmiyor (yalnız 2025 tablosunda).",
+    "2019": "Tereyağı alımı geçmiyor (yalnız 2025 tablosunda).",
+    "2021": "Tereyağı alımı geçmiyor (yalnız 2025 tablosunda).",
+    "2023": "Tereyağı alımı geçmiyor (yalnız 2025 tablosunda).",
+    "2024": "Tereyağı alımı geçmiyor (yalnız 2025 tablosunda)."
+   }
+  },
+  "cig_sut_alim_litre": {
+   "birim": "litre",
+   "tanim": "Kurumun kendi süt işletmesi için çiğ süt alımı (serbest + sözleşmeli).",
+   "kapi": 1,
+   "degerler": {
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "SERBEST ÇİĞ SÜT 270.459 SÖZLEŞMELİ ÇİĞ SÜT 1.643.184 TOPLAM 1.913.643",
+     "deger": 1913643,
+     "sayi_metni": "1.913.643"
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "toplamda 7.886.397 litre çiğ süt alınmıştır",
+     "deger": 7886397,
+     "sayi_metni": "7.886.397"
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "toplamda 10.989.273 litre çiğ süt alınmıştır",
+     "deger": 10989273,
+     "sayi_metni": "10.989.273"
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "11.408.751 litre çiğ süt alınmıştır",
+     "deger": 11408751,
+     "sayi_metni": "11.408.751"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Litre cinsinden çiğ süt alımı yok (Yozgat Süt İşletmesi üretime 19.01.2022'de başladı — 2022 raporu).",
+    "2010": "Litre cinsinden çiğ süt alımı yok (Yozgat Süt İşletmesi üretime 19.01.2022'de başladı — 2022 raporu).",
+    "2011": "Litre cinsinden çiğ süt alımı yok (Yozgat Süt İşletmesi üretime 19.01.2022'de başladı — 2022 raporu).",
+    "2012": "Litre cinsinden çiğ süt alımı yok (Yozgat Süt İşletmesi üretime 19.01.2022'de başladı — 2022 raporu).",
+    "2013": "Litre cinsinden çiğ süt alımı yok (Yozgat Süt İşletmesi üretime 19.01.2022'de başladı — 2022 raporu).",
+    "2014": "Litre cinsinden çiğ süt alımı yok (Yozgat Süt İşletmesi üretime 19.01.2022'de başladı — 2022 raporu).",
+    "2015": "Litre cinsinden çiğ süt alımı yok (Yozgat Süt İşletmesi üretime 19.01.2022'de başladı — 2022 raporu).",
+    "2016": "Litre cinsinden çiğ süt alımı yok (Yozgat Süt İşletmesi üretime 19.01.2022'de başladı — 2022 raporu).",
+    "2017": "Litre cinsinden çiğ süt alımı yok (Yozgat Süt İşletmesi üretime 19.01.2022'de başladı — 2022 raporu).",
+    "2018": "Litre cinsinden çiğ süt alımı yok (Yozgat Süt İşletmesi üretime 19.01.2022'de başladı — 2022 raporu).",
+    "2019": "Litre cinsinden çiğ süt alımı yok (Yozgat Süt İşletmesi üretime 19.01.2022'de başladı — 2022 raporu).",
+    "2020": "Litre cinsinden çiğ süt alımı yok (Yozgat Süt İşletmesi üretime 19.01.2022'de başladı — 2022 raporu).",
+    "2021": "Litre cinsinden çiğ süt alımı yok (Yozgat Süt İşletmesi üretime 19.01.2022'de başladı — 2022 raporu)."
+   }
+  },
+  "ic_alim_tutari_tl": {
+   "birim": "TL",
+   "tanim": "Alım faaliyetleri tablosu, 'İç Alım Toplamı' (gerçekleşen; hammadde + malzeme).",
+   "kapi": 1,
+   "degerler": {
+    "2017": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "İç Alım Toplamı 792.244.031,36 1.163.450.000,00",
+     "deger": 792244031.36,
+     "sayi_metni": "792.244.031,36",
+     "not": "2018 raporunun önceki yıl sütunu."
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "İç Alım Toplamı 792.244.031,36 1.163.450.000,00 1.615.501.949,41",
+     "deger": 1615501949.41,
+     "sayi_metni": "1.615.501.949,41"
+    },
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "İç Alım Toplamı 1.615.501.949,41 2.990.060.000,00 2.455.847.137,39",
+     "deger": 2455847137.39,
+     "sayi_metni": "2.455.847.137,39"
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "İç Alım Toplamı 2.456.015.056,80 432.872.000,00 373.664.434,38",
+     "deger": 373664434.38,
+     "sayi_metni": "373.664.434,38"
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "İç Alım Toplamı 373.664.434,38 1.241.151.600,00 831.311.005,71",
+     "deger": 831311005.71,
+     "sayi_metni": "831.311.005,71"
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "İç Alım Toplamı 831.467.483,10 2.717.543.230,00 2.476.400.896,50",
+     "deger": 2476400896.5,
+     "sayi_metni": "2.476.400.896,50"
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "İç Alım Toplamı 2.476.400.896,50 4.604.440.251,00 1.683.068.918,00",
+     "deger": 1683068918,
+     "sayi_metni": "1.683.068.918,00"
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "İç Alım Toplamı 1.683.068.918 6.044.617.400 2.667.260.296",
+     "deger": 2667260296,
+     "sayi_metni": "2.667.260.296"
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "İç Alım Toplamı 2.667.260.296 13.242.924.800 8.824.044.030",
+     "deger": 8824044030,
+     "sayi_metni": "8.824.044.030"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Alım tablosunda iç/dış alım ayrımı yok (ilk kez 2018 raporunda, 2017 karşılaştırmasıyla).",
+    "2010": "Alım tablosunda iç/dış alım ayrımı yok (ilk kez 2018 raporunda, 2017 karşılaştırmasıyla).",
+    "2011": "Alım tablosunda iç/dış alım ayrımı yok (ilk kez 2018 raporunda, 2017 karşılaştırmasıyla).",
+    "2012": "Alım tablosunda iç/dış alım ayrımı yok (ilk kez 2018 raporunda, 2017 karşılaştırmasıyla).",
+    "2013": "Alım tablosunda iç/dış alım ayrımı yok (ilk kez 2018 raporunda, 2017 karşılaştırmasıyla).",
+    "2014": "Alım tablosunda iç/dış alım ayrımı yok (ilk kez 2018 raporunda, 2017 karşılaştırmasıyla).",
+    "2015": "Alım tablosunda iç/dış alım ayrımı yok (ilk kez 2018 raporunda, 2017 karşılaştırmasıyla).",
+    "2016": "Alım tablosunda iç/dış alım ayrımı yok (ilk kez 2018 raporunda, 2017 karşılaştırmasıyla)."
+   }
+  },
+  "dis_alim_tutari_tl": {
+   "birim": "TL",
+   "tanim": "Alım faaliyetleri tablosu, 'Dış Alım Toplamı' (gerçekleşen).",
+   "kapi": 2,
+   "degerler": {
+    "2017": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "Dış Alım Toplamı 3.124.349.793,87 3.292.192.000,00",
+     "deger": 3124349793.87,
+     "sayi_metni": "3.124.349.793,87",
+     "not": "2018 raporunun önceki yıl sütunu."
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "Dış Alım Toplamı 3.124.349.793,87 3.292.192.000,00 2.963.398.791,92",
+     "deger": 2963398791.92,
+     "sayi_metni": "2.963.398.791,92"
+    },
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "Dış Alım Toplamı 2.963.398.791,92 232.320.000,00 79.035.652,19",
+     "deger": 79035652.19,
+     "sayi_metni": "79.035.652,19"
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "Dış Alım Toplamı 79.035.652,19 157.510.250,00 163.611.726,88",
+     "deger": 163611726.88,
+     "sayi_metni": "163.611.726,88"
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "Dış Alım Toplamı 163.611.726,88 0,00 62.870.319,61",
+     "deger": 62870319.61,
+     "sayi_metni": "62.870.319,61"
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "Dış Alım Toplamı 62.870.319,61 49.881.340,00 49.881.971,04",
+     "deger": 49881971.04,
+     "sayi_metni": "49.881.971,04"
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "Dış Alım Toplamı 49.881.971,04 7.034.678.950,00 9.587.280.554,30",
+     "deger": 9587280554.3,
+     "sayi_metni": "9.587.280.554,30"
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Dış Alım Toplamı 9.587.280.554 46.322.722.050 38.111.351.327",
+     "deger": 38111351327,
+     "sayi_metni": "38.111.351.327"
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "Dış Alım Toplamı 38.111.351.327 34.755.100.000 50.018.326.689,93",
+     "deger": 50018326689.93,
+     "sayi_metni": "50.018.326.689,93"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Alım tablosunda iç/dış alım ayrımı yok (ilk kez 2018 raporunda, 2017 karşılaştırmasıyla).",
+    "2010": "Alım tablosunda iç/dış alım ayrımı yok (ilk kez 2018 raporunda, 2017 karşılaştırmasıyla).",
+    "2011": "Alım tablosunda iç/dış alım ayrımı yok (ilk kez 2018 raporunda, 2017 karşılaştırmasıyla).",
+    "2012": "Alım tablosunda iç/dış alım ayrımı yok (ilk kez 2018 raporunda, 2017 karşılaştırmasıyla).",
+    "2013": "Alım tablosunda iç/dış alım ayrımı yok (ilk kez 2018 raporunda, 2017 karşılaştırmasıyla).",
+    "2014": "Alım tablosunda iç/dış alım ayrımı yok (ilk kez 2018 raporunda, 2017 karşılaştırmasıyla).",
+    "2015": "Alım tablosunda iç/dış alım ayrımı yok (ilk kez 2018 raporunda, 2017 karşılaştırmasıyla).",
+    "2016": "Alım tablosunda iç/dış alım ayrımı yok (ilk kez 2018 raporunda, 2017 karşılaştırmasıyla)."
+   }
+  },
+  "net_satislar_tl": {
+   "birim": "TL",
+   "tanim": "Gelir tablosu 'Net Satışlar' (her yıl kendi raporundan).",
+   "kapi": null,
+   "degerler": {
+    "2009": {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "C) NET SATIŞLAR 219.352.678,12",
+     "deger": 219352678.12,
+     "sayi_metni": "219.352.678,12"
+    },
+    "2010": {
+     "kaynak": "esk_faaliyet_2010.txt",
+     "alinti": "NET SATIŞLAR 219.352.678 481.311.191",
+     "deger": 481311191,
+     "sayi_metni": "481.311.191"
+    },
+    "2011": {
+     "kaynak": "esk_faaliyet_2011.txt",
+     "alinti": "NET SATIŞLAR 481.311.191 492.713.767",
+     "deger": 492713767,
+     "sayi_metni": "492.713.767"
+    },
+    "2012": {
+     "kaynak": "esk_faaliyet_2012.txt",
+     "alinti": "C. NET SATIŞLAR 531.972.537 492.713.767",
+     "deger": 531972537,
+     "sayi_metni": "531.972.537",
+     "not": "2012 raporunda sütun sırası (2012, 2011)."
+    },
+    "2013": {
+     "kaynak": "esk_faaliyet_2013.txt",
+     "alinti": "NET SATIŞLAR 531.123.064,10 545.790.954,59",
+     "deger": 545790954.59,
+     "sayi_metni": "545.790.954,59"
+    },
+    "2014": {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "C. N ET S ATIŞ LAR 545.790.954,59 604.218.361,96",
+     "deger": 604218361.96,
+     "sayi_metni": "604.218.361,96"
+    },
+    "2015": {
+     "kaynak": "esk_faaliyet_2015.txt",
+     "alinti": "NET SATIŞLAR 604.218.361,96 859.852.454,42",
+     "deger": 859852454.42,
+     "sayi_metni": "859.852.454,42"
+    },
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "NET SATIŞLAR 859.852.454,42 2.491.843.707,59",
+     "deger": 2491843707.59,
+     "sayi_metni": "2.491.843.707,59"
+    },
+    "2017": {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "NET SATIŞLAR 2.491.843.707,59 4.372.714.481,89",
+     "deger": 4372714481.89,
+     "sayi_metni": "4.372.714.481,89"
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "Net Satışlar 4.372.714.481,89 3.907.385.157,24",
+     "deger": 3907385157.24,
+     "sayi_metni": "3.907.385.157,24"
+    },
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "Net Satışlar 3.907.385.157,24 2.027.521.444,17",
+     "deger": 2027521444.17,
+     "sayi_metni": "2.027.521.444,17"
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "Net Satışlar 2.027.521.444,17 2.421.566.620,65",
+     "deger": 2421566620.65,
+     "sayi_metni": "2.421.566.620,65"
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "Net Satışlar 2.421.566.620,65 1.776.389.519,77",
+     "deger": 1776389519.77,
+     "sayi_metni": "1.776.389.519,77"
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "Net Satışlar 1.776.389.519,77 2.573.495.793,16",
+     "deger": 2573495793.16,
+     "sayi_metni": "2.573.495.793,16"
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "Net Satışlar 2.573.495.793,16 13.418.970.221,91",
+     "deger": 13418970221.91,
+     "sayi_metni": "13.418.970.221,91"
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Net Satışlar 13.418.970.222 55.632.931.361",
+     "deger": 55632931361,
+     "sayi_metni": "55.632.931.361"
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "Net Satışlar 55.632.931.361 71.842.401.682",
+     "deger": 71842401682,
+     "sayi_metni": "71.842.401.682"
+    }
+   },
+   "bulunamayan_yillar": {}
+  },
+  "faaliyet_kar_zarar_tl": {
+   "birim": "TL",
+   "tanim": "Gelir tablosu 'Faaliyet Kârı veya Zararı' (her yıl kendi raporundan).",
+   "kapi": null,
+   "degerler": {
+    "2009": {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "FAALİYET KÂRI VEYA ZARARI -32.360.271,64",
+     "deger": -32360271.64,
+     "sayi_metni": "-32.360.271,64"
+    },
+    "2010": {
+     "kaynak": "esk_faaliyet_2010.txt",
+     "alinti": "FAALİYET KARI VEYA ZARARI -32.360.272 -8.090.077",
+     "deger": -8090077,
+     "sayi_metni": "-8.090.077"
+    },
+    "2011": {
+     "kaynak": "esk_faaliyet_2011.txt",
+     "alinti": "FAALİYET KARI VEYA ZARARI -8.090.077 -49.251.851",
+     "deger": -49251851,
+     "sayi_metni": "-49.251.851"
+    },
+    "2012": {
+     "kaynak": "esk_faaliyet_2012.txt",
+     "alinti": "FAALİYET KARI VEYA ZARARI 21.492.300 -49.251.851",
+     "deger": 21492300,
+     "sayi_metni": "21.492.300",
+     "not": "Kaynakta eksi işareti yok; 2013 raporu aynı tutarı -21.492.300,48 veriyor (çelişkiler)."
+    },
+    "2013": {
+     "kaynak": "esk_faaliyet_2013.txt",
+     "alinti": "FAALİYET KARI VEYA ZARARI -21.492.300,48 -38.434.185,45",
+     "deger": -38434185.45,
+     "sayi_metni": "-38.434.185,45"
+    },
+    "2014": {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "FAALİYET KARI VEYA ZARARI -38.434.185,45 -86.444.893,31",
+     "deger": -86444893.31,
+     "sayi_metni": "-86.444.893,31"
+    },
+    "2015": {
+     "kaynak": "esk_faaliyet_2015.txt",
+     "alinti": "FAALİYET KARI VEYA ZARARI -86.444.893,31 71.885.625,30",
+     "deger": 71885625.3,
+     "sayi_metni": "71.885.625,30"
+    },
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "FAALİYET KARI VEYA ZARARI 71.885.625,30 230.903.809,43",
+     "deger": 230903809.43,
+     "sayi_metni": "230.903.809,43"
+    },
+    "2017": {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "FAALİYET KARI VEYA ZARARI 230.903.809,43 195.836.223,68",
+     "deger": 195836223.68,
+     "sayi_metni": "195.836.223,68"
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "Faaliyet Karı/Zararı 195.836.223,68 -379.193.787,27",
+     "deger": -379193787.27,
+     "sayi_metni": "-379.193.787,27"
+    },
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "Faaliyet Karı/Zararı -379.193.787,27 -93.398.832,80",
+     "deger": -93398832.8,
+     "sayi_metni": "-93.398.832,80"
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "Faaliyet Karı/Zararı -93.398.832,80 -199.536.988,27",
+     "deger": -199536988.27,
+     "sayi_metni": "-199.536.988,27"
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "Faaliyet Karı/Zararı -199.536.988,27 -262.460.467,54",
+     "deger": -262460467.54,
+     "sayi_metni": "-262.460.467,54"
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "Faaliyet Kârı/Zararı -262.460.467,54 -652.443.709,13",
+     "deger": -652443709.13,
+     "sayi_metni": "-652.443.709,13"
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "Faaliyet Kârı/Zararı -652.443.709,13 764.249.781,33",
+     "deger": 764249781.33,
+     "sayi_metni": "764.249.781,33"
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Faaliyet Karı/Zararı 764.249.781 10.998.289.800",
+     "deger": 10998289800,
+     "sayi_metni": "10.998.289.800"
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "Faaliyet Karı/Zararı 10.998.289.800 8.485.409.728",
+     "deger": 8485409728,
+     "sayi_metni": "8.485.409.728"
+    }
+   },
+   "bulunamayan_yillar": {}
+  },
+  "donem_net_kar_zarar_tl": {
+   "birim": "TL",
+   "tanim": "Gelir tablosu 'Dönem Net Kârı veya Zararı' (her yıl kendi raporundan).",
+   "kapi": null,
+   "degerler": {
+    "2009": {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "D Ö N E M N E T KÂRI veya Z A R A R I -28.663.398,61",
+     "deger": -28663398.61,
+     "sayi_metni": "-28.663.398,61"
+    },
+    "2010": {
+     "kaynak": "esk_faaliyet_2010.txt",
+     "alinti": "DÖNEM NET KARI VEYA ZARARI -28.663.399 -9.391.556",
+     "deger": -9391556,
+     "sayi_metni": "-9.391.556"
+    },
+    "2011": {
+     "kaynak": "esk_faaliyet_2011.txt",
+     "alinti": "DÖNEM NET KARI VEYA ZARARI -9.391.556 -48.854.011",
+     "deger": -48854011,
+     "sayi_metni": "-48.854.011"
+    },
+    "2012": {
+     "kaynak": "esk_faaliyet_2012.txt",
+     "alinti": "DÖNEM NET KARI VEYA ZARARI -25.065.523 -48.854.011",
+     "deger": -25065523,
+     "sayi_metni": "-25.065.523"
+    },
+    "2013": {
+     "kaynak": "esk_faaliyet_2013.txt",
+     "alinti": "DÖNEM NET KARI VEYA ZARARI -25.533.729,49 -45.447.294,94",
+     "deger": -45447294.94,
+     "sayi_metni": "-45.447.294,94"
+    },
+    "2014": {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "DÖNEM NET KARI VEYA ZARARI -45.447.294,94 -91.141.508,28",
+     "deger": -91141508.28,
+     "sayi_metni": "-91.141.508,28"
+    },
+    "2015": {
+     "kaynak": "esk_faaliyet_2015.txt",
+     "alinti": "DÖNEM NET KARI VEYA ZARARI -91.141.508,28 67.492.614,29",
+     "deger": 67492614.29,
+     "sayi_metni": "67.492.614,29"
+    },
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "DÖNEM NET KARI VEYA ZARARI 67.492.614,29 202.393.532,52",
+     "deger": 202393532.52,
+     "sayi_metni": "202.393.532,52"
+    },
+    "2017": {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "DÖNEM NET KARI VEYA ZARARI 190.567.193,66 223.453.487,86",
+     "deger": 223453487.86,
+     "sayi_metni": "223.453.487,86"
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "Dönem Net Karı/Zararı 279.337.370,03 -491.116.178,90",
+     "deger": -491116178.9,
+     "sayi_metni": "-491.116.178,90"
+    },
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "Dönem Net Karı/Zararı -491.116.178,90 -34.664.593,03",
+     "deger": -34664593.03,
+     "sayi_metni": "-34.664.593,03"
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "Dönem Net Karı/Zararı -34.664.593,03 -222.991.213,42",
+     "deger": -222991213.42,
+     "sayi_metni": "-222.991.213,42"
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "Dönem Net Karı/Zararı -222.991.213,42 -520.990.486,65",
+     "deger": -520990486.65,
+     "sayi_metni": "-520.990.486,65"
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "Dönem Net Kârı/Zararı -520.990.486,65 -706.449.664,52",
+     "deger": -706449664.52,
+     "sayi_metni": "-706.449.664,52"
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "Dönem Net Kârı/Zararı -706.449.664,52 550.375.236,27",
+     "deger": 550375236.27,
+     "sayi_metni": "550.375.236,27"
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Dönem Net Karı/Zararı 550.375.236 11.017.971.772",
+     "deger": 11017971772,
+     "sayi_metni": "11.017.971.772"
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "Dönem Net Karı/Zararı 11.017.971.772 8.408.483.320",
+     "deger": 8408483320,
+     "sayi_metni": "8.408.483.320"
+    }
+   },
+   "bulunamayan_yillar": {}
+  },
+  "sermaye_kayitli_tl": {
+   "birim": "TL",
+   "tanim": "Kayıtlı (taahhüt edilen) sermaye; raporun verdiği son karar itibarıyla.",
+   "kapi": null,
+   "degerler": {
+    "2009": {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "Öz kaynakların; 510.000.000,00 TL Kayıtlı sermaye, 474.102.000,00 TL Ödenmiş sermaye",
+     "deger": 510000000,
+     "sayi_metni": "510.000.000,00"
+    },
+    "2010": {
+     "kaynak": "esk_faaliyet_2010.txt",
+     "alinti": "Sermayesinin tamamı Devlete aittir. 610.000.000 610.000.000,00 532.652.000 87,32",
+     "deger": 610000000,
+     "sayi_metni": "610.000.000"
+    },
+    "2011": {
+     "kaynak": "esk_faaliyet_2011.txt",
+     "alinti": "645.000.000 645.000.000,00 601.652.600 93,28 43.347.400",
+     "deger": 645000000,
+     "sayi_metni": "645.000.000"
+    },
+    "2012": {
+     "kaynak": "esk_faaliyet_2012.txt",
+     "alinti": "kayıtlı sermayesi 725.000.000 TL olup 643.652.600 TL ödenmiş",
+     "deger": 725000000,
+     "sayi_metni": "725.000.000"
+    },
+    "2013": {
+     "kaynak": "esk_faaliyet_2013.txt",
+     "alinti": "2012/T-20 sayılı kararları ile Kurumumuzun sermayesi 80.000.000,00 TL artırılarak 725.000.000,00 TL ye çıkarılmıştır",
+     "deger": 725000000,
+     "sayi_metni": "725.000.000,00",
+     "not": "2013 raporundaki son sermaye kararı (YPK 31/12/2012)."
+    },
+    "2014": {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "Kayıtlı sermaye tutarı 780.000.000,00 Ödenmiş sermaye 780.000.000,00",
+     "deger": 780000000,
+     "sayi_metni": "780.000.000,00"
+    },
+    "2015": {
+     "kaynak": "esk_faaliyet_2015.txt",
+     "alinti": "Kayıtlı sermaye tutarı 850.000.000,00 Ödenmiş sermaye 829.000.000,00",
+     "deger": 850000000,
+     "sayi_metni": "850.000.000,00"
+    },
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "Kayıtlı sermaye tutarı 880.000.000,00 Ödenmiş sermaye 854.000.000,00",
+     "deger": 880000000,
+     "sayi_metni": "880.000.000,00"
+    },
+    "2017": {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "Kayıtlı sermaye tutarı 880.000.000,00 Ödenmiş sermaye 854.000.000,00",
+     "deger": 880000000,
+     "sayi_metni": "880.000.000,00"
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "Kayıtlı Sermaye Tutarı 1.030.000.000* Ödenmiş Sermaye 1.004.000.000",
+     "deger": 1030000000,
+     "sayi_metni": "1.030.000.000",
+     "not": "Dipnot: 14/03/2019 tarihli 820 sayılı CB Kararı ile 1.230.000.000 TL olarak belirlendi."
+    },
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "Kayıtlı Sermaye Tutarı 1.304.000.000 Ödenmiş Sermaye 1.304.000.000",
+     "deger": 1304000000,
+     "sayi_metni": "1.304.000.000"
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "Sermayesinin tamamı Devlete aittir. 1.304.000.000 1.304.000.000 1.304.000.000 100",
+     "deger": 1304000000,
+     "sayi_metni": "1.304.000.000"
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "Sermayesinin tamamı Devlete aittir. 1.704.000.000 1.704.000.000 1.304.000.000 400.000.000",
+     "deger": 1704000000,
+     "sayi_metni": "1.704.000.000"
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "Sermayesinin tamamı Devlete aittir. 2.785.000.000 2.585.000.000 200.000.000",
+     "deger": 2785000000,
+     "sayi_metni": "2.785.000.000",
+     "not": "Kararın tarihi 06/01/2023 (rapor yılından sonra)."
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "Sermayesinin tamamı Devlete aittir. 4.385.000.000 2.785.000.000 1.600.000.000",
+     "deger": 4385000000,
+     "sayi_metni": "4.385.000.000"
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Sermayesinin tamamı Devlete aittir. 4.385.000.000 2.785.000.000 1.600.000.000",
+     "deger": 4385000000,
+     "sayi_metni": "4.385.000.000"
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "Sermayesinin tamamı Devlete aittir. 4.385.000.000 2.785.000.000 1.600.000.000",
+     "deger": 4385000000,
+     "sayi_metni": "4.385.000.000"
+    }
+   },
+   "bulunamayan_yillar": {}
+  },
+  "sermaye_odenmis_tl": {
+   "birim": "TL",
+   "tanim": "Ödenmiş sermaye.",
+   "kapi": null,
+   "degerler": {
+    "2009": {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "TL Kayıtlı sermaye, 474.102.000,00 TL Ödenmiş sermaye",
+     "deger": 474102000,
+     "sayi_metni": "474.102.000,00"
+    },
+    "2010": {
+     "kaynak": "esk_faaliyet_2010.txt",
+     "alinti": "Sermayesinin tamamı Devlete aittir. 610.000.000 610.000.000,00 532.652.000 87,32",
+     "deger": 532652000,
+     "sayi_metni": "532.652.000"
+    },
+    "2011": {
+     "kaynak": "esk_faaliyet_2011.txt",
+     "alinti": "645.000.000 645.000.000,00 601.652.600 93,28 43.347.400",
+     "deger": 601652600,
+     "sayi_metni": "601.652.600"
+    },
+    "2012": {
+     "kaynak": "esk_faaliyet_2012.txt",
+     "alinti": "kayıtlı sermayesi 725.000.000 TL olup 643.652.600 TL ödenmiş",
+     "deger": 643652600,
+     "sayi_metni": "643.652.600"
+    },
+    "2013": {
+     "kaynak": "esk_faaliyet_2013.txt",
+     "alinti": "2013 yılı itibariyle kurumumuzun ödenmiş sermayesi 725.000.000,00 TL dir",
+     "deger": 725000000,
+     "sayi_metni": "725.000.000,00"
+    },
+    "2014": {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "Kayıtlı sermaye tutarı 780.000.000,00 Ödenmiş sermaye 780.000.000,00",
+     "deger": 780000000,
+     "sayi_metni": "780.000.000,00"
+    },
+    "2015": {
+     "kaynak": "esk_faaliyet_2015.txt",
+     "alinti": "Kayıtlı sermaye tutarı 850.000.000,00 Ödenmiş sermaye 829.000.000,00",
+     "deger": 829000000,
+     "sayi_metni": "829.000.000,00"
+    },
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "Kayıtlı sermaye tutarı 880.000.000,00 Ödenmiş sermaye 854.000.000,00",
+     "deger": 854000000,
+     "sayi_metni": "854.000.000,00"
+    },
+    "2017": {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "Kayıtlı sermaye tutarı 880.000.000,00 Ödenmiş sermaye 854.000.000,00",
+     "deger": 854000000,
+     "sayi_metni": "854.000.000,00"
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "Ödenmiş Sermaye 1.004.000.000 Ödenmemiş Sermaye 26.000.000",
+     "deger": 1004000000,
+     "sayi_metni": "1.004.000.000"
+    },
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "Kayıtlı Sermaye Tutarı 1.304.000.000 Ödenmiş Sermaye 1.304.000.000",
+     "deger": 1304000000,
+     "sayi_metni": "1.304.000.000"
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "Sermayesinin tamamı Devlete aittir. 1.304.000.000 1.304.000.000 1.304.000.000 100",
+     "deger": 1304000000,
+     "sayi_metni": "1.304.000.000"
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "Sermayesinin tamamı Devlete aittir. 1.704.000.000 1.704.000.000 1.304.000.000 400.000.000",
+     "deger": 1304000000,
+     "sayi_metni": "1.304.000.000"
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "Sermayesinin tamamı Devlete aittir. 2.785.000.000 2.585.000.000 200.000.000",
+     "deger": 2585000000,
+     "sayi_metni": "2.585.000.000"
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "Sermayesinin tamamı Devlete aittir. 4.385.000.000 2.785.000.000 1.600.000.000",
+     "deger": 2785000000,
+     "sayi_metni": "2.785.000.000"
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Sermayesinin tamamı Devlete aittir. 4.385.000.000 2.785.000.000 1.600.000.000",
+     "deger": 2785000000,
+     "sayi_metni": "2.785.000.000"
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "Sermayesinin tamamı Devlete aittir. 4.385.000.000 2.785.000.000 1.600.000.000",
+     "deger": 2785000000,
+     "sayi_metni": "2.785.000.000"
+    }
+   },
+   "bulunamayan_yillar": {}
+  },
+  "personel_toplam": {
+   "birim": "kişi",
+   "tanim": "Personel durumu tablosu genel toplamı (memur + sözleşmeli + işçi). 2017–2019: merkez + taşra toplamı.",
+   "kapi": null,
+   "degerler": {
+    "2009": {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "GENEL TOPLAM 94 180 274 716 0 716 990",
+     "deger": 990,
+     "sayi_metni": "990"
+    },
+    "2010": {
+     "kaynak": "esk_faaliyet_2010.txt",
+     "alinti": "GENEL TOPLAM 98 202 300 665 665 965",
+     "deger": 965,
+     "sayi_metni": "965"
+    },
+    "2011": {
+     "kaynak": "esk_faaliyet_2011.txt",
+     "alinti": "GENEL TOPLAM 102 257 359 742 1101 31.12.2011",
+     "deger": 1101,
+     "sayi_metni": "1101"
+    },
+    "2012": {
+     "kaynak": "esk_faaliyet_2012.txt",
+     "alinti": "769 işçi olmak üzere toplam personel sayısı 1121 adet",
+     "deger": 1121,
+     "sayi_metni": "1121"
+    },
+    "2014": {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "GENEL TOPLAM 114 293 407 665 0 665 1072",
+     "deger": 1072,
+     "sayi_metni": "1072"
+    },
+    "2015": {
+     "kaynak": "esk_faaliyet_2015.txt",
+     "alinti": "GENEL TOPLAM 123 305 428 676 - 676 1.104",
+     "deger": 1104,
+     "sayi_metni": "1.104"
+    },
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "GENEL TOPLAM 112 304 416 761 - 761 1177",
+     "deger": 1177,
+     "sayi_metni": "1177"
+    },
+    "2017": {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "227 Personel 160 Erkek",
+     "deger": 1373,
+     "turetilmis": "toplam",
+     "bilesenler": [
+      {
+       "sayi_metni": "227",
+       "deger": 227,
+       "kaynak": "esk_faaliyet_2017.txt",
+       "alinti": "227 Personel 160 Erkek"
+      },
+      {
+       "sayi_metni": "1.146",
+       "deger": 1146,
+       "kaynak": "esk_faaliyet_2017.txt",
+       "alinti": "Taşra Teşkilatı 1.146 Personel 1.042 Erkek"
+      }
+     ],
+     "not": "Merkez 227 + taşra 1.146; bilanço dipnotundaki 'ortalama personel sayısı' ile aynı."
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "Teşkilatı Personel Durumu MERKEZ 260 PERSONEL 78 MEMUR",
+     "deger": 1433,
+     "turetilmis": "toplam",
+     "bilesenler": [
+      {
+       "sayi_metni": "260",
+       "deger": 260,
+       "kaynak": "esk_faaliyet_2018.txt",
+       "alinti": "Teşkilatı Personel Durumu MERKEZ 260 PERSONEL 78 MEMUR"
+      },
+      {
+       "sayi_metni": "1.173",
+       "deger": 1173,
+       "kaynak": "esk_faaliyet_2018.txt",
+       "alinti": "Teşkilatı Personel Durumu 1.173 PERSONEL 55 MEMUR 332 SÖZLEŞMELİ 786 İŞÇİ TAŞRA"
+      }
+     ],
+     "not": "Merkez + taşra."
+    },
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "Teşkilatı Personel Durumu 81 MEMUR 122 SÖZLEŞMELİ 62 İŞÇİ 265 PERSONEL 17 1.8.2. Taşra Teşkilatı Personel Durumu 57 MEMUR 339 SÖZLEŞMELİ 901 İŞÇİ 1.297 PERSONEL",
+     "deger": 1562,
+     "turetilmis": "toplam",
+     "bilesenler": [
+      {
+       "sayi_metni": "265",
+       "deger": 265
+      },
+      {
+       "sayi_metni": "1.297",
+       "deger": 1297
+      }
+     ],
+     "not": "Merkez + taşra."
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "GENEL TOPLAM 142 492 634 888 92 980 1.614",
+     "deger": 1614,
+     "sayi_metni": "1.614"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2013": "Raporda personel tablosu ya da sayısı yok.",
+    "2020": "İnsan kaynakları bölümü metinde sayı içermiyor (görsel olarak basılmış).",
+    "2022": "İnsan kaynakları bölümü metinde sayı içermiyor (görsel olarak basılmış).",
+    "2023": "İnsan kaynakları bölümü metinde sayı içermiyor (görsel olarak basılmış).",
+    "2024": "İnsan kaynakları bölümü metinde sayı içermiyor (görsel olarak basılmış).",
+    "2025": "İnsan kaynakları bölümü metinde sayı içermiyor (görsel olarak basılmış)."
+   }
+  },
+  "personel_ortalama_dipnot": {
+   "birim": "kişi",
+   "tanim": "Bilanço dipnotu 'cari dönemdeki ortalama personel sayısı'.",
+   "kapi": null,
+   "degerler": {
+    "2014": {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "ortalama personel sayısı :1.072",
+     "deger": 1072,
+     "sayi_metni": "1.072"
+    },
+    "2015": {
+     "kaynak": "esk_faaliyet_2015.txt",
+     "alinti": "ortalama personel sayısı :1.104",
+     "deger": 1104,
+     "sayi_metni": "1.104"
+    },
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "ortalama personel sayısı :1.177",
+     "deger": 1177,
+     "sayi_metni": "1.177"
+    },
+    "2017": {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "ortalama personel sayısı :1.373",
+     "deger": 1373,
+     "sayi_metni": "1.373"
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "ortalama personel sayısı: 1.433",
+     "deger": 1433,
+     "sayi_metni": "1.433"
+    },
+    "2019": {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "ortalama personel sayısı: 1.562",
+     "deger": 1562,
+     "sayi_metni": "1.562"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Dipnotta ortalama personel sayısı metinde yok.",
+    "2010": "Dipnotta ortalama personel sayısı metinde yok.",
+    "2011": "Dipnotta ortalama personel sayısı metinde yok.",
+    "2012": "Dipnotta ortalama personel sayısı metinde yok.",
+    "2013": "Dipnotta ortalama personel sayısı metinde yok.",
+    "2020": "Dipnotta ortalama personel sayısı metinde yok.",
+    "2021": "Dipnotta ortalama personel sayısı metinde yok.",
+    "2022": "Dipnotta ortalama personel sayısı metinde yok.",
+    "2023": "Dipnotta ortalama personel sayısı metinde yok.",
+    "2024": "Dipnotta ortalama personel sayısı metinde yok.",
+    "2025": "Dipnotta ortalama personel sayısı metinde yok."
+   }
+  },
+  "isyeri_sayisi": {
+   "birim": "adet",
+   "tanim": "Raporun verdiği iş yeri sayısı (kombina + depo/işletme; irtibat bürosu ve mağaza hariç).",
+   "kapi": null,
+   "degerler": {
+    "2009": {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "Ağrı Et Kombinası 2006 yılında kurumumuz tarafından devir alınmıştır. İşyeri sayımız 8 adete çıkmıştır.",
+     "deger": 8,
+     "sayi_metni": "8",
+     "not": "2009 raporundaki son sayı; 2006 devralmasından sonraki durum olarak yazılmış."
+    },
+    "2010": {
+     "kaynak": "esk_faaliyet_2010.txt",
+     "alinti": "işyeri sayımız 11’e çıkmıştır",
+     "deger": 11,
+     "sayi_metni": "11"
+    },
+    "2011": {
+     "kaynak": "esk_faaliyet_2011.txt",
+     "alinti": "işyeri sayımız 11’e çıkmıştır",
+     "deger": 11,
+     "sayi_metni": "11"
+    },
+    "2012": {
+     "kaynak": "esk_faaliyet_2012.txt",
+     "alinti": "olmak üze- re toplam 10 iş yeri ile faaliyetlerini sürdürmektedir",
+     "deger": 10,
+     "sayi_metni": "10",
+     "not": "Faal iş yeri (9 et kombinası + İstanbul depo). Aynı rapor Erzincan dahil '12' de diyor (çelişkiler)."
+    },
+    "2014": {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "toplam 11 adet iş yeri",
+     "deger": 11,
+     "sayi_metni": "11"
+    },
+    "2015": {
+     "kaynak": "esk_faaliyet_2015.txt",
+     "alinti": "toplam 11 adet iş yeri",
+     "deger": 11,
+     "sayi_metni": "11"
+    },
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "toplam 12 adet iş yeri",
+     "deger": 12,
+     "sayi_metni": "12"
+    },
+    "2017": {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "toplam 13 adet iş yeri",
+     "deger": 13,
+     "sayi_metni": "13"
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "Kurumumuz 12 adet kombinası ve 1 adet de- posu ile",
+     "deger": 13,
+     "turetilmis": "toplam",
+     "bilesenler": [
+      {
+       "sayi_metni": "12",
+       "deger": 12,
+       "kaynak": "esk_faaliyet_2018.txt",
+       "alinti": "Kurumumuz 12 adet kombinası ve 1 adet de- posu ile"
+      },
+      {
+       "sayi_metni": "1",
+       "deger": 1,
+       "kaynak": "esk_faaliyet_2018.txt",
+       "alinti": "Kurumumuz 12 adet kombinası ve 1 adet de- posu ile"
+      }
+     ],
+     "not": "Kombina + depo toplanmıştır; raporda toplam yazmıyor."
+    },
+    "2020": {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "toplam 1 3 adet iş yeri",
+     "deger": 13,
+     "sayi_metni": "1 3",
+     "not": "Kaynakta rakamlar arasında boşluk var ('1 3')."
+    },
+    "2021": {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "olmak üzere toplam 14 adet iş yeri ve satış mağazaları",
+     "deger": 14,
+     "sayi_metni": "14"
+    },
+    "2022": {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "toplam 15 adet iş yeri, 4 irtibat bürosu",
+     "deger": 15,
+     "sayi_metni": "15"
+    },
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "toplam 15 adet iş yeri, 3 irtibat bürosu ve 1 6 satış mağazası",
+     "deger": 15,
+     "sayi_metni": "15"
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "olmak üzere 14 iş yeri ile faaliyetlerini sürdürmektedir",
+     "deger": 14,
+     "sayi_metni": "14"
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "olmak üzere 14 iş yeri ile faaliyetlerini sürdürmektedir",
+     "deger": 14,
+     "sayi_metni": "14"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2013": "Raporda toplam iş yeri sayısı yazmıyor.",
+    "2019": "Raporda toplam iş yeri sayısı yazmıyor."
+   }
+  },
+  "canli_hayvan_satis_geliri_tl": {
+   "birim": "TL",
+   "tanim": "Raporun 'canlı hayvan satış geliri' notu.",
+   "kapi": null,
+   "degerler": {
+    "2016": {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "Canlı hayvan satış geliri 1.082.427.241,27 TL",
+     "deger": 1082427241.27,
+     "sayi_metni": "1.082.427.241,27"
+    },
+    "2017": {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "canlı hayvan satış geliri 2.307.305.714,60 TL, süt tozu",
+     "deger": 2307305714.6,
+     "sayi_metni": "2.307.305.714,60"
+    },
+    "2018": {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "canlı hayvan satış geliri 984.989.899,30 TL, süt tozu",
+     "deger": 984989899.3,
+     "sayi_metni": "984.989.899,30"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "'Canlı hayvan satış geliri' notu yok (2019 sonrası yalnız faaliyet kâr/zarar tablosunda, 2023 sonrası satış tablosunda 'Canlı Sığır').",
+    "2010": "'Canlı hayvan satış geliri' notu yok (2019 sonrası yalnız faaliyet kâr/zarar tablosunda, 2023 sonrası satış tablosunda 'Canlı Sığır').",
+    "2011": "'Canlı hayvan satış geliri' notu yok (2019 sonrası yalnız faaliyet kâr/zarar tablosunda, 2023 sonrası satış tablosunda 'Canlı Sığır').",
+    "2012": "'Canlı hayvan satış geliri' notu yok (2019 sonrası yalnız faaliyet kâr/zarar tablosunda, 2023 sonrası satış tablosunda 'Canlı Sığır').",
+    "2013": "'Canlı hayvan satış geliri' notu yok (2019 sonrası yalnız faaliyet kâr/zarar tablosunda, 2023 sonrası satış tablosunda 'Canlı Sığır').",
+    "2014": "'Canlı hayvan satış geliri' notu yok (2019 sonrası yalnız faaliyet kâr/zarar tablosunda, 2023 sonrası satış tablosunda 'Canlı Sığır').",
+    "2015": "'Canlı hayvan satış geliri' notu yok (2019 sonrası yalnız faaliyet kâr/zarar tablosunda, 2023 sonrası satış tablosunda 'Canlı Sığır').",
+    "2019": "'Canlı hayvan satış geliri' notu yok (2019 sonrası yalnız faaliyet kâr/zarar tablosunda, 2023 sonrası satış tablosunda 'Canlı Sığır').",
+    "2020": "'Canlı hayvan satış geliri' notu yok (2019 sonrası yalnız faaliyet kâr/zarar tablosunda, 2023 sonrası satış tablosunda 'Canlı Sığır').",
+    "2021": "'Canlı hayvan satış geliri' notu yok (2019 sonrası yalnız faaliyet kâr/zarar tablosunda, 2023 sonrası satış tablosunda 'Canlı Sığır').",
+    "2022": "'Canlı hayvan satış geliri' notu yok (2019 sonrası yalnız faaliyet kâr/zarar tablosunda, 2023 sonrası satış tablosunda 'Canlı Sığır').",
+    "2023": "'Canlı hayvan satış geliri' notu yok (2019 sonrası yalnız faaliyet kâr/zarar tablosunda, 2023 sonrası satış tablosunda 'Canlı Sığır').",
+    "2024": "'Canlı hayvan satış geliri' notu yok (2019 sonrası yalnız faaliyet kâr/zarar tablosunda, 2023 sonrası satış tablosunda 'Canlı Sığır').",
+    "2025": "'Canlı hayvan satış geliri' notu yok (2019 sonrası yalnız faaliyet kâr/zarar tablosunda, 2023 sonrası satış tablosunda 'Canlı Sığır')."
+   }
+  },
+  "canli_sigir_satis_tutari_tl": {
+   "birim": "TL",
+   "tanim": "Satış faaliyetleri tablosu, ticari mal satışları 'Canlı Sığır' (gerçekleşen).",
+   "kapi": null,
+   "degerler": {
+    "2023": {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "Canlı Sığır 84.000.000,00 1.768.258.008,00 2.280.401.700,00",
+     "deger": 2280401700,
+     "sayi_metni": "2.280.401.700,00"
+    },
+    "2024": {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Canlı Sığır 22.230 2.280.401.700 195.946 36.524.342.840 170.098 31.390.086.231",
+     "deger": 31390086231,
+     "sayi_metni": "31.390.086.231"
+    },
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "Canlı Sığır 31.390.086.230,71 25.887.400.000,00 30.722.996.145,74",
+     "deger": 30722996145.74,
+     "sayi_metni": "30.722.996.145,74"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Satış tablosunda 'Canlı Sığır' satırı yok.",
+    "2010": "Satış tablosunda 'Canlı Sığır' satırı yok.",
+    "2011": "Satış tablosunda 'Canlı Sığır' satırı yok.",
+    "2012": "Satış tablosunda 'Canlı Sığır' satırı yok.",
+    "2013": "Satış tablosunda 'Canlı Sığır' satırı yok.",
+    "2014": "Satış tablosunda 'Canlı Sığır' satırı yok.",
+    "2015": "Satış tablosunda 'Canlı Sığır' satırı yok.",
+    "2016": "Satış tablosunda 'Canlı Sığır' satırı yok.",
+    "2017": "Satış tablosunda 'Canlı Sığır' satırı yok.",
+    "2018": "Satış tablosunda 'Canlı Sığır' satırı yok.",
+    "2019": "Satış tablosunda 'Canlı Sığır' satırı yok.",
+    "2020": "Satış tablosunda 'Canlı Sığır' satırı yok.",
+    "2021": "Satış tablosunda 'Canlı Sığır' satırı yok.",
+    "2022": "Satış tablosunda 'Canlı Sığır' satırı yok."
+   }
+  },
+  "canli_hayvan_satis_besilik_adet": {
+   "birim": "adet",
+   "tanim": "Kurumun sattığı besilik canlı hayvan (2025 Tablo 40).",
+   "kapi": 2,
+   "degerler": {
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "Satış Tipi Adet Besilik 427.413 Damızlık 22.874",
+     "deger": 427413,
+     "sayi_metni": "427.413"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2010": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2011": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2012": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2013": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2014": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2015": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2016": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2017": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2018": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2019": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2020": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2021": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2022": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2023": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2024": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var."
+   }
+  },
+  "canli_hayvan_satis_damizlik_adet": {
+   "birim": "adet",
+   "tanim": "Kurumun sattığı damızlık canlı hayvan (2025 Tablo 40).",
+   "kapi": 2,
+   "degerler": {
+    "2025": {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "Satış Tipi Adet Besilik 427.413 Damızlık 22.874",
+     "deger": 22874,
+     "sayi_metni": "22.874"
+    }
+   },
+   "bulunamayan_yillar": {
+    "2009": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2010": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2011": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2012": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2013": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2014": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2015": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2016": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2017": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2018": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2019": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2020": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2021": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2022": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2023": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var.",
+    "2024": "Canlı hayvan satışı adet olarak yalnız 2025 raporunda var."
+   }
+  },
+  "bayram_sonrasi_kurbanlik_alim": {
+   "birim": "baş",
+   "tanim": "Kurban Bayramı sonrası satılamayan kurbanlıkların Kurumca alımı.",
+   "kapi": 1,
+   "degerler": {},
+   "bulunamayan_yillar": {
+    "2009": "kaynak_dosyalari içindeki 38 metnin tamamında (faaliyet ve sektör raporları, stratejik plan, ana statü, besilik talimat/davet metinleri, mevzuat) tarandı: 'satılamayan' 0, 'satılamamış' 0, 'bayram sonrası' 0, 'bayramdan sonra' 0, 'bayram sonunda' 0 isabet; 'kurban' yakınında 0. Bayram sonrası satılamayan kurbanlık alımı hiçbir raporda geçmiyor.",
+    "2010": "kaynak_dosyalari içindeki 38 metnin tamamında (faaliyet ve sektör raporları, stratejik plan, ana statü, besilik talimat/davet metinleri, mevzuat) tarandı: 'satılamayan' 0, 'satılamamış' 0, 'bayram sonrası' 0, 'bayramdan sonra' 0, 'bayram sonunda' 0 isabet; 'kurban' yakınında 0. Bayram sonrası satılamayan kurbanlık alımı hiçbir raporda geçmiyor.",
+    "2011": "kaynak_dosyalari içindeki 38 metnin tamamında (faaliyet ve sektör raporları, stratejik plan, ana statü, besilik talimat/davet metinleri, mevzuat) tarandı: 'satılamayan' 0, 'satılamamış' 0, 'bayram sonrası' 0, 'bayramdan sonra' 0, 'bayram sonunda' 0 isabet; 'kurban' yakınında 0. Bayram sonrası satılamayan kurbanlık alımı hiçbir raporda geçmiyor.",
+    "2012": "kaynak_dosyalari içindeki 38 metnin tamamında (faaliyet ve sektör raporları, stratejik plan, ana statü, besilik talimat/davet metinleri, mevzuat) tarandı: 'satılamayan' 0, 'satılamamış' 0, 'bayram sonrası' 0, 'bayramdan sonra' 0, 'bayram sonunda' 0 isabet; 'kurban' yakınında 0. Bayram sonrası satılamayan kurbanlık alımı hiçbir raporda geçmiyor.",
+    "2013": "kaynak_dosyalari içindeki 38 metnin tamamında (faaliyet ve sektör raporları, stratejik plan, ana statü, besilik talimat/davet metinleri, mevzuat) tarandı: 'satılamayan' 0, 'satılamamış' 0, 'bayram sonrası' 0, 'bayramdan sonra' 0, 'bayram sonunda' 0 isabet; 'kurban' yakınında 0. Bayram sonrası satılamayan kurbanlık alımı hiçbir raporda geçmiyor.",
+    "2014": "kaynak_dosyalari içindeki 38 metnin tamamında (faaliyet ve sektör raporları, stratejik plan, ana statü, besilik talimat/davet metinleri, mevzuat) tarandı: 'satılamayan' 0, 'satılamamış' 0, 'bayram sonrası' 0, 'bayramdan sonra' 0, 'bayram sonunda' 0 isabet; 'kurban' yakınında 0. Bayram sonrası satılamayan kurbanlık alımı hiçbir raporda geçmiyor.",
+    "2015": "kaynak_dosyalari içindeki 38 metnin tamamında (faaliyet ve sektör raporları, stratejik plan, ana statü, besilik talimat/davet metinleri, mevzuat) tarandı: 'satılamayan' 0, 'satılamamış' 0, 'bayram sonrası' 0, 'bayramdan sonra' 0, 'bayram sonunda' 0 isabet; 'kurban' yakınında 0. Bayram sonrası satılamayan kurbanlık alımı hiçbir raporda geçmiyor.",
+    "2016": "kaynak_dosyalari içindeki 38 metnin tamamında (faaliyet ve sektör raporları, stratejik plan, ana statü, besilik talimat/davet metinleri, mevzuat) tarandı: 'satılamayan' 0, 'satılamamış' 0, 'bayram sonrası' 0, 'bayramdan sonra' 0, 'bayram sonunda' 0 isabet; 'kurban' yakınında 0. Bayram sonrası satılamayan kurbanlık alımı hiçbir raporda geçmiyor.",
+    "2017": "kaynak_dosyalari içindeki 38 metnin tamamında (faaliyet ve sektör raporları, stratejik plan, ana statü, besilik talimat/davet metinleri, mevzuat) tarandı: 'satılamayan' 0, 'satılamamış' 0, 'bayram sonrası' 0, 'bayramdan sonra' 0, 'bayram sonunda' 0 isabet; 'kurban' yakınında 0. Bayram sonrası satılamayan kurbanlık alımı hiçbir raporda geçmiyor.",
+    "2018": "kaynak_dosyalari içindeki 38 metnin tamamında (faaliyet ve sektör raporları, stratejik plan, ana statü, besilik talimat/davet metinleri, mevzuat) tarandı: 'satılamayan' 0, 'satılamamış' 0, 'bayram sonrası' 0, 'bayramdan sonra' 0, 'bayram sonunda' 0 isabet; 'kurban' yakınında 0. Bayram sonrası satılamayan kurbanlık alımı hiçbir raporda geçmiyor.",
+    "2019": "kaynak_dosyalari içindeki 38 metnin tamamında (faaliyet ve sektör raporları, stratejik plan, ana statü, besilik talimat/davet metinleri, mevzuat) tarandı: 'satılamayan' 0, 'satılamamış' 0, 'bayram sonrası' 0, 'bayramdan sonra' 0, 'bayram sonunda' 0 isabet; 'kurban' yakınında 0. Bayram sonrası satılamayan kurbanlık alımı hiçbir raporda geçmiyor.",
+    "2020": "kaynak_dosyalari içindeki 38 metnin tamamında (faaliyet ve sektör raporları, stratejik plan, ana statü, besilik talimat/davet metinleri, mevzuat) tarandı: 'satılamayan' 0, 'satılamamış' 0, 'bayram sonrası' 0, 'bayramdan sonra' 0, 'bayram sonunda' 0 isabet; 'kurban' yakınında 0. Bayram sonrası satılamayan kurbanlık alımı hiçbir raporda geçmiyor.",
+    "2021": "kaynak_dosyalari içindeki 38 metnin tamamında (faaliyet ve sektör raporları, stratejik plan, ana statü, besilik talimat/davet metinleri, mevzuat) tarandı: 'satılamayan' 0, 'satılamamış' 0, 'bayram sonrası' 0, 'bayramdan sonra' 0, 'bayram sonunda' 0 isabet; 'kurban' yakınında 0. Bayram sonrası satılamayan kurbanlık alımı hiçbir raporda geçmiyor.",
+    "2022": "kaynak_dosyalari içindeki 38 metnin tamamında (faaliyet ve sektör raporları, stratejik plan, ana statü, besilik talimat/davet metinleri, mevzuat) tarandı: 'satılamayan' 0, 'satılamamış' 0, 'bayram sonrası' 0, 'bayramdan sonra' 0, 'bayram sonunda' 0 isabet; 'kurban' yakınında 0. Bayram sonrası satılamayan kurbanlık alımı hiçbir raporda geçmiyor.",
+    "2023": "kaynak_dosyalari içindeki 38 metnin tamamında (faaliyet ve sektör raporları, stratejik plan, ana statü, besilik talimat/davet metinleri, mevzuat) tarandı: 'satılamayan' 0, 'satılamamış' 0, 'bayram sonrası' 0, 'bayramdan sonra' 0, 'bayram sonunda' 0 isabet; 'kurban' yakınında 0. Bayram sonrası satılamayan kurbanlık alımı hiçbir raporda geçmiyor.",
+    "2024": "kaynak_dosyalari içindeki 38 metnin tamamında (faaliyet ve sektör raporları, stratejik plan, ana statü, besilik talimat/davet metinleri, mevzuat) tarandı: 'satılamayan' 0, 'satılamamış' 0, 'bayram sonrası' 0, 'bayramdan sonra' 0, 'bayram sonunda' 0 isabet; 'kurban' yakınında 0. Bayram sonrası satılamayan kurbanlık alımı hiçbir raporda geçmiyor.",
+    "2025": "kaynak_dosyalari içindeki 38 metnin tamamında (faaliyet ve sektör raporları, stratejik plan, ana statü, besilik talimat/davet metinleri, mevzuat) tarandı: 'satılamayan' 0, 'satılamamış' 0, 'bayram sonrası' 0, 'bayramdan sonra' 0, 'bayram sonunda' 0 isabet; 'kurban' yakınında 0. Bayram sonrası satılamayan kurbanlık alımı hiçbir raporda geçmiyor."
+   }
+  }
+ },
+ "olaylar": [
+  {
+   "yil": 1952,
+   "tarih": "1952-08-28",
+   "olay": "Kurum 3/15557 sayılı kararname ve k/871 sayılı Bakanlar Kurulu kararıyla kuruldu.",
+   "kaynak": "esk_faaliyet_2013.txt",
+   "alinti": "28.08.1952 gün 3/15557 sayılı kararname ve k/871 sayılı Bakanlar Kurulu kararı ile 40.TL. sermaye ile kurulmuştur.",
+   "tarih_metni": "28.08.1952"
+  },
+  {
+   "yil": 1953,
+   "tarih": "1953",
+   "olay": "İlk et kombinası Erzurum'da açıldı.",
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "İlk Et Kombinası 1953 yılında Erzurum’ da hizmete açılmış",
+   "tarih_metni": "1953"
+  },
+  {
+   "yil": 1990,
+   "tarih": "1990-02-08",
+   "olay": "ERSAN (Erzincan Gıda) payının %99,8161'i alınarak bağlı ortaklık yapıldı.",
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "08.02.1990 tarih 90/138 sayılı Bakanlar Kurulu Kararı ile Erzincan’da Kurulu bulunan ERSAN",
+   "tarih_metni": "08.02.1990"
+  },
+  {
+   "yil": 1992,
+   "tarih": "1992",
+   "olay": "Kurum özelleştirme kapsamına alındı.",
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "Kurumumuz 1992 yılında özelleştirme kapsamına alınmış",
+   "tarih_metni": "1992"
+  },
+  {
+   "yil": 1995,
+   "tarih": "1995",
+   "olay": "12 et kombinasının özelleştirilmesi tamamlandı.",
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "1995 Yılı içinde toplam 12 et kombinasının ö zelleştirilmesi tamamlanmıştır.",
+   "tarih_metni": "1995"
+  },
+  {
+   "yil": 2005,
+   "tarih": "2005-08-26",
+   "olay": "ÖYK 2005/104 kararıyla özelleştirme kapsamından çıkarıldı.",
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "26.08.2005 tarih ve 2005/104 sayılı Özelleştirme Yüks ek Kurulu Kararı ile kurumumuz ö zelleştirme kapsam ve programından çıkartılarak eski statüsüne iade edilmiştir.",
+   "tarih_metni": "26.08.2005"
+  },
+  {
+   "yil": 2006,
+   "tarih": "2006",
+   "olay": "Ağrı Et Kombinası geri devralındı; iş yeri sayısı 8.",
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "Ağrı Et Kombinası 2006 yılında kurumumuz tarafından devir alınmıştır. İşyeri sayımız 8 adete çıkmıştır.",
+   "tarih_metni": "2006"
+  },
+  {
+   "yil": 2006,
+   "tarih": "2006-08-22",
+   "olay": "Et ve Balık Kurumu ana statüsü Resmî Gazete'de yayımlandı.",
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "22.08.2006 tarih ve 26267 sayılı Resmi Gazete’de ana statümüz yayınlanarak yürürlüğe girmiştir.",
+   "tarih_metni": "22.08.2006"
+  },
+  {
+   "yil": 2010,
+   "tarih": "2010-04-30",
+   "olay": "Kuruma damızlık olmayan canlı sığır ve sığır eti ithalatında tarife kontenjanı (2010/373) verildi.",
+   "kaynak": "esk_faaliyet_2010.txt",
+   "alinti": "2010/373 kanun karar no 30.04.2010 tarih 27567 sayılı Et ve Balık Kurumu Genel Müdürlüğünce Kullanılmak Üzere Damızlık Olmayan Canlı Sığır ve Sığır Eti İthalatında Tarife Kontenjanı",
+   "tarih_metni": "30.04.2010"
+  },
+  {
+   "yil": 2010,
+   "tarih": "2010-06-29",
+   "olay": "Damızlık olmayan canlı sığır ithalatında ikinci tarife kontenjanı kararı (2010/623).",
+   "kaynak": "esk_faaliyet_2010.txt",
+   "alinti": "2010/623 Kanun karar no ile 29.06.2010 tarih 27626 sayılı Et ve Balık Kurumu Genel Müdürlüğünce Kullanılmak Üzere Damızlık Olmayan Canlı Sığır İthalatında Tarife Kontenjanı",
+   "tarih_metni": "29.06.2010"
+  },
+  {
+   "yil": 2012,
+   "tarih": "2012",
+   "olay": "Erzincan Tavuk Kombinası devralındı.",
+   "kaynak": "esk_faaliyet_2012.txt",
+   "alinti": "2012 yılında ise Erzincan Tavuk Kombinası devralınması ile birlikte bu sayı 12 olmuştur.",
+   "tarih_metni": "2012"
+  },
+  {
+   "yil": 2013,
+   "tarih": "2013-04-27",
+   "olay": "Kurumun adı Et ve Süt Kurumu Genel Müdürlüğü olarak değiştirildi (BKK 2013/4553).",
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "27.04.2013 tarihli ve 28630 sayılı Resmi Gazete’ de yayımlanan 2013/4553 sayılı Bakanlar Kurulu Kararı ile Kurumun adı Et ve Süt Kurumu Genel Müdürlüğü olarak değiştirilmiştir.",
+   "tarih_metni": "27.04.2013"
+  },
+  {
+   "yil": 2014,
+   "tarih": "2014-07",
+   "olay": "Denizli Et Kombinası hizmete açıldı (mezbaha 2011'de belediyeden devralınmıştı).",
+   "kaynak": "esk_faaliyet_2021.txt",
+   "alinti": "2011 yılında Denizli Belediyesinden devralınan mezbahane yıkılarak yerine inşa edilen Denizli Et Kombinası Temmuz 2014 yılında hizmete açılmıştır.",
+   "tarih_metni": "Temmuz 2014"
+  },
+  {
+   "yil": 2014,
+   "tarih": "2014-09-25",
+   "olay": "Et ve Süt Kurumu Ana Statüsü (YPK 26.08.2014, 2014/T-14) Resmî Gazete'de yayımlandı.",
+   "kaynak": "esk_faaliyet_2021.txt",
+   "alinti": "Yüksek Planlama Kurulunun 26.08.2014 tarihli ve 2014/T-14 sayılı Kararıyla onaylanan “Et ve Süt Kurumu Genel Müdürlüğü Ana Statüsü” 25 Eylül 2014 tarih ve 29130 sayılı Resmi Gazete’de yayınlanmıştır.",
+   "tarih_metni": "25 Eylül 2014"
+  },
+  {
+   "yil": 2014,
+   "tarih": "2014-09-26",
+   "olay": "İthal taze kemiksiz sığır eti teslimi (2014 Tablo 25'teki ilk teslim tarihi).",
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "Taze Kemiksiz 26.09.2014 360 162.193",
+   "tarih_metni": "26.09.2014"
+  },
+  {
+   "yil": 2016,
+   "tarih": "2016",
+   "olay": "Erzincan Tavuk Kombinası faaliyete geçti.",
+   "kaynak": "esk_faaliyet_2017.txt",
+   "alinti": "Erzincan T avuk Kombinası ise 2016 yılında faaliyete geç- miştir.",
+   "tarih_metni": "2016"
+  },
+  {
+   "yil": 2016,
+   "tarih": "2016-03-24",
+   "olay": "Süt piyasasına ilk resmi müdahale alımı (süt regülasyonunun ilk yılı).",
+   "kaynak": "esk_faaliyet_2016.txt",
+   "alinti": "İlk resmi müdahale alımlarını 24.03.2016 tarihinde başlatan",
+   "tarih_metni": "24.03.2016"
+  },
+  {
+   "yil": 2017,
+   "tarih": "2017",
+   "olay": "Kasaplık küçükbaş ithalatına başlandı.",
+   "kaynak": "esk_faaliyet_2017.txt",
+   "alinti": "Ayrıca 2017 yılında kasaplık küçükbaş ithalatına başlanmıştır.",
+   "tarih_metni": "2017"
+  },
+  {
+   "yil": 2017,
+   "tarih": "2017",
+   "olay": "Sivas Et Kombinası faaliyete geçti (devralma tarihi raporlar arasında çelişkili).",
+   "kaynak": "esk_faaliyet_2017.txt",
+   "alinti": "Sivas Kombinası ise 21.10.2015 tarihinde devralınmış olup eksiklikleri tamamlandıktan son- ra 2017 yılında faaliyete geçirilmiştir.",
+   "tarih_metni": "2017"
+  },
+  {
+   "yil": 2019,
+   "tarih": "2019",
+   "olay": "İlk kez %65'lik pastörize krema alındı.",
+   "kaynak": "esk_faaliyet_2019.txt",
+   "alinti": "2019 yılında ilk defa süt üreticisi birlik ve kooperatiflerle sözleşme kapsamında %65’lik pastörize krema alımı yapılmıştır",
+   "tarih_metni": "2019"
+  },
+  {
+   "yil": 2019,
+   "tarih": "2019",
+   "olay": "İthal canlı hayvan alımı yapılmadı (2020, 2021, 2022 raporları da aynı).",
+   "kaynak": "esk_faaliyet_2019.txt",
+   "alinti": "2019 yılında ithal canlı hayvan alımının yapılmadığı görülmektedir",
+   "tarih_metni": "2019"
+  },
+  {
+   "yil": 2022,
+   "tarih": "2022-01-19",
+   "olay": "Yozgat Süt İşletme Müdürlüğü süt ürünleri üretimine başladı.",
+   "kaynak": "esk_faaliyet_2022.txt",
+   "alinti": "19.01.2022 tarihinde Yozgat Süt İşletme Müdürlüğü süt ürünleri üretim faaliyetlerine başlamış",
+   "tarih_metni": "19.01.2022"
+  },
+  {
+   "yil": 2023,
+   "tarih": null,
+   "olay": "İlk kez gövde tavuk eti ihraç edildi (42.493 kg); cümlede tarih boş bırakılmış.",
+   "kaynak": "esk_faaliyet_2023.txt",
+   "alinti": "İhracat Kurumumuz tarafından tarihinde ilk defa 42.493 kg gövde tavuk eti ihracatı gerçekleştirilmiştir."
+  },
+  {
+   "yil": 2023,
+   "tarih": "2023",
+   "olay": "Depremden zarar gören yetiştiricilere 1.600 baş besilik sığır ücretsiz dağıtıldı.",
+   "kaynak": "esk_faaliyet_2023.txt",
+   "alinti": "1.600 baş canlı besilik sığır, 2023 yılında meydana gelen deprem nedeniyle zarar gören yetiştiricilere Bakanlığımızca ücretsiz olarak dağıtımı yapılmıştır",
+   "tarih_metni": "2023"
+  },
+  {
+   "yil": 2024,
+   "tarih": "2024",
+   "olay": "Besilik hayvan ithalatı yetkisi Bakanlıkça ESK'ya verildi.",
+   "kaynak": "esk_faaliyet_2024.txt",
+   "alinti": "2024 yılı besilik hayvan ithalatı yetkisi Bakanlığımız tarafından Et ve Süt Kurumuna verilmiştir.",
+   "tarih_metni": "2024"
+  },
+  {
+   "yil": 2024,
+   "tarih": "2024",
+   "olay": "TİGEM ile damızlık düve ve besilik sığır temini protokolleri imzalandı.",
+   "kaynak": "esk_faaliyet_2024.txt",
+   "alinti": "Et ve Süt Kurumu ile Tarım İşletmeleri Genel Müdürlüğü (TİGEM) arasında “Damızlık Düve Temini ve Besilik Sığır Temini İşbirliği Protokolleri” imzalanmıştır."
+  },
+  {
+   "yil": 2024,
+   "tarih": "2024-08-20",
+   "olay": "Yozgat Et Kombinası ile Yozgat Süt İşletmesi birleşti (YK kararı 45).",
+   "kaynak": "esk_faaliyet_2024.txt",
+   "alinti": "Yozgat Et Kombinası ve Yozgat Süt İşletme Müdürlüğü, 20 Ağustos 2024 tarihinde alınan 45 sayılı Yönetim Kurulu kararıyla birleşerek",
+   "tarih_metni": "20 Ağustos 2024"
+  },
+  {
+   "yil": 2025,
+   "tarih": "2025-02-22",
+   "olay": "Süt piyasası regülasyonu görevi tebliğle (RG 32821) ESK'ya verildi.",
+   "kaynak": "esk_faaliyet_2025.txt",
+   "alinti": "22 Şubat 2025 tarihli 32821 sayılı Resmi Gazete’de yayımlanan Çiğ Süt Desteği ve Süt Piyasasının Düzenlenmesi Uygulama Tebliği doğrultusunda 2025 yılında süt piyasaları regülasyonu görevi Et ve Süt Kurumuna verilmiştir.",
+   "tarih_metni": "22 Şubat 2025"
+  },
+  {
+   "yil": 2025,
+   "tarih": "2025-12-26",
+   "olay": "Sakarya Et Kombinasının faaliyetine deprem riski nedeniyle ara verildi.",
+   "kaynak": "esk_faaliyet_2025.txt",
+   "alinti": "Makamın 26.12.2025 tarihli Olurları gereği, Sakarya Et Kombinasının faaliyetlerine deprem riski nedeniyle ara verilmiştir",
+   "tarih_metni": "26.12.2025"
+  }
+ ],
+ "ozellestirme": [
+  {
+   "liste": "2009_tarihce",
+   "isletme": null,
+   "adet": 12,
+   "akibet": "satış",
+   "tarih": "1995",
+   "tarih_metni": "1995",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "1995 Yılı içinde toplam 12 et kombinasının ö zelleştirilmesi tamamlanmıştır."
+  },
+  {
+   "liste": "2009_tarihce",
+   "isletme": "Ankara Et Kombinası",
+   "adet": 1,
+   "akibet": "kapatma",
+   "tarih": "1996-06",
+   "tarih_metni": "1996 Hazir an",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "1996 Hazir an ayında Ankara Et Kombinası, 1997 yılı Mart ayında Yüksekova Et Kombinası kapatılmıştır."
+  },
+  {
+   "liste": "2009_tarihce",
+   "isletme": "Yüksekova Et Kombinası",
+   "adet": 1,
+   "akibet": "kapatma",
+   "tarih": "1997-03",
+   "tarih_metni": "1997 yılı Mart",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "1996 Hazir an ayında Ankara Et Kombinası, 1997 yılı Mart ayında Yüksekova Et Kombinası kapatılmıştır."
+  },
+  {
+   "liste": "2009_tarihce",
+   "isletme": "Burdur Et Kombinası",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "2000-01-05",
+   "tarih_metni": "05.01.2000",
+   "karar": "ÖİB/K/01",
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "05.01.2000 tarih ÖİB/K/01 sayılı k ararı ile Burdur Et Kombinası Öİ B/K 04.02.2000 t arih ve 2000/5 sayılı kararı ile Eskişehir, Gaziantep ve Sivas Et Kombinaları’nın satışları gerçekleşmiştir."
+  },
+  {
+   "liste": "2009_tarihce",
+   "isletme": "Eskişehir Et Kombinası",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "2000-02-04",
+   "tarih_metni": "04.02.2000",
+   "karar": "2000/5",
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "05.01.2000 tarih ÖİB/K/01 sayılı k ararı ile Burdur Et Kombinası Öİ B/K 04.02.2000 t arih ve 2000/5 sayılı kararı ile Eskişehir, Gaziantep ve Sivas Et Kombinaları’nın satışları gerçekleşmiştir."
+  },
+  {
+   "liste": "2009_tarihce",
+   "isletme": "Gaziantep Et Kombinası",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "2000-02-04",
+   "tarih_metni": "04.02.2000",
+   "karar": "2000/5",
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "05.01.2000 tarih ÖİB/K/01 sayılı k ararı ile Burdur Et Kombinası Öİ B/K 04.02.2000 t arih ve 2000/5 sayılı kararı ile Eskişehir, Gaziantep ve Sivas Et Kombinaları’nın satışları gerçekleşmiştir."
+  },
+  {
+   "liste": "2009_tarihce",
+   "isletme": "Sivas Et Kombinası",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "2000-02-04",
+   "tarih_metni": "04.02.2000",
+   "karar": "2000/5",
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "05.01.2000 tarih ÖİB/K/01 sayılı k ararı ile Burdur Et Kombinası Öİ B/K 04.02.2000 t arih ve 2000/5 sayılı kararı ile Eskişehir, Gaziantep ve Sivas Et Kombinaları’nın satışları gerçekleşmiştir."
+  },
+  {
+   "liste": "2009_tarihce",
+   "isletme": "Fatsa Balık Mamulleri İşletmesi",
+   "adet": 1,
+   "akibet": "devir",
+   "tarih": "2001-02-28",
+   "tarih_metni": "28.02.2001",
+   "karar": "2001/22",
+   "devralan": "Maliye Hazinesi’ne",
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "28.02.2001– 2001/22 sayılı ÖYK k ararı ile Fatsa Balık Mamulleri İşletmesi ’ni 19 Mayıs Üniversitesi Rektörlüğü ’ne tahsis edilmek üzere bila bedelle Maliye Hazinesi’ne devir işlemleri yapılmıştır."
+  },
+  {
+   "liste": "2009_tarihce",
+   "isletme": "Haydarpaşa Et Kombinası",
+   "adet": 1,
+   "akibet": "kapatma",
+   "tarih": "2003-04-24",
+   "tarih_metni": "24.04.2003",
+   "karar": "2003/15",
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "24.04.2003 tarih ve 2003/15 s ayılı Ö.Y.K.K. gereğince Haydarpaşa ve Zeyti nburnu Et Kombinası kapatılmıştır."
+  },
+  {
+   "liste": "2009_tarihce",
+   "isletme": "Zeytinburnu Et Kombinası",
+   "adet": 1,
+   "akibet": "kapatma",
+   "tarih": "2003-04-24",
+   "tarih_metni": "24.04.2003",
+   "karar": "2003/15",
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "24.04.2003 tarih ve 2003/15 s ayılı Ö.Y.K.K. gereğince Haydarpaşa ve Zeyti nburnu Et Kombinası kapatılmıştır."
+  },
+  {
+   "liste": "2009_tarihce",
+   "isletme": "Samsun Soğuk Depo Şefliği",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "2004-05-03",
+   "tarih_metni": "03.05.2004",
+   "karar": "2004/21",
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "03.05.2004 tarih ve 2004/21 s ayılı Ö.Y.K.K. gereğince Samsun Soğuk Depo Şefliği ’nin satışı yapılmıştır."
+  },
+  {
+   "liste": "2009_tarihce",
+   "isletme": "Manisa Et ve Tavuk Kombinası",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "2004-05-12",
+   "tarih_metni": "12.05.2004",
+   "karar": "2004/36",
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "12.05.2004 tarih 2004/36 sayılı Ö.Y.K.K. ile Manisa Et ve Tavuk Kombinası Müdürlüğü’nün satışı yapılmıştır."
+  },
+  {
+   "liste": "2009_tarihce",
+   "isletme": "Konya Et Kombinası",
+   "adet": 1,
+   "akibet": "devir",
+   "tarih": "2004-11-08",
+   "tarih_metni": "08.11.2004",
+   "karar": "2004/114",
+   "devralan": "Konya Meram Belediye Başkanlığı",
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "08.11.2004 tarih ve 2004/114 sayılı Ö.Y.K.K gereğince Konya Et Kombinası Müdürlüğü’nün Konya Meram Belediye Başkanlığı’na devri yapılmıştır."
+  },
+  {
+   "liste": "2009_tarihce",
+   "isletme": "Kayseri Et Kombinası",
+   "adet": 1,
+   "akibet": "devir",
+   "tarih": "2004-11-08",
+   "tarih_metni": "08.11.2004",
+   "karar": "2004/111",
+   "devralan": "Kayseri Büyük Şehir Belediyesi Başkanlığı",
+   "kaynak": "esk_faaliyet_2009.txt",
+   "alinti": "08.11.2004 tarih ve 2004/111 sayılı Ö.Y.K.K. gereğince Kayseri Et Kombinası Müdürlüğü’nün Kayseri Büyük Şehir Belediyesi Başkanlığı’na tapu devri yapılmıştır."
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "AFYON",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "1995-04-23",
+   "tarih_metni": "23.04.1995",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "AFYON 23.04.1995"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "AĞRI",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "1995-04-23",
+   "tarih_metni": "23.04.1995",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "AĞRI 23.04.1995"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "BAYBURT",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "1995-04-23",
+   "tarih_metni": "23.04.1995",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "BAYBURT 23.04.1995"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "BURSA",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "1995-04-23",
+   "tarih_metni": "23.04.1995",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "BURSA 23.04.1995"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "ELAZIĞ",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "1995-04-23",
+   "tarih_metni": "23.04.1995",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "ELAZIĞ 23.04.1995"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "KARS",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "1995-04-23",
+   "tarih_metni": "23.04.1995",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "KARS 23.04.1995"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "KASTAMONU",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "1995-04-23",
+   "tarih_metni": "23.04.1995",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "KASTAMONU 23.04.1995"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "MALATYA",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "1995-04-23",
+   "tarih_metni": "23.04.1995",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "MALATYA 23.04.1995"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "SULUOVA",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "1995-04-23",
+   "tarih_metni": "23.04.1995",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "SULUOVA 23.04.1995"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "ŞANLIURFA",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "1995-04-23",
+   "tarih_metni": "23.04.1995",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "ŞANLIURFA 23.04.1995"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "TATVAN",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "1995-04-23",
+   "tarih_metni": "23.04.1995",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "TATVAN 23.04.1995"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "ANKARA",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "1995-07-03",
+   "tarih_metni": "03.07.1995",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "ANKARA 03.07.1995"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "ERSAN ERZ. G. SAN.",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "1995-08-11",
+   "tarih_metni": "11.08.1995",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "ERSAN ERZ. G. SAN. 11.08.1995"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "BURDUR",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "2000-02-04",
+   "tarih_metni": "04.02.2000",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "BURDUR 04.02.2000"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "ESKİŞEHİR",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "2000-02-04",
+   "tarih_metni": "04.02.2000",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "ESKİŞEHİR 04.02.2000"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "GAZİANTEP",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "2000-02-04",
+   "tarih_metni": "04.02.2000",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "GAZİANTEP 04.02.2000"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "SİVAS",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "2000-02-04",
+   "tarih_metni": "04.02.2000",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "SİVAS 04.02.2000"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "MANİSA",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "2004-05-12",
+   "tarih_metni": "12.05.2004",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "MANİSA 12.05.2004"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "SAMSUN",
+   "adet": 1,
+   "akibet": "satış",
+   "tarih": "2004-05-03",
+   "tarih_metni": "03.05.2004",
+   "karar": null,
+   "devralan": null,
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "SAMSUN 03.05.2004"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "H.PAŞA",
+   "adet": 1,
+   "akibet": "devir",
+   "tarih": "2003-04-24",
+   "tarih_metni": "24.04.2003",
+   "karar": null,
+   "devralan": "TCDD",
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "H.PAŞA 24.04.2003 TCDD"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "Z.BURNU",
+   "adet": 1,
+   "akibet": "devir",
+   "tarih": "2003-04-24",
+   "tarih_metni": "24.04.2003",
+   "karar": null,
+   "devralan": "Emlak Konut A.Ş.",
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "Z.BURNU 24.04.2003 Emlak Konut A.Ş."
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "TRABZON BAL. MAM.",
+   "adet": 1,
+   "akibet": "devir",
+   "tarih": "1999-07-08",
+   "tarih_metni": "08.07.1999",
+   "karar": null,
+   "devralan": "Maliye Bakanlığı",
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "TRABZON BAL. MAM. 08.07.1999 Maliye Bakanlığı"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "KAYSERİ",
+   "adet": 1,
+   "akibet": "devir",
+   "tarih": "2004-11-08",
+   "tarih_metni": "08.11.2004",
+   "karar": null,
+   "devralan": "Kayseri Büyükşehir Bel.",
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "KAYSERİ 08.11.2004 Kayseri Büyükşehir Bel."
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "KONYA",
+   "adet": 1,
+   "akibet": "devir",
+   "tarih": "2004-11-08",
+   "tarih_metni": "08.11.2004",
+   "karar": null,
+   "devralan": "Konya Meram Belediyesi",
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "KONYA 08.11.2004 Konya Meram Belediyesi"
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "MARDİN",
+   "adet": 1,
+   "akibet": "devir",
+   "tarih": "1994-05-18",
+   "tarih_metni": "18.05.1994",
+   "karar": null,
+   "devralan": "Jandarma Gen. Kom.",
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "MARDİN 18.05.1994 Jandarma Gen. Kom."
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "YÜKSEKOVA",
+   "adet": 1,
+   "akibet": "devir",
+   "tarih": "1997-08-13",
+   "tarih_metni": "13.08.1997",
+   "karar": null,
+   "devralan": "Jandarma Gen. Kom.",
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "YÜKSEKOVA 13.08.1997 Jandarma Gen. Kom."
+  },
+  {
+   "liste": "2014_tablo1",
+   "isletme": "FATSA BALIK MAM. FAB",
+   "adet": 1,
+   "akibet": "devir",
+   "tarih": "2001-02-28",
+   "tarih_metni": "28.02.2001",
+   "karar": null,
+   "devralan": "Samsun 19 Mayıs Üniv.",
+   "kaynak": "esk_faaliyet_2014.txt",
+   "alinti": "FATSA BALIK MAM. FAB 28.02.2001 Samsun 19 Mayıs Üniv."
+  }
+ ],
+ "celiskiler": [
+  {
+   "konu": "ic_alim_tutari_tl: 2019 değeri kendi raporunda ve sonraki raporun önceki yıl sütununda farklı",
+   "yil": 2019,
+   "tur": "onceki_yil_sutunu",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "İç Alım Toplamı 1.615.501.949,41 2.990.060.000,00 2.455.847.137,39",
+     "sayi_metni": "2.455.847.137,39",
+     "deger": 2455847137.39
+    },
+    {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "İç Alım Toplamı 2.456.015.056,80 432.872.000,00 373.664.434,38",
+     "sayi_metni": "2.456.015.056,80",
+     "deger": 2456015056.8
+    }
+   ],
+   "not": "Seride kendi yılının raporu kullanıldı."
+  },
+  {
+   "konu": "ic_alim_tutari_tl: 2021 değeri kendi raporunda ve sonraki raporun önceki yıl sütununda farklı",
+   "yil": 2021,
+   "tur": "onceki_yil_sutunu",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "İç Alım Toplamı 373.664.434,38 1.241.151.600,00 831.311.005,71",
+     "sayi_metni": "831.311.005,71",
+     "deger": 831311005.71
+    },
+    {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "İç Alım Toplamı 831.467.483,10 2.717.543.230,00 2.476.400.896,50",
+     "sayi_metni": "831.467.483,10",
+     "deger": 831467483.1
+    }
+   ],
+   "not": "Seride kendi yılının raporu kullanıldı."
+  },
+  {
+   "konu": "faaliyet_kar_zarar_tl: 2012 değeri kendi raporunda ve sonraki raporun önceki yıl sütununda farklı",
+   "yil": 2012,
+   "tur": "onceki_yil_sutunu",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2012.txt",
+     "alinti": "FAALİYET KARI VEYA ZARARI 21.492.300 -49.251.851",
+     "sayi_metni": "21.492.300",
+     "deger": 21492300
+    },
+    {
+     "kaynak": "esk_faaliyet_2013.txt",
+     "alinti": "FAALİYET KARI VEYA ZARARI -21.492.300,48 -38.434.185,45",
+     "sayi_metni": "-21.492.300,48",
+     "deger": -21492300.48
+    }
+   ],
+   "not": "Seride kendi yılının raporu kullanıldı."
+  },
+  {
+   "konu": "donem_net_kar_zarar_tl: 2012 değeri kendi raporunda ve sonraki raporun önceki yıl sütununda farklı",
+   "yil": 2012,
+   "tur": "onceki_yil_sutunu",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2012.txt",
+     "alinti": "DÖNEM NET KARI VEYA ZARARI -25.065.523 -48.854.011",
+     "sayi_metni": "-25.065.523",
+     "deger": -25065523
+    },
+    {
+     "kaynak": "esk_faaliyet_2013.txt",
+     "alinti": "DÖNEM NET KARI VEYA ZARARI -25.533.729,49 -45.447.294,94",
+     "sayi_metni": "-25.533.729,49",
+     "deger": -25533729.49
+    }
+   ],
+   "not": "Seride kendi yılının raporu kullanıldı."
+  },
+  {
+   "konu": "donem_net_kar_zarar_tl: 2016 değeri kendi raporunda ve sonraki raporun önceki yıl sütununda farklı",
+   "yil": 2016,
+   "tur": "onceki_yil_sutunu",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "DÖNEM NET KARI VEYA ZARARI 67.492.614,29 202.393.532,52",
+     "sayi_metni": "202.393.532,52",
+     "deger": 202393532.52
+    },
+    {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "DÖNEM NET KARI VEYA ZARARI 190.567.193,66 223.453.487,86",
+     "sayi_metni": "190.567.193,66",
+     "deger": 190567193.66
+    }
+   ],
+   "not": "Seride kendi yılının raporu kullanıldı."
+  },
+  {
+   "konu": "net_satislar_tl: 2012 değeri kendi raporunda ve sonraki raporun önceki yıl sütununda farklı",
+   "yil": 2012,
+   "tur": "onceki_yil_sutunu",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2012.txt",
+     "alinti": "C. NET SATIŞLAR 531.972.537 492.713.767",
+     "sayi_metni": "531.972.537",
+     "deger": 531972537
+    },
+    {
+     "kaynak": "esk_faaliyet_2013.txt",
+     "alinti": "NET SATIŞLAR 531.123.064,10 545.790.954,59",
+     "sayi_metni": "531.123.064,10",
+     "deger": 531123064.1
+    }
+   ],
+   "not": "Seride kendi yılının raporu kullanıldı."
+  },
+  {
+   "konu": "donem_net_kar_zarar_tl: 2017 değeri kendi raporunda ve sonraki raporun önceki yıl sütununda farklı",
+   "yil": 2017,
+   "tur": "onceki_yil_sutunu",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "DÖNEM NET KARI VEYA ZARARI 190.567.193,66 223.453.487,86",
+     "sayi_metni": "223.453.487,86",
+     "deger": 223453487.86
+    },
+    {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "Dönem Net Karı/Zararı 279.337.370,03 -491.116.178,90",
+     "sayi_metni": "279.337.370,03",
+     "deger": 279337370.03
+    }
+   ],
+   "not": "Seride kendi yılının raporu kullanıldı."
+  },
+  {
+   "konu": "İthal kesimlik sığır: ithalat tablosu ile alım tablosu farklı",
+   "yil": 2016,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "KES İMLİK GENEL TO PLAM 71.500 303 826 2.309 2.334 22.172 5.357 3.880 37.181",
+     "sayi_metni": "37.181",
+     "deger": 37181
+    },
+    {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "İthal B.Baş Kasaplık Canlı Kg 37.219 5.862.896",
+     "sayi_metni": "37.219",
+     "deger": 37219
+    },
+    {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "İTHAL CANLI KASAPLIK SIĞIR ALIMLARIMIZ Kombinalar Baş Adedi Canlı Kilosu Canlı Birim Kg. Tutar (TL.) Alım Gideri (TL) Birim Fiyat (TL.) ADANA 4.874 2.321.320 476,27 18.577.059,69 377.444,37 8,17 DENİZLİ 7.975 3.744.000 469,47 34.038.817,66 3.630.615,86 10,06 SİNCAN 32 19.914 622,31 167.700,97 941,00 8,47 SAKARYA 24.338 12.432.808 510,84 101.274.297,85 8.947.882,17 8,87 TOPLAM 37.219 18.518.042",
+     "sayi_metni": "37.219",
+     "deger": 37219
+    }
+   ]
+  },
+  {
+   "konu": "İthal besilik sığır: ithalat tablosu ile alım tablosu farklı",
+   "yil": 2016,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "BES İLİK GENEL TO PLAM 368.550 0 0 16.795 17.243 42.677 66.316 130.047 273.078",
+     "sayi_metni": "273.078",
+     "deger": 273078
+    },
+    {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "İTHAL BESİLİK SIĞIR ALIMLARIMIZ Kombinalar Baş Adedi Canlı Kilosu Canlı Birim Kg. Tutar (TL.) Birim Fiyat (TL) ADANA 144.238 40.811.440 282,95 555.115.902,80 13,60 DENİZLİ 44.928 12.228.850 272,19 149.691.632,40 12,24 SAKARYA 78.805 21.924.655 278,21 318.931.772,43 14,55 YOZGAT 5.206 1.333.980 256,24 15.919.583,92 11,93 TOPLAM 273.177 76.298.925 1.039.658.891,55",
+     "sayi_metni": "273.177",
+     "deger": 273177
+    }
+   ]
+  },
+  {
+   "konu": "İthal karkas: ithalat (ton) ile ithal gövde alımı (kg) farklı",
+   "yil": 2016,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "15.000 0 1.129 1.508 1.332 1.648 1.658 2.002 9.277 TAZE KEMİKS İZ",
+     "sayi_metni": "9.277",
+     "deger": 9277
+    },
+    {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "İthal Mezbuh B.Baş Sığır Gövde 28.103 9.078.693 100.417.159",
+     "sayi_metni": "9.078.693",
+     "deger": 9078693
+    }
+   ],
+   "not": "9.277 ton ithalata karşılık 9.078.693 kg gövde alımı; kemiksizde ithalat (5.662 t) ile parça alımı (5.662.485 kg) tutarlı."
+  },
+  {
+   "konu": "İthal kesimlik ve besilik: ithalat verileri ile ek alım tabloları farklı",
+   "yil": 2017,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "Kesimlik (Baş) Besilik (Baş) (Baş) T aze/Soğutulmuş kemiksiz sığır eti Don karkas sığır eti T aze/soğutulmuş karkas sığır eti 90.726 505.446",
+     "sayi_metni": "90.726",
+     "deger": 90726
+    },
+    {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "İTHAL CANLI KESİMLİK SIĞIR ALIMLARIMIZ Kombinalar Baş Adedi Canlı Kilosu Canlı Birim Kg. T utar (TL) Birim Fiyat (TL) ADANA 14.754 7.289.920 494,1 77.420.771 10,62 DENİZLİ 16.622 8.015.864 482,24 75.812.216 9,46 SİNCAN 3.397 1.919.581 565,08 21.319.687 11,11 SAKARYA 59.769 33.309.275 557,3 379.904.239 11,41 YOZGAT 169 101.000 597,63 1.178.222 11,67 TOPLAM 94.711 50.635.640 555.635.135",
+     "sayi_metni": "94.711",
+     "deger": 94711
+    },
+    {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "Kesimlik (Baş) Besilik (Baş) (Baş) T aze/Soğutulmuş kemiksiz sığır eti Don karkas sığır eti T aze/soğutulmuş karkas sığır eti 90.726 505.446 193.794",
+     "sayi_metni": "505.446",
+     "deger": 505446
+    },
+    {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "İTHAL BESİLİK SIĞIR ALIMLARIMIZ Kombinalar Baş Adedi Canlı Kilosu Canlı Birim Kg. T utar (TL) Birim Fiyat (TL) ADANA 374.708 101.951.980 272,08 1.357.614.189 13,32 DENİZLİ 17.323 4.751.300 274,28 64.239.588 13,52 SAKARYA 137.821 37.973.044 275,52 569.007.379 14,98 YOZGAT 9.965 2.532.900 254,18 35.627.885 14,07 TOPLAM 539.817 147.209.224 2.026.489.041",
+     "sayi_metni": "539.817",
+     "deger": 539817
+    }
+   ]
+  },
+  {
+   "konu": "Yağsız süt tozu: tablo (kg) ile metin (ton) farklı",
+   "yil": 2018,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "SİNCAN 8.514.125 89.202.040 GENEL TOPLAM 14.151.608 148.637.247",
+     "sayi_metni": "14.151.608",
+     "deger": 14151608
+    },
+    {
+     "kaynak": "esk_faaliyet_2018.txt",
+     "alinti": "17 farklı tesiste yaklaşık 14.153 ton yağsız süt tozu",
+     "sayi_metni": "14.153",
+     "deger": 14153
+    }
+   ]
+  },
+  {
+   "konu": "Krema ve Denizli süt tozu: aynı raporda iki farklı rakam",
+   "yil": 2019,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "Ayrıca 18.816 kg %65’lik pastörize krema",
+     "sayi_metni": "18.816",
+     "deger": 18816
+    },
+    {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "2019 % 65’lik Pastörize Krema DENİZLİ 18.861 339.498",
+     "sayi_metni": "18.861",
+     "deger": 18861
+    },
+    {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "2019 Yağsız Süt Tozu DENİZLİ 3.311.652 42.423.922,25",
+     "sayi_metni": "3.311.652",
+     "deger": 3311652
+    },
+    {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "Denizli Kombinası yağsız süt tozu alım miktarı 3.311.625 kg",
+     "sayi_metni": "3.311.625",
+     "deger": 3311625
+    }
+   ]
+  },
+  {
+   "konu": "İthal et: ithal mezbuh alım ile kemiksiz et ithalatı farklı",
+   "yil": 2020,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "4.012 ton ithal mezbuh alım gerçekleştirilmiştir",
+     "sayi_metni": "4.012",
+     "deger": 4012
+    },
+    {
+     "kaynak": "esk_faaliyet_2020.txt",
+     "alinti": "toplam 3.970 ton taze/soğutulmuş kemiksiz sığır eti ithalatı",
+     "sayi_metni": "3.970",
+     "deger": 3970
+    }
+   ]
+  },
+  {
+   "konu": "Birim hatası: kemiksiz lop et 'ton' yazılmış ama kg büyüklüğünde",
+   "yil": 2021,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "ithal canlı hayvan alımı yapılmamış olup 1.202.987 ton (kemiksiz lop et)",
+     "sayi_metni": "1.202.987",
+     "deger": 1202987
+    },
+    {
+     "kaynak": "esk_faaliyet_2021.txt",
+     "alinti": "yaklaşık 1.203 ton taze/soğutulmuş kemiksiz sığır eti ithalatı",
+     "sayi_metni": "1.203",
+     "deger": 1203
+    }
+   ]
+  },
+  {
+   "konu": "İthal et: alım tablosunda 0, metinde 398 ton tedarik",
+   "yil": 2022,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "İTHAL MEZBUH B.BAŞ SIĞIR 0 0 KURBANLIK",
+     "sayi_metni": "0",
+     "deger": 0
+    },
+    {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "Bosna Hersek’den 398 ton Taze/Soğutulmuş Kemiksiz Sığır Eti tedarik edilmiştir.",
+     "sayi_metni": "398",
+     "deger": 398
+    },
+    {
+     "kaynak": "esk_faaliyet_2022.txt",
+     "alinti": "İthal Parça Büyükbaş 398.000 398.269",
+     "sayi_metni": "398.000",
+     "deger": 398000
+    }
+   ]
+  },
+  {
+   "konu": "Kemiksiz et ithalatı: bileşenler toplamı tutmuyor",
+   "yil": 2023,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "Avrupa ülkelerinden 3.481 ton, Bosna Hersek ’ten 801 ton",
+     "sayi_metni": "3.481",
+     "deger": 3481
+    },
+    {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "Bosna Hersek ’ten 801 ton olmak üzere",
+     "sayi_metni": "801",
+     "deger": 801
+    },
+    {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "olmak üzere 4.293 ton taze/soğutulmuş kemiksiz sığır eti",
+     "sayi_metni": "4.293",
+     "deger": 4293
+    }
+   ],
+   "not": "3.481 + 801 = 4.282; rapor 4.293 diyor."
+  },
+  {
+   "konu": "İthal et 2023: ithalat (2023 raporu) ile mezbuh alım (2024 raporu Tablo 7, 2023 sütunu) farklı",
+   "yil": 2023,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "ve 38.641 ton taze/soğutulmuş çeyrek karkas sığır eti",
+     "sayi_metni": "38.641",
+     "deger": 38641
+    },
+    {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "D) Mezbuh Alımlar Büyükbaş (İthal) 38.294 5.853.187.143",
+     "sayi_metni": "38.294",
+     "deger": 38294
+    },
+    {
+     "kaynak": "esk_faaliyet_2023.txt",
+     "alinti": "İthal Mezbuh Büyükbaş Sığır 42.587.072 Kurbanlık",
+     "sayi_metni": "42.587.072",
+     "deger": 42587072
+    }
+   ],
+   "not": "Tanım farkı olabilir: ithalat (karkas 38.641 t + kemiksiz 4.293 t) ile Kurum alımı (42.587.072 kg)."
+  },
+  {
+   "konu": "İthal et 2024: mezbuh alım (Tablo 7, ton) ile ithalat metni farklı",
+   "yil": 2024,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Büyükbaş (İthal) 38.294 5.853.187.143 59.109 13.076.684.070 65.521",
+     "sayi_metni": "65.521",
+     "deger": 65521
+    },
+    {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "ile 66.081 ton taze/soğutulmuş çeyrek karkas sığır eti ithalatı",
+     "sayi_metni": "66.081",
+     "deger": 66081
+    },
+    {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Parça etler (İthal) 4.293 810.718.841 10.458 2.779.840.980 10.756",
+     "sayi_metni": "10.756",
+     "deger": 10756
+    },
+    {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "Ukrayna’dan 796 ton olmak üzere 10.740 ton taze/soğutulmuş kemiksiz",
+     "sayi_metni": "10.740",
+     "deger": 10740
+    }
+   ],
+   "not": "Alım (Tablo 7) ile ithalat (metin) tanım olarak farklı olabilir; kayıt amaçlı."
+  },
+  {
+   "konu": "Damızlık ithalatı: bileşenler toplamı ile toplam ve teslim rakamları farklı",
+   "yil": 2025,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "(TİGEM) teslim edilmek üzere 20.772 baş damızlık sığır",
+     "sayi_metni": "20.772",
+     "deger": 20772
+    },
+    {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "(TÜKETBİR) teslim edilmek üzere 1985 baş damızlık sığır",
+     "sayi_metni": "1985",
+     "deger": 1985
+    },
+    {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "olmak üzere toplam 22.758 baş damızlık sığır ithalatı",
+     "sayi_metni": "22.758",
+     "deger": 22758
+    },
+    {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "protokol imzalanarak 1981 adet etçi damızlık büyükbaş canlı hayvan teslimi",
+     "sayi_metni": "1981",
+     "deger": 1981
+    },
+    {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "bu kapsamda, 30.712 adet damızlık ve besilik büyükbaş canlı hayvan teslimi",
+     "sayi_metni": "30.712",
+     "deger": 30712
+    }
+   ],
+   "not": "TİGEM 20.772 + TÜKETBİR 1.985 = 22.757; rapor toplamı 22.758. TÜKETBİR'e teslim başka yerde 1.981; TİGEM'e teslim 30.712 (damızlık + besilik)."
+  },
+  {
+   "konu": "Yağsız süt tozu 2025: Tablo 27 ile performans bölümü farklı",
+   "yil": 2025,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "Genel Toplam 34.926.356 3.673.946 4.369.865",
+     "sayi_metni": "34.926.356",
+     "deger": 34926356
+    },
+    {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "kapsamında 34.020.890 kilogram yağsız süt tozunun 18.802.677 kilogramı yurtdışına satılmıştır",
+     "sayi_metni": "34.020.890",
+     "deger": 34020890
+    }
+   ]
+  },
+  {
+   "konu": "İthal mezbuh alım 2025: tablo (kg) ile metin (ton) farklı",
+   "yil": 2025,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "İthal Mezbuh Büyükbaş Sığır (Gövde/Parça) - 57.121.710",
+     "sayi_metni": "57.121.710",
+     "deger": 57121710
+    },
+    {
+     "kaynak": "esk_faaliyet_2025.txt",
+     "alinti": "yaklaşık 57.211 ton mezbuh büyükbaş karkas ve lop et alımı",
+     "sayi_metni": "57.211",
+     "deger": 57211
+    }
+   ],
+   "not": "57.121.710 kg ≈ 57.122 ton; metin 57.211 ton (rakam yer değiştirmesi olabilir)."
+  },
+  {
+   "konu": "Yurt içi serbest büyükbaş: genel tablo ile kombina toplamı farklı",
+   "yil": 2010,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2010.txt",
+     "alinti": "ET KG. ÜZERİNDEN ALIMLAR ADET ET KG KARKAS KG TUTAR (TL) BÜYÜKBAŞ 31.492 8.241.009",
+     "sayi_metni": "31.492",
+     "deger": 31492
+    },
+    {
+     "kaynak": "esk_faaliyet_2010.txt",
+     "alinti": "Toplam SERBEST 31.482 8.239.009 112.575.268",
+     "sayi_metni": "31.482",
+     "deger": 31482
+    }
+   ]
+  },
+  {
+   "konu": "Yurt içi büyükbaş 2009: tablo ile metin kg/TL farklı",
+   "yil": 2009,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "Genel Toplam 62.383 15.714.174 153.597.988",
+     "sayi_metni": "15.714.174",
+     "deger": 15714174
+    },
+    {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "62.383 adet büyükbaş alınmış olup 15.684.845 kg et üretilmiş",
+     "sayi_metni": "15.684.845",
+     "deger": 15684845
+    },
+    {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "Genel Toplam 62.383 15.714.174 153.597.988 2009 yılında",
+     "sayi_metni": "153.597.988",
+     "deger": 153597988
+    },
+    {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "kg et üretilmiş ve üreticiye 153.274.718 TL ödenmiştir",
+     "sayi_metni": "153.274.718",
+     "deger": 153274718
+    }
+   ],
+   "not": "Tablo manda dahil (sığır: 15.658.380 kg / 153.060.523 TL); metin rakamları ikisine de uymuyor."
+  },
+  {
+   "konu": "İş yeri sayısı 2012: aynı raporda 12 ve 10",
+   "yil": 2012,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2012.txt",
+     "alinti": "Erzincan Tavuk Kombinası devralınması ile birlikte bu sayı 12 olmuştur",
+     "sayi_metni": "12",
+     "deger": 12
+    },
+    {
+     "kaynak": "esk_faaliyet_2012.txt",
+     "alinti": "olmak üze- re toplam 10 iş yeri ile faaliyetlerini sürdürmektedir",
+     "sayi_metni": "10",
+     "deger": 10
+    }
+   ],
+   "not": "12 devralınanlar dahil, 10 faal iş yeri olarak okunabilir."
+  },
+  {
+   "konu": "Sivas Et Kombinası devralma tarihi raporlar arasında farklı",
+   "yil": 2016,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "Sivas Kombinası ise 10.11.2016 tarihinde devralınmış"
+    },
+    {
+     "kaynak": "esk_faaliyet_2017.txt",
+     "alinti": "Sivas Kombinası ise 21.10.2015 tarihinde devralınmış"
+    }
+   ]
+  },
+  {
+   "konu": "Özelleştirme öncesi zirve: kombina ve iş yeri sayısı raporlar arasında farklı",
+   "yil": null,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "Müteakip yıllarda açılan 25 et kombinası",
+     "sayi_metni": "25",
+     "deger": 25
+    },
+    {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "işyeri sayımız 35’e ulaşmıştır",
+     "sayi_metni": "35",
+     "deger": 35
+    },
+    {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "müteakip yıllarda açılan 28 et kombinası",
+     "sayi_metni": "28",
+     "deger": 28
+    },
+    {
+     "kaynak": "esk_faaliyet_2024.txt",
+     "alinti": "iş yeri sayısı 35’e ulaşmıştır",
+     "sayi_metni": "35",
+     "deger": 35
+    },
+    {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "1990’lı yıllara kadar 37 iş yeri ile faaliyetini sürdürürken",
+     "sayi_metni": "37",
+     "deger": 37
+    }
+   ],
+   "not": "2009: 25 et kombinası / 35 iş yeri; 2024: 28 et kombinası / 35 iş yeri; 2016: 37 iş yeri."
+  },
+  {
+   "konu": "Özelleştirme özet cümlesi raporlar arasında farklı",
+   "yil": null,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "19 adet işletmesi satılmış, 3 adet işletmesi kapatılmış, 5 adet işletmesi ise başka kurum lara devredilmiştir",
+     "sayi_metni": "19",
+     "deger": 19
+    },
+    {
+     "kaynak": "esk_faaliyet_2016.txt",
+     "alinti": "özelleştirme kapsamında Kurumun 18 işletmesi satılmış, 5 işletmesi bedelsiz olarak resmi kurumlara devredilmiş, 3 işletmesi ise kapatılmıştır",
+     "sayi_metni": "18",
+     "deger": 18
+    },
+    {
+     "kaynak": "esk_faaliyet_2019.txt",
+     "alinti": "Et ve Balık Kurumunun 19 işletmesi satılmış, 5 işletmesi resmi kurumlara devredilmiş, 3 işletmesi ise kapatılmış",
+     "sayi_metni": "19",
+     "deger": 19
+    }
+   ]
+  },
+  {
+   "konu": "Özelleştirme: tek tek işletmelerin akıbeti/tarihi 2009 tarihçesi ile 2014 Tablo 1 arasında farklı",
+   "yil": null,
+   "tur": "elle",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "1996 Hazir an ayında Ankara Et Kombinası, 1997 yılı Mart ayında Yüksekova Et Kombinası kapatılmıştır."
+    },
+    {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "ANKARA 03.07.1995"
+    },
+    {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "YÜKSEKOVA 13.08.1997 Jandarma Gen. Kom."
+    },
+    {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "24.04.2003 tarih ve 2003/15 s ayılı Ö.Y.K.K. gereğince Haydarpaşa ve Zeyti nburnu Et Kombinası kapatılmıştır."
+    },
+    {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "H.PAŞA 24.04.2003 TCDD"
+    },
+    {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "Z.BURNU 24.04.2003 Emlak Konut A.Ş."
+    },
+    {
+     "kaynak": "esk_faaliyet_2014.txt",
+     "alinti": "BURDUR 04.02.2000"
+    }
+   ],
+   "not": "2009: Ankara (Haziran 1996) ve Yüksekova (Mart 1997) kapatıldı; 2014: Ankara 03.07.1995 satıldı, Yüksekova 13.08.1997 Jandarma'ya devredildi. 2009: Haydarpaşa ve Zeytinburnu kapatıldı; 2014: TCDD'ye ve Emlak Konut'a devredildi. Burdur: 2009'da 05.01.2000 (ÖİB/K/01), 2014'te 04.02.2000. 2014 tablosunda Mardin (1994) ve Trabzon Balık (1999) var, 2009 tarihçesinde yok."
+  },
+  {
+   "konu": "Özelleştirme sayımı: 2009 tarihçesinde adı geçenler, 2009 özet cümlesi ve 2014 Tablo 1",
+   "yil": null,
+   "tur": "sayim",
+   "kayitlar": [
+    {
+     "kaynak": "esk_faaliyet_2009.txt",
+     "alinti": "19 adet işletmesi satılmış, 3 adet işletmesi kapatılmış, 5 adet işletmesi ise başka kurum lara devredilmiştir"
+    }
+   ],
+   "sayim": {
+    "tarihce_2009": {
+     "satış": 18,
+     "kapatma": 4,
+     "devir": 3
+    },
+    "ozet_2009": {
+     "satış": 19,
+     "kapatma": 3,
+     "devir": 5
+    },
+    "tablo1_2014": {
+     "satış": 19,
+     "devir": 8
+    }
+   },
+   "not": "2009 tarihçesi: satış 18 (1995'teki 12 adsız dahil), kapatma 4, devir 3 = 25. Özet cümle: 19/3/5 = 27. 2014 Tablo 1: 19 satılan + 8 devredilen = 27; tabloda ayrı 'kapatılan' grubu yok, 8 devredilenin 3'ü (H.Paşa, Z.Burnu, Yüksekova) 2009 tarihçesinde 'kapatıldı' diye geçiyor. 2014 tablosunun satış sayısı özetle aynı; 2009 tarihçesinin kendi sayımı özetle farklı."
+  }
+ ]
+}

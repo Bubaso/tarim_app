@@ -1,0 +1,230 @@
+{
+  "_olcum": "1823 yayımlanmış haber",
+  "_kural": "terim_geciyor · eşik 2",
+  "sonuc": {
+    "Et ve Süt Kurumu": {
+      "baslik": 0,
+      "seo": 17,
+      "ozet_spot": 2,
+      "toplam_eslesme": 17,
+      "ornekler": [
+        "Rize'de üreticilere damızlık sığır desteği başvuruları başladı",
+        "Besilik sığır ithalatında 2027 kotası açıklandı",
+        "Kırsala dönen üreticiye 100 küçükbaş ve hibe desteği"
+      ]
+    },
+    "ESK": {
+      "baslik": 0,
+      "seo": 0,
+      "ozet_spot": 0,
+      "toplam_eslesme": 0,
+      "ornekler": []
+    },
+    "Et ve Balık Kurumu": {
+      "baslik": 0,
+      "seo": 0,
+      "ozet_spot": 0,
+      "toplam_eslesme": 0,
+      "ornekler": []
+    },
+    "besilik": {
+      "baslik": 10,
+      "seo": 14,
+      "ozet_spot": 13,
+      "toplam_eslesme": 14,
+      "ornekler": [
+        "Besilik sığır ithalatında 2027 kotası açıklandı",
+        "Türkiye 2027'de 480 bin baş besilik sığır ithal edecek",
+        "Bakanlık 480 bin baş besilik sığır ithalatını duyurdu"
+      ]
+    },
+    "besilik sığır": {
+      "baslik": 10,
+      "seo": 14,
+      "ozet_spot": 7,
+      "toplam_eslesme": 14,
+      "ornekler": [
+        "Besilik sığır ithalatında 2027 kotası açıklandı",
+        "Türkiye 2027'de 480 bin baş besilik sığır ithal edecek",
+        "Bakanlık 480 bin baş besilik sığır ithalatını duyurdu"
+      ]
+    },
+    "besici": {
+      "baslik": 1,
+      "seo": 3,
+      "ozet_spot": 3,
+      "toplam_eslesme": 5,
+      "ornekler": [
+        "TMO besiciler için arpa satış programını başlattı",
+        "Bursa'da lüks konutların arasında hayvan yemi üretiyor",
+        "TMO besici ve yem sektörüne arpa satışını başlattı"
+      ]
+    },
+    "kurbanlık": {
+      "baslik": 0,
+      "seo": 0,
+      "ozet_spot": 0,
+      "toplam_eslesme": 0,
+      "ornekler": []
+    },
+    "kırmızı et": {
+      "baslik": 6,
+      "seo": 22,
+      "ozet_spot": 13,
+      "toplam_eslesme": 27,
+      "ornekler": [
+        "Hayvancılık sektörüne 24 yılda 663 milyar lira destek",
+        "Etçi gebe düve hamlesi kırmızı et üretimini artırıyor",
+        "Ulusal kırmızı et piyasasında kesim fiyatları yükseldi"
+      ]
+    },
+    "çiğ süt": {
+      "baslik": 13,
+      "seo": 21,
+      "ozet_spot": 18,
+      "toplam_eslesme": 22,
+      "ornekler": [
+        "Çiğ süt maliyeti 30 liraya dayandı, fiyat kararı ertelendi",
+        "Bakanlık büyükbaş hayvancılık destekleme tutarlarını artırdı",
+        "Çiğ süt üretim maliyeti 29,92 liraya çıktı"
+      ]
+    },
+    "süt tozu": {
+      "baslik": 0,
+      "seo": 0,
+      "ozet_spot": 0,
+      "toplam_eslesme": 0,
+      "ornekler": []
+    },
+    "karkas": {
+      "baslik": 5,
+      "seo": 9,
+      "ozet_spot": 8,
+      "toplam_eslesme": 10,
+      "ornekler": [
+        "Sığır karkasında ilave fire kesintisi yürürlükten kalktı",
+        "Ulusal kırmızı et piyasasında kesim fiyatları yükseldi",
+        "Karkas sığır etinde pazar fiyatı kriteri değişti"
+      ]
+    },
+    "TÜKETBİR": {
+      "baslik": 0,
+      "seo": 2,
+      "ozet_spot": 1,
+      "toplam_eslesme": 2,
+      "ornekler": [
+        "Kırmızı et üreticileri gebe düve hamlesini destekliyor",
+        "Besilik sığır ithalatı başvuruları 5 Ekim'de başlıyor"
+      ]
+    },
+    "canlı hayvan": {
+      "baslik": 4,
+      "seo": 10,
+      "ozet_spot": 5,
+      "toplam_eslesme": 13,
+      "ornekler": [
+        "ABD'de ölümcül vida kurdu salgını yeniden tırmanışa geçti",
+        "Kazakistan 130 bin başlık altı entegre tesis kuruyor",
+        "Artan kredi borçları çiftçiyi icralık etti"
+      ]
+    },
+    "et ithalatı": {
+      "baslik": 0,
+      "seo": 5,
+      "ozet_spot": 0,
+      "toplam_eslesme": 5,
+      "ornekler": [
+        "Canlı hayvan ithalatında 480 bin başlık yeni plan",
+        "Türkiye 2026'da 143 milyon ton tarımsal üretim hedefliyor",
+        "Canlı hayvan ithalatında yıllık kota yedi ayda doldu"
+      ]
+    },
+    "Kırsalda Bereket": {
+      "baslik": 1,
+      "seo": 10,
+      "ozet_spot": 2,
+      "toplam_eslesme": 10,
+      "ornekler": [
+        "Kırsalda bereket projesinde yüksek fiyat tartışması büyüyor",
+        "Etçi gebe düve hamlesi kırmızı et üretimini artırıyor",
+        "Denizli Acıpayam'da üreticiye dokuz büyükbaş hayvan teslim edildi"
+      ]
+    },
+    "Bir Sürü Olsun": {
+      "baslik": 2,
+      "seo": 8,
+      "ozet_spot": 6,
+      "toplam_eslesme": 8,
+      "ornekler": [
+        "Rize'de üreticilere damızlık sığır desteği başvuruları başladı",
+        "Ardahan'da damızlık hayvan başvuruları resmen başladı",
+        "Bakanlık etçi damızlık tahsisi için başvuruları başlattı"
+      ]
+    },
+    "besi": {
+      "baslik": 4,
+      "seo": 11,
+      "ozet_spot": 7,
+      "toplam_eslesme": 14,
+      "ornekler": [
+        "Amasya'da 68 tarımsal projeye hibe sözleşmesi imzalandı",
+        "Artan yem maliyetleri büyükbaş besicilerini küçülmeye zorluyor",
+        "Türkiye 2027'de 480 bin baş besilik sığır ithal edecek"
+      ]
+    },
+    "et fiyatları": {
+      "baslik": 0,
+      "seo": 7,
+      "ozet_spot": 0,
+      "toplam_eslesme": 7,
+      "ornekler": [
+        "Ulusal kırmızı et piyasasında kesim fiyatları yükseldi",
+        "Gaziantep'te uygun fiyatlı et satışı başlıyor",
+        "Kırmızı et satışları son 1,5 ayda yarıya indi"
+      ]
+    },
+    "süt fiyatı": {
+      "baslik": 0,
+      "seo": 5,
+      "ozet_spot": 0,
+      "toplam_eslesme": 5,
+      "ornekler": [
+        "Çiğ süt fiyatının güncellenmemesi Meclis gündemine taşındı",
+        "Çiğ süt üreticisi litrede beş lira zarar ediyor",
+        "Çiğ süt üretim maliyeti 28,50 liraya yükseldi"
+      ]
+    },
+    "et": {
+      "baslik": 21,
+      "seo": 57,
+      "ozet_spot": 38,
+      "toplam_eslesme": 69,
+      "ornekler": [
+        "Bakanlık et ürünlerinde yeni standartları yürürlüğe koydu",
+        "Hayvancılık sektörüne 24 yılda 663 milyar lira destek",
+        "Sencer Solakoğlu'nun tarım iddiaları resmi verilerle çelişti"
+      ]
+    },
+    "süt": {
+      "baslik": 34,
+      "seo": 68,
+      "ozet_spot": 55,
+      "toplam_eslesme": 80,
+      "ornekler": [
+        "Tekirdağlı üretici lacaune ırkıyla süt verimini artırıyor",
+        "Uşaklı öğrenciler tarladan sofraya üretim sürecini inceledi",
+        "Çiğ süt maliyeti 30 liraya dayandı, fiyat kararı ertelendi"
+      ]
+    },
+    "kombina": {
+      "baslik": 0,
+      "seo": 0,
+      "ozet_spot": 2,
+      "toplam_eslesme": 2,
+      "ornekler": [
+        "Artan yem maliyetleri büyükbaş besicilerini küçülmeye zorluyor",
+        "Kırmızı et kesim fiyatları aylık bazda geriledi"
+      ]
+    }
+  }
+}

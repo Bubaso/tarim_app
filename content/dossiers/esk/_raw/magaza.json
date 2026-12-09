@@ -1,0 +1,78 @@
+{
+  "_kaynak": "esk.gov.tr — Mağazalarımız menüsü (/tr/16031) ve Market Satış Noktaları sayfası (/tr/16030)",
+  "_cekim": "2026-12-08",
+  "magaza_sayisi": 16,
+  "magaza_il_sayisi": 13,
+  "magazalar": [
+    {
+      "ad": "Adana Et Kombinası Müdürlüğü Satış Mağazası",
+      "il": "Adana"
+    },
+    {
+      "ad": "Ağrı Et Kombinası Müdürlüğü Satış Mağazası",
+      "il": "Ağrı"
+    },
+    {
+      "ad": "Ankara Lodumlu Satış Mağazası",
+      "il": "Ankara"
+    },
+    {
+      "ad": "Ankara Sincan Et Kombinası Müdürlüğü Satış Mağazası",
+      "il": "Ankara"
+    },
+    {
+      "ad": "Aydın İncirliova Satış Mağazası",
+      "il": "Aydın"
+    },
+    {
+      "ad": "Bingöl Et Kombinası Müdürlüğü Satış Mağazası",
+      "il": "Bingöl"
+    },
+    {
+      "ad": "Denizli Satış Mağazası",
+      "il": "Denizli"
+    },
+    {
+      "ad": "Diyarbakır Et Kombinası Müdürlüğü Satış Mağazası",
+      "il": "Diyarbakır"
+    },
+    {
+      "ad": "Diyarbakır Kayapınar Satış Mağazası",
+      "il": "Diyarbakır"
+    },
+    {
+      "ad": "Erzincan Tavuk Kombinası Müdürlüğü Satış Mağazası",
+      "il": "Erzincan"
+    },
+    {
+      "ad": "Erzurum Et Kombinası Müdürlüğü Satış Mağazası",
+      "il": "Erzurum"
+    },
+    {
+      "ad": "Erzurum Yakutiye Satış Mağazası",
+      "il": "Erzurum"
+    },
+    {
+      "ad": "Sakarya Et Kombinası Müdürlüğü Satış Mağazası",
+      "il": "Sakarya"
+    },
+    {
+      "ad": "Sivas Satış Mağazası",
+      "il": "Sivas"
+    },
+    {
+      "ad": "Van İpekyolu Mağazası",
+      "il": "Van"
+    },
+    {
+      "ad": "Yozgat Kombinası Müdürlüğü Satış Mağazası",
+      "il": "Yozgat"
+    }
+  ],
+  "ortak_satis_noktalari": [
+    "Türk Tarım A.Ş. Satış Noktaları",
+    "Tarım Kredi Kooperatif Market Satış Noktaları",
+    "Türk Şeker A.Ş. Satış Noktaları"
+  ],
+  "_notu": "Sayı sitenin 8 Aralık 2026 hâli. Ortak noktalar ESK'nin kendi sayfasında sayılan üç zincir; nokta sayıları ortakların sitelerinde, burada değil."
+}

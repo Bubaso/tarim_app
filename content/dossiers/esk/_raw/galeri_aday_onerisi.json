@@ -1,0 +1,1114 @@
+{
+ "_dosya": "ESK (Sayı 08) — galeri aday önerisi; kaynak esk.gov.tr",
+ "_yontem": "galeri_tara.py: Haberler + Gündem + Foto Galeri + kombina/mağaza sayfaları tarandı (gorsel_envanteri.json). Başlıktan eksen puanıyla kısa liste; görseller indirildi, paftalarda ve tek tek GÖZLE bakıldı; protokol, logo/afiş, küçük ve yinelenen kareler elendi. Künye alanları envanterden okunur, elle yazılmaz. Öbek sayıları: alim 4, isleme 2, ithalat 6, kesimhane 1, kombina 14, kurban 7, magaza 19, sevkiyat 1, soguk_depo 1, sut 2, teslim 3",
+ "_kaynak_kurali": "Altyazı künyedir: kaynak_baslik (haberin/albümün/sayfanın kendi başlığı, harfi harfine) + tarih + 'Et ve Süt Kurumu (esk.gov.tr)'. Karede ne görüldüğü yazılmaz. gerekce alanı iç nottur, yayımlanmaz. Ajans/başka kurum izi taşıyan kare ESK'ye atfedilmez.",
+ "kareler": [
+  {
+   "kimlik": "galeri_ithalat_ureticilere_besilik_danalar_teslim_01",
+   "obek": "ithalat",
+   "dosya": "16469_Basliksiz-1.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16469/xpics/Basliksiz-1.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+   "kaynak_baslik": "ÜRETİCİLERE BESİLİK DANALAR TESLİM EDİLMEYE BAŞLADI",
+   "tarih": "2024-03-24",
+   "g": 1440,
+   "y": 958,
+   "bayt": 237905,
+   "gerekce": "limanda hayvan taşıma gemisi, rıhtımda tırlar; gündüz, insansız; dosya adı \"Başlıksız-1\" (düzenlenmiş kare)"
+  },
+  {
+   "kimlik": "galeri_ithalat_ureticilere_besilik_danalar_teslim_02",
+   "obek": "ithalat",
+   "dosya": "16469_ESK_9396.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16469/xpics/ESK_9396.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+   "kaynak_baslik": "ÜRETİCİLERE BESİLİK DANALAR TESLİM EDİLMEYE BAŞLADI",
+   "tarih": "2024-03-24",
+   "g": 1440,
+   "y": 961,
+   "bayt": 340139,
+   "gerekce": "gemi rampasından tıra yüklenen danalar, işçi; rıhtım"
+  },
+  {
+   "kimlik": "galeri_ithalat_ureticilere_besilik_danalar_teslim_03",
+   "obek": "ithalat",
+   "dosya": "16469_1bbcb369-01c7-4ae6-a8a6-8f4df5eb7e19.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16469/xpics/1bbcb369-01c7-4ae6-a8a6-8f4df5eb7e19.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+   "kaynak_baslik": "ÜRETİCİLERE BESİLİK DANALAR TESLİM EDİLMEYE BAŞLADI",
+   "tarih": "2024-03-24",
+   "g": 1440,
+   "y": 699,
+   "bayt": 154252,
+   "gerekce": "gece, ışıklı hayvan gemisi önünde tır dizisi ve görevliler; geniş kadraj"
+  },
+  {
+   "kimlik": "galeri_ithalat_ureticilere_besilik_danalar_teslim_04",
+   "obek": "ithalat",
+   "dosya": "16469_ESK_9356.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16469/xpics/ESK_9356.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+   "kaynak_baslik": "ÜRETİCİLERE BESİLİK DANALAR TESLİM EDİLMEYE BAŞLADI",
+   "tarih": "2024-03-24",
+   "g": 1440,
+   "y": 960,
+   "bayt": 312806,
+   "gerekce": "gece, ışıklı gemi önünde tır ve görevliler"
+  },
+  {
+   "kimlik": "galeri_ithalat_ureticilere_besilik_danalar_teslim_05",
+   "obek": "ithalat",
+   "dosya": "16469_ESK_9409.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16469/xpics/ESK_9409.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+   "kaynak_baslik": "ÜRETİCİLERE BESİLİK DANALAR TESLİM EDİLMEYE BAŞLADI",
+   "tarih": "2024-03-24",
+   "g": 959,
+   "y": 1440,
+   "bayt": 251511,
+   "gerekce": "danalar gemi koridorundan/rampadan iniyor, görevli; dikey 959x1440 — en güçlü"
+  },
+  {
+   "kimlik": "galeri_ithalat_ureticilere_2_ayda_185_01",
+   "obek": "ithalat",
+   "dosya": "13045_IMG-20170603-WA0008.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/13045/xpics/IMG-20170603-WA0008.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/13045/Ureticilere-2-ayda-185-bin-besilik-hayvan-dagitilacak",
+   "kaynak_baslik": "Üreticilere 2 ayda 185 bin besilik hayvan dağıtılacak",
+   "tarih": "2017-06-04",
+   "g": 1280,
+   "y": 720,
+   "bayt": 230696,
+   "gerekce": "limanda hayvan gemisi önünde kamyonlar; WhatsApp karesi (IMG-20170603-WA0008), 1280x720"
+  },
+  {
+   "kimlik": "galeri_teslim_ureticilere_besilik_danalar_teslim_01",
+   "obek": "teslim",
+   "dosya": "16469_ESK_9402.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16469/xpics/ESK_9402.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+   "kaynak_baslik": "ÜRETİCİLERE BESİLİK DANALAR TESLİM EDİLMEYE BAŞLADI",
+   "tarih": "2024-03-24",
+   "g": 961,
+   "y": 1440,
+   "bayt": 398191,
+   "gerekce": "tır kasasında ithal besilik danalar (Hereford tipi) yukarıdan; dikey 961x1440"
+  },
+  {
+   "kimlik": "galeri_teslim_ureticilere_besilik_danalar_teslim_02",
+   "obek": "teslim",
+   "dosya": "16469_fee02215-1abe-4313-b93f-50eef4ef5dfa.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16469/xpics/fee02215-1abe-4313-b93f-50eef4ef5dfa.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+   "kaynak_baslik": "ÜRETİCİLERE BESİLİK DANALAR TESLİM EDİLMEYE BAŞLADI",
+   "tarih": "2024-03-24",
+   "g": 1440,
+   "y": 699,
+   "bayt": 177812,
+   "gerekce": "tır kasasında danalar, mavi kasa 1440x699"
+  },
+  {
+   "kimlik": "galeri_teslim_ureticilere_besilik_danalar_teslim_03",
+   "obek": "teslim",
+   "dosya": "16469_ESK_9412.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16469/xpics/ESK_9412.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+   "kaynak_baslik": "ÜRETİCİLERE BESİLİK DANALAR TESLİM EDİLMEYE BAŞLADI",
+   "tarih": "2024-03-24",
+   "g": 1440,
+   "y": 960,
+   "bayt": 245629,
+   "gerekce": "yeşil ESK yelekli görevli belge kontrol ediyor, arkada danalı tır; liman"
+  },
+  {
+   "kimlik": "galeri_alim_deprem_bolgelerindeki_ureticilerimizin_yanindayiz_01",
+   "obek": "alim",
+   "dosya": "15983_6a9b30af-5a2d-418b-b7ba-57b60b463328.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/15983/xpics/6a9b30af-5a2d-418b-b7ba-57b60b463328.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/15983/Deprem-Bolgelerindeki-Ureticilerimizin-Yanindayiz",
+   "kaynak_baslik": "Deprem Bölgelerindeki Üreticilerimizin Yanındayız",
+   "tarih": "2023-02-13",
+   "g": 1080,
+   "y": 1440,
+   "bayt": 250105,
+   "gerekce": "gece, deprem bölgesinde koyunlar rampadan tıra yükleniyor, görevli; dikey telefon karesi"
+  },
+  {
+   "kimlik": "galeri_alim_deprem_bolgelerindeki_ureticilerimizin_yanindayiz_02",
+   "obek": "alim",
+   "dosya": "15983_b8313f67-0bfc-4d3a-9876-fc46e0b20ca7.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/15983/xpics/b8313f67-0bfc-4d3a-9876-fc46e0b20ca7.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/15983/Deprem-Bolgelerindeki-Ureticilerimizin-Yanindayiz",
+   "kaynak_baslik": "Deprem Bölgelerindeki Üreticilerimizin Yanındayız",
+   "tarih": "2023-02-13",
+   "g": 1440,
+   "y": 1080,
+   "bayt": 217791,
+   "gerekce": "deprem bölgesinde üretici ağılında koyunlar, insansız"
+  },
+  {
+   "kimlik": "galeri_alim_deprem_bolgelerindeki_ureticilerimizin_yanindayiz_03",
+   "obek": "alim",
+   "dosya": "15983_de691eae-1aea-48f5-a713-21a4d19e4e81.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/15983/xpics/de691eae-1aea-48f5-a713-21a4d19e4e81.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/15983/Deprem-Bolgelerindeki-Ureticilerimizin-Yanindayiz",
+   "kaynak_baslik": "Deprem Bölgelerindeki Üreticilerimizin Yanındayız",
+   "tarih": "2023-02-13",
+   "g": 1440,
+   "y": 1080,
+   "bayt": 324579,
+   "gerekce": "ahırda sığırlar arasında telefonla kayıt tutan görevliler (deprem bölgesinde üreticiden alım); P07-03'ün X adı taşımayan büyük hâli"
+  },
+  {
+   "kimlik": "galeri_alim_deprem_bolgelerindeki_ureticilerimizin_yanindayiz_04",
+   "obek": "alim",
+   "dosya": "15983_5f6084a7-f92a-4b8a-8f0a-cb04116b0a4a.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/15983/xpics/5f6084a7-f92a-4b8a-8f0a-cb04116b0a4a.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/15983/Deprem-Bolgelerindeki-Ureticilerimizin-Yanindayiz",
+   "kaynak_baslik": "Deprem Bölgelerindeki Üreticilerimizin Yanındayız",
+   "tarih": "2023-02-13",
+   "g": 1440,
+   "y": 1080,
+   "bayt": 189113,
+   "gerekce": "gece, battaniyeli sığır tıra yükleniyor, köylüler ve görevliler"
+  },
+  {
+   "kimlik": "galeri_kurban_kurumunda_kurban_bayrami_mesaisi_01",
+   "obek": "kurban",
+   "dosya": "15339_2b600af5-26de-448d-b322-406564b460f1.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/15339/xpics/2b600af5-26de-448d-b322-406564b460f1.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/15339/Et-ve-Sut-Kurumunda-Kurban-Bayrami-Mesaisi",
+   "kaynak_baslik": "Et ve Süt Kurumunda Kurban Bayramı Mesaisi",
+   "tarih": "2022-07-18",
+   "g": 1440,
+   "y": 1080,
+   "bayt": 301045,
+   "gerekce": "parçalama hattı, bant, karkaslar, bone takmış işçiler"
+  },
+  {
+   "kimlik": "galeri_kurban_kurumunda_kurban_bayrami_mesaisi_02",
+   "obek": "kurban",
+   "dosya": "15339_8fbc2058-2836-46d3-a830-1e219623a0fa.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/15339/xpics/8fbc2058-2836-46d3-a830-1e219623a0fa.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/15339/Et-ve-Sut-Kurumunda-Kurban-Bayrami-Mesaisi",
+   "kaynak_baslik": "Et ve Süt Kurumunda Kurban Bayramı Mesaisi",
+   "tarih": "2022-07-18",
+   "g": 1440,
+   "y": 1080,
+   "bayt": 228253,
+   "gerekce": "kesimhanede asılı karkas sırası, boneli görevliler"
+  },
+  {
+   "kimlik": "galeri_kurban_kurumunda_kurban_bayrami_mesaisi_03",
+   "obek": "kurban",
+   "dosya": "15339_bff5a082-ff11-42cf-9c3b-c042ac7b655b.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/15339/xpics/bff5a082-ff11-42cf-9c3b-c042ac7b655b.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/15339/Et-ve-Sut-Kurumunda-Kurban-Bayrami-Mesaisi",
+   "kaynak_baslik": "Et ve Süt Kurumunda Kurban Bayramı Mesaisi",
+   "tarih": "2022-07-18",
+   "g": 1440,
+   "y": 1080,
+   "bayt": 291690,
+   "gerekce": "parçalama masalarında yeşil önlüklü işçiler, önde kurban payı kutuları"
+  },
+  {
+   "kimlik": "galeri_kurban_kurban_kizilay_modeli_gerceklesiyor_01",
+   "obek": "kurban",
+   "dosya": "15329_ISCI1415.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/15329/xpics/ISCI1415.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/15329/Kurbanda-Kizilay-Modeli-Et-ve-Sut-Kurumu-ile-Gerceklesiyor",
+   "kaynak_baslik": "Kurban'da Kızılay Modeli Et ve Süt Kurumu ile Gerçekleşiyor",
+   "tarih": "2022-06-30",
+   "g": 1440,
+   "y": 960,
+   "bayt": 191118,
+   "gerekce": "konserve hattında iki işçi kadın kuşbaşı dolduruyor; dosya öneki ISCI (ESK_ değil) — ortak Kızılay etkinliği, fotoğrafçı Kızılay tarafından olabilir"
+  },
+  {
+   "kimlik": "galeri_kurban_kurban_kizilay_modeli_gerceklesiyor_02",
+   "obek": "kurban",
+   "dosya": "15329_ISCI1494.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/15329/xpics/ISCI1494.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/15329/Kurbanda-Kizilay-Modeli-Et-ve-Sut-Kurumu-ile-Gerceklesiyor",
+   "kaynak_baslik": "Kurban'da Kızılay Modeli Et ve Süt Kurumu ile Gerçekleşiyor",
+   "tarih": "2022-06-30",
+   "g": 1440,
+   "y": 960,
+   "bayt": 179932,
+   "gerekce": "\"Kurban payı\" konserve kutuları yakın plan; dosya öneki ISCI (ESK_ değil) — ortak Kızılay etkinliği, fotoğrafçı Kızılay tarafından olabilir"
+  },
+  {
+   "kimlik": "galeri_kurban_kurban_kizilay_modeli_gerceklesiyor_03",
+   "obek": "kurban",
+   "dosya": "15329_ISCI1564.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/15329/xpics/ISCI1564.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/15329/Kurbanda-Kizilay-Modeli-Et-ve-Sut-Kurumu-ile-Gerceklesiyor",
+   "kaynak_baslik": "Kurban'da Kızılay Modeli Et ve Süt Kurumu ile Gerçekleşiyor",
+   "tarih": "2022-06-30",
+   "g": 1440,
+   "y": 960,
+   "bayt": 209430,
+   "gerekce": "konserve salonu geniş, masalarda işçiler; dosya öneki ISCI (ESK_ değil) — ortak Kızılay etkinliği, fotoğrafçı Kızılay tarafından olabilir"
+  },
+  {
+   "kimlik": "galeri_kurban_kombinalari_kurban_bayraminda_tam_01",
+   "obek": "kurban",
+   "dosya": "14676_933a1dfc-afca-4c97-95f6-a1831eec2162.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/14676/xpics/933a1dfc-afca-4c97-95f6-a1831eec2162.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/14676/Et-ve-Sut-Kurumu-Kombinalari-Ile-Kurban-Bayraminda-Tam-Kadro-Calisti",
+   "kaynak_baslik": "Et ve Süt Kurumu Kombinaları İle Kurban Bayramında Tam Kadro Çalıştı",
+   "tarih": "2021-08-03",
+   "g": 1440,
+   "y": 810,
+   "bayt": 217120,
+   "gerekce": "açık padokta sığırlar, dağ fonu; kurban haberi"
+  },
+  {
+   "kimlik": "galeri_kesimhane_yenilenen_sincan_kombinamizda_uretim_01",
+   "obek": "kesimhane",
+   "dosya": "14973_ESK_6323.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/14973/xpics/ESK_6323.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/14973/Yenilenen-Sincan-Kombinamizda-Uretim-Hizla-Devam-Ediyor",
+   "kaynak_baslik": "Yenilenen Sincan Kombinamızda Üretim Hızla Devam Ediyor",
+   "tarih": "2021-12-10",
+   "g": 1440,
+   "y": 961,
+   "bayt": 256168,
+   "gerekce": "parçalama salonunda kasap masada et ayırıyor"
+  },
+  {
+   "kimlik": "galeri_isleme_yenilenen_sincan_kombinamizda_uretim_01",
+   "obek": "isleme",
+   "dosya": "14973_ESK_6281.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/14973/xpics/ESK_6281.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/14973/Yenilenen-Sincan-Kombinamizda-Uretim-Hizla-Devam-Ediyor",
+   "kaynak_baslik": "Yenilenen Sincan Kombinamızda Üretim Hızla Devam Ediyor",
+   "tarih": "2021-12-10",
+   "g": 961,
+   "y": 1440,
+   "bayt": 198335,
+   "gerekce": "kıyma kapları bantta, arkada işçiler; dikey, protokol yok"
+  },
+  {
+   "kimlik": "galeri_isleme_yenilenen_sincan_kombinamizda_uretim_02",
+   "obek": "isleme",
+   "dosya": "14973_ESK_6244.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/14973/xpics/ESK_6244.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/14973/Yenilenen-Sincan-Kombinamizda-Uretim-Hizla-Devam-Ediyor",
+   "kaynak_baslik": "Yenilenen Sincan Kombinamızda Üretim Hızla Devam Ediyor",
+   "tarih": "2021-12-10",
+   "g": 1440,
+   "y": 961,
+   "bayt": 139334,
+   "gerekce": "yenilenen Sincan işleme salonu, paslanmaz makineler, insansız"
+  },
+  {
+   "kimlik": "galeri_soguk_depo_deprem_bolgesinde_calismalarini_araliksiz_01",
+   "obek": "soguk_depo",
+   "dosya": "15989_2ecaeaeb-5e69-4aa2-bec7-79ecf54b5a0a.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/15989/xpics/2ecaeaeb-5e69-4aa2-bec7-79ecf54b5a0a.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/15989/Et-ve-Sut-Kurumu-Deprem-Bolgesinde-Calismalarini-Araliksiz-Surduruyor",
+   "kaynak_baslik": "Et ve Süt Kurumu Deprem Bölgesinde Çalışmalarını Aralıksız Sürdürüyor",
+   "tarih": "2023-02-19",
+   "g": 1080,
+   "y": 1440,
+   "bayt": 257970,
+   "gerekce": "işçi transpalet ile ESK kolileri taşıyor, depo/sevkiyat alanı; dikey"
+  },
+  {
+   "kimlik": "galeri_sevkiyat_deprem_bolgesinde_calismalarini_araliksiz_01",
+   "obek": "sevkiyat",
+   "dosya": "15989_f6277d80-3669-416f-ba95-2fd7ddd674c3.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/15989/xpics/f6277d80-3669-416f-ba95-2fd7ddd674c3.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/15989/Et-ve-Sut-Kurumu-Deprem-Bolgesinde-Calismalarini-Araliksiz-Surduruyor",
+   "kaynak_baslik": "Et ve Süt Kurumu Deprem Bölgesinde Çalışmalarını Aralıksız Sürdürüyor",
+   "tarih": "2023-02-19",
+   "g": 1440,
+   "y": 1080,
+   "bayt": 271816,
+   "gerekce": "ESK logolu frigorifik kamyona koli yükleyen işçiler (deprem bölgesine sevkiyat)"
+  },
+  {
+   "kimlik": "galeri_sut_satis_noktalarini_artiriyor_01",
+   "obek": "sut",
+   "dosya": "16889_DSC_0269.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16889/xpics/DSC_0269.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16889/Et-ve-Sut-Kurumu-Satis-Noktalarini-Artiriyor",
+   "kaynak_baslik": "Et ve Süt Kurumu Satış Noktalarını Artırıyor",
+   "tarih": "2025-02-28",
+   "g": 1440,
+   "y": 953,
+   "bayt": 230453,
+   "gerekce": "rafta tereyağı/peynir/ayran — ESK süt ürünleri satışta"
+  },
+  {
+   "kimlik": "galeri_sut_tereyagi_satisina_basladi_01",
+   "obek": "sut",
+   "dosya": "14911_TEREYAG1.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/14911/xpics/TEREYAG1.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/14911/ET-VE-SUT-KURUMU-TEREYAGI-SATISINA-BASLADI",
+   "kaynak_baslik": "ET VE SÜT KURUMU TEREYAĞI SATIŞINA BAŞLADI",
+   "tarih": "2021-10-18",
+   "g": 1440,
+   "y": 930,
+   "bayt": 139105,
+   "gerekce": "ESK tereyağı ürün fotoğrafı (stüdyo)"
+  },
+  {
+   "kimlik": "galeri_magaza_yeni_satis_noktalari_hizmetinizde_01",
+   "obek": "magaza",
+   "dosya": "16890_ESK_4814.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16890/xpics/ESK_4814.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16890/ESK-Yeni-Satis-Noktalari-ile-Hizmetinizde",
+   "kaynak_baslik": "ESK Yeni Satış Noktaları ile Hizmetinizde",
+   "tarih": "2025-02-28",
+   "g": 1440,
+   "y": 993,
+   "bayt": 298355,
+   "gerekce": "KOOP markette ESK logolu soğutmalı reyon, raf dolu; insansız"
+  },
+  {
+   "kimlik": "galeri_magaza_yeni_satis_noktalari_hizmetinizde_02",
+   "obek": "magaza",
+   "dosya": "16890_WhatsApp_Image_2025-02-28_at_11_34_40.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16890/xpics/WhatsApp_Image_2025-02-28_at_11_34_40.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16890/ESK-Yeni-Satis-Noktalari-ile-Hizmetinizde",
+   "kaynak_baslik": "ESK Yeni Satış Noktaları ile Hizmetinizde",
+   "tarih": "2025-02-28",
+   "g": 1084,
+   "y": 1440,
+   "bayt": 307264,
+   "gerekce": "rafta \"Dana kuşbaşı 399 TL\" fiyat etiketiyle paketli et; dikey 1084x1440 (P02-05 ile aynı kare)"
+  },
+  {
+   "kimlik": "galeri_magaza_yeni_satis_noktalari_hizmetinizde_03",
+   "obek": "magaza",
+   "dosya": "16890_WhatsApp_Image_2025-02-28_at_11_34_41.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16890/xpics/WhatsApp_Image_2025-02-28_at_11_34_41.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16890/ESK-Yeni-Satis-Noktalari-ile-Hizmetinizde",
+   "kaynak_baslik": "ESK Yeni Satış Noktaları ile Hizmetinizde",
+   "tarih": "2025-02-28",
+   "g": 1084,
+   "y": 1440,
+   "bayt": 325253,
+   "gerekce": "rafta \"Dana kıyma 379 TL\" etiketli paket kıyma; dikey"
+  },
+  {
+   "kimlik": "galeri_magaza_satis_noktalarini_artiriyor_01",
+   "obek": "magaza",
+   "dosya": "16889_DSC_0503.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16889/xpics/DSC_0503.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16889/Et-ve-Sut-Kurumu-Satis-Noktalarini-Artiriyor",
+   "kaynak_baslik": "Et ve Süt Kurumu Satış Noktalarını Artırıyor",
+   "tarih": "2025-02-28",
+   "g": 1440,
+   "y": 953,
+   "bayt": 252731,
+   "gerekce": "yaşlı erkek müşteri sepetle, genç kadın rafta — tüketiciye satış; yüzler kısmen"
+  },
+  {
+   "kimlik": "galeri_magaza_satis_noktalarini_artiriyor_02",
+   "obek": "magaza",
+   "dosya": "16889_DSC_0501.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16889/xpics/DSC_0501.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16889/Et-ve-Sut-Kurumu-Satis-Noktalarini-Artiriyor",
+   "kaynak_baslik": "Et ve Süt Kurumu Satış Noktalarını Artırıyor",
+   "tarih": "2025-02-28",
+   "g": 1440,
+   "y": 953,
+   "bayt": 257695,
+   "gerekce": "genç kadın müşteri paketli et rafında, sepetle; \"Dana kuşbaşı 399\" etiketi"
+  },
+  {
+   "kimlik": "galeri_magaza_urunleri_trabzon_tuketici_bulusuyor_01",
+   "obek": "magaza",
+   "dosya": "16793_WhatsApp_Image_2024-11-14_at_08_54_38.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16793/xpics/WhatsApp_Image_2024-11-14_at_08_54_38.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16793/Et-ve-Sut-Kurumu-Urunleri-Trabzonda-Tuketici-ile-Bulusuyor",
+   "kaynak_baslik": "Et ve Süt Kurumu Ürünleri Trabzon'da Tüketici ile Buluşuyor",
+   "tarih": "2024-11-15",
+   "g": 1080,
+   "y": 1440,
+   "bayt": 383784,
+   "gerekce": "dondurucuda paketli tavuk (Erzincan ürünleri) Trabzon satış noktası; dikey"
+  },
+  {
+   "kimlik": "galeri_magaza_ramazan_mesaisi_basladi_01",
+   "obek": "magaza",
+   "dosya": "16455_0b79b557-e58f-4c68-a21b-a25c21967203.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16455/xpics/0b79b557-e58f-4c68-a21b-a25c21967203.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16455/ET-VE-SUT-KURUMUNUN-RAMAZAN-MESAISI-BASLADI",
+   "kaynak_baslik": "ET VE SÜT KURUMUNUN RAMAZAN MESAİSİ BAŞLADI",
+   "tarih": "2024-03-07",
+   "g": 1440,
+   "y": 959,
+   "bayt": 221490,
+   "gerekce": "ESK satış mağazası içi, müşteriler, kırmızı-beyaz reyonlar \"Şarküteri\"; haber metni \"Kaynak: (DHA)\" ile bitiyor — kareler UUID adlı telefon paylaşımı ve farklı illerden, ESK’nin kendi kareleri olası; yayından önce teyit"
+  },
+  {
+   "kimlik": "galeri_magaza_ramazan_mesaisi_basladi_02",
+   "obek": "magaza",
+   "dosya": "16455_9cfe5336-4e09-4994-9c1d-d13839d0f0d1.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16455/xpics/9cfe5336-4e09-4994-9c1d-d13839d0f0d1.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16455/ET-VE-SUT-KURUMUNUN-RAMAZAN-MESAISI-BASLADI",
+   "kaynak_baslik": "ET VE SÜT KURUMUNUN RAMAZAN MESAİSİ BAŞLADI",
+   "tarih": "2024-03-07",
+   "g": 1080,
+   "y": 1440,
+   "bayt": 237503,
+   "gerekce": "kasap önlüklü personel tezgâhta paket et veriyor, müşteriler; duvarda ESK yazısı; dikey; haber metni \"Kaynak: (DHA)\" ile bitiyor — kareler UUID adlı telefon paylaşımı ve farklı illerden, ESK’nin kendi kareleri olası; yayından önce teyit"
+  },
+  {
+   "kimlik": "galeri_magaza_ramazan_mesaisi_basladi_03",
+   "obek": "magaza",
+   "dosya": "16455_d1a0c3e1-18ab-4e79-a8ad-643f1ce547a4.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16455/xpics/d1a0c3e1-18ab-4e79-a8ad-643f1ce547a4.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16455/ET-VE-SUT-KURUMUNUN-RAMAZAN-MESAISI-BASLADI",
+   "kaynak_baslik": "ET VE SÜT KURUMUNUN RAMAZAN MESAİSİ BAŞLADI",
+   "tarih": "2024-03-07",
+   "g": 1440,
+   "y": 810,
+   "bayt": 171485,
+   "gerekce": "gece ESK Denizli mağazası cephesi, tabela; haber metni \"Kaynak: (DHA)\" ile bitiyor — kareler UUID adlı telefon paylaşımı ve farklı illerden, ESK’nin kendi kareleri olası; yayından önce teyit"
+  },
+  {
+   "kimlik": "galeri_magaza_ramazan_mesaisi_basladi_04",
+   "obek": "magaza",
+   "dosya": "16455_e773a57a-6e61-49c7-b3fa-3c1946799518.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16455/xpics/e773a57a-6e61-49c7-b3fa-3c1946799518.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16455/ET-VE-SUT-KURUMUNUN-RAMAZAN-MESAISI-BASLADI",
+   "kaynak_baslik": "ET VE SÜT KURUMUNUN RAMAZAN MESAİSİ BAŞLADI",
+   "tarih": "2024-03-07",
+   "g": 1440,
+   "y": 810,
+   "bayt": 197240,
+   "gerekce": "et reyonu paketli etle dolu, müşteriler ve tezgâh arkasında personel; haber metni \"Kaynak: (DHA)\" ile bitiyor — kareler UUID adlı telefon paylaşımı ve farklı illerden, ESK’nin kendi kareleri olası; yayından önce teyit"
+  },
+  {
+   "kimlik": "galeri_magaza_ramazan_mesaisi_basladi_05",
+   "obek": "magaza",
+   "dosya": "16455_eae4af24-87ba-4bb9-9da1-3d9f7ae7987b.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16455/xpics/eae4af24-87ba-4bb9-9da1-3d9f7ae7987b.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16455/ET-VE-SUT-KURUMUNUN-RAMAZAN-MESAISI-BASLADI",
+   "kaynak_baslik": "ET VE SÜT KURUMUNUN RAMAZAN MESAİSİ BAŞLADI",
+   "tarih": "2024-03-07",
+   "g": 1080,
+   "y": 1440,
+   "bayt": 210747,
+   "gerekce": "Ramazan kalabalığı mağaza içinde; dikey; haber metni \"Kaynak: (DHA)\" ile bitiyor — kareler UUID adlı telefon paylaşımı ve farklı illerden, ESK’nin kendi kareleri olası; yayından önce teyit"
+  },
+  {
+   "kimlik": "galeri_magaza_ramazan_mesaisi_basladi_06",
+   "obek": "magaza",
+   "dosya": "16455_eb3df32c-fd1e-494d-b66c-5542434af98e.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16455/xpics/eb3df32c-fd1e-494d-b66c-5542434af98e.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16455/ET-VE-SUT-KURUMUNUN-RAMAZAN-MESAISI-BASLADI",
+   "kaynak_baslik": "ET VE SÜT KURUMUNUN RAMAZAN MESAİSİ BAŞLADI",
+   "tarih": "2024-03-07",
+   "g": 1440,
+   "y": 810,
+   "bayt": 277137,
+   "gerekce": "yağmurlu gece ESK Sakarya satış kulübesi/kiosk, tabela; haber metni \"Kaynak: (DHA)\" ile bitiyor — kareler UUID adlı telefon paylaşımı ve farklı illerden, ESK’nin kendi kareleri olası; yayından önce teyit"
+  },
+  {
+   "kimlik": "galeri_magaza_ramazan_mesaisi_basladi_07",
+   "obek": "magaza",
+   "dosya": "16455_efd1701b-2824-4762-8830-f521f71df61d.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16455/xpics/efd1701b-2824-4762-8830-f521f71df61d.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16455/ET-VE-SUT-KURUMUNUN-RAMAZAN-MESAISI-BASLADI",
+   "kaynak_baslik": "ET VE SÜT KURUMUNUN RAMAZAN MESAİSİ BAŞLADI",
+   "tarih": "2024-03-07",
+   "g": 1440,
+   "y": 810,
+   "bayt": 177478,
+   "gerekce": "et tezgâhı önünde sıra, bariyer; müşteriler; haber metni \"Kaynak: (DHA)\" ile bitiyor — kareler UUID adlı telefon paylaşımı ve farklı illerden, ESK’nin kendi kareleri olası; yayından önce teyit"
+  },
+  {
+   "kimlik": "galeri_magaza_izmir_satis_magazamiz_hizmete_01",
+   "obek": "magaza",
+   "dosya": "13782_islem.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/13782/xpics/islem.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/13782/ESK-IZMIR-SATIS-MAGAZAMIZ-HIZMETE-ACILMISTIR",
+   "kaynak_baslik": "ESK İZMİR SATIŞ MAĞAZAMIZ HİZMETE AÇILMIŞTIR",
+   "tarih": "2019-06-17",
+   "g": 1440,
+   "y": 1090,
+   "bayt": 242309,
+   "gerekce": "\"Et ve Süt Kurumu İzmir Mağazası\" cephesi, bayraklar"
+  },
+  {
+   "kimlik": "galeri_magaza_aydin_incirliova_satis_magazasi_01",
+   "obek": "magaza",
+   "dosya": "17048_IPEKYOLU_MAGAZA.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/17048/icons/IPEKYOLU_MAGAZA.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/17048/Aydin-Incirliova-Satis-Magazasi",
+   "kaynak_baslik": "Aydın İncirliova Satış Mağazası",
+   "tarih": null,
+   "g": 1440,
+   "y": 1080,
+   "bayt": 345529,
+   "gerekce": "\"Et ve Süt Kurumu İncirliova\" mağaza cephesi, açılış balonları"
+  },
+  {
+   "kimlik": "galeri_magaza_van_ipekyolu_magazasi_01",
+   "obek": "magaza",
+   "dosya": "17047_WhatsApp_Image_2025-07-30_at_14_34_48.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/17047/pics/WhatsApp_Image_2025-07-30_at_14_34_48.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/17047/Van-Ipekyolu-Magazasi",
+   "kaynak_baslik": "Van İpekyolu Mağazası",
+   "tarih": null,
+   "g": 1440,
+   "y": 1080,
+   "bayt": 283161,
+   "gerekce": "\"Et ve Süt Kurumu İpekyolu Mağazası\" cephesi, kırmızı halı"
+  },
+  {
+   "kimlik": "galeri_magaza_diyarbakir_kayapinar_satis_magazasi_01",
+   "obek": "magaza",
+   "dosya": "16076_DIYARBAKIR_KAYAPINAR_MAGAZA.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16076/icons/DIYARBAKIR_KAYAPINAR_MAGAZA.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16076/Diyarbakir-Kayapinar-Satis-Magazasi",
+   "kaynak_baslik": "Diyarbakır Kayapınar Satış Mağazası",
+   "tarih": null,
+   "g": 1440,
+   "y": 648,
+   "bayt": 167098,
+   "gerekce": "\"Kayapınar Satış Mağazası\" cephesi (Diyarbakır)"
+  },
+  {
+   "kimlik": "galeri_magaza_bingol_kombinasi_mudurlugu_satis_01",
+   "obek": "magaza",
+   "dosya": "10406_Bingol_Magaza.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/10406/pics/Bingol_Magaza.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/10406/Bingol-Et-Kombinasi-Mudurlugu-Satis-Magazasi",
+   "kaynak_baslik": "Bingöl Et Kombinası Müdürlüğü Satış Mağazası",
+   "tarih": null,
+   "g": 1440,
+   "y": 961,
+   "bayt": 212909,
+   "gerekce": "\"Et ve Süt Kurumu Bingöl Satış Mağazası\" kemerli cephe"
+  },
+  {
+   "kimlik": "galeri_magaza_adana_kombinasi_mudurlugu_satis_01",
+   "obek": "magaza",
+   "dosya": "10379_ESK_6075.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/10379/pics/ESK_6075.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/10379/Adana-Et-Kombinasi-Mudurlugu-Satis-Magazasi",
+   "kaynak_baslik": "Adana Et Kombinası Müdürlüğü Satış Mağazası",
+   "tarih": null,
+   "g": 1440,
+   "y": 961,
+   "bayt": 310652,
+   "gerekce": "Adana satış mağazası, tenteli küçük bina"
+  },
+  {
+   "kimlik": "galeri_kombina_trabzon_kombinasi_01",
+   "obek": "kombina",
+   "dosya": "15035_Trabzon_Kombina.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/15035/pics/Trabzon_Kombina.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/15035/Trabzon-Et-Kombinasi",
+   "kaynak_baslik": "Trabzon Et Kombinası",
+   "tarih": null,
+   "g": 1440,
+   "y": 773,
+   "bayt": 370938,
+   "gerekce": "Trabzon Et Kombinası, ormanlı vadide tesis genel görünüm"
+  },
+  {
+   "kimlik": "galeri_kombina_sivas_kombinasi_01",
+   "obek": "kombina",
+   "dosya": "12758_pics_Sivas_Kombinasi.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/12758/pics/Sivas_Kombinasi.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/12758/Sivas-Et-Kombinasi",
+   "kaynak_baslik": "Sivas Et Kombinası",
+   "tarih": null,
+   "g": 1440,
+   "y": 866,
+   "bayt": 159226,
+   "gerekce": "\"Et ve Süt Kurumu Sivas Kombina Müdürlüğü\" kapısı ve danışma"
+  },
+  {
+   "kimlik": "galeri_kombina_erzincan_tavuk_kombinasi_01",
+   "obek": "kombina",
+   "dosya": "12756_pics_Erzincan_Kombinasi.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/12756/pics/Erzincan_Kombinasi.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/12756/Erzincan-Tavuk-Kombinasi",
+   "kaynak_baslik": "Erzincan Tavuk Kombinası",
+   "tarih": null,
+   "g": 1440,
+   "y": 1079,
+   "bayt": 282890,
+   "gerekce": "Erzincan Tavuk Kombinası havadan, kapı ve tesis"
+  },
+  {
+   "kimlik": "galeri_kombina_istanbul_isletme_mudurlugu_01",
+   "obek": "kombina",
+   "dosya": "10240_DJI_0083.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/10240/pics/DJI_0083.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/10240/Istanbul-Et-Isletme-Mudurlugu",
+   "kaynak_baslik": "İstanbul Et İşletme Müdürlüğü",
+   "tarih": null,
+   "g": 1440,
+   "y": 949,
+   "bayt": 282269,
+   "gerekce": "İstanbul Et İşletme Müdürlüğü havadan (sayfa başlığıyla uyumlu; P16-08'in yazısız hâli)"
+  },
+  {
+   "kimlik": "galeri_kombina_yozgat_kombinasi_01",
+   "obek": "kombina",
+   "dosya": "10239_yozgat_sut_isletmesi.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/10239/icons/yozgat_sut_isletmesi.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/10239/Yozgat-Et-ve-Sut-Kombinasi",
+   "kaynak_baslik": "Yozgat Et ve Süt Kombinası",
+   "tarih": null,
+   "g": 1440,
+   "y": 1080,
+   "bayt": 214599,
+   "gerekce": "Yozgat kapısı, \"Yozgat Et Kombinası Müdürlüğü / Yozgat Süt İşletme Müdürlüğü\" tabelası, bulutlu gök"
+  },
+  {
+   "kimlik": "galeri_kombina_van_kombinasi_01",
+   "obek": "kombina",
+   "dosya": "10238_Van_Et_Kombinasi-3.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/10238/pics/Van_Et_Kombinasi-3.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/10238/Van-Et-Kombinasi",
+   "kaynak_baslik": "Van Et Kombinası",
+   "tarih": null,
+   "g": 1440,
+   "y": 1028,
+   "bayt": 302140,
+   "gerekce": "Van Et Kombinası havadan"
+  },
+  {
+   "kimlik": "galeri_kombina_sincan_kombinasi_01",
+   "obek": "kombina",
+   "dosya": "10237_Sincan_Kombinasi.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/10237/icons/Sincan_Kombinasi.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/10237/Sincan-Et-Kombinasi",
+   "kaynak_baslik": "Sincan Et Kombinası",
+   "tarih": null,
+   "g": 1440,
+   "y": 1080,
+   "bayt": 435182,
+   "gerekce": "Sincan Et Kombinası ve satış mağazası havadan (kombina sayfası)"
+  },
+  {
+   "kimlik": "galeri_kombina_sakarya_kombinasi_01",
+   "obek": "kombina",
+   "dosya": "10236_pics_Sakarya_Kombinasi.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/10236/pics/Sakarya_Kombinasi.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/10236/Sakarya-Et-Kombinasi",
+   "kaynak_baslik": "Sakarya Et Kombinası",
+   "tarih": null,
+   "g": 1440,
+   "y": 861,
+   "bayt": 250915,
+   "gerekce": "\"Sakarya Kombina Müdürlüğü\" kapısı (kombina sayfası) — 14 işyerinin her biri bir kare"
+  },
+  {
+   "kimlik": "galeri_kombina_erzurum_kombinasi_01",
+   "obek": "kombina",
+   "dosya": "10235_Erzurum_Kombinasi.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/10235/icons/Erzurum_Kombinasi.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/10235/Erzurum-Et-Kombinasi",
+   "kaynak_baslik": "Erzurum Et Kombinası",
+   "tarih": null,
+   "g": 1440,
+   "y": 1080,
+   "bayt": 318430,
+   "gerekce": "Erzurum Et Kombinası havadan, yayla fonu (kombina sayfası; P23-05 ile aynı kare)"
+  },
+  {
+   "kimlik": "galeri_kombina_diyarbakir_kombinasi_01",
+   "obek": "kombina",
+   "dosya": "10234_pics_Diyarbakir_Kombinasi.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/10234/pics/Diyarbakir_Kombinasi.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/10234/Diyarbakir-Et-Kombinasi",
+   "kaynak_baslik": "Diyarbakır Et Kombinası",
+   "tarih": null,
+   "g": 1440,
+   "y": 956,
+   "bayt": 224424,
+   "gerekce": "\"Diyarbakır Kombina Müdürlüğü\" kapısı"
+  },
+  {
+   "kimlik": "galeri_kombina_denizli_kombinasi_01",
+   "obek": "kombina",
+   "dosya": "10233_pics_Denizli_Kombinasi.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/10233/pics/Denizli_Kombinasi.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/10233/Denizli-Et-Kombinasi",
+   "kaynak_baslik": "Denizli Et Kombinası",
+   "tarih": null,
+   "g": 1440,
+   "y": 1080,
+   "bayt": 289432,
+   "gerekce": "\"Et ve Süt Kurumu Denizli Kombinası\" kapısı ve yükleme rampaları"
+  },
+  {
+   "kimlik": "galeri_kombina_bingol_kombinasi_01",
+   "obek": "kombina",
+   "dosya": "10232_Bingol_Kombinasi.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/10232/icons/Bingol_Kombinasi.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/10232/Bingol-Et-Kombinasi",
+   "kaynak_baslik": "Bingöl Et Kombinası",
+   "tarih": null,
+   "g": 1440,
+   "y": 1080,
+   "bayt": 354493,
+   "gerekce": "\"Bingöl Kombina Müdürlüğü\" kapısı"
+  },
+  {
+   "kimlik": "galeri_kombina_agri_kombinasi_01",
+   "obek": "kombina",
+   "dosya": "10231_Agri_Kombinasi.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/10231/icons/Agri_Kombinasi.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/10231/Agri-Et-Kombinasi",
+   "kaynak_baslik": "Ağrı Et Kombinası",
+   "tarih": null,
+   "g": 1440,
+   "y": 959,
+   "bayt": 321839,
+   "gerekce": "\"Ağrı Kombina Müdürlüğü\" kapısı, karlı"
+  },
+  {
+   "kimlik": "galeri_kombina_adana_kombinasi_01",
+   "obek": "kombina",
+   "dosya": "10230_pics_Adana_Kombinasi.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/10230/pics/Adana_Kombinasi.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/10230/Adana-Et-Kombinasi",
+   "kaynak_baslik": "Adana Et Kombinası",
+   "tarih": null,
+   "g": 1440,
+   "y": 921,
+   "bayt": 249037,
+   "gerekce": "Adana kombinası kapısı, palmiyeler"
+  }
+ ],
+ "kucuk_ama_iyi": [
+  {
+   "kimlik": "galeri_kurban_kombinalari_kurban_bayraminda_tam_02",
+   "obek": "kurban",
+   "dosya": "14676_67161e2f-f086-4e40-9b08-1cdfc17bad1f.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/14676/xpics/67161e2f-f086-4e40-9b08-1cdfc17bad1f.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/14676/Et-ve-Sut-Kurumu-Kombinalari-Ile-Kurban-Bayraminda-Tam-Kadro-Calisti",
+   "kaynak_baslik": "Et ve Süt Kurumu Kombinaları İle Kurban Bayramında Tam Kadro Çalıştı",
+   "tarih": "2021-08-03",
+   "g": 1024,
+   "y": 504,
+   "bayt": 127552,
+   "gerekce": "gölgelikli padokta sığırlar (1024x504)"
+  },
+  {
+   "kimlik": "galeri_kesimhane_deprem_bolgesinde_calismalarini_araliksiz_01",
+   "obek": "kesimhane",
+   "dosya": "15989_89ecc669-d00b-4bc4-ba1d-1e7357c6008d.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/15989/xpics/89ecc669-d00b-4bc4-ba1d-1e7357c6008d.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/15989/Et-ve-Sut-Kurumu-Deprem-Bolgesinde-Calismalarini-Araliksiz-Surduruyor",
+   "kaynak_baslik": "Et ve Süt Kurumu Deprem Bölgesinde Çalışmalarını Aralıksız Sürdürüyor",
+   "tarih": "2023-02-19",
+   "g": 1024,
+   "y": 768,
+   "bayt": 101422,
+   "gerekce": "parçalama salonunda şerit testerede et kesen önlüklü işçi; 1024x768"
+  },
+  {
+   "kimlik": "galeri_kesimhane_kurumunda_kurban_bayrami_mesaisi_01",
+   "obek": "kesimhane",
+   "dosya": "15339_WhatsApp_Image_2022-07-12_at_13_50_14.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/15339/xpics/WhatsApp_Image_2022-07-12_at_13_50_14.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/15339/Et-ve-Sut-Kurumunda-Kurban-Bayrami-Mesaisi",
+   "kaynak_baslik": "Et ve Süt Kurumunda Kurban Bayramı Mesaisi",
+   "tarih": "2022-07-18",
+   "g": 1024,
+   "y": 768,
+   "bayt": 138811,
+   "gerekce": "parçalama salonunda masalarda çalışan işçiler (1024x768)"
+  },
+  {
+   "kimlik": "galeri_soguk_depo_kombinalari_kurban_bayraminda_tam_01",
+   "obek": "soguk_depo",
+   "dosya": "14676_WhatsApp_Image_2021-08-03_at_12_08_15_2_.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/14676/xpics/WhatsApp_Image_2021-08-03_at_12_08_15_2_.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/14676/Et-ve-Sut-Kurumu-Kombinalari-Ile-Kurban-Bayraminda-Tam-Kadro-Calisti",
+   "kaynak_baslik": "Et ve Süt Kurumu Kombinaları İle Kurban Bayramında Tam Kadro Çalıştı",
+   "tarih": "2021-08-03",
+   "g": 1024,
+   "y": 768,
+   "bayt": 176868,
+   "gerekce": "soğuk odada asılı karkas sıraları, beyaz önlüklü görevli (1024x768)"
+  },
+  {
+   "kimlik": "galeri_magaza_urunleri_trabzon_tuketici_bulusuyor_02",
+   "obek": "magaza",
+   "dosya": "16793_WhatsApp_Image_2024-11-14_at_08_54_38_3_.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/16793/xpics/WhatsApp_Image_2024-11-14_at_08_54_38_3_.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/16793/Et-ve-Sut-Kurumu-Urunleri-Trabzonda-Tuketici-ile-Bulusuyor",
+   "kaynak_baslik": "Et ve Süt Kurumu Ürünleri Trabzon'da Tüketici ile Buluşuyor",
+   "tarih": "2024-11-15",
+   "g": 1199,
+   "y": 1068,
+   "bayt": 419205,
+   "gerekce": "Trabzon: soğutucu dolap süt ürünleri; 1199x1068 (eşik altı)"
+  },
+  {
+   "kimlik": "galeri_magaza_erzurum_yakutiye_satis_magazasi_01",
+   "obek": "magaza",
+   "dosya": "10413_febb96.jpg",
+   "adres": "https://www.esk.gov.tr/upload/Node/10413/pics/febb96.jpg",
+   "kaynak_sayfa": "https://www.esk.gov.tr/tr/10413/Erzurum-Yakutiye-Satis-Magazasi",
+   "kaynak_baslik": "Erzurum Yakutiye Satış Mağazası",
+   "tarih": null,
+   "g": 800,
+   "y": 600,
+   "bayt": 135228,
+   "gerekce": "Erzurum Yakutiye mağazası içi, tezgâh arkasında satış personeli (800x600)"
+  }
+ ],
+ "elenenler_ornek": [
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/17209/xpics/AA-20260212-40530091-40530089-KOOP_MARKET_VE_ESKNIN_DONUK_KIYMAYA_YONELIK_ISBIRLIGI_YIL_BOYUNCA_DEVAM_EDECEK.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumu İş Birliği ile Tarım Kredi KOOP Marketler Ramazan Ayı Boyunca İndirimli ve Sabit Fiyatla Kıyma Satacak",
+   "sebep": "AA abone dosyası (AA-20260212-...): kıyma paketleri — künye AA, ESK değil"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/16459/xpics/thumbs_b_c_f5537b84f9ef8b2396e038c3e8bea916.jpg",
+   "kaynak_baslik": "Ankara ve İstanbul'da Ramazan Ayı Boyunca Kırmızı Etin Fiyatı Sabitlendi",
+   "sebep": "aa.com.tr web adı (thumbs_b_c_): eldivenli elde kıyma — künye AA"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/16001/xpics/thumbs_b_c_29aec5855a476d365f456fd896abb98a.jpg",
+   "kaynak_baslik": "ESK Depremzede Yetiştiricilerden Özel Fiyatla Yaklaşık 3 Bin Hayvan Alımı Yaptı",
+   "sebep": "aa.com.tr web adı: battaniyeler arasında buzağı (deprem) — künye AA"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/15030/xpics/20220113_2_51705986_72482760.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumu İlk Süt Tesisini Yozgat'ta Açıyor",
+   "sebep": "Anadolu Ajansı adı (Yozgat kombina kapısı) — ESK'ye künyelenemez"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/15030/xpics/20220113_2_51705986_72482758.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumu İlk Süt Tesisini Yozgat'ta Açıyor",
+   "sebep": "Anadolu Ajansı"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/14235/xpics/ESK_0708.jpg",
+   "kaynak_baslik": "Türk Kızılay, Vekaletle Kurban Organizasyonunu Et ve Süt Kurumu İş Birliğinde Yapıyor",
+   "sebep": "14235: aynı çekimin öteki kareleri Anadolu Ajansı adı taşıyor, künye şüpheli"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/15335/xpics/1273_dhaphoto2.jpg",
+   "kaynak_baslik": "Kurban Eti Nasıl Muhafaza Edilmeli?",
+   "sebep": "DHA/İHA web adı, 650x370"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/14369/xpics/et-ve-sut-kurumu-istanbuldaki-ilk-magazasini-acti_2381_dhaphoto2.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumunun İstanbul’daki İlk Mağazası Açıldı",
+   "sebep": "DHA/İHA web adı: tezgâhta müşteriler — ESK'ye künyelenemez"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/14369/xpics/et-ve-sut-kurumu-istanbuldaki-ilk-magazasini-acti_2381_dhaphoto5.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumunun İstanbul’daki İlk Mağazası Açıldı",
+   "sebep": "DHA/İHA web adı: reyonda etiketli et"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/14243/xpics/avrupanin-en-buyuk-ve-modern-canli-hayvan-pazari-erzurumda-kuruldu_4479_dhaphoto1.jpg",
+   "kaynak_baslik": "Erzurum'da Canlı Hayvan Pazarı Kuruldu",
+   "sebep": "DHA/İHA web adı: Erzurum canlı hayvan pazarı (tek pazar karesi, künye sorunlu)"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/15294/xpics/AW644733_01.jpg",
+   "kaynak_baslik": "Yozgat Süt Tesisimiz Üretime Başladı",
+   "sebep": "15294 dosya adları İHA abone kod biçiminde (AW644733_NN), metin ajans dilinde — ESK künyesi şüpheli; görsel olarak en iyi süt tesisi karesi"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/15294/xpics/AW644733_02.jpg",
+   "kaynak_baslik": "Yozgat Süt Tesisimiz Üretime Başladı",
+   "sebep": "15294 İHA kod biçimi olası (AW644733_02) — künye şüpheli; kaşar hamuru karesi güçlü"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/15983/xpics/FowuJuhXgAEzRcu.jpg",
+   "kaynak_baslik": "Deprem Bölgelerindeki Üreticilerimizin Yanındayız",
+   "sebep": "X/Twitter medya kimliği: karlı yolda yürütülen sığırlar — künye şüpheli"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/15556/xpics/Ff0fjvHX0AEk3fq.jpg",
+   "kaynak_baslik": "Genel Müdürümüz Diyarbakır'da Sektör Temsilcilerine Sözleşmeli Besicilik Projesini Anlattı",
+   "sebep": "X adı + borsa önünde toplu poz"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/16978/xpics/ESK_6734.jpg",
+   "kaynak_baslik": "KIRSALDA BEREKET HAYVANCILIĞA DESTEK PROJESİ'NDE 4 BİN 351 HAK SAHİBİ BELİRLENDİ",
+   "sebep": "ahırda yemliğe dizilmiş siyah besi sığırları, insansız; ANCAK Bakanlık projesi etkinliği (Kırsalda Bereket) — kare Bakanlık basınının olabilir, ESK künyesi şüpheli"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/14369/xpics/74f8faf9-5bd8-403d-b402-bec4f01500e3.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumunun İstanbul’daki İlk Mağazası Açıldı",
+   "sebep": "14369 haber metni DHA kaynaklı; bu kare DHA adı taşımasa da künye belirsiz"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/15201/xpics/shutterstock_63293239.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumundan Tüketiciye Ramazan'da İndirimli Et",
+   "sebep": "stok ajansı adı (et+domates)"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/12521/xpics/shutterstock_49687903.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumu Süt Alımlarına Başladı",
+   "sebep": "stok ajansı adı: süt sıçraması"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/17192/xpics/WhatsApp_Image_2026-01-23_at_10_20_34.jpg",
+   "kaynak_baslik": "İstanbul ve Ankara'da PERDER Üyesi Marketlerden Ramazan İçin Fiyat Sabitleme Kararı",
+   "sebep": "stok görünümlü yemek fotoğrafı (tahtada kuşbaşı/kıyma/tereyağı, stüdyo ışığı); PERDER haberi"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/13738/xpics/sogutulms_sut.jpg",
+   "kaynak_baslik": "Soğutulmuş Çiğ Süt Tavsiye Fiyatı 2 TL Olarak Belirlendi",
+   "sebep": "süt sürahisi + inek kolajı, stok görünümlü"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/14219/pics/ESK_0381.jpg",
+   "kaynak_baslik": "ESK'dan Tüketicilere \"Mangallık Tavuk\"",
+   "sebep": "mangal, eksen dışı, stok görünümlü"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/13831/xpics/kurbanlik.jpg",
+   "kaynak_baslik": "ÜLKEMİZDE YETERLİ KURBANLIK HAYVAN BULUNUYOR",
+   "sebep": "seçilmedi (yedek): kurbanlık koç yakın plan; 13831_kurbanlik.jpg genel ad, ajans görünümlü, köken belirsiz — künye şüpheli"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/15313/xpics/1_216_.jpg",
+   "kaynak_baslik": "ESK Karkas Etin Üreticiden Alım Fiyatını Yükseltti",
+   "sebep": "seçilmedi (yedek): uzun ahırda yemlikte Simental sığırlar, insansız; haber karkas alım fiyatı duyurusu, kare temsilî, köken belirsiz"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/15828/xpics/c890bba2-a38b-4bce-839d-2913cf71da28.jpg",
+   "kaynak_baslik": "BÜYÜKBAŞ VE KÜÇÜKBAŞ HAYVAN ALIM FİYATLARI ARTIRILDI",
+   "sebep": "afiş \"Karkas alım fiyatları güncellendi\""
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/15459/xpics/tarim_kredi-6.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumu Ürünleri Tarım Kredi Marketlerde",
+   "sebep": "afiş \"Tarım Kredi marketlerde\""
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/13998/xpics/ESK_dan_Tuketiciye_Rekor_Et_Satisi_3_Ocak_2020_v2.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumundan Tüketiciye Yüz Bin Ton İndirimli Et",
+   "sebep": "infografik"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/14137/xpics/bb.jpg",
+   "kaynak_baslik": "ESK Depolarındaki Etlerin Tamamı Yerli Hayvanlarımızdan Elde Edilmiştir ve Sağlıklıdır",
+   "sebep": "asılı karkas, köşede ESK logosu bindirilmiş sosyal medya grafiği (14137_bb), kökeni belirsiz"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/12756/pics/erzincan_SERTIFAKA.jpg",
+   "kaynak_baslik": "Erzincan Tavuk Kombinası",
+   "sebep": "sertifika (NISSERT)"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/17283/xpics/2026-F+2.jpg",
+   "kaynak_baslik": "ET VE SÜT KURUMU ÜRETİCİLERİMİZİN KURBANLIKLARINI SATIN ALACAK",
+   "sebep": "afiş: \"Satılamayan kurbanlıkları ESK alacak\" yazılı tasarım"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/10240/icons/Sakarya_Kombinasi.jpg",
+   "kaynak_baslik": "İstanbul Et İşletme Müdürlüğü",
+   "sebep": "İstanbul sayfasında Sakarya kapısı — yanlış yere konmuş kare"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/10238/icons/01.jpg",
+   "kaynak_baslik": "Van Et Kombinası",
+   "sebep": "Van sayfasında Erzurum kapısı — yanlış yere konmuş, küçük"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/10390/icons/Sincan_Kombinasi.jpg",
+   "kaynak_baslik": "Ankara Lodumlu Satış Mağazası",
+   "sebep": "Sincan havadan görünüm Lodumlu sayfasında (yanlış yerde); aynı kare 10388'de"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/15866/xpics/c8a6a9f0-cc87-4149-aa36-d095f4c31b8a.jpg",
+   "kaynak_baslik": "ESK Genel Müdürü Kayhan \"Amacımız Besicilerimizi Aracılardan Kurtarmak\"",
+   "sebep": "kürsü"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/15643/xpics/Sozlesmeli_Besicilik_24_.jpg",
+   "kaynak_baslik": "Sözleşmeli Besilik Projesi Erzurum'da Tanıtıldı",
+   "sebep": "sahnede sözleşme belgesi takdimi — tören"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/15540/xpics/IMG-20221022-WA0010_1_.jpg",
+   "kaynak_baslik": "ESK KOYUN ETİNDEN ŞARKÜTERİ ÜRÜNLERİ ÜRETİMİNE BAŞLADI",
+   "sebep": "ürün tanıtım töreni (Bakan heyeti)"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/12795/xpics/DSC_9424_2_+2.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumu Sivas Kombinası Hizmete Açıldı",
+   "sebep": "kurdele töreni (Sivas)"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/12795/xpics/DSC_8928_2_.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumu Sivas Kombinası Hizmete Açıldı",
+   "sebep": "tören kalabalığı, besiciler seyirci"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/15116/xpics/98086139-a508-4a33-b5d9-a70a9695bf3d.jpg",
+   "kaynak_baslik": "Kurumdan Süt İşletmelerine Teknik Gezi Gerçekleştirildi",
+   "sebep": "olgunlaştırma odasında gezi grubu (eğitim)"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/11652/xpics/20140531_20654+1.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumu 1. Kasaplar Arası Mesleki Bilgi Yarışması (31 Mayıs 2014)",
+   "sebep": "yarışma jüri masası"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/15339/xpics/WhatsApp_Image_2022-07-12_at_12_57_51.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumunda Kurban Bayramı Mesaisi",
+   "sebep": "kesimhanede toplu poz (personel+Kızılay)"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/14312/xpics/SAYIN_OSMAN_UZUN.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumundan Üreticiye Destek",
+   "sebep": "makam portresi"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/15603/xpics/WhatsApp_Image_2022-10-26_at_11_30_10.jpg",
+   "kaynak_baslik": "ESK GENEL MÜDÜRÜ KAYHAN: “SÖZLEŞMELİ BESİCİLİK PROJESİ UYGULANMAYA BAŞLANDI”",
+   "sebep": "TV stüdyosu"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/12758/icons/Sivas_Kombinasi.jpg",
+   "kaynak_baslik": "Sivas Et Kombinası",
+   "sebep": "P22-10 ile aynı kare (pics/icons)"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/14369/xpics/istanbul_600px.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumunun İstanbul’daki İlk Mağazası Açıldı",
+   "sebep": "mağaza cephesi, çok küçük (600x375)"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/12072/xpics/EDR_7450.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumu Denizli Et Kombinası Açılış Töreni (14 Mart 2015)",
+   "sebep": "seçilmedi (yedek): açılış günü: kameraman ve heyet kareye giriyor"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/16789/xpics/Ureticilere_Besilik_Danalar_Teslim_Edilmeye_Basladi_1.jpg",
+   "kaynak_baslik": "Üreticilere Besilik Danalar Teslim Edilmeye Başladı",
+   "sebep": "albüm kopyası: 16469 haberinin kareleri yeniden adlandırılmış (aynı baytlar) — asıl haber seçildi"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/15303/xpics/AW644733_04.jpg",
+   "kaynak_baslik": "Yozgat Süt Tesisimiz Üretime Başladı",
+   "sebep": "albüm kopyası: 15294 Yozgat süt haberinin 9 karesi (AW644733_NN, İHA kod biçimi olası)"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/14676/xpics/a_0008_2021-kurban-kampanyasi-fotograf-secki-90-20-07-2021-34466614.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumu Kombinaları İle Kurban Bayramında Tam Kadro Çalıştı",
+   "sebep": "başka sitenin yükleme adı (Kızılay 2021 kurban kampanyası fotoğraf seçkisi, -GG-AA-YYYY-8 hane eki); 800 px — künye Kızılay olabilir"
+  },
+  {
+   "adres": "https://www.esk.gov.tr/upload/Node/14676/xpics/a_0007_2021-kurban-kampanyasi-fotograf-secki-91-20-07-2021-19096033.jpg",
+   "kaynak_baslik": "Et ve Süt Kurumu Kombinaları İle Kurban Bayramında Tam Kadro Çalıştı",
+   "sebep": "başka sitenin yükleme adı (Kızılay kampanya seçkisi): Yozgat kombina kapısından çıkan tır, 800 px — künye Kızılay olabilir"
+  }
+ ]
+}

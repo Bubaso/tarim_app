@@ -1,0 +1,108 @@
+{
+  "_kaynak": "ESK faaliyet raporları 2017, 2018, 2022, 2025",
+  "_cekim": "2026-12-08",
+  "mudahale_baslangic": "2016-03-24",
+  "sut_tozu_satisi_2017_kg": {
+    "yurt_ici": 26580831,
+    "yurt_disi": 18771097
+  },
+  "sut_regulasyonu_2025_kombina": {
+    "Denizli": {
+      "yagsiz_sut_tozu_kg": 8628319,
+      "krema_kg": 2612364,
+      "tereyag_kg": 178531
+    },
+    "Sakarya": {
+      "yagsiz_sut_tozu_kg": 4330362,
+      "krema_kg": 0,
+      "tereyag_kg": 414934
+    },
+    "Sincan": {
+      "yagsiz_sut_tozu_kg": 21967675,
+      "krema_kg": 1061582,
+      "tereyag_kg": 3776400
+    }
+  },
+  "sut_regulasyonu_2025_toplam": {
+    "yagsiz_sut_tozu_kg": 34926356,
+    "krema_kg": 3673946,
+    "tereyag_kg": 4369865
+  },
+  "alim_programi_2025": {
+    "govde_buyukbas": {
+      "program_kg": 29900000,
+      "gerceklesme_kg": 5175875,
+      "gerceklesme_yuzde": 17.3
+    },
+    "govde_kucukbas": {
+      "program_kg": 661000,
+      "gerceklesme_kg": 212126,
+      "gerceklesme_yuzde": 32.1
+    },
+    "govde_tavuk": {
+      "program_kg": 17801000,
+      "gerceklesme_kg": 11899199,
+      "gerceklesme_yuzde": 66.8
+    },
+    "ithal_mezbuh": {
+      "program_kg": 50000000,
+      "gerceklesme_kg": 49977655,
+      "gerceklesme_yuzde": 100.0
+    },
+    "ithal_canli_besilik": {
+      "program_kg": 110000000,
+      "gerceklesme_kg": 123189405,
+      "gerceklesme_yuzde": 112.0
+    },
+    "cig_sut": {
+      "program_kg": 10680000,
+      "gerceklesme_kg": 11408751,
+      "gerceklesme_yuzde": 106.8
+    },
+    "sut_tozu": {
+      "program_kg": 2000000,
+      "gerceklesme_kg": 34926356,
+      "gerceklesme_yuzde": 1746.3
+    },
+    "krema": {
+      "program_kg": 1000000,
+      "gerceklesme_kg": 3673946,
+      "gerceklesme_yuzde": 367.4
+    }
+  },
+  "sut_tozu_program_kati_2025": 17.5,
+  "yozgat": {
+    "yapim_baslangic_yil": 2018,
+    "uretim_baslangic": "2022-01-19",
+    "tedarikci_2025": 13,
+    "cig_sut_2025_litre": 11408751,
+    "cig_sut_artis_2025_yuzde": 3.81,
+    "ilk_urun": "1 kg'lık tereyağı"
+  },
+  "teblig_2025": {
+    "rg_tarih": "2025-02-22",
+    "rg_sayi": 32821,
+    "ad": "Çiğ Süt Desteği ve Süt Piyasasının Düzenlenmesi Uygulama Tebliği"
+  },
+  "_dayanak": {
+    "baslangic": {
+      "amac": "Piyasadaki süt fiyatlarının Ulusal Süt Konseyi tarafından belirlenen referans fiyatın altına inmesini engellemeyi amaçlayan Et ve Süt Kurumu, tarihinde ilk defa süt arzındaki fazlalıktan dolayı fiyatları regüle etmek ve damızlık sığırların kesime sevkini engellemek için süt piyasasına müdahale alımlarını başlatmıştır.",
+      "tarih": "İlk resmi müdahale alımlarını 24.03.2016 tarihinde başlatan Et ve Süt Kurumu",
+      "sart": "sütte müdahale alımlarını sözleşme kapsamında birlikler/kooperatifler aracılığı ile Ulusal Süt Konseyinin ilan ettiği referans çiğ süt fiyatını uygulamak şartıyla yağsız süt tozu alımı olarak gerçekleştirmiştir."
+    },
+    "yozgat": {
+      "yapim": "2018 yılında yapımına başlanılan Yozgat Süt İşletme Müdürlüğünün 2022 yılı içerisinde faaliyet geçmesi ile birlikte",
+      "uretim": "19.01.2022 tarihinde Yozgat Süt İşletme Müdürlüğü süt ürünleri üretim faaliyetlerine başlamış olup, serbest ve sözleşmeli olarak çiğ süt alımları yapılmıştır.",
+      "ilk_urunler": "İlk aşamada 1 kg’lık tereyağı üretimi yapılmıştır. Daha sonra sırasıyla 1 kg’lık kaşar peyniri, 500 gr’lık lor peyniri, 1 kg’lık beyaz peynir ve 2 kg’lık tost peyniri üretilmeye başlanmıştır.",
+      "urunler": "İşletmede kaşar peyniri, beyaz peynir, tereyağı, lor peyniri ve pastörize krema üretimi yapılmaktadır.",
+      "tedarikci_2025": "Yıl içerisinde 13 farklı tedarikçiden çiğ süt alımı yapılmıştır.",
+      "alim_2025": "2025 yılında çiğ süt alım miktarında 2024 yılına göre % 3,81 artış sağlanarak toplamda 11.408.751 litre çiğ süt alınmıştır."
+    },
+    "gorev": {
+      "amac_2025": "süt üreticilerimizi korumak, çiğ süt fiyatlarının Ulusal Süt Konseyi tarafından belirlenen tavsiye fiyatın altına inmesini engellemek, istikrarı sağlamak, damızlık sığırların kesime sevkini önlemek için sektörde oluşan arz fazlası sütü Ulusal Süt Konseyinin belirlediği referans fiyattan alarak süt piyasasını 2016 yılından bu yana regüle etmektedir.",
+      "arz_fazlasi_2025": "2025 yılında da arz fazlası oluşan dönemde ihtiyaç olan illerde süt piyasası müdahale alımları gerçekleştirilmiştir.",
+      "teblig": "Tarım ve Orman Bakanlığı tarafından 22 Şubat 2025 tarihli 32821 sayılı Resmi Gazete’de yayımlanan Çiğ Süt Desteği ve Süt Piyasasının Düzenlenmesi Uygulama Tebliği doğrultusunda 2025 yılında süt piyasaları regülasyonu görevi Et ve Süt Kurumuna verilmiştir.",
+      "kota": "Tarım ve Orman Bakanlığının talimatıyla belirlenen kota ve süreler doğrultusunda çiğ süt regülasyonu kapsamında birlik/kooperatiflerle sözleşme imzalanmış"
+    }
+  }
+}

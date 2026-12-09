@@ -1,0 +1,122 @@
+{
+  "_kaynak": "ESK sitesi (tarihçe, genel müdürler); ESK Faaliyet Raporları 2009, 2024, 2025; 3780 sayılı Milli Korunma Kanunu; ESK Ana Statüsü",
+  "_cekim": "2026-12-08",
+  "milli_korunma": {
+    "kanun_no": 3780,
+    "kabul": "1940-01-18",
+    "rg_tarih": "1940-01-26",
+    "rg_sayi": 4417
+  },
+  "kurulus": {
+    "tarih": "1952-10-01",
+    "faaliyete_gecis": "1953-01-01",
+    "sermaye_milyon_tl": 40,
+    "bakanlik": "Ticaret Bakanlığı",
+    "ilk_kombina": {
+      "Erzurum": 1953,
+      "Ankara": 1955,
+      "Konya": 1956,
+      "Zeytinburnu": 1956
+    },
+    "zirve_isyeri": 35,
+    "zirve_dokum": {
+      "et_kombinasi": 29,
+      "tavuk_kombinasi": 2,
+      "et_isleme": 2,
+      "balik_mamulleri": 1,
+      "soguk_depo": 1
+    }
+  },
+  "karkas_beyani_kg": {
+    "kurulus": 80,
+    "sonra_ustunde": 200
+  },
+  "genel_mudur": {
+    "sayi": 28,
+    "ilk": {
+      "ad": "E. Celal BARLAS",
+      "baslangic": "19.12.1952"
+    },
+    "bugun": {
+      "ad": "Mücahid TAYLAN",
+      "baslangic": "29.05.2025"
+    }
+  },
+  "ozellestirme": {
+    "kapsama_alinma": "1992-05-20",
+    "as_donusum": "1993-01-22",
+    "ozellestirilen_1995": 12,
+    "sure_yil": 13,
+    "satilan": 19,
+    "devredilen": 5,
+    "kapatilan": 3,
+    "kapsamdan_cikis": "2005-08-26",
+    "bakanlik_iliskisi": "2005-10-06"
+  },
+  "_donus_serhi": "2009–2012 FR '7 adet işletmesi ile', 2021 ve 2025 FR '8 kombina ile' — metne sayı girmez.",
+  "ad_degisikligi": {
+    "rg": "2013-04-27",
+    "ana_statu_rg": "2014-09-25"
+  },
+  "kirilma_2024": {
+    "tedarik_uretici": 11131,
+    "tedarik_bas_yaklasik": 545000,
+    "kesimlik_bas": 70562,
+    "kesimlik_guney_amerika": 58610,
+    "kesimlik_avrupa": 11952,
+    "kemiksiz_ton": 10740,
+    "kemiksiz_avrupa_ton": 9944,
+    "kemiksiz_ukrayna_ton": 796,
+    "ceyrek_karkas_ton": 66081,
+    "tigem_damizlik_bas": 10462,
+    "tigem_besilik_stok_bas": 8594
+  },
+  "_dayanak": {
+    "mkk": {
+      "kabul": "Kabul Tarihi : 18/ 1/1940",
+      "rg": "Tarih : 26/1/1940 Sayı : 4417",
+      "md1": "Fevkalade hallerde Devletin bünyesini İktisat ve Milli müdafaa bakımından takviye maksadiyle",
+      "md6_v": "V - Halk ve Milli Müdafaa ihtiyaçlarını temine matuf bilümum ticari ve sınai muameleleri ifa etmek"
+    },
+    "kurulus": {
+      "cumle": "6. maddesi uyarınca, 28/08/1952 tarih ve 3/15557 sayılı Bakanlar Kurulu Kararı ile onaylanan, K/871 sayılı Koordinasyon Kurulu Kararı üzerine, 01/10/1952 tarihinde “Et ve Balık Kurumu” unvanı ile Ticaret Bakanlığına bağlı 40 milyon TL sermayeli bir İktisadi Devlet Kuruluşu olarak kurulmuştur.",
+      "faaliyet": "01.01.1953 tarihinde faaliyete geçmiştir",
+      "ilk_kombinalar": "İlk Et Kombinası 1953 yılında Erzurum’ da hizmete açılmış bunu 1955 yılında Ankara, 1956 yılında Konya ve Zeytinburnu Kombinaları takip etmiştir.",
+      "otuz_bes": "Müteakip yıllarda açılan 25 et kombinası, 2 tavuk kombinası, 2 et işleme ünitesi, 1 balık mamulleri fabrikası, 1 soğuk hava deposu ile üretim ve muhafazaya yönelik işyeri sayımız 35’e ulaşmıştır."
+    },
+    "karkas": {
+      "seksen": "büyükbaş hayvanlarda karkas ortalaması 80 kg",
+      "iki_yuz": "200 kg",
+      "cumle": "Kurumun kurulduğu yıllarda büyükbaş hayvanlarda karkas ortalaması 80 kg olup besicilik sadece yaz aylarında yaylaya dayalı olarak yapılmakta, etler gövde veya büyük parçalar halinde satılmakta, katma değeri yüksek ürünler yöresel usuller le üretilmekteydi. Kurumun uyguladığı politikalar sayesinde besicilik; yılın 12 ayına yayılmıştır. Ayrıca etlerin parçalanıp kalitelerine göre satılması, et marketlerin oluşumunun ve sayısının artması, et işlemede en son teknolojilerin kullanılması ve büyükbaş gövde karkas ortalamasının 200 kg"
+    },
+    "ozellestirme": {
+      "bkk_1992": "20.05.1992 tarih ve 92/3088 sayılı Bakanlar Kurulu Kararı ile özelleştirme kapsamına alınmış",
+      "ypk_1993": "Yüksek Planlama Kurulunun 22.01.1993 tarih ve 93/2 sayılı Kararı ile ''Et ve Balık Ürünleri A.Ş.'' haline dönüştürülmüştür",
+      "on_iki_1995": "1995 Yılı içinde toplam 12 et kombinasının özelleştirilmesi tamamlanmıştır.",
+      "birlesme_1997": "11.11.1997 tarihinde Yem Sanayi AŞ ve Süt Endüstrisi AŞ ile şirketimizin birleşmesi tamamlanmıştır.",
+      "fatsa_2001": "2001/22 sayılı ÖYK kararı ile Fatsa Balık Mamulleri İşletmesi ’ni 19 Mayıs Üniversitesi Rektörlüğü ’ne tahsis edilmek üzere bila bedelle Maliye Hazinesi’ne devir işlemleri yapılmıştır.",
+      "bilanco": "13 yıllık özelleştirme sürecinde; Et ve Balık Kurumunun 19 işletmesi satılmış, 5 işletmesi resmi kurumlara devredilmiş, 3 işletmesi ise kapatılmış",
+      "donus_gerekce": "Şirketin yeniden yapılanması, AB normlarına uygun olarak hayvancılık sektöründe düzenleyici ve destekleyici bir rol üstlenmesi amacıyla, Özelleştirme Yüksek Kurulunun 26 .08.2005 tarih ve 2005/104 sayılı Kararı ile Kurumumuz özelleştirme kapsam ve programından çıkartılarak eski statüsüne iade edilmiştir.",
+      "donus_2009_yedi": "Et ve Balık Kurumu,7 adet işletmesi ile",
+      "donus_2025_sekiz": "sonrasında Kurum, 8 kombina ile faaliyetlerine devam etmiştir",
+      "bakanlik_2005": "06.10.2005 tarihli ve 25958 sayılı Resmi Gazete’de yayımlanan Kararla da Tarım ve Köyişleri Bakanlığı",
+      "ad_2013": "Et ve Balık Kurumu Genel Müdürlüğünün adı “Et ve Süt Kurumu Genel Müdürlüğü” olarak değiştirilmiş ve faaliyet konularına süt ilave edilmiştir.",
+      "on_dort": "11 adet Et Kombinası, Erzincan’da 1 adet Tavuk Kombinası, İstanbul’da 1 adet Et İşletme Müdürlüğü ve Yozgat’ta 1 adet Et ve Süt Kombinası olmak üzere 14 iş yeri ile faaliyetlerini sürdürmektedir."
+    },
+    "ana_statu": {
+      "md1": "hayvancılık sektöründe düzenleyici ve destekleyici bir rol üstlenmesini temin etmek",
+      "md5_1": "hayvansal ürünler, et, süt ve balık piyasasında",
+      "md5_2": "et, süt ve balık fiyatlarındaki dengenin üretici ve tüketici aleyhine bozulmasını önleyecek tedbirlerin uygulanması",
+      "md5_2_kaynak": "tarımsal destekleme bütçesinden aktarılacak kaynak ile yerine getirir",
+      "kademeli_fiyat": "Erken/geç kesim imkânı verecek kademeli fiyat uygulaması yapmak."
+    },
+    "kirilma_2024": {
+      "yetki": "Planlı üretimin sağlanması ve spekülatif hareketlerin önüne geçilmesi amacıyla 2024 yılı besilik hayvan ithalatı yetkisi Bakanlığımız tarafından Et ve Süt Kurumuna verilmiştir.",
+      "tedarik": "ESK tarafından 11.131 farklı üreticiye toplamda yaklaşık 545 bin baş besilik hayvan tedarik edilmiştir.",
+      "kesimlik": "Güney Amerika ülkelerinden 58.610 baş, Avrupa ülkelerinden ise 11.952 baş olmak üzere toplam 70.562 baş kesimlik hayvan",
+      "et": "Avrupa ülkelerinden 9.944 ton, Ukrayna’dan 796 ton olmak üzere 10.740 ton taze/soğutulmuş kemiksiz sığır eti ile 66.081 ton taze/soğutulmuş çeyrek karkas sığır eti",
+      "tigem_damizlik": "“Damızlık Düve Temini İşbirliği Protokolü” kapsamında 10.462 baş damızlık hayvan",
+      "tigem_stok": "gerektiğinde piyasaya anlık müdahale imkânı sağlayacak düzeyde canlı hayvan stoku oluşturulması amacıyla imzalanan “Besilik Sığır Temini İşbirliği Protokolü” kapsamında ise 8.594 baş hayvan TİGEM işletmelerine teslim edilmiştir."
+    }
+  }
+}

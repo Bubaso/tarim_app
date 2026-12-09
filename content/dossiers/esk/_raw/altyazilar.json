@@ -1,0 +1,95 @@
+{
+ "_dosya": "ESK — bölüm görseli altyazıları",
+ "_kural": "Altyazı KÜNYEDİR: konu + yer + tarih. Fotoğrafın NE OLDUĞU yazılır, karede ne görüldüğü tahlil edilmez. Kullanıcı bu düzeltmeyi iki kez verdi (8 ve 12 Kasım 2026).",
+ "_yer_kurali": "Yer ve menşe yalnız HABER METNİNDEN alınır (_dayanak alıntılıyor); kareye bakılarak yer yazılmaz. İşyeri sayfası kareleri yalnız sayfanın adını taşır; tarih yok, 'tarih bilinmiyor' da yazılmaz — atıf satırı kurumu gösteriyor.",
+ "esk_liman_gemi_2024": {
+  "tr": "Uruguay'dan getirilen besilik danaların Mersin Taşucu Limanı'nda üreticilere teslimi, 24 Mart 2024.",
+  "en": "Feeder calves brought from Uruguay being handed over to producers at Taşucu port, Mersin, 24 March 2024.",
+  "_dayanak": "esk.gov.tr haberi 16469 (https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI); haberin başlığı ('ÜRETİCİLERE BESİLİK DANALAR TESLİM EDİLMEYE BAŞLADI') ve tarihi; yer ve menşe haber metninden: 'Uruguay'dan getirilen ... nakliye işlemleri Mersin Taşucu Limanı'nda gerçekleştirildi'."
+ },
+ "esk_diyarbakir_kombina": {
+  "tr": "Diyarbakır Et Kombinası.",
+  "en": "The Diyarbakır meat plant.",
+  "_dayanak": "esk.gov.tr işyeri sayfası 10234 (https://www.esk.gov.tr/tr/10234/Diyarbakir-Et-Kombinasi); sayfanın başlığı: 'Diyarbakır Et Kombinası'."
+ },
+ "esk_adana_kombina": {
+  "tr": "Adana Et Kombinası.",
+  "en": "The Adana meat plant.",
+  "_dayanak": "esk.gov.tr işyeri sayfası 10230 (https://www.esk.gov.tr/tr/10230/Adana-Et-Kombinasi); sayfanın başlığı: 'Adana Et Kombinası'."
+ },
+ "esk_sut_urunleri_balgat_2025": {
+  "tr": "Et ve Süt Kurumu reyonlarının Türk Tarım A.Ş. Balgat Şubesinde hizmete açılması, Ankara, 28 Şubat 2025.",
+  "en": "Meat and Milk Board counters opening at the Türk Tarım A.Ş. Balgat branch, Ankara, 28 February 2025.",
+  "_dayanak": "esk.gov.tr haberi 16889 (https://www.esk.gov.tr/tr/16889/Et-ve-Sut-Kurumu-Satis-Noktalarini-Artiriyor); haberin başlığı ('Et ve Süt Kurumu Satış Noktalarını Artırıyor') ve tarihi; yer haber metninden: 'Ankara Türk Tarım A.Ş. Balgat Şubesinde Et ve Süt Kurumu reyonları ... hizmete açıldı'."
+ },
+ "esk_deprem_alim_2023": {
+  "tr": "Depremden etkilenen üreticilerin hayvanlarının Et ve Süt Kurumunca yerinden alınması, 13 Şubat 2023.",
+  "en": "The Meat and Milk Board collecting animals from earthquake-affected producers on site, 13 February 2023.",
+  "_dayanak": "esk.gov.tr haberi 15983 (https://www.esk.gov.tr/tr/15983/Deprem-Bolgelerindeki-Ureticilerimizin-Yanindayiz); haberin başlığı ('Deprem Bölgelerindeki Üreticilerimizin Yanındayız') ve tarihi; konu haber metninden: 'sahipsiz kalmış veya bakım imkânı olmayan hayvanları, ET VE SÜT KURUMU tarafından mahallinden alınmakta'."
+ },
+ "esk_kurban_mesaisi_2022": {
+  "tr": "Et ve Süt Kurumunda Kurban Bayramı mesaisi: Türk Kızılay'a vekâletle bağışlanan kurbanlıkların kesimi, Temmuz 2022.",
+  "en": "The Kurban Bayramı shift at the Meat and Milk Board: slaughter of animals donated by proxy to the Turkish Red Crescent, July 2022.",
+  "_dayanak": "esk.gov.tr haberi 15339 (https://www.esk.gov.tr/tr/15339/Et-ve-Sut-Kurumunda-Kurban-Bayrami-Mesaisi); haberin başlığı ('Et ve Süt Kurumunda Kurban Bayramı Mesaisi') ve tarihi; konu haber metninden: 'Türk Kızılay'a Vekâletle Kurban Kesim Kampanyası kapsamında bağışlanan kurbanlıkların kesimini ... gerçekleştirdi'. Tarih ay düzeyinde: haber 18 Temmuz 2022 tarihli, kesim 9–12 Temmuz 2022 Kurban Bayramı'nda (9 Ara 2026 son denetim)."
+ },
+ "esk_tereyagi_2021": {
+  "tr": "Et ve Süt Kurumu markalı tereyağının satışa çıkması, 18 Ekim 2021.",
+  "en": "Meat and Milk Board-branded butter going on sale, 18 October 2021.",
+  "_dayanak": "esk.gov.tr haberi 14911 (https://www.esk.gov.tr/tr/14911/ET-VE-SUT-KURUMU-TEREYAGI-SATISINA-BASLADI); haberin başlığı ('ET VE SÜT KURUMU TEREYAĞI SATIŞINA BAŞLADI') ve tarihi; haber metni: 'kendi markası ve ambalajı ile ürettirdiği tereyağını mağazalarında satışa sundu'."
+ },
+ "esk_yozgat_kombina": {
+  "tr": "Yozgat Et ve Süt Kombinası.",
+  "en": "The Yozgat meat and dairy plant.",
+  "_dayanak": "esk.gov.tr işyeri sayfası 10239 (https://www.esk.gov.tr/tr/10239/Yozgat-Et-ve-Sut-Kombinasi); sayfanın başlığı: 'Yozgat Et ve Süt Kombinası'."
+ },
+ "esk_mersin_liman_2017": {
+  "tr": "Güney Amerika'dan getirilen besilik hayvanların Mersin Uluslararası Limanı'nda üreticilere teslimi, 4 Haziran 2017.",
+  "en": "Feeder cattle brought from South America being handed over to producers at Mersin International Port, 4 June 2017.",
+  "_dayanak": "esk.gov.tr haberi 13045 (https://www.esk.gov.tr/tr/13045/Ureticilere-2-ayda-185-bin-besilik-hayvan-dagitilacak); haberin başlığı ('Üreticilere 2 ayda 185 bin besilik hayvan dağıtılacak') ve tarihi; yer ve menşe haber metninden: 'Mersin Uluslararası Limanına bir gemiyle Güney Amerika'dan getirilen ... teslimatına başlandı'."
+ },
+ "esk_liman_gece_2024": {
+  "tr": "Uruguay'dan getirilen besilik danaların Mersin Taşucu Limanı'nda üreticilere teslimi, 24 Mart 2024.",
+  "en": "Feeder calves brought from Uruguay being handed over to producers at Taşucu port, Mersin, 24 March 2024.",
+  "_dayanak": "esk.gov.tr haberi 16469 (https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI); haberin başlığı ('ÜRETİCİLERE BESİLİK DANALAR TESLİM EDİLMEYE BAŞLADI') ve tarihi; yer ve menşe haber metninden: 'Uruguay'dan getirilen ... nakliye işlemleri Mersin Taşucu Limanı'nda gerçekleştirildi'."
+ },
+ "esk_teslim_belge_2024": {
+  "tr": "Uruguay'dan getirilen besilik danaların Mersin Taşucu Limanı'nda üreticilere teslimi, 24 Mart 2024.",
+  "en": "Feeder calves brought from Uruguay being handed over to producers at Taşucu port, Mersin, 24 March 2024.",
+  "_dayanak": "esk.gov.tr haberi 16469 (https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI); haberin başlığı ('ÜRETİCİLERE BESİLİK DANALAR TESLİM EDİLMEYE BAŞLADI') ve tarihi; yer ve menşe haber metninden: 'Uruguay'dan getirilen ... nakliye işlemleri Mersin Taşucu Limanı'nda gerçekleştirildi'."
+ },
+ "esk_teslim_rampa_2024": {
+  "tr": "Uruguay'dan getirilen besilik danaların Mersin Taşucu Limanı'nda üreticilere teslimi, 24 Mart 2024.",
+  "en": "Feeder calves brought from Uruguay being handed over to producers at Taşucu port, Mersin, 24 March 2024.",
+  "_dayanak": "esk.gov.tr haberi 16469 (https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI); haberin başlığı ('ÜRETİCİLERE BESİLİK DANALAR TESLİM EDİLMEYE BAŞLADI') ve tarihi; yer ve menşe haber metninden: 'Uruguay'dan getirilen ... nakliye işlemleri Mersin Taşucu Limanı'nda gerçekleştirildi'."
+ },
+ "esk_sivas_kombina": {
+  "tr": "Sivas Et Kombinası.",
+  "en": "The Sivas meat plant.",
+  "_dayanak": "esk.gov.tr işyeri sayfası 12758 (https://www.esk.gov.tr/tr/12758/Sivas-Et-Kombinasi); sayfanın başlığı: 'Sivas Et Kombinası'."
+ },
+ "esk_liman_tirlar_2024": {
+  "tr": "Uruguay'dan getirilen besilik danaların Mersin Taşucu Limanı'nda üreticilere teslimi, 24 Mart 2024.",
+  "en": "Feeder calves brought from Uruguay being handed over to producers at Taşucu port, Mersin, 24 March 2024.",
+  "_dayanak": "esk.gov.tr haberi 16469 (https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI); haberin başlığı ('ÜRETİCİLERE BESİLİK DANALAR TESLİM EDİLMEYE BAŞLADI') ve tarihi; yer ve menşe haber metninden: 'Uruguay'dan getirilen ... nakliye işlemleri Mersin Taşucu Limanı'nda gerçekleştirildi'."
+ },
+ "esk_erzurum_kombina": {
+  "tr": "Erzurum Et Kombinası.",
+  "en": "The Erzurum meat plant.",
+  "_dayanak": "esk.gov.tr işyeri sayfası 10235 (https://www.esk.gov.tr/tr/10235/Erzurum-Et-Kombinasi); sayfanın başlığı: 'Erzurum Et Kombinası'."
+ },
+ "esk_sincan_parcalama_2021": {
+  "tr": "Yenilenen Sincan Et Kombinası'nda üretim, 10 Aralık 2021.",
+  "en": "Production at the renovated Sincan meat plant, 10 December 2021.",
+  "_dayanak": "esk.gov.tr haberi 14973 (https://www.esk.gov.tr/tr/14973/Yenilenen-Sincan-Kombinamizda-Uretim-Hizla-Devam-Ediyor); haberin başlığı ('Yenilenen Sincan Kombinamızda Üretim Hızla Devam Ediyor') ve tarihi."
+ },
+ "esk_van_kombina": {
+  "tr": "Van Et Kombinası.",
+  "en": "The Van meat plant.",
+  "_dayanak": "esk.gov.tr işyeri sayfası 10238 (https://www.esk.gov.tr/tr/10238/Van-Et-Kombinasi); sayfanın başlığı: 'Van Et Kombinası'."
+ },
+ "esk_sincan_kombina": {
+  "tr": "Sincan Et Kombinası.",
+  "en": "The Sincan meat plant.",
+  "_dayanak": "esk.gov.tr işyeri sayfası 10237 (https://www.esk.gov.tr/tr/10237/Sincan-Et-Kombinasi); sayfanın başlığı: 'Sincan Et Kombinası'."
+ }
+}

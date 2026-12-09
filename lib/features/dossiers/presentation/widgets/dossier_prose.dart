@@ -42,10 +42,18 @@ class DossierProse extends StatelessWidget {
 
     // İlk gerçek paragrafın indeksi: tablo veya ayırıcıyla başlayan
     // bölümlerde deck stili uygulanmaz.
+    //
+    // KALIN YA DA İTALİK İŞARETLE AÇILAN PARAGRAF DA DECK OLMAZ. Süs harfi
+    // metnin ilk karakterini alıyor; orada `**` varsa büyüyen şey yıldız
+    // oluyor ve kalan işaretleme bozuluyor (kalın başlık italiğe dönüyor).
+    // Kalın başlıkla açılan paragraf düzyazı girişi değil, kaynakça ya da
+    // belge kalemi. 8 Aralık 2026'da ESK önizlemesinde görüldü; TMO, TİGEM
+    // ve DSİ kaynakçaları da aynı biçimde açılıyor.
     int? ilkParagrafIndeksi;
     for (var i = 0; i < bloklar.length; i++) {
-      if (bloklar[i] is DosParagraf) {
-        ilkParagrafIndeksi = i;
+      final blok = bloklar[i];
+      if (blok is DosParagraf) {
+        if (!blok.metin.startsWith('*')) ilkParagrafIndeksi = i;
         break;
       }
     }

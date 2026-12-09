@@ -1,0 +1,157 @@
+{
+  "_dosya": "Et ve Süt Kurumu — Kurum Dosyası Sayı 08 · tasarım künyesi",
+  "_amac": "Evrak görsel dilinin bu dosyadaki uygulaması. DossierTheme bu dosyadan üretilir.",
+  "_kural": "Buradaki hiçbir kontrast sayısı elle yazılmadı. Hepsi _ortak/kontrast.py'nin ölçü fonksiyonuyla ÖLÇÜLDÜ ve bu dosya _raw/kur_tasarim.py'den üretildi; dogrula_tasarim.py her sayıyı yeniden ölçüp karşılaştırıyor.",
+  "_uretec": "content/dossiers/esk/_raw/kur_tasarim.py",
+  "tez_cumlesi": {
+    "tr": "Piyasanın iki kapısı: arz fazlasında üreticiden alan, arz açığında ithal eden kurum.",
+    "en": "The market's two doors: the institution that buys from producers in a glut and imports in a shortfall.",
+    "_not": "§8.2 — tez cümlesi İDDİA KURMAZ, tanıtır. Dizinin bir kez durdurulma sebebi iddianame tonuydu."
+  },
+  "kume": {
+    "ad": "Üretim",
+    "sira": 9,
+    "kagit_vurgu": "#1F5626",
+    "kapak_vurgu": "#4CC756",
+    "_devralindi": "Küme TİGEM dosyasında (Sayı 06) kuruldu; Türkşeker (Sayı 07) ve Et ve Süt Kurumu orada ADIYLA anıldı. Yeni küme açılmadı, yeni renk üretilmedi.",
+    "gerekce": "Devletin BİZZAT ÜRETİCİ olması. ESK on dört işyerinde hayvan kesiyor, eti parçalıyor, şarküteri ve süt ürünü üretiyor; yalnız kural koyan düzenleyici değil, kendi tesisinde üreten KİT."
+  },
+  "palet": {
+    "ad": "Evrak — kağıt gövde",
+    "kaynak_fikir": "Kurumun manzarası yok; maddi karşılığı kağıttır. Bu dosyada kağıt ayrıca konunun kendisi: kurum 1952'de bir kanun maddesiyle (3780 sayılı Milli Korunma Kanunu, md. 6) doğdu; besicinin ithal danası bir sözleşmeyle, kurbanlığı bir sevk raporuyla, süt üreticisinin tozu bir birlik sözleşmesiyle kuruma geliyor.",
+    "mod": "KOYU KAPAK → KAĞIT GÖVDE. Dosya sayfası sistem açık/koyu tercihini izlemez.",
+    "mod_gerekcesi": "Fiziksel dosyanın kendisi: dışı mukavva kapak, içi kağıt.",
+    "sayfa": {
+      "zemin": {
+        "hex": "#E3E7E5",
+        "rol": "Sayfa zemini — arşiv kağıdı",
+        "kontrast_app_krem": 1.109
+      },
+      "yuzey": {
+        "hex": "#F0F2F0",
+        "rol": "Kart, tablo, kayıt bloğu",
+        "kontrast_zemin": 1.11
+      },
+      "murekkep": {
+        "hex": "#15191A",
+        "rol": "Gövde metni",
+        "kontrast_zemin": 14.19,
+        "kontrast_yuzey": 15.74
+      },
+      "sessiz": {
+        "hex": "#575F61",
+        "rol": "Meta, kaynak satırı, altyazı",
+        "kontrast_zemin": 5.23,
+        "kontrast_yuzey": 5.81
+      },
+      "vurgu": {
+        "hex": "#1F5626",
+        "rol": "Üretim — rakamlar, başlık vurguları, ülke serisi",
+        "kontrast_zemin": 6.96,
+        "kontrast_yuzey": 7.72
+      },
+      "ikincil": {
+        "hex": "#575F61",
+        "rol": "Karşılaştırmanın ikinci ölçüsü — ithal/yerli ayrımında ikinci kapı",
+        "kontrast_zemin": 5.23,
+        "kontrast_yuzey": 5.81,
+        "_not": "Kasıtlı olarak NÖTR, TİGEM'deki kararın aynısı. Bu dosyada ikinci seri iki kapının öteki yüzü (yerli ↔ ithal) — başka bir KURUM TÜRÜ değil, aynı kurumun öbür eli. Başka kümenin rengi ödünç alınsaydı okur orada bir kurum türü arardı."
+      },
+      "cizgi": {
+        "hex": "#C0C6C3",
+        "rol": "Marj rayı, tablo kuralı",
+        "kontrast_zemin": 1.39
+      },
+      "cizgiVurgu": {
+        "hex": "#767E7C",
+        "rol": "Bölüm ayırıcı, motif",
+        "kontrast_zemin": 3.34
+      }
+    },
+    "kapak": {
+      "zemin": {
+        "hex": "#131718",
+        "rol": "Kapak zemini — mukavva"
+      },
+      "yuzey": {
+        "hex": "#1D2325",
+        "rol": "Kapak üstü blok",
+        "kontrast_zemin": 1.13
+      },
+      "murekkep": {
+        "hex": "#F0F2F0",
+        "rol": "Kapak başlığı",
+        "kontrast_zemin": 16.04
+      },
+      "sessiz": {
+        "hex": "#98A1A2",
+        "rol": "Seri etiketi, belge satırı",
+        "kontrast_zemin": 6.84
+      },
+      "vurgu": {
+        "hex": "#4CC756",
+        "rol": "Üretim, kapak karşılığı",
+        "kontrast_zemin": 8.26
+      }
+    },
+    "serit": {
+      "_amac": "Ana sayfadaki dosya şeridi sayfanın içinde yaşıyor; krem zemin.",
+      "murekkep": {
+        "hex": "#15191A",
+        "kontrast_krem": 15.73
+      },
+      "vurguKoyu": {
+        "hex": "#1F5626",
+        "rol": "Üretim'in krem zemindeki karşılığı",
+        "kontrast_krem": 7.72
+      },
+      "ikincilKoyu": {
+        "hex": "#575F61",
+        "kontrast_krem": 5.8
+      },
+      "_ayrisma": {
+        "uygulamanin_yapisal_yesili": "#2F4B2E",
+        "oran": 1.12,
+        "_not": "Aynı risk TİGEM'de ölçülmüştü ve bu dosyada aynen duruyor: kümenin rengi yeşil, uygulamanın yapısal yeşili #2F4B2E. Kart kendi zemininden parlaklıkla değil, krem zemin üzerindeki konumuyla ayrışıyor. Dizinin en dar aralığı."
+      }
+    }
+  },
+  "motif": {
+    "ad": "Cetvel çizgisi",
+    "tanim": "Defter ve resmî evrak kağıdının marj rayı: solda dikey ray, aralarda ince yatay kural çizgileri.",
+    "gerekce": "Kuruma göre DEĞİŞMEZ, dizi kimliğidir (§8.4). Değişen renktir.",
+    "uygulama": {
+      "opaklik": "%8",
+      "renk": "cizgiVurgu #767E7C üzerine opaklık",
+      "bicim": "Vektör (CustomPainter) — telif yok, ölçeklenir",
+      "yerlesim": "Bölüm ayırıcılarında ve kapak altı geçiş bandında. Gövde metninin ARKASINDA kullanılmaz.",
+      "aralik_notu": "Izgara aralığı 24 px'in altına inmeyecek (moiré)."
+    }
+  },
+  "kapak": {
+    "yon": "Kuruluş belgesinden kurulan tipografik kapak",
+    "gerekce": "Fotoğraf kapak yine reddedildi (§8.8). Bu dosyada ayrıca bir sebep daha var: kurumun kuruluş karesi YOK. Wikimedia Commons'ta da Salt Araştırma'da da Et ve Balık Kurumu'na ait tek kare bulunmuyor (ölçüldü, 8 Aralık 2026).",
+    "sinir": "Kapak bir belgeyi ALINTILAR, TAKLİT ETMEZ. Resmî Gazete anteti, mühür, arma veya kurum logosu yeniden üretilmez. Kapakta her zaman seri etiketi ve sayı numarası bulunur.",
+    "tipografi_katmani": {
+      "ust_satir": "KURUM DOSYASI · 08 · ÜRETİM",
+      "baslik": "ET VE SÜT KURUMU",
+      "_baslik_notu": "Büyük harfler ELLE yazıldı. Türkçede upper() 'i' harfini 'I' yapıyor; dizide aynı hata iki kez yaşandı (§8.5, _Kartlar ve yaka başlığı). Bu başlıkta i yok ama kural harf harf değil, yöntem olarak uygulanıyor.",
+      "belge_satiri": "Et ve Balık Kurumu · 1 Ekim 1952 — 3780 sayılı Milli Korunma Kanunu, madde 6",
+      "_iki_ad_notu": "Kurum 1952'de Et ve Balık Kurumu adıyla kuruldu; adı 27 Nisan 2013'te Et ve Süt Kurumu oldu (BKK 2013/4553, RG 28630). Kapak bugünkü adı başlıkta, doğduğu adı belge satırında taşıyor."
+    }
+  },
+  "_yasak": [
+    "Kurum logosu, arma, mühür, Resmî Gazete anteti — yeniden üretilmez.",
+    "Kapakta fotoğraf (§8.8).",
+    "Stok 'mutlu çiftçi' fotoğrafı ve dekoratif ikon seti.",
+    "Tabakta pişmiş et, mangal, kasap vitrininde süslü sunum: 'et' kelimesinin en yıpranmış stok karesi ve dosyanın anlattığı şey sofra değil, PİYASA.",
+    "Bardağa dökülen süt, süt sıçraması: 'süt' kelimesinin stok klişesi. Kurumun süt işi çiğ sütün toza, kremaya, tereyağına çevrilip piyasadan çekilmesi.",
+    "Çayırda otlayan tek inek, gün batımında sürü: 'hayvancılık' klişesi. Kurumun hayvanı kantarda, gemide, kesimhanede ve besicinin ahırında.",
+    "Grafikte rengi tek ayırt edici işaret yapmak (bkz. renk_korlugu)."
+  ],
+  "renk_korlugu": {
+    "_olcum": "TİGEM · _raw/kontrast.py · Viénot-Mollon benzetimi + CIE76 ΔE",
+    "_ayni_kume": "Küme TİGEM ile aynı olduğu için ayrışma ölçümü de aynı; yeniden ölçülmedi, kararı devralındı.",
+    "KARAR": "RENK TEK BAŞINA HİÇBİR YERDE ANLAM TAŞIMAZ. Üretim kümesinin kağıt vurgusu deuteranopi altında Kamu gücü'ne ΔE 3,6 mesafede; dizinin mevcut tabanı zaten 2,0. Her grafikte rol BİÇİMLE de ayrışıyor (etiket, tarama, konum)."
+  }
+}

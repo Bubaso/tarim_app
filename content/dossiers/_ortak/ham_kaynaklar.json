@@ -2,9 +2,9 @@
  "_ne": "Depodan çıkarılan ham kaynakların kaydı. Dosyalar diskte duruyor, git izlemiyor. Bir dosyayı doğrulamak için sha256 karşılaştır.",
  "_neden": "Ham PDF/ZIP/fotoğraflar .git'i 581 MB'a çıkardı ve push'lar zaman aşımına uğramaya başladı (12 Kasım 2026'da 408).",
  "_uyari": "git rm --cached GEÇMİŞİ küçültmez; eski blob'lar .git içinde kalır. Küçültmek geçmişi yeniden yazıp force-push demek, yapılmadı.",
- "_tarih": "2026-11-23",
- "dosya_sayisi": 567,
- "toplam_bayt": 1196028911,
+ "_tarih": "2026-12-08",
+ "dosya_sayisi": 665,
+ "toplam_bayt": 1675371012,
  "kaynak_adresi_olmayan": 78,
  "dosyalar": [
   {
@@ -501,6 +501,1084 @@
    "bayt": 300492,
    "sha256": "bafad7753fe149dfae8b974b384d14a49fc54ccf1e293631fc08b701573711cb",
    "kaynak": null
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/esk_adana_kombina.jpg",
+   "bayt": 249037,
+   "sha256": "d6e41f636e8baaaea408882bf789e48d03fdbb431e5917de5b9d4fa80f1860ac",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10230/Adana-Et-Kombinasi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/esk_deprem_alim_2023.jpg",
+   "bayt": 324579,
+   "sha256": "9c19bb85a2d8878fff66fa7d9f20fe7b59aeb351d9483da5e66b651572e3d67d",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/15983/Deprem-Bolgelerindeki-Ureticilerimizin-Yanindayiz",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/esk_diyarbakir_kombina.jpg",
+   "bayt": 224424,
+   "sha256": "c9babd8e27fd8705b5db7c8f82380663a92bdd61e5d7fa02f1efcb4ad8e74bd0",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10234/Diyarbakir-Et-Kombinasi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/esk_erzurum_kombina.jpg",
+   "bayt": 318430,
+   "sha256": "a1e76a38a1d7cd0787618a85476b44cce3059f2ba938eef0de4b193a150addeb",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10235/Erzurum-Et-Kombinasi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/esk_kurban_mesaisi_2022.jpg",
+   "bayt": 291690,
+   "sha256": "19c83d6bb05caeba451d5bb61fc6ad9a1ea0ead143e98d432f0db8755155e736",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/15339/Et-ve-Sut-Kurumunda-Kurban-Bayrami-Mesaisi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/esk_liman_gece_2024.jpg",
+   "bayt": 312806,
+   "sha256": "ca059120543d74583253199b6ba137d2037b90c3a604ac0ae942b9fc06095f80",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/esk_liman_gemi_2024.jpg",
+   "bayt": 237905,
+   "sha256": "451abda5dfec5b17aad1078365f2bf2d02b800da62598af6c5de5fc6fa8601f5",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/esk_liman_tirlar_2024.jpg",
+   "bayt": 154252,
+   "sha256": "5846f7f9ac0de9ac5063910e40746db2187f4f0f3b2ee5cd1e82b913dfe34477",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/esk_mersin_liman_2017.jpg",
+   "bayt": 230696,
+   "sha256": "02c8c4c03331eaeee43d60cf5d5a8cf2abc5e4384794ac3f3bca667cd8bac046",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/13045/Ureticilere-2-ayda-185-bin-besilik-hayvan-dagitilacak",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/esk_sincan_kombina.jpg",
+   "bayt": 435182,
+   "sha256": "67c612439b2336b336aa4c2ad71709c3d94b3e225446cf52919beda4c204664e",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10237/Sincan-Et-Kombinasi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/esk_sincan_parcalama_2021.jpg",
+   "bayt": 256168,
+   "sha256": "09ab05275129dec03b0178aa094534c6afe165687ac1d53c27e533fe61e26e8a",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/14973/Yenilenen-Sincan-Kombinamizda-Uretim-Hizla-Devam-Ediyor",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/esk_sivas_kombina.jpg",
+   "bayt": 159226,
+   "sha256": "0f8cb34d0060418b0a7f20f9ae9ebdad2f310d8e3b332069c5fc2ad6521b37f3",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/12758/Sivas-Et-Kombinasi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/esk_sut_urunleri_balgat_2025.jpg",
+   "bayt": 230453,
+   "sha256": "353be9081860225add9b982bb973f1ab645a4f59c0a6050adb3a9930844cb228",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/16889/Et-ve-Sut-Kurumu-Satis-Noktalarini-Artiriyor",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/esk_tereyagi_2021.jpg",
+   "bayt": 139105,
+   "sha256": "4e9581720e7b09507945e6243df60819554f45d553a842e2f7737f504ac6441a",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/14911/ET-VE-SUT-KURUMU-TEREYAGI-SATISINA-BASLADI",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/esk_teslim_belge_2024.jpg",
+   "bayt": 245629,
+   "sha256": "01b107dd88a919c7b71ea4654fbd52b5779263fd6428abd94ee53960f85f3fc8",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/esk_teslim_rampa_2024.jpg",
+   "bayt": 340139,
+   "sha256": "e77488aca17cc50d0b8b836bf548b0ac27b22d8b7cc3f1d4f454f0275e2b1deb",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/esk_van_kombina.jpg",
+   "bayt": 302140,
+   "sha256": "2d3b8ff8bef35c8953020d7a58d92ae1e7ed1ce1ae96973912d7e2c2cc9a0b4f",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10238/Van-Et-Kombinasi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/esk_yozgat_kombina.jpg",
+   "bayt": 214599,
+   "sha256": "e2d6e006fec76d701d88093365a4a174b5b2051fe33b8d181cd0e727c2bf9030",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10239/Yozgat-Et-ve-Sut-Kombinasi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_alim_deprem_bolgelerindeki_ureticilerimizin_yanindayiz_01.jpg",
+   "bayt": 250105,
+   "sha256": "58d2074159724deb5a63fb49967a265388cbe2863d984dc513e16044f3b3793e",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/15983/Deprem-Bolgelerindeki-Ureticilerimizin-Yanindayiz",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_alim_deprem_bolgelerindeki_ureticilerimizin_yanindayiz_02.jpg",
+   "bayt": 217791,
+   "sha256": "03b4004068a1771405e2b91a4b373eb8c0daff39a2c4303aae2eea6aa3a04f73",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/15983/Deprem-Bolgelerindeki-Ureticilerimizin-Yanindayiz",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_alim_deprem_bolgelerindeki_ureticilerimizin_yanindayiz_04.jpg",
+   "bayt": 189113,
+   "sha256": "e3ec9397610828e4723a0b3055e6a8d4eefd47169f481617a8b166c1a4d93eb9",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/15983/Deprem-Bolgelerindeki-Ureticilerimizin-Yanindayiz",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_isleme_yenilenen_sincan_kombinamizda_uretim_01.jpg",
+   "bayt": 198335,
+   "sha256": "88d9cafc436504017fc255ab47f028b357b31c2b25da483024e6a335f3487050",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/14973/Yenilenen-Sincan-Kombinamizda-Uretim-Hizla-Devam-Ediyor",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_isleme_yenilenen_sincan_kombinamizda_uretim_02.jpg",
+   "bayt": 139334,
+   "sha256": "e90647f70e3244665979fc2cb21d0658e34e8a83f0fbde54d558868ebb0c7830",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/14973/Yenilenen-Sincan-Kombinamizda-Uretim-Hizla-Devam-Ediyor",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_ithalat_ureticilere_besilik_danalar_teslim_05.jpg",
+   "bayt": 251511,
+   "sha256": "e39440b569cb331febcf5f0ef5af07be534d215c1e300955dbeba4fb26671f09",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_kesimhane_deprem_bolgesinde_calismalarini_araliksiz_01.jpg",
+   "bayt": 101422,
+   "sha256": "1f7b3b47bc9f50fae797b7499eac50d77d0f8011c054cfd5b6c5f98f6813379c",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/15989/Et-ve-Sut-Kurumu-Deprem-Bolgesinde-Calismalarini-Araliksiz-Surduruyor",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_kesimhane_kurumunda_kurban_bayrami_mesaisi_01.jpg",
+   "bayt": 138811,
+   "sha256": "bb1b1c96adea9f6c03ad82a810f75c4b37fab850389dce77e0d12d789e59c0b6",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/15339/Et-ve-Sut-Kurumunda-Kurban-Bayrami-Mesaisi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_kombina_agri_kombinasi_01.jpg",
+   "bayt": 321839,
+   "sha256": "da1362c942f6966f296e58042a8275081d1faeda082bff04f0fb45929fc58295",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10231/Agri-Et-Kombinasi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_kombina_bingol_kombinasi_01.jpg",
+   "bayt": 354493,
+   "sha256": "2257c1474a6a72b8c19d875f2e21c77688eca2dd64426d72d02ef1e726792d9a",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10232/Bingol-Et-Kombinasi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_kombina_denizli_kombinasi_01.jpg",
+   "bayt": 289432,
+   "sha256": "ce149ffdf3af495f7c70aad69fd01ce5e79394e3bf8955109f8ed6661f3468a7",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10233/Denizli-Et-Kombinasi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_kombina_erzincan_tavuk_kombinasi_01.jpg",
+   "bayt": 282890,
+   "sha256": "7774ac5a29ad6a26527eed29fd573b6170f8fcd53e14edd67cbe8d59b483eb21",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/12756/Erzincan-Tavuk-Kombinasi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_kombina_istanbul_isletme_mudurlugu_01.jpg",
+   "bayt": 282269,
+   "sha256": "78aebfdc675c9e41bb8ef1b6bd9fe241094fd8aa7453138bc5a5f51a0c1f9e9a",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10240/Istanbul-Et-Isletme-Mudurlugu",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_kombina_sakarya_kombinasi_01.jpg",
+   "bayt": 250915,
+   "sha256": "8db03084f27eda79b0bcce80fc2f0d0e7f00c73ef0e543cee10da97d3edb7fde",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10236/Sakarya-Et-Kombinasi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_kombina_trabzon_kombinasi_01.jpg",
+   "bayt": 370938,
+   "sha256": "764e0bce1daab8dfea634b275b606c4d000e6ab301ed934f8bb274507da482e6",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/15035/Trabzon-Et-Kombinasi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_kurban_kurumunda_kurban_bayrami_mesaisi_01.jpg",
+   "bayt": 301045,
+   "sha256": "ab35087bfb2053bffc133179d60432a794521114407789517a969bf6d25c45f6",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/15339/Et-ve-Sut-Kurumunda-Kurban-Bayrami-Mesaisi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_kurban_kurumunda_kurban_bayrami_mesaisi_02.jpg",
+   "bayt": 228253,
+   "sha256": "debec571cee58145b450c41186ad7713585dc8a29776f0ecbced9098a333f8a2",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/15339/Et-ve-Sut-Kurumunda-Kurban-Bayrami-Mesaisi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_magaza_adana_kombinasi_mudurlugu_satis_01.jpg",
+   "bayt": 310652,
+   "sha256": "ea30fa4cce59b8aee27cf1f1faffee6056ac0370288d6305acac52d964e41283",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10379/Adana-Et-Kombinasi-Mudurlugu-Satis-Magazasi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_magaza_aydin_incirliova_satis_magazasi_01.jpg",
+   "bayt": 345529,
+   "sha256": "8c6d0539b7c891a217b568fd235a48e5ef485e477b07ae8b2e7a8026fdf18dcc",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/17048/Aydin-Incirliova-Satis-Magazasi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_magaza_bingol_kombinasi_mudurlugu_satis_01.jpg",
+   "bayt": 212909,
+   "sha256": "5cd2fe766626172e41a913cdfba54f29b3c89c7d1cbeaa16e0f69259430b34e0",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10406/Bingol-Et-Kombinasi-Mudurlugu-Satis-Magazasi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_magaza_diyarbakir_kayapinar_satis_magazasi_01.jpg",
+   "bayt": 167098,
+   "sha256": "29ae6ccb085761770ffe3c4137903090dc13e5e7921b0a52f9c62ba2c330e1a7",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/16076/Diyarbakir-Kayapinar-Satis-Magazasi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_magaza_izmir_satis_magazamiz_hizmete_01.jpg",
+   "bayt": 242309,
+   "sha256": "c316317c18cb3517dcea87248107a1530335a1275910ac7bb7bdc1c4fe481bc6",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/13782/ESK-IZMIR-SATIS-MAGAZAMIZ-HIZMETE-ACILMISTIR",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_magaza_urunleri_trabzon_tuketici_bulusuyor_01.jpg",
+   "bayt": 383784,
+   "sha256": "866761e73ad886351e39e9b21c3778f448d62e64309f543a8c62493d1f0f2010",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/16793/Et-ve-Sut-Kurumu-Urunleri-Trabzonda-Tuketici-ile-Bulusuyor",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_magaza_urunleri_trabzon_tuketici_bulusuyor_02.jpg",
+   "bayt": 419205,
+   "sha256": "7f2a854ddbbca1bb08931ae4746739494994c0e51a3e7fd8e30f77091e8445b2",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/16793/Et-ve-Sut-Kurumu-Urunleri-Trabzonda-Tuketici-ile-Bulusuyor",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_magaza_van_ipekyolu_magazasi_01.jpg",
+   "bayt": 283161,
+   "sha256": "8d5832ae70443a8015a7be22a2a7a750241a4ce65dda489cd36f3847789ea226",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/17047/Van-Ipekyolu-Magazasi",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_magaza_yeni_satis_noktalari_hizmetinizde_01.jpg",
+   "bayt": 298355,
+   "sha256": "c604c604feac433f790e64fd14909cddae64b95a3f3d59839e4214737dcafef9",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/16890/ESK-Yeni-Satis-Noktalari-ile-Hizmetinizde",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_magaza_yeni_satis_noktalari_hizmetinizde_02.jpg",
+   "bayt": 307264,
+   "sha256": "d7689ea1cb09a689e780d7c251473328f8fa34bc7947e502c04e5bc5793c448d",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/16890/ESK-Yeni-Satis-Noktalari-ile-Hizmetinizde",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_magaza_yeni_satis_noktalari_hizmetinizde_03.jpg",
+   "bayt": 325253,
+   "sha256": "403779907e4547ba82283e174809c1c6f7535aaf642dc2cda4e1e1f7d4603f24",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/16890/ESK-Yeni-Satis-Noktalari-ile-Hizmetinizde",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_sevkiyat_deprem_bolgesinde_calismalarini_araliksiz_01.jpg",
+   "bayt": 271816,
+   "sha256": "ed54187ca96ce62269419d1d65cf6d16f58149342743f7d63abc6f41ecc5396d",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/15989/Et-ve-Sut-Kurumu-Deprem-Bolgesinde-Calismalarini-Araliksiz-Surduruyor",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_soguk_depo_deprem_bolgesinde_calismalarini_araliksiz_01.jpg",
+   "bayt": 257970,
+   "sha256": "628d64ff74032bea2bc4cd0cb5f6def16d748865a0804ad822ba4fab02a15232",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/15989/Et-ve-Sut-Kurumu-Deprem-Bolgesinde-Calismalarini-Araliksiz-Surduruyor",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_teslim_ureticilere_besilik_danalar_teslim_01.jpg",
+   "bayt": 398191,
+   "sha256": "40d7a8a949cd069b16b58f92a07cac87e1816222a0ca77183decd5bbb2f86c3a",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/gorseller/galeri_teslim_ureticilere_besilik_danalar_teslim_02.jpg",
+   "bayt": 177812,
+   "sha256": "7840b81de129b2e55d0414a3627fff6779f0021b5d644a06d3ca15d891f4d3a4",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/16469/URETICILERE-BESILIK-DANALAR-TESLIM-EDILMEYE-BASLADI",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Et ve Süt Kurumu — kurumun kendi yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/ana_statu_7.5.20070.pdf",
+   "bayt": 182241,
+   "sha256": "6e5d79278f0bcd4d869f4dcd936b1884501cdb4b4c8124f2b8b6113ff5884f3e",
+   "kaynak": {
+    "adres": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.20070.pdf",
+    "atif": "Mevzuat Bilgi Sistemi",
+    "lisans": "Mevzuat",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_besilik_Dilekce_Ornegi.pdf",
+   "bayt": 190102,
+   "sha256": "3d12ecc425d89773eaf2018bb0888666da878e4e4e3a4b624347353c429227f0",
+   "kaynak": {
+    "adres": null,
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_besilik_Taahhutname_Ornegi.pdf",
+   "bayt": 185542,
+   "sha256": "d077896163043f6acde553a270d1dbe87a617cbe97f596fe443d6bfeb990da7c",
+   "kaynak": {
+    "adres": null,
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_besilik_davet_2027_9.pdf",
+   "bayt": 254101,
+   "sha256": "aa89d7c59c14ef8313ed0dc53997191749fd89d9b92790fc731be6b209ac9690",
+   "kaynak": {
+    "adres": null,
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_faaliyet_2009.pdf",
+   "bayt": 1889844,
+   "sha256": "4c882723c951c7854301a18a58bc59c4e42bf8d53f23c94fb12e84bc9462ecf4",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/upload/Node/16534/files/2009_Yili_Faaliyet_Raporu.pdf",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_faaliyet_2010.pdf",
+   "bayt": 1586297,
+   "sha256": "1a5e20454d3ff9d79dfd4d5a68b0cc02e32744cc056134b850686841d6fbeeb0",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10256/Faaliyet-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_faaliyet_2011.pdf",
+   "bayt": 1982086,
+   "sha256": "48310bb19ae8f8754780d26a3c738862ce0c4d111c28e4f3d2e3ffeb95c7b04e",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10256/Faaliyet-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_faaliyet_2012.pdf",
+   "bayt": 4089140,
+   "sha256": "4c4f09913df7a992ca6cab215a79072c5493a81373bad1f9786294975b1cc7e3",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10256/Faaliyet-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_faaliyet_2013.pdf",
+   "bayt": 628952,
+   "sha256": "410d568bc0bea817194d5cb1c77f21c2de1178eff4efb2ce9f9920ed0312efa8",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10256/Faaliyet-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_faaliyet_2014.pdf",
+   "bayt": 4561212,
+   "sha256": "4b884297b51102c4afd3e3a9e1d32e592148d3fa5632828301f086e70795b988",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10256/Faaliyet-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_faaliyet_2015.pdf",
+   "bayt": 5832935,
+   "sha256": "5759d576c5f6aa4b1c5602dad7e77f967784cc00c9a94992f32b3cd8428b35c3",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10256/Faaliyet-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_faaliyet_2016.pdf",
+   "bayt": 14521806,
+   "sha256": "2f8606408fb77068891ac7a85ac7c333981df48faeaa1ef5998ea91e90d5493e",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10256/Faaliyet-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_faaliyet_2017.pdf",
+   "bayt": 63109516,
+   "sha256": "a740ad8ba1e531277bebbc58ffbe8b17729112da0b9c4130fd64bd4f987cdb6d",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10256/Faaliyet-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_faaliyet_2018.pdf",
+   "bayt": 19405240,
+   "sha256": "e1b6a1f6034beeb70ea437d6e7906e6020705d4809e9c88c07735b55376e311c",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10256/Faaliyet-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_faaliyet_2019.pdf",
+   "bayt": 19945292,
+   "sha256": "62672c78552becafdffc3e0013b167a29172f0f71c0b11e2ee8a2559d10fb1a7",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10256/Faaliyet-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_faaliyet_2020.pdf",
+   "bayt": 5238160,
+   "sha256": "b21a6b3430ef996e6962d3fbad896fa9f1c13440646ecb0528ed015be2f9569d",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10256/Faaliyet-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_faaliyet_2021.pdf",
+   "bayt": 8773615,
+   "sha256": "ff97d0f17bbd0a347542c281b3f7b15de47bec312f575881ce354fdbc0a8aed2",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10256/Faaliyet-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_faaliyet_2022.pdf",
+   "bayt": 13700506,
+   "sha256": "ff0c552faed7c1337a76c8863e720a68e1a814e5ef92e666f19f9f0ad2c4c91c",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10256/Faaliyet-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_faaliyet_2023.pdf",
+   "bayt": 6989016,
+   "sha256": "b904c09c5762066bc68663d8ddc4fea860b93bd30e2490a6e7f6825a89a6911a",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10256/Faaliyet-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_faaliyet_2024.pdf",
+   "bayt": 18006139,
+   "sha256": "4f6687ad4a0e944e0e6b379511e6a29fa0ed1d7f235114a450e13a7d4d4bc28d",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10256/Faaliyet-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_faaliyet_2025.pdf",
+   "bayt": 3791666,
+   "sha256": "3e1d8a264c2ecc87f59818c6aa023947c844679e6ca36301ca030171b8f43d8b",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/upload/Node/10256/files/2025_Yili_Faaliyet_Raporu+2.pdf",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_sektor_2013.pdf",
+   "bayt": 2771070,
+   "sha256": "9fa6edb29b2d1c469dddcfb96258a12a58352427c8c9888cc893060662fea974",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10255/Sektor-Degerlendirme-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_sektor_2014.pdf",
+   "bayt": 5287025,
+   "sha256": "0a96510e579cca7a92b8ed1072f3ac28f44a27e7bb7690d5985b415857ecb9cb",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10255/Sektor-Degerlendirme-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_sektor_2015.pdf",
+   "bayt": 5350452,
+   "sha256": "b746182cedc3ca1304a9886df525b2f53b45cd4015fa30a6544010d9d8d37faf",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10255/Sektor-Degerlendirme-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_sektor_2016.pdf",
+   "bayt": 16867737,
+   "sha256": "6250bb6226dc4b532670944dd394835546e14d3823104a09b4a7214ff5be0283",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10255/Sektor-Degerlendirme-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_sektor_2017.pdf",
+   "bayt": 13515394,
+   "sha256": "6a82f06044272c7081c8cf7f3cf9ed4686e7e30da450d41d76fa8377ab2682d9",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10255/Sektor-Degerlendirme-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_sektor_2018.pdf",
+   "bayt": 23552182,
+   "sha256": "fa040e1d56c5a96a14533cdb9c08e30f53210c918adfb535d8c0fe85fe6c54ce",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10255/Sektor-Degerlendirme-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_sektor_2019.pdf",
+   "bayt": 91261597,
+   "sha256": "e3810c89144f849ce7d2a1b2b82520bb794fd5e44f96f6145275340f47b61e46",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10255/Sektor-Degerlendirme-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_sektor_2020.pdf",
+   "bayt": 5498007,
+   "sha256": "26d7d9a6d237c55d92447ec14fa2b93eb82660bd0ad579e481080976c1324a15",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10255/Sektor-Degerlendirme-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_sektor_2021.pdf",
+   "bayt": 7313399,
+   "sha256": "4bed4f3ae9d17e495ae0683e6bce5eb87e86dcf45e00c5949552c7b2687312a4",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10255/Sektor-Degerlendirme-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_sektor_2022.pdf",
+   "bayt": 56672400,
+   "sha256": "83e96149502be5a21d9ed81a8a2a221cd29047cd3c09b94b16382be8991703c1",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/tr/10255/Sektor-Degerlendirme-Raporlari",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_sektor_2023.pdf",
+   "bayt": 9648692,
+   "sha256": "d455099e89881bf43b683b4d021c4be0901697932ec57681beb9b2581f6229eb",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/upload/Node/10255/files/ESK_2023_Yili_Sektor_Raporu_.pdf",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/esk_stratejik_plan_2024_2028.pdf",
+   "bayt": 13151143,
+   "sha256": "34c68fc28135532d497e9ffa52983e580e2b8416f4edae6e1098375c4e0d7f48",
+   "kaynak": {
+    "adres": "https://www.esk.gov.tr/upload/Node/12352/files/Et_ve_Su_t_Kurumu_Stratejik_Plani_Guncellenmis_versiyon_.pdf",
+    "atif": "Et ve Süt Kurumu",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/eurlex_32013R1308.pdf",
+   "bayt": 2211019,
+   "sha256": "5a3e43fe6dbc342f5f7286eadb644dea26d47c88e21c449246c4faac44579319",
+   "kaynak": {
+    "adres": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32013R1308",
+    "atif": "Avrupa Birliği — EUR-Lex",
+    "lisans": "Avrupa Birliği resmî yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/haygem_2027_besilik_talimat.pdf",
+   "bayt": 209525,
+   "sha256": "53d1e9d6a54d7187793ef0e4303c73831f29b1b869f6f8cd3931ade67c6438e0",
+   "kaynak": {
+    "adres": null,
+    "atif": "T.C. Tarım ve Orman Bakanlığı — Hayvancılık Genel Müdürlüğü",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/haygem_2027_yayim_200_alti.pdf",
+   "bayt": 3324114,
+   "sha256": "46339ca7b68d45328e5bf4ca0024f6336c5d0714ea78e5c2ddccfd4a528ed9bb",
+   "kaynak": {
+    "adres": null,
+    "atif": "T.C. Tarım ve Orman Bakanlığı — Hayvancılık Genel Müdürlüğü",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/haygem_2027_yayim_200_ustu.pdf",
+   "bayt": 1267689,
+   "sha256": "54d7e1089c4d8c97d5815d7140496dc3232a4c6c5feb945ea1126458e02cfa8c",
+   "kaynak": {
+    "adres": null,
+    "atif": "T.C. Tarım ve Orman Bakanlığı — Hayvancılık Genel Müdürlüğü",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/haygem_bir_suru_olsun_talimat.docx",
+   "bayt": 38175,
+   "sha256": "481bd84a3f6d721c3eb024c508e06188c05731e095d9cadca7e7872c85dedf30",
+   "kaynak": {
+    "adres": null,
+    "atif": "T.C. Tarım ve Orman Bakanlığı — Hayvancılık Genel Müdürlüğü",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/mevzuat_3780_milli_korunma.pdf",
+   "bayt": 641795,
+   "sha256": "76e349defc41ae7f2fcdf23ca066057ba2c9cb8d644a6a3bc135c77693c74cff",
+   "kaynak": {
+    "adres": "https://www.mevzuat.gov.tr/MevzuatMetin/1.3.3780.pdf",
+    "atif": "Mevzuat Bilgi Sistemi",
+    "lisans": "Mevzuat",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/psd_dairy_csv.zip",
+   "bayt": 444504,
+   "sha256": "cc074394e75ced01ac6217553725537dd2298018ac66e080ef7ee30feaadd1e1",
+   "kaynak": {
+    "adres": "https://apps.fas.usda.gov/psdonline/downloads/psd_dairy_csv.zip",
+    "atif": "USDA Foreign Agricultural Service",
+    "lisans": "Kamu malı (ABD federal kurumu)",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/psd_livestock_csv.zip",
+   "bayt": 848854,
+   "sha256": "949e2a89c00399d448481e8184c5f2efcbe980bb2a7306ac9e64161065113102",
+   "kaynak": {
+    "adres": "https://apps.fas.usda.gov/psdonline/downloads/psd_livestock_csv.zip",
+    "atif": "USDA Foreign Agricultural Service",
+    "lisans": "Kamu malı (ABD federal kurumu)",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/rg_20160624-5_teblig_2016-26.pdf",
+   "bayt": 5066400,
+   "sha256": "0ce06cef7557c42391b3fd0f2e2a0ffb2dc4b1fd338f238ec3e236dbeecfbf52",
+   "kaynak": {
+    "adres": "https://www.resmigazete.gov.tr/eskiler/2016/06/20160624-5.pdf",
+    "atif": "T.C. Resmî Gazete",
+    "lisans": "Mevzuat",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/rg_20190311-13_cbk_817.pdf",
+   "bayt": 1968731,
+   "sha256": "d14a3794b6a4ef7504551c2e0bfba313c7e2aad0c132995f61099e4c26b0229c",
+   "kaynak": {
+    "adres": "https://www.resmigazete.gov.tr/eskiler/2019/03/20190311-13.pdf",
+    "atif": "T.C. Resmî Gazete",
+    "lisans": "Mevzuat",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/rg_20240726-4_cbk_8760.pdf",
+   "bayt": 523240,
+   "sha256": "f4314becc51ac8fe7829447c3957c0d637b5beccab6aa1fa23e03508b5f10ffc",
+   "kaynak": {
+    "adres": "https://www.resmigazete.gov.tr/eskiler/2024/07/20240726-4.pdf",
+    "atif": "T.C. Resmî Gazete",
+    "lisans": "Mevzuat",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/tepge_dana_eti_tup_2026_07.pdf",
+   "bayt": 268452,
+   "sha256": "1ba7c1f8ca882ff414a79d8b846dcbf5993573ad820b240262059791ea2f8934",
+   "kaynak": {
+    "adres": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2026-%20Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/Dana%20Eti%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%202026.pdf",
+    "atif": "TEPGE (Tarımsal Ekonomi ve Politika Geliştirme Enstitüsü)",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/tepge_kirmizi_et_durum_tahmin_2025.pdf",
+   "bayt": 1806608,
+   "sha256": "2cf793d906f4a251329156743a6db4faed645c4d30c5cc771e730865c3d5f22b",
+   "kaynak": {
+    "adres": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2025%20Durum-Tahmin%20Raporlar%C4%B1/K%C4%B1rm%C4%B1z%C4%B1%20Et%20Durum%20Tahmin%20Raporu%202025-422.pdf",
+    "atif": "TEPGE (Tarımsal Ekonomi ve Politika Geliştirme Enstitüsü)",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/tepge_sut_durum_tahmin_2025.pdf",
+   "bayt": 1445068,
+   "sha256": "8b86dab42027fc97f10c850b41615218bdc7fa51f048d03fb857a96e6ce6dca1",
+   "kaynak": {
+    "adres": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2025%20Durum-Tahmin%20Raporlar%C4%B1/S%C3%BCt%20ve%20S%C3%BCt%20%C3%9Cr%C3%BCnleri%20Durum%20Tahmin%20Raporu%202025-423.pdf",
+    "atif": "TEPGE (Tarımsal Ekonomi ve Politika Geliştirme Enstitüsü)",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
+  },
+  {
+   "yol": "content/dossiers/esk/_raw/kaynak_dosyalari/tepge_sut_tup_2026_07.pdf",
+   "bayt": 289157,
+   "sha256": "ead66f3ab3afe285a9b9d7b9cfed1771b948f91b3b6367dee50b5b23307a998f",
+   "kaynak": {
+    "adres": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2026-%20Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/S%C3%BCt%20%C3%9Cr%C3%BCnleri%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2026.pdf",
+    "atif": "TEPGE (Tarımsal Ekonomi ve Politika Geliştirme Enstitüsü)",
+    "lisans": "Kamu kurumu yayını",
+    "lisans_adresi": null
+   }
   },
   {
    "yol": "content/dossiers/hollanda/_raw/gorseller/aalsmeer_muzayede.jpg",
@@ -6286,5 +7364,5 @@
    }
   ]
  },
- "kaynak_nesnesi_var_adresi_yok": 41
+ "kaynak_nesnesi_var_adresi_yok": 48
 }

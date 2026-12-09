@@ -1,0 +1,321 @@
+{
+  "_aciklama": "Bu oturumun indirdiği ham dosyalar. User-Agent 'research-client/1.0', istekler arası ≥1 sn, kişisel veri gönderilmedi. tarih = indirme günü (yerel).",
+  "_uretec": "istatistik_ayikla.py",
+  "dosyalar": [
+    {
+      "yol": "kaynak_dosyalari/psd_livestock_csv.zip",
+      "adres": "https://apps.fas.usda.gov/psdonline/downloads/psd_livestock_csv.zip",
+      "bayt": 848854,
+      "sha256": "949e2a89c00399d448481e8184c5f2efcbe980bb2a7306ac9e64161065113102",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/psd_dairy_csv.zip",
+      "adres": "https://apps.fas.usda.gov/psdonline/downloads/psd_dairy_csv.zip",
+      "bayt": 444504,
+      "sha256": "cc074394e75ced01ac6217553725537dd2298018ac66e080ef7ee30feaadd1e1",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/tepge_dana_eti_tup_2026_07.pdf",
+      "adres": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2026-%20Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/Dana%20Eti%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%202026.pdf",
+      "bayt": 268452,
+      "sha256": "1ba7c1f8ca882ff414a79d8b846dcbf5993573ad820b240262059791ea2f8934",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/tepge_sut_tup_2026_07.pdf",
+      "adres": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1/2026-%20Temmuz%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Raporu/S%C3%BCt%20%C3%9Cr%C3%BCnleri%20Tar%C4%B1m%20%C3%9Cr%C3%BCnleri%20Piyasalar%C4%B1%20Raporu%20Temmuz-2026.pdf",
+      "bayt": 289157,
+      "sha256": "ead66f3ab3afe285a9b9d7b9cfed1771b948f91b3b6367dee50b5b23307a998f",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/tepge_kirmizi_et_durum_tahmin_2025.pdf",
+      "adres": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2025%20Durum-Tahmin%20Raporlar%C4%B1/K%C4%B1rm%C4%B1z%C4%B1%20Et%20Durum%20Tahmin%20Raporu%202025-422.pdf",
+      "bayt": 1806608,
+      "sha256": "2cf793d906f4a251329156743a6db4faed645c4d30c5cc771e730865c3d5f22b",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/tepge_sut_durum_tahmin_2025.pdf",
+      "adres": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2025%20Durum-Tahmin%20Raporlar%C4%B1/S%C3%BCt%20ve%20S%C3%BCt%20%C3%9Cr%C3%BCnleri%20Durum%20Tahmin%20Raporu%202025-423.pdf",
+      "bayt": 1445068,
+      "sha256": "8b86dab42027fc97f10c850b41615218bdc7fa51f048d03fb857a96e6ce6dca1",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/usk_cig_sut_fiyatlari_2011_2026.html",
+      "adres": "https://ulusalsutkonseyi.org.tr/yillara-gore-cig-sut-fiyatlari-2194/",
+      "bayt": 82905,
+      "sha256": "0f6da7c4e14c313870c15a936d391dcd8da0ed08afc763e466fa1af0858b9985",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/usk_2026_tavsiye_fiyatlari.html",
+      "adres": "https://ulusalsutkonseyi.org.tr/2026-yili-cig-inek-sutu-tavsiye-fiyatlari-5051/",
+      "bayt": 83253,
+      "sha256": "f070119fd8408751220341b055e61946d29c5de765a99783e0bfaea46d76d2df",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/usk_aciklama_5238.html",
+      "adres": "https://ulusalsutkonseyi.org.tr/cig-sut-tavsiye-fiyati-ile-ilgili-aciklama-5238/",
+      "bayt": 76641,
+      "sha256": "05859103daf09e50f8a6373b963dd494503464e27d173f1bb07a9cf0a697fb44",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/usk_kamuoyu_5320.html",
+      "adres": "https://ulusalsutkonseyi.org.tr/kamuoyu-duyurusu-5320/",
+      "bayt": 75400,
+      "sha256": "5a2b07cd4fd8788187c0cfb2b34c046e6bda37fecc60492b145f6eeb0244f936",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20160201_fihrist.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2016/02/20160201.htm",
+      "bayt": 8078,
+      "sha256": "b5d9ea3d65d67f7c6e77da22312a1aac6987ebb32a203c80f65f96e58d6e0e3c",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20160201-4_teblig_2016-6.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2016/02/20160201-4.htm",
+      "bayt": 56638,
+      "sha256": "0ac2b708f3269d1a84fa6bd426da40d8aa27bb84d644910722bd931dedf1ad09",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20160624_fihrist.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2016/06/20160624.htm",
+      "bayt": 16893,
+      "sha256": "12148d1c479315fffda610f70c799e9528c60c375aba96334b746673194dd31e",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20160624-5_teblig_2016-26.pdf",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2016/06/20160624-5.pdf",
+      "bayt": 5066400,
+      "sha256": "0ce06cef7557c42391b3fd0f2e2a0ffb2dc4b1fd338f238ec3e236dbeecfbf52",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20170826_fihrist.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2017/08/20170826.htm",
+      "bayt": 9307,
+      "sha256": "3bf717921c52730c319434a8bc3b30b5a331113f0492ad4b34335447a3f94284",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20170826-3_teblig_2017-32.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2017/08/20170826-3.htm",
+      "bayt": 394111,
+      "sha256": "b6a8f06f13ab0533117a54aed959836dc425719922060964283f23b30b72f2d1",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20180508_fihrist.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2018/05/20180508.htm",
+      "bayt": 11326,
+      "sha256": "bc5cf513eba9be2359a850728c66c8b9e652578bf6e2551b6dab58fa3ab1e51f",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20180508-5_teblig_2018-21.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2018/05/20180508-5.htm",
+      "bayt": 354123,
+      "sha256": "256f8a1b9427ce247cc8d6fe94524541f712a9044ee3985851eb832663977016",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20190311_fihrist.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2019/03/20190311.htm",
+      "bayt": 11621,
+      "sha256": "64aa341bd507d93723d420942e565c1e98b3510417de221615979fb5eaf9e961",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20190311-13_cbk_817.pdf",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2019/03/20190311-13.pdf",
+      "bayt": 1968731,
+      "sha256": "d14a3794b6a4ef7504551c2e0bfba313c7e2aad0c132995f61099e4c26b0229c",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20190314_fihrist.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2019/03/20190314.htm",
+      "bayt": 15668,
+      "sha256": "53303f8f67dc6481f015c157cc2f1767a766a194a44ff64f11af7fff5172434c",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20190314-9_teblig_2019-22.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2019/03/20190314-9.htm",
+      "bayt": 66272,
+      "sha256": "27adec0f23b285a180df9ae1449073c4c5ac2524ae0cbabf88e473499a44f75d",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20200609_fihrist.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2020/06/20200609.htm",
+      "bayt": 19604,
+      "sha256": "19810f578b0eb658d36c55fa22e6f67bbba69dbc4611be8a67bd0deaec522c40",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20200609-23_teblig_2020-15.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2020/06/20200609-23.htm",
+      "bayt": 70747,
+      "sha256": "3544694477f55ad29845b5fd87c63248b5771a87c2831f9e2203351569862b0a",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20210627_fihrist.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2021/06/20210627.htm",
+      "bayt": 10247,
+      "sha256": "c5e197d5ba6ecbdd3a81cc40c106146258921d840148aad5c652961ce97509c9",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20210627-9_teblig_2021-22.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2021/06/20210627-9.htm",
+      "bayt": 81118,
+      "sha256": "504ebe3b26ce6b0348e61e0f383f3fd429acc334024fbcfde351fbeb0763945e",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20230228_fihrist.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2023/02/20230228.htm",
+      "bayt": 16920,
+      "sha256": "b15bdae22149f1144e89e66e390dc21b450671776f6079f5f2fa8124610de9e3",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20230228-7_teblig_2023-8.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2023/02/20230228-7.htm",
+      "bayt": 81425,
+      "sha256": "874e603fef0facfc745db7f2143b050d0b464130f15ece12ed31ea659f3553ce",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20240726_fihrist.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2024/07/20240726.htm",
+      "bayt": 20685,
+      "sha256": "8fc11606871645a8fcbd78a1381a3d500070b342a5ee1bd8133b1a8b6a0f586d",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20240726-4_cbk_8760.pdf",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2024/07/20240726-4.pdf",
+      "bayt": 523240,
+      "sha256": "f4314becc51ac8fe7829447c3957c0d637b5beccab6aa1fa23e03508b5f10ffc",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20250222_fihrist.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2025/02/20250222.htm",
+      "bayt": 9294,
+      "sha256": "7888be03d435ce7b1f25e23a8f00a1d4f8e93197a7bfb69df3519ddb95fbfe4d",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20250222-2_teblig_2024-53.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2025/02/20250222-2.htm",
+      "bayt": 84388,
+      "sha256": "3db7669b88595003ef7ec3aeba609976042f380ac337a8b95cf3cce594683ebe",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20261014_fihrist.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2026/10/20261014.htm",
+      "bayt": 8334,
+      "sha256": "cfa6589e544dcae1067ce461253930fff95074068c479bf08ad9ec80e4087e21",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/rg_20261014-3_teblig_2026-28.htm",
+      "adres": "https://www.resmigazete.gov.tr/eskiler/2026/10/20261014-3.htm",
+      "bayt": 29703,
+      "sha256": "f81f8a89c940bfba563febfb303649d7c4ef9081e382890c7321d68e168365d3",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/eurlex_02013R1308-20260818.html",
+      "adres": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02013R1308-20260818",
+      "bayt": 1715136,
+      "sha256": "dd4434873a82a83ea4560189c4ed0d04644661d4302c7d4d2cf2b7a72fcdfc58",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/eurlex_32013R1308.pdf",
+      "adres": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32013R1308",
+      "bayt": 2211019,
+      "sha256": "5a3e43fe6dbc342f5f7286eadb644dea26d47c88e21c449246c4faac44579319",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/eurlex_02013R1370-20181019.html",
+      "adres": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02013R1370-20181019",
+      "bayt": 92124,
+      "sha256": "ba3700ea17129a1a8a92a310ab21c3048354da12e7c367adb5ba83babaf106c1",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/eurlex_32016R0591.html",
+      "adres": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0591",
+      "bayt": 15398,
+      "sha256": "ee7ae3051f48145667561f8fb2e88fa78ebe77f841a8649017a14ff08a04d73d",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/eurlex_32016R1042.html",
+      "adres": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R1042",
+      "bayt": 15824,
+      "sha256": "b15ad832c35e8f43003726b0f2cb9b51116ef42b80821a333ff43f84cab77b66",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/eurlex_32018R0147.html",
+      "adres": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32018R0147",
+      "bayt": 13661,
+      "sha256": "9f46a0a7aac8f34d570204ac197a287ab8595238205c61f961bd9015114eecc0",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/eurlex_32018R1554.html",
+      "adres": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32018R1554",
+      "bayt": 13051,
+      "sha256": "96c594a3d156c01d028eabaf811d5096e612f3609b3e7585244e4d63f31491fd",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/ec_haber_20161123_smp_ihale.html",
+      "adres": "https://commission.europa.eu/news-and-media/news/commission-launches-tender-procedure-limited-quantity-skimmed-milk-powder-intervention-2016-11-23_en",
+      "bayt": 152019,
+      "sha256": "eb2777c275754fc43c814027373182dddb687814a7b28beb1de177ba63277d27",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/ec_pl_20190621_smp_stok_bitti.html",
+      "adres": "https://poland.representation.ec.europa.eu/news/zapasy-mleka-w-proszku-wyprzedane-2019-06-21_pl",
+      "bayt": 90219,
+      "sha256": "30029319b87c25a941aa8de2b8bef206241c6a933c252e3f33a58b79f2f8e6d4",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/esk_2026_besilik_ithalat_sartlari.html",
+      "adres": "https://www.esk.gov.tr/tr/17194/Yeni-2026-YILI-BESILIK-SIGIR-ITHALATI-BASVURU-SOZLESME-VE-KESIM-SARTLARI",
+      "bayt": 43285,
+      "sha256": "43df8a03e2de07dc096c04c204acb4eeb1c0990f9086edb9b6a2486b6a3981e6",
+      "tarih": "2026-12-08"
+    },
+    {
+      "yol": "kaynak_dosyalari/haygem_duyuru_244_besilik_talimat.html",
+      "adres": "https://www.tarimorman.gov.tr/HAYGEM/Duyuru/244/2026-Yili-Besilik-Hayvan-Ithalati-Basvuru-Ve-Degerlendirme-Talimati-Yayinlanmistir",
+      "bayt": 126186,
+      "sha256": "dc828fe69d5f8f3acf77701724d4a5c8e52299a337a0bc737ad6a8e5b111dceb",
+      "tarih": "2026-12-08"
+    }
+  ]
+}

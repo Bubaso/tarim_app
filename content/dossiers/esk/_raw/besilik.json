@@ -1,0 +1,351 @@
+{
+  "_kaynak": "ESK duyuruları 17459/17460/17461 (5 Kasım 2026), Aralık 2026 fiyat listeleri; HAYGEM 2027 Yılı Besilik Sığır İthalatı Başvuru ve Değerlendirme Talimatı ve izin listeleri",
+  "_cekim": "2026-12-08",
+  "fiyat_aralik_2026": {
+    "gecerlilik": [
+      "03.12.2026",
+      "04.01.2027"
+    ],
+    "satis": [
+      {
+        "satis_sekli": "Geri alımsız",
+        "ahir": "200 baş ve üzeri",
+        "agirlik": "161–300 kg",
+        "tl_canli_kg": 450.0
+      },
+      {
+        "satis_sekli": "Geri alımsız",
+        "ahir": "200 baş ve üzeri",
+        "agirlik": "301–399 kg",
+        "tl_canli_kg": 415.0
+      },
+      {
+        "satis_sekli": "Geri alımlı (Sözleşmeli)",
+        "ahir": "200 baş ve üzeri",
+        "agirlik": "Her iki ağırlık grubu",
+        "tl_canli_kg": 365.0
+      },
+      {
+        "satis_sekli": "Geri alımlı (Sözleşmeli)",
+        "ahir": "200 başın altında",
+        "agirlik": "Her iki ağırlık grubu",
+        "tl_canli_kg": 340.0
+      }
+    ],
+    "karkas_gecerlilik": [
+      "03.12.2026",
+      "04.01.2027"
+    ],
+    "karkas": [
+      {
+        "ahir": "200 baş ve üzeri",
+        "tl_kg_kdv_haric": 605.0
+      },
+      {
+        "ahir": "200 başın altında",
+        "tl_kg_kdv_haric": 605.0
+      }
+    ]
+  },
+  "fiyat_ilk_ilan_2026_11_05": {
+    "geri_alimsiz_161_300": 445.0,
+    "geri_alimsiz_301_399": 415.0,
+    "geri_alimli_200_ustu": 360.0,
+    "geri_alimli_200_alti": 335.0,
+    "karkas_baslangic": 600.0
+  },
+  "_fiyat_ilk_ilan_dayanak": {
+    "geri_alimsiz_161_300": "161–300 kg canlı ağırlık grubundaki hayvanlar için 445,00 TL/canlı kg + KDV",
+    "geri_alimsiz_301_399": "301–399 kg canlı ağırlık grubundaki hayvanlar için 415,00 TL/canlı kg + KDV",
+    "geri_alimli_200_ustu": "satış fiyatı yayım tarihi itibarıyla 360,00 TL/canlı kg + KDV olarak belirlenmiştir",
+    "geri_alimli_200_alti": "satış fiyatı yayım tarihi itibarıyla 335,00 TL/Canlı Kg + KDV olarak belirlenmiştir",
+    "karkas_baslangic": "başlangıç fiyatı 01/11/2026 tarihi itibari ile 600,00 TL/Kg olarak belirlenmiştir"
+  },
+  "fiyat_2025_tl_canli_kg": 228.0,
+  "_fiyat_2025_dayanak": "satış fiyatı “228,00 TL/Canlı Kg + KDV olarak belirlenmiştir",
+  "kural": {
+    "hesap_kg_hafif": 300,
+    "hesap_kg_agir": 399,
+    "en_az_gun": 120,
+    "geri_alim_gun_ilk": 121,
+    "geri_alim_gun_son": 270,
+    "karkas_en_az_kg": 280,
+    "karkas_cezali_alt_kg": 260,
+    "fire_yuzde": 10,
+    "randevu_gun": 30,
+    "odeme_gun": 7,
+    "kontrol_gun": 90,
+    "karkas_katsayi": 0.85
+  },
+  "agirlik_gruplari": [
+    {
+      "alt_kg": 161,
+      "ust_kg": 300,
+      "hesap_kg": 300
+    },
+    {
+      "alt_kg": 301,
+      "ust_kg": 399,
+      "hesap_kg": 399
+    }
+  ],
+  "_kural_dayanak": {
+    "hesap_agirligi": "161–300 kg aralığındaki hayvanlar için 300 kg, 301–399 kg aralığındaki hayvanlar için 399 kg esas alınarak hesaplama yapılır",
+    "besi_suresi": "en az 4 ay (120 gün) besledikten sonra, teslim tarihini izleyen 121–270. günler arasında (en geç 9. ayın sonunda)",
+    "karkas_alt_siniri": "Kesime getirilen her bir sığırın karkas ağırlığı en az 280 (ikiyüzseksen) kilogram olacaktır",
+    "cezali_aralik": "260 kg (dâhil) – 280 kg (hariç) aralığındaki karkaslar cezalı kabul edilir",
+    "alinmayan": "260 kg’ın altındaki karkaslar teslim alınmaz",
+    "fire": "%10’a kadar fire tolere edilir",
+    "randevu": "kesim tarihinden en az 30 (otuz) gün önce ESK’ye yazılı başvuruda bulunarak kesim randevusu almak zorundadır",
+    "odeme_suresi": "en geç 7 (yedi) gün içerisinde besicinin banka hesabına ödenir",
+    "kontrol_alt": "her 90 (doksan) günde bir TÜKETBİR’e kontrol ettirmekle yükümlüdür",
+    "kontrol_ust": "her 90 (doksan) günde bir ESK’ye kontrol ettirmekle yükümlüdür",
+    "satis_yasagi": "Hayvanların satışı ile kendi adına dahi olsa başka bir işletmeye nakli veya devri yasaktır",
+    "teslim_yeri": "İthal besilik sığırlar, Türkiye Gümrük Noktasındaki tartımdan sonra besiciye teslim edilir",
+    "fiyat_guncelleme": "Yİ-ÜFE aylık değişim oranı ile 0,85 katsayısının çarpımı",
+    "tuketbir": "Süreç, Türkiye Kırmızı Et Üreticileri Merkez Birliği (TÜKETBİR) koordinasyonunda yürütülecektir",
+    "amac": "Kırmızı et fiyatlarının dengelenmesi, piyasada arz güvenliğinin sağlanması, canlı hayvan varlığının artırılması ve küçük/orta ölçekli besi işletmelerinin atıl kapasitelerinin ekonomiye kazandırılması amacıyla",
+    "kontenjan_dayanagi": "Cumhurbaşkanlığı Kararı ile Kurumumuza tahsis edilen tarife kontenjanları kapsamında"
+  },
+  "kontenjan_2027": {
+    "toplam_bas": 480000,
+    "ahir_200_ve_ustu_bas": 380000,
+    "ahir_200_alti_bas": 100000,
+    "ahir_siniri_bas": 200,
+    "kucuk_izin_bas": [
+      30,
+      40
+    ],
+    "kucuk_alt_sinir_kapasite": 30,
+    "carpan": 1.5,
+    "kucuk_izin_kapasite_esigi": {
+      "kirk_bas_icin_en_az": 40,
+      "otuz_bas_icin": [
+        30,
+        39
+      ]
+    },
+    "basvuru": [
+      "2026-10-05",
+      "2026-10-16"
+    ],
+    "teslim_donemleri": [
+      {
+        "donem": 1,
+        "aylar": "Ocak-Şubat-Mart"
+      },
+      {
+        "donem": 2,
+        "aylar": "Nisan-Mayıs-Haziran"
+      },
+      {
+        "donem": 3,
+        "aylar": "Temmuz-Ağustos-Eylül"
+      },
+      {
+        "donem": 4,
+        "aylar": "Ekim-Kasım-Aralık"
+      }
+    ],
+    "dagitim_orani": [
+      {
+        "aralik": "200-299 baş",
+        "oran_yuzde": 20,
+        "alt_bas": 200,
+        "ust_bas": 299
+      },
+      {
+        "aralik": "300-399 baş",
+        "oran_yuzde": 19,
+        "alt_bas": 300,
+        "ust_bas": 399
+      },
+      {
+        "aralik": "400-499 baş",
+        "oran_yuzde": 18,
+        "alt_bas": 400,
+        "ust_bas": 499
+      },
+      {
+        "aralik": "500-599 baş",
+        "oran_yuzde": 17,
+        "alt_bas": 500,
+        "ust_bas": 599
+      },
+      {
+        "aralik": "600-699 baş",
+        "oran_yuzde": 16,
+        "alt_bas": 600,
+        "ust_bas": 699
+      },
+      {
+        "aralik": "700-799 baş",
+        "oran_yuzde": 15,
+        "alt_bas": 700,
+        "ust_bas": 799
+      },
+      {
+        "aralik": "800-899 baş",
+        "oran_yuzde": 14,
+        "alt_bas": 800,
+        "ust_bas": 899
+      },
+      {
+        "aralik": "900-999 baş",
+        "oran_yuzde": 13,
+        "alt_bas": 900,
+        "ust_bas": 999
+      },
+      {
+        "aralik": "1.000-1.999 baş",
+        "oran_yuzde": 12,
+        "alt_bas": 1000,
+        "ust_bas": 1999
+      },
+      {
+        "aralik": "2.000-2.999 baş",
+        "oran_yuzde": 11,
+        "alt_bas": 2000,
+        "ust_bas": 2999
+      },
+      {
+        "aralik": "3.000-3.999 baş",
+        "oran_yuzde": 10,
+        "alt_bas": 3000,
+        "ust_bas": 3999
+      },
+      {
+        "aralik": "4.000-4.999 baş",
+        "oran_yuzde": 9,
+        "alt_bas": 4000,
+        "ust_bas": 4999
+      },
+      {
+        "aralik": "5.000-9.999 baş",
+        "oran_yuzde": 8,
+        "alt_bas": 5000,
+        "ust_bas": 9999
+      },
+      {
+        "aralik": "10.000-19.999 baş",
+        "oran_yuzde": 7,
+        "alt_bas": 10000,
+        "ust_bas": 19999
+      },
+      {
+        "aralik": "20.000-29.999 baş",
+        "oran_yuzde": 6,
+        "alt_bas": 20000,
+        "ust_bas": 29999
+      },
+      {
+        "aralik": "30.000-39.999 baş",
+        "oran_yuzde": 5,
+        "alt_bas": 30000,
+        "ust_bas": 39999
+      },
+      {
+        "aralik": "40.000-49.999 baş",
+        "oran_yuzde": 4,
+        "alt_bas": 40000,
+        "ust_bas": 49999
+      },
+      {
+        "aralik": "50.000 baş ve üzeri",
+        "oran_yuzde": 3,
+        "alt_bas": 50000,
+        "ust_bas": null
+      }
+    ]
+  },
+  "_talimat_dayanak": {
+    "esk_ithal_eder": "Besilik erkek sığırların fiili ithalatı, bu talimatta belirtilen kurallara göre Et ve Süt Kurumu Genel Müdürlüğü (ESK) tarafından gerçekleştirilir. İthal edilecek besilik sığırların satış fiyatını da ESK belirler.",
+    "toplam": "2027 yılı için planlanan besilik sığır ithalatı miktarı, 480.000 (Dörtyüzseksenbin) baştır.",
+    "bolusum": "Besi hayvanı ahırı kapasitesi 200 baş ve üzerinde olan işletmelere 380.000 (Üçyüzseksenbin) baş, besi hayvanı ahırı kapasitesi 200 başın altında olan işletmelere ise 100.000 (Yüzbin) baş besilik ithalat izni verilir.",
+    "basvuru": "yılda bir defaya mahsus olmak üzere, 05/10/2026 – 16/10/2026 tarihleri arasında",
+    "kucuk_geri_alim_zorunlu": "Besi hayvanı ahırı kapasitesi 200 başın altında olan işletmeler ESK tarafından yapılan sözleşmede belirtilen süre sonunda hayvanları ESK’ya kestirmeyi peşinen kabul ederler.",
+    "buyuk_geri_alim_istege_bagli": "Besi hayvanı ahırı kapasitesi 200 baş ve üstünde olan işletmeler, talep etmeleri hâlinde, ESK tarafından belirlenen şartlara göre yapılan sözleşmede belirtilen süre sonunda hayvanlarını ESK’ya kestirebilirler.",
+    "kucuk_izin": "kapasitesi 40 (dahil) ve üzerinde olanlar için 40 baş, kapasitesi 39 (dahil) ile 30 (dahil) arasında olanlar ise 30 baş",
+    "kucuk_alt_sinir": "Kapasitesi 30 baş altında (30 baş hariç) yer alan kişilerin başvuruları değerlendirmeye alınmayacaktır.",
+    "carpan": "2026 yılında hayvanını teslim almış grubun işletme başına izni, listede yer almayan grubun 1,5 katıdır."
+  },
+  "izin_listesi_2027": {
+    "ahir_200_ve_ustu": {
+      "asil": {
+        "isletme": 4978,
+        "bas": 379998
+      },
+      "yedek": {
+        "isletme": 2792,
+        "bas": 135025
+      }
+    },
+    "ahir_200_alti": {
+      "asil": {
+        "isletme": 2718,
+        "bas": 98060
+      },
+      "yedek": {
+        "isletme": 1652,
+        "bas": 49560
+      }
+    },
+    "asil_toplam": {
+      "isletme": 7696,
+      "bas": 478058,
+      "il_sayisi": 75
+    },
+    "il_ilk_on": [
+      {
+        "il": "ANKARA",
+        "isletme": 800,
+        "bas": 75490
+      },
+      {
+        "il": "KAHRAMANMARAŞ",
+        "isletme": 702,
+        "bas": 34584
+      },
+      {
+        "il": "KAYSERİ",
+        "isletme": 597,
+        "bas": 33068
+      },
+      {
+        "il": "KONYA",
+        "isletme": 460,
+        "bas": 29559
+      },
+      {
+        "il": "KIRŞEHİR",
+        "isletme": 302,
+        "bas": 28085
+      },
+      {
+        "il": "MALATYA",
+        "isletme": 509,
+        "bas": 24088
+      },
+      {
+        "il": "BALIKESİR",
+        "isletme": 388,
+        "bas": 22182
+      },
+      {
+        "il": "ŞANLIURFA",
+        "isletme": 329,
+        "bas": 21411
+      },
+      {
+        "il": "ADANA",
+        "isletme": 264,
+        "bas": 16888
+      },
+      {
+        "il": "GAZİANTEP",
+        "isletme": 229,
+        "bas": 15578
+      }
+    ]
+  }
+}

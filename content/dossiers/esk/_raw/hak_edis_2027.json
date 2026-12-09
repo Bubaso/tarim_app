@@ -1,0 +1,1176 @@
+{
+  "_kaynak": "HAYGEM, 2027 Yılı Besilik Sığır İthalatı Hak Ediş Listeleri (Duyuru 277; belgeler: Besilik_Ithalat/2027 YILI/2026 Yılı Kasım Ayı)",
+  "_kural": "İşletme düzeyi saklanmaz; il ve dönem toplamları.",
+  "listeler": {
+    "200_alti": {
+      "asil": {
+        "isletme": 2718,
+        "bas": 98060
+      },
+      "yedek": {
+        "isletme": 1652,
+        "bas": 49560
+      },
+      "il_sayisi_asil": 65,
+      "il_asil": [
+        {
+          "il": "KAHRAMANMARAŞ",
+          "isletme": 380,
+          "bas": 13810
+        },
+        {
+          "il": "MALATYA",
+          "isletme": 315,
+          "bas": 11530
+        },
+        {
+          "il": "KAYSERİ",
+          "isletme": 169,
+          "bas": 6280
+        },
+        {
+          "il": "KONYA",
+          "isletme": 161,
+          "bas": 5930
+        },
+        {
+          "il": "BALIKESİR",
+          "isletme": 147,
+          "bas": 5420
+        },
+        {
+          "il": "ANKARA",
+          "isletme": 114,
+          "bas": 4150
+        },
+        {
+          "il": "GAZİANTEP",
+          "isletme": 96,
+          "bas": 3480
+        },
+        {
+          "il": "AMASYA",
+          "isletme": 90,
+          "bas": 3180
+        },
+        {
+          "il": "ELAZIĞ",
+          "isletme": 85,
+          "bas": 3130
+        },
+        {
+          "il": "ADANA",
+          "isletme": 80,
+          "bas": 2940
+        },
+        {
+          "il": "AFYONKARAHİSAR",
+          "isletme": 80,
+          "bas": 2920
+        },
+        {
+          "il": "AKSARAY",
+          "isletme": 59,
+          "bas": 2200
+        },
+        {
+          "il": "MERSİN",
+          "isletme": 55,
+          "bas": 2110
+        },
+        {
+          "il": "SİVAS",
+          "isletme": 56,
+          "bas": 2020
+        },
+        {
+          "il": "YOZGAT",
+          "isletme": 55,
+          "bas": 1980
+        },
+        {
+          "il": "KIRŞEHİR",
+          "isletme": 51,
+          "bas": 1760
+        },
+        {
+          "il": "UŞAK",
+          "isletme": 51,
+          "bas": 1730
+        },
+        {
+          "il": "ŞANLIURFA",
+          "isletme": 48,
+          "bas": 1640
+        },
+        {
+          "il": "NEVŞEHİR",
+          "isletme": 38,
+          "bas": 1380
+        },
+        {
+          "il": "DİYARBAKIR",
+          "isletme": 38,
+          "bas": 1270
+        },
+        {
+          "il": "TEKİRDAĞ",
+          "isletme": 34,
+          "bas": 1240
+        },
+        {
+          "il": "KÜTAHYA",
+          "isletme": 31,
+          "bas": 1120
+        },
+        {
+          "il": "KARAMAN",
+          "isletme": 30,
+          "bas": 1070
+        },
+        {
+          "il": "AYDIN",
+          "isletme": 28,
+          "bas": 1030
+        },
+        {
+          "il": "HATAY",
+          "isletme": 27,
+          "bas": 960
+        },
+        {
+          "il": "ADIYAMAN",
+          "isletme": 23,
+          "bas": 830
+        },
+        {
+          "il": "KIRIKKALE",
+          "isletme": 22,
+          "bas": 810
+        },
+        {
+          "il": "MANİSA",
+          "isletme": 22,
+          "bas": 810
+        },
+        {
+          "il": "TOKAT",
+          "isletme": 24,
+          "bas": 810
+        },
+        {
+          "il": "SAMSUN",
+          "isletme": 21,
+          "bas": 720
+        },
+        {
+          "il": "DENİZLİ",
+          "isletme": 19,
+          "bas": 630
+        },
+        {
+          "il": "OSMANİYE",
+          "isletme": 17,
+          "bas": 620
+        },
+        {
+          "il": "İZMİR",
+          "isletme": 16,
+          "bas": 600
+        },
+        {
+          "il": "BURSA",
+          "isletme": 15,
+          "bas": 540
+        },
+        {
+          "il": "ÇANKIRI",
+          "isletme": 16,
+          "bas": 540
+        },
+        {
+          "il": "ESKİŞEHİR",
+          "isletme": 16,
+          "bas": 530
+        },
+        {
+          "il": "ÇANAKKALE",
+          "isletme": 14,
+          "bas": 490
+        },
+        {
+          "il": "ÇORUM",
+          "isletme": 14,
+          "bas": 470
+        },
+        {
+          "il": "KİLİS",
+          "isletme": 13,
+          "bas": 450
+        },
+        {
+          "il": "KASTAMONU",
+          "isletme": 13,
+          "bas": 440
+        },
+        {
+          "il": "ERZİNCAN",
+          "isletme": 9,
+          "bas": 330
+        },
+        {
+          "il": "BURDUR",
+          "isletme": 10,
+          "bas": 320
+        },
+        {
+          "il": "ISPARTA",
+          "isletme": 10,
+          "bas": 320
+        },
+        {
+          "il": "ERZURUM",
+          "isletme": 9,
+          "bas": 300
+        },
+        {
+          "il": "KARS",
+          "isletme": 9,
+          "bas": 300
+        },
+        {
+          "il": "ANTALYA",
+          "isletme": 9,
+          "bas": 290
+        },
+        {
+          "il": "KIRKLARELİ",
+          "isletme": 8,
+          "bas": 280
+        },
+        {
+          "il": "BİNGÖL",
+          "isletme": 6,
+          "bas": 230
+        },
+        {
+          "il": "BOLU",
+          "isletme": 7,
+          "bas": 230
+        },
+        {
+          "il": "BİLECİK",
+          "isletme": 7,
+          "bas": 220
+        },
+        {
+          "il": "MUĞLA",
+          "isletme": 6,
+          "bas": 190
+        },
+        {
+          "il": "BAYBURT",
+          "isletme": 5,
+          "bas": 170
+        },
+        {
+          "il": "AĞRI",
+          "isletme": 5,
+          "bas": 160
+        },
+        {
+          "il": "VAN",
+          "isletme": 5,
+          "bas": 150
+        },
+        {
+          "il": "NİĞDE",
+          "isletme": 4,
+          "bas": 140
+        },
+        {
+          "il": "EDİRNE",
+          "isletme": 4,
+          "bas": 130
+        },
+        {
+          "il": "TRABZON",
+          "isletme": 4,
+          "bas": 130
+        },
+        {
+          "il": "BATMAN",
+          "isletme": 3,
+          "bas": 110
+        },
+        {
+          "il": "DÜZCE",
+          "isletme": 3,
+          "bas": 100
+        },
+        {
+          "il": "IĞDIR",
+          "isletme": 3,
+          "bas": 100
+        },
+        {
+          "il": "SAKARYA",
+          "isletme": 3,
+          "bas": 100
+        },
+        {
+          "il": "MUŞ",
+          "isletme": 2,
+          "bas": 70
+        },
+        {
+          "il": "İSTANBUL",
+          "isletme": 2,
+          "bas": 60
+        },
+        {
+          "il": "ARDAHAN",
+          "isletme": 1,
+          "bas": 30
+        },
+        {
+          "il": "ORDU",
+          "isletme": 1,
+          "bas": 30
+        }
+      ],
+      "donem_asil": {
+        "1": {
+          "isletme": 871,
+          "bas": 30720
+        },
+        "2": {
+          "isletme": 901,
+          "bas": 32450
+        },
+        "3": {
+          "isletme": 731,
+          "bas": 27080
+        },
+        "4": {
+          "isletme": 215,
+          "bas": 7810
+        }
+      },
+      "izin_miktari_dagilimi_asil": {
+        "30": 1066,
+        "40": 1652
+      }
+    },
+    "200_ve_ustu": {
+      "asil": {
+        "isletme": 4978,
+        "bas": 379998
+      },
+      "yedek": {
+        "isletme": 2792,
+        "bas": 135025
+      },
+      "il_sayisi_asil": 73,
+      "il_asil": [
+        {
+          "il": "ANKARA",
+          "isletme": 686,
+          "bas": 71340
+        },
+        {
+          "il": "KAYSERİ",
+          "isletme": 428,
+          "bas": 26788
+        },
+        {
+          "il": "KIRŞEHİR",
+          "isletme": 251,
+          "bas": 26325
+        },
+        {
+          "il": "KONYA",
+          "isletme": 299,
+          "bas": 23629
+        },
+        {
+          "il": "KAHRAMANMARAŞ",
+          "isletme": 322,
+          "bas": 20774
+        },
+        {
+          "il": "ŞANLIURFA",
+          "isletme": 281,
+          "bas": 19771
+        },
+        {
+          "il": "BALIKESİR",
+          "isletme": 241,
+          "bas": 16762
+        },
+        {
+          "il": "ADANA",
+          "isletme": 184,
+          "bas": 13948
+        },
+        {
+          "il": "MALATYA",
+          "isletme": 194,
+          "bas": 12558
+        },
+        {
+          "il": "GAZİANTEP",
+          "isletme": 133,
+          "bas": 12098
+        },
+        {
+          "il": "DİYARBAKIR",
+          "isletme": 137,
+          "bas": 9167
+        },
+        {
+          "il": "YOZGAT",
+          "isletme": 122,
+          "bas": 7894
+        },
+        {
+          "il": "MERSİN",
+          "isletme": 103,
+          "bas": 7401
+        },
+        {
+          "il": "KIRIKKALE",
+          "isletme": 128,
+          "bas": 7309
+        },
+        {
+          "il": "İZMİR",
+          "isletme": 71,
+          "bas": 6714
+        },
+        {
+          "il": "AFYONKARAHİSAR",
+          "isletme": 68,
+          "bas": 5133
+        },
+        {
+          "il": "AMASYA",
+          "isletme": 71,
+          "bas": 4902
+        },
+        {
+          "il": "NEVŞEHİR",
+          "isletme": 65,
+          "bas": 4878
+        },
+        {
+          "il": "OSMANİYE",
+          "isletme": 63,
+          "bas": 4736
+        },
+        {
+          "il": "AKSARAY",
+          "isletme": 51,
+          "bas": 4559
+        },
+        {
+          "il": "TOKAT",
+          "isletme": 74,
+          "bas": 4416
+        },
+        {
+          "il": "ESKİŞEHİR",
+          "isletme": 64,
+          "bas": 4360
+        },
+        {
+          "il": "ELAZIĞ",
+          "isletme": 70,
+          "bas": 4053
+        },
+        {
+          "il": "VAN",
+          "isletme": 49,
+          "bas": 3981
+        },
+        {
+          "il": "AYDIN",
+          "isletme": 45,
+          "bas": 3788
+        },
+        {
+          "il": "BURSA",
+          "isletme": 36,
+          "bas": 3600
+        },
+        {
+          "il": "HATAY",
+          "isletme": 61,
+          "bas": 3397
+        },
+        {
+          "il": "ADIYAMAN",
+          "isletme": 31,
+          "bas": 3080
+        },
+        {
+          "il": "SAMSUN",
+          "isletme": 33,
+          "bas": 3005
+        },
+        {
+          "il": "MANİSA",
+          "isletme": 36,
+          "bas": 2622
+        },
+        {
+          "il": "ANTALYA",
+          "isletme": 36,
+          "bas": 2569
+        },
+        {
+          "il": "SİVAS",
+          "isletme": 46,
+          "bas": 2555
+        },
+        {
+          "il": "ÇORUM",
+          "isletme": 32,
+          "bas": 2234
+        },
+        {
+          "il": "AĞRI",
+          "isletme": 37,
+          "bas": 2188
+        },
+        {
+          "il": "BATMAN",
+          "isletme": 43,
+          "bas": 2149
+        },
+        {
+          "il": "ÇANKIRI",
+          "isletme": 27,
+          "bas": 1793
+        },
+        {
+          "il": "UŞAK",
+          "isletme": 27,
+          "bas": 1644
+        },
+        {
+          "il": "KASTAMONU",
+          "isletme": 30,
+          "bas": 1557
+        },
+        {
+          "il": "KÜTAHYA",
+          "isletme": 22,
+          "bas": 1519
+        },
+        {
+          "il": "EDİRNE",
+          "isletme": 18,
+          "bas": 1403
+        },
+        {
+          "il": "NİĞDE",
+          "isletme": 16,
+          "bas": 1266
+        },
+        {
+          "il": "BURDUR",
+          "isletme": 22,
+          "bas": 1250
+        },
+        {
+          "il": "TEKİRDAĞ",
+          "isletme": 20,
+          "bas": 1211
+        },
+        {
+          "il": "ÇANAKKALE",
+          "isletme": 15,
+          "bas": 1185
+        },
+        {
+          "il": "KIRKLARELİ",
+          "isletme": 9,
+          "bas": 1028
+        },
+        {
+          "il": "DENİZLİ",
+          "isletme": 12,
+          "bas": 928
+        },
+        {
+          "il": "KARS",
+          "isletme": 14,
+          "bas": 855
+        },
+        {
+          "il": "SAKARYA",
+          "isletme": 13,
+          "bas": 844
+        },
+        {
+          "il": "İSTANBUL",
+          "isletme": 16,
+          "bas": 840
+        },
+        {
+          "il": "KARAMAN",
+          "isletme": 12,
+          "bas": 765
+        },
+        {
+          "il": "KOCAELİ",
+          "isletme": 10,
+          "bas": 689
+        },
+        {
+          "il": "ISPARTA",
+          "isletme": 11,
+          "bas": 673
+        },
+        {
+          "il": "DÜZCE",
+          "isletme": 7,
+          "bas": 664
+        },
+        {
+          "il": "MUŞ",
+          "isletme": 13,
+          "bas": 618
+        },
+        {
+          "il": "KARABÜK",
+          "isletme": 10,
+          "bas": 497
+        },
+        {
+          "il": "ERZURUM",
+          "isletme": 9,
+          "bas": 482
+        },
+        {
+          "il": "KİLİS",
+          "isletme": 6,
+          "bas": 478
+        },
+        {
+          "il": "ZONGULDAK",
+          "isletme": 5,
+          "bas": 456
+        },
+        {
+          "il": "TUNCELİ",
+          "isletme": 2,
+          "bas": 386
+        },
+        {
+          "il": "IĞDIR",
+          "isletme": 6,
+          "bas": 385
+        },
+        {
+          "il": "MARDİN",
+          "isletme": 4,
+          "bas": 375
+        },
+        {
+          "il": "MUĞLA",
+          "isletme": 9,
+          "bas": 364
+        },
+        {
+          "il": "YALOVA",
+          "isletme": 4,
+          "bas": 244
+        },
+        {
+          "il": "BİLECİK",
+          "isletme": 2,
+          "bas": 187
+        },
+        {
+          "il": "BOLU",
+          "isletme": 3,
+          "bas": 174
+        },
+        {
+          "il": "ARDAHAN",
+          "isletme": 3,
+          "bas": 114
+        },
+        {
+          "il": "BİNGÖL",
+          "isletme": 2,
+          "bas": 112
+        },
+        {
+          "il": "GİRESUN",
+          "isletme": 2,
+          "bas": 86
+        },
+        {
+          "il": "HAKKARİ",
+          "isletme": 2,
+          "bas": 86
+        },
+        {
+          "il": "ARTVİN",
+          "isletme": 1,
+          "bas": 43
+        },
+        {
+          "il": "ERZİNCAN",
+          "isletme": 1,
+          "bas": 43
+        },
+        {
+          "il": "GÜMÜŞHANE",
+          "isletme": 1,
+          "bas": 43
+        },
+        {
+          "il": "BAYBURT",
+          "isletme": 1,
+          "bas": 28
+        }
+      ],
+      "donem_asil": {
+        "1": {
+          "isletme": 2486,
+          "bas": 208654
+        },
+        "2": {
+          "isletme": 1389,
+          "bas": 96758
+        },
+        "3": {
+          "isletme": 832,
+          "bas": 55764
+        },
+        "4": {
+          "isletme": 271,
+          "bas": 18822
+        }
+      },
+      "izin_miktari_dagilimi_asil": {
+        "28": 505,
+        "39": 174,
+        "43": 1578,
+        "49": 99,
+        "56": 46,
+        "59": 618,
+        "63": 36,
+        "68": 24,
+        "73": 470,
+        "77": 11,
+        "84": 191,
+        "94": 282,
+        "102": 40,
+        "103": 142,
+        "109": 95,
+        "115": 124,
+        "152": 349,
+        "164": 5,
+        "215": 2,
+        "246": 91,
+        "253": 2,
+        "323": 36,
+        "365": 1,
+        "379": 19,
+        "547": 25,
+        "564": 1,
+        "846": 9,
+        "1287": 1,
+        "1428": 1,
+        "1447": 1
+      }
+    }
+  },
+  "iki_liste_asil_il": [
+    {
+      "il": "ANKARA",
+      "isletme": 800,
+      "bas": 75490
+    },
+    {
+      "il": "KAHRAMANMARAŞ",
+      "isletme": 702,
+      "bas": 34584
+    },
+    {
+      "il": "KAYSERİ",
+      "isletme": 597,
+      "bas": 33068
+    },
+    {
+      "il": "KONYA",
+      "isletme": 460,
+      "bas": 29559
+    },
+    {
+      "il": "KIRŞEHİR",
+      "isletme": 302,
+      "bas": 28085
+    },
+    {
+      "il": "MALATYA",
+      "isletme": 509,
+      "bas": 24088
+    },
+    {
+      "il": "BALIKESİR",
+      "isletme": 388,
+      "bas": 22182
+    },
+    {
+      "il": "ŞANLIURFA",
+      "isletme": 329,
+      "bas": 21411
+    },
+    {
+      "il": "ADANA",
+      "isletme": 264,
+      "bas": 16888
+    },
+    {
+      "il": "GAZİANTEP",
+      "isletme": 229,
+      "bas": 15578
+    },
+    {
+      "il": "DİYARBAKIR",
+      "isletme": 175,
+      "bas": 10437
+    },
+    {
+      "il": "YOZGAT",
+      "isletme": 177,
+      "bas": 9874
+    },
+    {
+      "il": "MERSİN",
+      "isletme": 158,
+      "bas": 9511
+    },
+    {
+      "il": "KIRIKKALE",
+      "isletme": 150,
+      "bas": 8119
+    },
+    {
+      "il": "AMASYA",
+      "isletme": 161,
+      "bas": 8082
+    },
+    {
+      "il": "AFYONKARAHİSAR",
+      "isletme": 148,
+      "bas": 8053
+    },
+    {
+      "il": "İZMİR",
+      "isletme": 87,
+      "bas": 7314
+    },
+    {
+      "il": "ELAZIĞ",
+      "isletme": 155,
+      "bas": 7183
+    },
+    {
+      "il": "AKSARAY",
+      "isletme": 110,
+      "bas": 6759
+    },
+    {
+      "il": "NEVŞEHİR",
+      "isletme": 103,
+      "bas": 6258
+    },
+    {
+      "il": "OSMANİYE",
+      "isletme": 80,
+      "bas": 5356
+    },
+    {
+      "il": "TOKAT",
+      "isletme": 98,
+      "bas": 5226
+    },
+    {
+      "il": "ESKİŞEHİR",
+      "isletme": 80,
+      "bas": 4890
+    },
+    {
+      "il": "AYDIN",
+      "isletme": 73,
+      "bas": 4818
+    },
+    {
+      "il": "SİVAS",
+      "isletme": 102,
+      "bas": 4575
+    },
+    {
+      "il": "HATAY",
+      "isletme": 88,
+      "bas": 4357
+    },
+    {
+      "il": "BURSA",
+      "isletme": 51,
+      "bas": 4140
+    },
+    {
+      "il": "VAN",
+      "isletme": 54,
+      "bas": 4131
+    },
+    {
+      "il": "ADIYAMAN",
+      "isletme": 54,
+      "bas": 3910
+    },
+    {
+      "il": "SAMSUN",
+      "isletme": 54,
+      "bas": 3725
+    },
+    {
+      "il": "MANİSA",
+      "isletme": 58,
+      "bas": 3432
+    },
+    {
+      "il": "UŞAK",
+      "isletme": 78,
+      "bas": 3374
+    },
+    {
+      "il": "ANTALYA",
+      "isletme": 45,
+      "bas": 2859
+    },
+    {
+      "il": "ÇORUM",
+      "isletme": 46,
+      "bas": 2704
+    },
+    {
+      "il": "KÜTAHYA",
+      "isletme": 53,
+      "bas": 2639
+    },
+    {
+      "il": "TEKİRDAĞ",
+      "isletme": 54,
+      "bas": 2451
+    },
+    {
+      "il": "AĞRI",
+      "isletme": 42,
+      "bas": 2348
+    },
+    {
+      "il": "ÇANKIRI",
+      "isletme": 43,
+      "bas": 2333
+    },
+    {
+      "il": "BATMAN",
+      "isletme": 46,
+      "bas": 2259
+    },
+    {
+      "il": "KASTAMONU",
+      "isletme": 43,
+      "bas": 1997
+    },
+    {
+      "il": "KARAMAN",
+      "isletme": 42,
+      "bas": 1835
+    },
+    {
+      "il": "ÇANAKKALE",
+      "isletme": 29,
+      "bas": 1675
+    },
+    {
+      "il": "BURDUR",
+      "isletme": 32,
+      "bas": 1570
+    },
+    {
+      "il": "DENİZLİ",
+      "isletme": 31,
+      "bas": 1558
+    },
+    {
+      "il": "EDİRNE",
+      "isletme": 22,
+      "bas": 1533
+    },
+    {
+      "il": "NİĞDE",
+      "isletme": 20,
+      "bas": 1406
+    },
+    {
+      "il": "KIRKLARELİ",
+      "isletme": 17,
+      "bas": 1308
+    },
+    {
+      "il": "KARS",
+      "isletme": 23,
+      "bas": 1155
+    },
+    {
+      "il": "ISPARTA",
+      "isletme": 21,
+      "bas": 993
+    },
+    {
+      "il": "SAKARYA",
+      "isletme": 16,
+      "bas": 944
+    },
+    {
+      "il": "KİLİS",
+      "isletme": 19,
+      "bas": 928
+    },
+    {
+      "il": "İSTANBUL",
+      "isletme": 18,
+      "bas": 900
+    },
+    {
+      "il": "ERZURUM",
+      "isletme": 18,
+      "bas": 782
+    },
+    {
+      "il": "DÜZCE",
+      "isletme": 10,
+      "bas": 764
+    },
+    {
+      "il": "KOCAELİ",
+      "isletme": 10,
+      "bas": 689
+    },
+    {
+      "il": "MUŞ",
+      "isletme": 15,
+      "bas": 688
+    },
+    {
+      "il": "MUĞLA",
+      "isletme": 15,
+      "bas": 554
+    },
+    {
+      "il": "KARABÜK",
+      "isletme": 10,
+      "bas": 497
+    },
+    {
+      "il": "IĞDIR",
+      "isletme": 9,
+      "bas": 485
+    },
+    {
+      "il": "ZONGULDAK",
+      "isletme": 5,
+      "bas": 456
+    },
+    {
+      "il": "BİLECİK",
+      "isletme": 9,
+      "bas": 407
+    },
+    {
+      "il": "BOLU",
+      "isletme": 10,
+      "bas": 404
+    },
+    {
+      "il": "TUNCELİ",
+      "isletme": 2,
+      "bas": 386
+    },
+    {
+      "il": "MARDİN",
+      "isletme": 4,
+      "bas": 375
+    },
+    {
+      "il": "ERZİNCAN",
+      "isletme": 10,
+      "bas": 373
+    },
+    {
+      "il": "BİNGÖL",
+      "isletme": 8,
+      "bas": 342
+    },
+    {
+      "il": "YALOVA",
+      "isletme": 4,
+      "bas": 244
+    },
+    {
+      "il": "BAYBURT",
+      "isletme": 6,
+      "bas": 198
+    },
+    {
+      "il": "ARDAHAN",
+      "isletme": 4,
+      "bas": 144
+    },
+    {
+      "il": "TRABZON",
+      "isletme": 4,
+      "bas": 130
+    },
+    {
+      "il": "GİRESUN",
+      "isletme": 2,
+      "bas": 86
+    },
+    {
+      "il": "HAKKARİ",
+      "isletme": 2,
+      "bas": 86
+    },
+    {
+      "il": "ARTVİN",
+      "isletme": 1,
+      "bas": 43
+    },
+    {
+      "il": "GÜMÜŞHANE",
+      "isletme": 1,
+      "bas": 43
+    },
+    {
+      "il": "ORDU",
+      "isletme": 1,
+      "bas": 30
+    }
+  ],
+  "iki_liste_asil_toplam": {
+    "isletme": 7696,
+    "bas": 478058,
+    "il_sayisi": 75
+  }
+}

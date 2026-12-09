@@ -1261,11 +1261,11 @@ yazılsaydı boş dururdu.
 | 2 | Ziraat Bankası | yayımlandı |
 | 3 | **Tarım Kredi Kooperatifleri** | yayımlandı 10 Eylül 2026 — §8.14 |
 | 4 | **TAGEM ve araştırma enstitüleri** | yayımlandı 29 Eylül 2026 |
-| 5 | **DSİ — Devlet Su İşleri** | yayımlandı 1 Kasım 2026 · pencere 1–15 Kasım |
-| 6 | **TİGEM** | içerik hazır, devir bekliyor (12 Kasım 2026) |
-| 7 | **Türkşeker** | **sıradaki** — TİGEM devrinde "Yakında" kartı buna döner |
-| 8 | Et ve Süt Kurumu (ESK) | |
-| 9 | TZOB / Ziraat Odaları | |
+| 5 | **DSİ — Devlet Su İşleri** | yayımlandı 2 Kasım 2026 · pencere 2–12 Kasım (TİGEM devriyle kısaldı) |
+| 6 | **TİGEM** | yayımlandı 12 Kasım 2026 · pencere 12–26 Kasım |
+| 7 | **Türkşeker** | yayımlandı 26 Kasım 2026 · pencere 26 Kasım–10 Aralık |
+| 8 | **Et ve Süt Kurumu (ESK)** | göçler 9 Aralık 2026'da uygulandı · pencere 10–24 Aralık (devir 2026-12-09T21:00Z) |
+| 9 | **TZOB / Ziraat Odaları** | **sıradaki** — ESK devrinde "Yakında" kartı buna döner |
 | 10 | TARSİM | |
 | 11 | Tarım Satış Kooperatifleri Birlikleri | kaynağı hazır — §8.14 |
 | 12 | TKDK / IPARD | |
@@ -1289,11 +1289,14 @@ yazılsaydı boş dururdu.
 diye gösterir. Devir göçü bu satırı da güncellemek zorunda. Kullanıcı 12 Kasım
 2026'da bunu ayrıca hatırlattı; unutulması dizinin görünür bir hatası olur.
 
-*(Durumlar 12 Kasım 2026'da canlı `country_dossiers` tablosundan yeniden
-okundu. Önceki okuma 4 Ekim 2026'daydı.
-Pencereler: TMO 22–29 Ağustos · Ziraat 29 Ağustos–10 Eylül · Tarım Kredi
-10–24 Eylül · TAGEM 29 Eylül–13 Ekim 2026. Tarım Kredi ile TAGEM arasında
-beş günlük boşluk var — kurum şeridi 24–29 Eylül arası boş kalmış.)*
+*(Durumlar 8 Aralık 2026'da canlı `country_dossiers` tablosundan yeniden
+okundu. Önceki okumalar 12 Kasım ve 4 Ekim 2026'daydı.
+Pencereler (Türkiye saati): TMO 22–29 Ağustos · Ziraat 29 Ağustos–10 Eylül ·
+Tarım Kredi 10–24 Eylül · TAGEM 29 Eylül–13 Ekim · DSİ 2–12 Kasım · TİGEM
+12–26 Kasım · Türkşeker 26 Kasım–10 Aralık 2026. Kurum şeridi iki kez boş
+kalmış: 24–29 Eylül (Tarım Kredi → TAGEM) ve 13 Ekim–2 Kasım (TAGEM → DSİ).
+DSİ'den bu yana devirler boşluksuz: eski dosyanın bitişi yenisinin
+başlangıcına devir göçünde eşitleniyor.)*
 
 Liste §8.1'deki kapsamı doğruluyor: kamu kurumu, üretici örgütü, piyasa
 altyapısı ve **kapanmış kurumlar** (Köy Hizmetleri, Zirai Donatım, Devlet

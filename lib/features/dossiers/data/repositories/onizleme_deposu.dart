@@ -49,10 +49,14 @@ class OnizlemeDeposu extends DossierRepository {
       // kapak ve bölüm görselleri boş çıkar. Önizlemede adresler çalışılan
       // köke çevriliyor — GÖRELİ YAPILAMAZ, NewsArticleImage göreli yolu
       // kabul etmiyor; o yüzden mutlak kalıp yalnızca konak değişiyor.
-      final metin = utf8
-          .decode(yanit.bodyBytes)
-          .replaceAll('https://tarim-app-2026.web.app/dosya/',
-              '${Uri.base.origin}/dosya/');
+      //
+      // İKİ KONAK. Türkşeker'den (Sayı 07) bu yana dosya üreteçleri özel alan
+      // adını (tarimportali.net) yazıyor; çeviri yalnız web.app konağını
+      // tanıdığı için o dosyaların görselleri önizlemede boş çıkıyordu.
+      // 8 Aralık 2026'da ESK önizlemesinde görüldü.
+      final metin = utf8.decode(yanit.bodyBytes).replaceAll(
+          RegExp(r'https://(tarim-app-2026\.web\.app|tarimportali\.net)/dosya/'),
+          '${Uri.base.origin}/dosya/');
       _bellek = jsonDecode(metin) as Map<String, dynamic>;
       if (kDebugMode) {
         final n = (_bellek!['sections'] as List).length;

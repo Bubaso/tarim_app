@@ -1,0 +1,111 @@
+{
+  "_kaynak": "ESK haberi, 28 Mayıs 2026 — 'Et ve Süt Kurumu üreticilerimizin kurbanlıklarını satın alacak'",
+  "_cekim": "2026-12-08",
+  "duyuru_tarihi": "2026-05-28",
+  "alim_penceresi": [
+    "2026-05-28",
+    "2026-06-07"
+  ],
+  "fiyat": [
+    {
+      "cins": "Tosun",
+      "cari_tl_karkas_kg": 331,
+      "kurban_primi_tl_karkas_kg": 269,
+      "kurbanlik_fiyati_tl_karkas_kg": 600,
+      "prim_payi_yuzde": 44.8
+    },
+    {
+      "cins": "Düve",
+      "cari_tl_karkas_kg": 318,
+      "kurban_primi_tl_karkas_kg": 212,
+      "kurbanlik_fiyati_tl_karkas_kg": 530,
+      "prim_payi_yuzde": 40.0
+    },
+    {
+      "cins": "İnek",
+      "cari_tl_karkas_kg": 308,
+      "kurban_primi_tl_karkas_kg": 162,
+      "kurbanlik_fiyati_tl_karkas_kg": 470,
+      "prim_payi_yuzde": 34.5
+    },
+    {
+      "cins": "Kuzu (Kuyruklu)",
+      "cari_tl_karkas_kg": 381,
+      "kurban_primi_tl_karkas_kg": 99,
+      "kurbanlik_fiyati_tl_karkas_kg": 480,
+      "prim_payi_yuzde": 20.6
+    },
+    {
+      "cins": "Toklu (Kuyruklu)",
+      "cari_tl_karkas_kg": 335,
+      "kurban_primi_tl_karkas_kg": 75,
+      "kurbanlik_fiyati_tl_karkas_kg": 410,
+      "prim_payi_yuzde": 18.3
+    },
+    {
+      "cins": "Koyun (Kuyruklu)",
+      "cari_tl_karkas_kg": 323,
+      "kurban_primi_tl_karkas_kg": 77,
+      "kurbanlik_fiyati_tl_karkas_kg": 400,
+      "prim_payi_yuzde": 19.3
+    },
+    {
+      "cins": "Kuzu (Kuyruksuz)",
+      "cari_tl_karkas_kg": 381,
+      "kurban_primi_tl_karkas_kg": 219,
+      "kurbanlik_fiyati_tl_karkas_kg": 600,
+      "prim_payi_yuzde": 36.5
+    },
+    {
+      "cins": "Toklu (Kuyruksuz)",
+      "cari_tl_karkas_kg": 335,
+      "kurban_primi_tl_karkas_kg": 215,
+      "kurbanlik_fiyati_tl_karkas_kg": 550,
+      "prim_payi_yuzde": 39.1
+    },
+    {
+      "cins": "Koyun (Kuyruksuz)",
+      "cari_tl_karkas_kg": 323,
+      "kurban_primi_tl_karkas_kg": 167,
+      "kurbanlik_fiyati_tl_karkas_kg": 490,
+      "prim_payi_yuzde": 34.1
+    },
+    {
+      "cins": "Oğlak",
+      "cari_tl_karkas_kg": 249,
+      "kurban_primi_tl_karkas_kg": 21,
+      "kurbanlik_fiyati_tl_karkas_kg": 270,
+      "prim_payi_yuzde": 7.8
+    },
+    {
+      "cins": "Çepiç",
+      "cari_tl_karkas_kg": 208,
+      "kurban_primi_tl_karkas_kg": 42,
+      "kurbanlik_fiyati_tl_karkas_kg": 250,
+      "prim_payi_yuzde": 16.8
+    },
+    {
+      "cins": "Keçi",
+      "cari_tl_karkas_kg": 185,
+      "kurban_primi_tl_karkas_kg": 15,
+      "kurbanlik_fiyati_tl_karkas_kg": 200,
+      "prim_payi_yuzde": 7.5
+    }
+  ],
+  "tosun": {
+    "cins": "Tosun",
+    "cari_tl_karkas_kg": 331,
+    "kurban_primi_tl_karkas_kg": 269,
+    "kurbanlik_fiyati_tl_karkas_kg": 600,
+    "prim_payi_yuzde": 44.8
+  },
+  "_dayanak": {
+    "tarih": "28 Mayıs 2026 Kurban Bayramı'nda kurban pazarlarına getirilen ancak satılamayan kurbanlık vasfı taşıyan hayvanlar, Kurumumuz tarafından satın alınacaktır.",
+    "pencere": "28 Mayıs - 7 Haziran 2026 tarihleri arasında aşağıda belirtilen evraklarla birlikte kombinalarımızca alımları gerçekleştirilecektir",
+    "belgeler": "İl ve İlçe Tarım ve Orman Müdürlüklerince kurban satışı için verilen sevk raporları, Kurban Pazar yeri giriş, kira ve nakliye faturaları vb. Belgeleri ile Kurumumuza başvurmaları halinde TÜRKVET sistemi üzerinde gerekli kontroller yapıldıktan sonra",
+    "talimat": "Kurumumuzun Hayvan Alım Kriterleri ve Uygulama Esasları Talimatları doğrultusunda",
+    "kesim_yeri": "Üreticilere kolaylık sağlamak için hayvanlar bulundukları yere en yakın kesimhanede kestirilecektir.",
+    "fiyat_notu": "*Fiyatlar; yaş, cinsiyet, randıman ve karkas ağırlığına göre değişiklik gösterebilir."
+  },
+  "_ayri_seriler": "faaliyet.json: kurum_kurbanlik_alim_bas (kurumun kendi alımı) ve kizilay_vekaletle_kurban_bas (Kızılay adına) bu duyurudaki alım DEĞİL."
+}

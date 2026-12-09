@@ -1,0 +1,1280 @@
+{
+  "_dosya": "ESK — Kurum Dosyası Sayı 08 · grafikler",
+  "_kural": "ELLE DÜZENLENMEZ. _raw/kur_grafikler.py üretir; notlardaki rakamlar data.json'dan okunur. Değişiklik betikte yapılır.",
+  "_roller": "vurgu · ikincil · sessiz. Yığın tipleri sessiz KULLANMAZ (yalnız ikincil taranır).",
+  "_isaret_duzeni": "Yüzde işareti TR'de önde, EN'de arkada.",
+  "grafikler": {
+    "dis_alimin_payi": {
+      "tur": "cizgi",
+      "ondalik": 1,
+      "onek": {
+        "tr": "%",
+        "en": ""
+      },
+      "sonek": {
+        "tr": "",
+        "en": "%"
+      },
+      "baslik": {
+        "tr": "Dış alımın payı: 2019'da %3,1, 2024'te %93,5",
+        "en": "Imports' share: 3.1% in 2019, 93.5% in 2024"
+      },
+      "birim": {
+        "tr": "dış alımın toplam alım tutarındaki payı",
+        "en": "imports as a share of total purchases, by value"
+      },
+      "kaynak": "Et ve Süt Kurumu · Faaliyet Raporları 2017–2025, hammadde ve malzeme alımları",
+      "not": {
+        "tr": "Pay alım tutarı üzerinden. 2025'te 50,0 milyar liralık dış alıma karşılık iç alım 8,8 milyar liraydı. 2019'da kurum ithal canlı hayvan almadı.",
+        "en": "The share is by purchase value. In 2025 imports came to 50.0 billion lira against 8.8 billion lira of domestic purchases. In 2019 the institution bought no imported live animals."
+      },
+      "seriler": [
+        {
+          "ad": {
+            "tr": "Dış alım",
+            "en": "Imports"
+          },
+          "rol": "vurgu",
+          "noktalar": {
+            "liste": "@turetilmis.dis_alim_payi_kayitlari",
+            "x": "yil",
+            "y": "dis"
+          }
+        }
+      ]
+    },
+    "kesim_kapasitesi": {
+      "tur": "siralama",
+      "ondalik": 0,
+      "baslik": {
+        "tr": "Günde 1.306 baş büyükbaş kesim kapasitesi",
+        "en": "Capacity to slaughter 1,306 cattle a day"
+      },
+      "birim": {
+        "tr": "baş/gün · büyükbaş kesim kapasitesi",
+        "en": "head per day · cattle slaughter capacity"
+      },
+      "kaynak": "Et ve Süt Kurumu · 2025 Faaliyet Raporu, Tablo 2: Kombinalar ve Kapasiteleri",
+      "not": {
+        "tr": "Adana, Diyarbakır ve Erzurum günde 200'er başla en büyükleri; Sincan ve Trabzon 40'ar baş. Sakarya Et Kombinası Aralık 2025'te deprem riski nedeniyle faaliyetine ara verdi.",
+        "en": "Adana, Diyarbakır and Erzurum are the largest at 200 head a day each; Sincan and Trabzon handle 40 each. The Sakarya meat plant suspended operations in December 2025 because of earthquake risk."
+      },
+      "satirlar": [
+        {
+          "etiket": {
+            "tr": "Adana",
+            "en": "Adana"
+          },
+          "deger": "@turetilmis.kesim_kapasitesi.0.bas",
+          "rol": "vurgu"
+        },
+        {
+          "etiket": {
+            "tr": "Diyarbakır",
+            "en": "Diyarbakır"
+          },
+          "deger": "@turetilmis.kesim_kapasitesi.1.bas",
+          "rol": "vurgu"
+        },
+        {
+          "etiket": {
+            "tr": "Erzurum",
+            "en": "Erzurum"
+          },
+          "deger": "@turetilmis.kesim_kapasitesi.2.bas",
+          "rol": "vurgu"
+        },
+        {
+          "etiket": {
+            "tr": "Bingöl",
+            "en": "Bingöl"
+          },
+          "deger": "@turetilmis.kesim_kapasitesi.3.bas",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "Denizli",
+            "en": "Denizli"
+          },
+          "deger": "@turetilmis.kesim_kapasitesi.4.bas",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "Yozgat (et ve süt)",
+            "en": "Yozgat (meat and milk)"
+          },
+          "deger": "@turetilmis.kesim_kapasitesi.5.bas",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "Ağrı",
+            "en": "Ağrı"
+          },
+          "deger": "@turetilmis.kesim_kapasitesi.6.bas",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "Van",
+            "en": "Van"
+          },
+          "deger": "@turetilmis.kesim_kapasitesi.7.bas",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "Sivas",
+            "en": "Sivas"
+          },
+          "deger": "@turetilmis.kesim_kapasitesi.8.bas",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "Sincan",
+            "en": "Sincan"
+          },
+          "deger": "@turetilmis.kesim_kapasitesi.9.bas",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "Trabzon",
+            "en": "Trabzon"
+          },
+          "deger": "@turetilmis.kesim_kapasitesi.10.bas",
+          "rol": "sessiz"
+        }
+      ]
+    },
+    "yerli_alim": {
+      "tur": "cizgi",
+      "bolen": 1000,
+      "ondalik": 1,
+      "baslik": {
+        "tr": "Birinci kapıdan geçen hayvan azaldı",
+        "en": "Fewer animals through the first door"
+      },
+      "birim": {
+        "tr": "bin baş · yurt içinden alınan büyükbaş",
+        "en": "thousand head · cattle bought at home"
+      },
+      "kaynak": "Et ve Süt Kurumu · Faaliyet Raporları 2018–2025, yurt içi alımlar",
+      "not": {
+        "tr": "Kurumun yurt içinden aldığı büyükbaş hayvanlar; Türk Kızılay adına alınan kurbanlıklar hariç. 2019'daki 242.049 baş serinin zirvesi; 2025'te sayı 19.912.",
+        "en": "Cattle the institution bought at home, excluding sacrificial animals bought on behalf of the Turkish Red Crescent. The 2019 figure of 242,049 head is the series peak; in 2025 it was 19,912."
+      },
+      "seriler": [
+        {
+          "ad": {
+            "tr": "Yurt içi alım",
+            "en": "Domestic purchases"
+          },
+          "rol": "vurgu",
+          "noktalar": {
+            "liste": "@turetilmis.yerli_alim_kayitlari",
+            "x": "yil",
+            "y": "bas"
+          }
+        }
+      ]
+    },
+    "kurban_primi": {
+      "tur": "yigin",
+      "baslik": {
+        "tr": "Tosunda fiyatın %44,8'i kurban primi",
+        "en": "Sacrifice premium: 44.8% of the young bull price"
+      },
+      "kaynak": "Et ve Süt Kurumu · Kurbanlık hayvan alım duyurusu, 28 Mayıs 2026",
+      "not": {
+        "tr": "Karkas kilogramı başına lira. Kurbanlık fiyatı cari fiyat ile kurban priminin toplamı; tosunda 331 liralık cari fiyata 269 lira prim ekleniyor.",
+        "en": "Lira per kilogram of carcass. The sacrificial price is the current price plus the sacrifice premium; for a young bull a premium of 269 lira is added to a current price of 331 lira."
+      },
+      "cubuklar": [
+        {
+          "etiket": {
+            "tr": "Tosun · 600 lira",
+            "en": "Young bull · 600 lira"
+          },
+          "dilimler": [
+            {
+              "ad": {
+                "tr": "Cari fiyat",
+                "en": "Current price"
+              },
+              "rol": "ikincil",
+              "deger": "@kurbanlik_2026.fiyat.0.cari_tl_karkas_kg"
+            },
+            {
+              "ad": {
+                "tr": "Kurban primi",
+                "en": "Sacrifice premium"
+              },
+              "rol": "vurgu",
+              "deger": "@kurbanlik_2026.fiyat.0.kurban_primi_tl_karkas_kg"
+            }
+          ]
+        },
+        {
+          "etiket": {
+            "tr": "Düve · 530 lira",
+            "en": "Heifer · 530 lira"
+          },
+          "dilimler": [
+            {
+              "ad": {
+                "tr": "Cari fiyat",
+                "en": "Current price"
+              },
+              "rol": "ikincil",
+              "deger": "@kurbanlik_2026.fiyat.1.cari_tl_karkas_kg"
+            },
+            {
+              "ad": {
+                "tr": "Kurban primi",
+                "en": "Sacrifice premium"
+              },
+              "rol": "vurgu",
+              "deger": "@kurbanlik_2026.fiyat.1.kurban_primi_tl_karkas_kg"
+            }
+          ]
+        },
+        {
+          "etiket": {
+            "tr": "İnek · 470 lira",
+            "en": "Cow · 470 lira"
+          },
+          "dilimler": [
+            {
+              "ad": {
+                "tr": "Cari fiyat",
+                "en": "Current price"
+              },
+              "rol": "ikincil",
+              "deger": "@kurbanlik_2026.fiyat.2.cari_tl_karkas_kg"
+            },
+            {
+              "ad": {
+                "tr": "Kurban primi",
+                "en": "Sacrifice premium"
+              },
+              "rol": "vurgu",
+              "deger": "@kurbanlik_2026.fiyat.2.kurban_primi_tl_karkas_kg"
+            }
+          ]
+        },
+        {
+          "etiket": {
+            "tr": "Kuzu (kuyruksuz) · 600 lira",
+            "en": "Lamb (thin-tailed) · 600 lira"
+          },
+          "dilimler": [
+            {
+              "ad": {
+                "tr": "Cari fiyat",
+                "en": "Current price"
+              },
+              "rol": "ikincil",
+              "deger": "@kurbanlik_2026.fiyat.6.cari_tl_karkas_kg"
+            },
+            {
+              "ad": {
+                "tr": "Kurban primi",
+                "en": "Sacrifice premium"
+              },
+              "rol": "vurgu",
+              "deger": "@kurbanlik_2026.fiyat.6.kurban_primi_tl_karkas_kg"
+            }
+          ]
+        },
+        {
+          "etiket": {
+            "tr": "Kuzu (kuyruklu) · 480 lira",
+            "en": "Lamb (fat-tailed) · 480 lira"
+          },
+          "dilimler": [
+            {
+              "ad": {
+                "tr": "Cari fiyat",
+                "en": "Current price"
+              },
+              "rol": "ikincil",
+              "deger": "@kurbanlik_2026.fiyat.3.cari_tl_karkas_kg"
+            },
+            {
+              "ad": {
+                "tr": "Kurban primi",
+                "en": "Sacrifice premium"
+              },
+              "rol": "vurgu",
+              "deger": "@kurbanlik_2026.fiyat.3.kurban_primi_tl_karkas_kg"
+            }
+          ]
+        }
+      ]
+    },
+    "sut_tozu_alimi": {
+      "tur": "cizgi",
+      "bolen": 1000000,
+      "ondalik": 1,
+      "baslik": {
+        "tr": "Süt tozu alımı 2017 ve 2025'te tepe yaptı",
+        "en": "Milk powder purchases peaked in 2017 and 2025"
+      },
+      "birim": {
+        "tr": "milyon kg · yağsız süt tozu alımı",
+        "en": "million kg · skimmed milk powder bought"
+      },
+      "kaynak": "Et ve Süt Kurumu · Faaliyet Raporları 2016–2025, süt regülasyonu alımları",
+      "not": {
+        "tr": "Kurum süt piyasasına Mart 2016'da girdi. 2017'de 48,5, 2025'te 34,9 milyon kilogram toz alındı; 2020 ve 2022'de alım yapılmadı. 2025'te gerçekleşen, programın 17,5 katı.",
+        "en": "The institution entered the milk market in March 2016. It bought 48.5 million kilograms of powder in 2017 and 34.9 million in 2025; there were no purchases in 2020 and 2022. The 2025 figure was 17.5 times the programme."
+      },
+      "seriler": [
+        {
+          "ad": {
+            "tr": "Yağsız süt tozu",
+            "en": "Skimmed milk powder"
+          },
+          "rol": "vurgu",
+          "noktalar": {
+            "liste": "@turetilmis.sut_tozu_kayitlari",
+            "x": "yil",
+            "y": "kg"
+          }
+        }
+      ]
+    },
+    "ithalat_2025": {
+      "tur": "kartlar",
+      "baslik": {
+        "tr": "2025'te ikinci kapıdan geçenler",
+        "en": "Through the second door in 2025"
+      },
+      "kaynak": "Et ve Süt Kurumu · 2025 Faaliyet Raporu",
+      "not": {
+        "tr": "Aynı yıl yurt içinden 19.912 baş büyükbaş alındı. İthal canlı besilik alımı programın %112'sine ulaştı.",
+        "en": "In the same year 19,912 cattle were bought at home. Purchases of imported live feeder cattle reached 112% of the programme."
+      },
+      "kartlar": [
+        {
+          "ust": {
+            "tr": "Besilik sığır",
+            "en": "Feeder cattle"
+          },
+          "baslik": {
+            "tr": "Besiciye verilmek üzere",
+            "en": "For fatteners"
+          },
+          "govde": {
+            "tr": "Besilik Sığır Uygulama Talimatı kapsamında besici ve üreticilere.",
+            "en": "To fatteners and producers under the Feeder Cattle Implementation Instruction."
+          },
+          "rakam": {
+            "deger": "@ithalat.y2025.besilik_bas",
+            "ondalik": 0,
+            "etiket": {
+              "tr": "baş",
+              "en": "head"
+            }
+          }
+        },
+        {
+          "ust": {
+            "tr": "Kesimlik sığır",
+            "en": "Slaughter cattle"
+          },
+          "baslik": {
+            "tr": "Güney Amerika'dan",
+            "en": "From South America"
+          },
+          "govde": {
+            "tr": "Güney Amerika ülkelerinden canlı kesimlik sığır.",
+            "en": "Live slaughter cattle from South American countries."
+          },
+          "rakam": {
+            "deger": "@ithalat.y2025.kesimlik_bas",
+            "ondalik": 0,
+            "etiket": {
+              "tr": "baş",
+              "en": "head"
+            }
+          }
+        },
+        {
+          "ust": {
+            "tr": "Sığır eti",
+            "en": "Beef"
+          },
+          "baslik": {
+            "tr": "Avrupa ve Ukrayna'dan",
+            "en": "From Europe and Ukraine"
+          },
+          "govde": {
+            "tr": "Taze ya da soğutulmuş: çeyrek karkasın yanında 7.144 ton kemiksiz et.",
+            "en": "Fresh or chilled: alongside the quarter carcasses, 7,144 tonnes of boneless meat."
+          },
+          "rakam": {
+            "deger": "@ithalat.y2025.ceyrek_karkas_ton",
+            "ondalik": 0,
+            "etiket": {
+              "tr": "ton çeyrek karkas",
+              "en": "tonnes of quarter carcasses"
+            }
+          }
+        },
+        {
+          "ust": {
+            "tr": "Damızlık",
+            "en": "Breeding stock"
+          },
+          "baslik": {
+            "tr": "TİGEM'e teslim için",
+            "en": "For delivery to TİGEM"
+          },
+          "govde": {
+            "tr": "Tarım İşletmeleri Genel Müdürlüğü'ne teslim edilmek üzere damızlık sığır.",
+            "en": "Breeding cattle for delivery to the General Directorate of Agricultural Enterprises."
+          },
+          "rakam": {
+            "deger": "@ithalat.y2025.damizlik_tigem_bas",
+            "ondalik": 0,
+            "etiket": {
+              "tr": "baş",
+              "en": "head"
+            }
+          }
+        }
+      ]
+    },
+    "dagitim_orani": {
+      "tur": "siralama",
+      "ondalik": 0,
+      "onek": {
+        "tr": "%",
+        "en": ""
+      },
+      "sonek": {
+        "tr": "",
+        "en": "%"
+      },
+      "baslik": {
+        "tr": "Ahır büyüdükçe pay küçülüyor",
+        "en": "The bigger the barn, the smaller the share"
+      },
+      "birim": {
+        "tr": "kapasitenin yüzdesi · 200 baş ve üzeri ahırlar",
+        "en": "share of capacity · barns of 200 head or more"
+      },
+      "kaynak": "HAYGEM · 2027 Yılı Besilik Sığır İthalatı Başvuru ve Değerlendirme Talimatı",
+      "not": {
+        "tr": "Kapasitesi 200–299 baş olan ahır kapasitesinin %20'si, 50.000 baş ve üzeri olan %3'ü kadar hayvan alabiliyor. 2026'da hayvan teslim alan işletmenin kapasitesi 1,5 katsayısıyla büyütülüyor; dağıtım 380.000 başı aşmıyor.",
+        "en": "A barn with a capacity of 200–299 head may take animals equal to 20% of its capacity; one of 50,000 head or more, 3%. For holdings that received animals in 2026 the capacity is multiplied by 1.5; distribution never exceeds 380,000 head."
+      },
+      "satirlar": [
+        {
+          "etiket": {
+            "tr": "200–299 baş",
+            "en": "200–299 head"
+          },
+          "deger": "@besilik.kontenjan_2027.dagitim_orani.0.oran_yuzde",
+          "rol": "vurgu"
+        },
+        {
+          "etiket": {
+            "tr": "300–399 baş",
+            "en": "300–399 head"
+          },
+          "deger": "@besilik.kontenjan_2027.dagitim_orani.1.oran_yuzde",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "400–499 baş",
+            "en": "400–499 head"
+          },
+          "deger": "@besilik.kontenjan_2027.dagitim_orani.2.oran_yuzde",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "500–599 baş",
+            "en": "500–599 head"
+          },
+          "deger": "@besilik.kontenjan_2027.dagitim_orani.3.oran_yuzde",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "600–699 baş",
+            "en": "600–699 head"
+          },
+          "deger": "@besilik.kontenjan_2027.dagitim_orani.4.oran_yuzde",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "700–799 baş",
+            "en": "700–799 head"
+          },
+          "deger": "@besilik.kontenjan_2027.dagitim_orani.5.oran_yuzde",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "800–899 baş",
+            "en": "800–899 head"
+          },
+          "deger": "@besilik.kontenjan_2027.dagitim_orani.6.oran_yuzde",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "900–999 baş",
+            "en": "900–999 head"
+          },
+          "deger": "@besilik.kontenjan_2027.dagitim_orani.7.oran_yuzde",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "1.000–1.999 baş",
+            "en": "1,000–1,999 head"
+          },
+          "deger": "@besilik.kontenjan_2027.dagitim_orani.8.oran_yuzde",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "2.000–2.999 baş",
+            "en": "2,000–2,999 head"
+          },
+          "deger": "@besilik.kontenjan_2027.dagitim_orani.9.oran_yuzde",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "3.000–3.999 baş",
+            "en": "3,000–3,999 head"
+          },
+          "deger": "@besilik.kontenjan_2027.dagitim_orani.10.oran_yuzde",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "4.000–4.999 baş",
+            "en": "4,000–4,999 head"
+          },
+          "deger": "@besilik.kontenjan_2027.dagitim_orani.11.oran_yuzde",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "5.000–9.999 baş",
+            "en": "5,000–9,999 head"
+          },
+          "deger": "@besilik.kontenjan_2027.dagitim_orani.12.oran_yuzde",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "10.000–19.999 baş",
+            "en": "10,000–19,999 head"
+          },
+          "deger": "@besilik.kontenjan_2027.dagitim_orani.13.oran_yuzde",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "20.000–29.999 baş",
+            "en": "20,000–29,999 head"
+          },
+          "deger": "@besilik.kontenjan_2027.dagitim_orani.14.oran_yuzde",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "30.000–39.999 baş",
+            "en": "30,000–39,999 head"
+          },
+          "deger": "@besilik.kontenjan_2027.dagitim_orani.15.oran_yuzde",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "40.000–49.999 baş",
+            "en": "40,000–49,999 head"
+          },
+          "deger": "@besilik.kontenjan_2027.dagitim_orani.16.oran_yuzde",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "50.000 baş ve üzeri",
+            "en": "50,000 head or more"
+          },
+          "deger": "@besilik.kontenjan_2027.dagitim_orani.17.oran_yuzde",
+          "rol": "ikincil"
+        }
+      ]
+    },
+    "izin_listesi": {
+      "tur": "yigin",
+      "baslik": {
+        "tr": "Küçük ahır: işletmelerin %35,3'ü, hayvanların %20,5'i",
+        "en": "Small barns: 35.3% of holdings, 20.5% of animals"
+      },
+      "kaynak": "HAYGEM · 2027 Yılı Besilik Sığır İthalatı izin listeleri, asil sıra",
+      "not": {
+        "tr": "2027 izin listelerinin asil sırası. 200 baş ve üzeri ahırlarda 4.978 işletme 379.998 baş, 200 başın altında 2.718 işletme 98.060 baş alıyor.",
+        "en": "Main lists of the 2027 permits. Barns of 200 head or more: 4,978 holdings, 379,998 head; barns under 200: 2,718 holdings, 98,060 head."
+      },
+      "cubuklar": [
+        {
+          "etiket": {
+            "tr": "İşletme · 7.696",
+            "en": "Holdings · 7,696"
+          },
+          "dilimler": [
+            {
+              "ad": {
+                "tr": "200 baş ve üzeri ahır",
+                "en": "Barns of 200+ head"
+              },
+              "rol": "ikincil",
+              "deger": "@besilik.izin_listesi_2027.ahir_200_ve_ustu.asil.isletme"
+            },
+            {
+              "ad": {
+                "tr": "200 başın altındaki ahır",
+                "en": "Barns under 200 head"
+              },
+              "rol": "vurgu",
+              "deger": "@besilik.izin_listesi_2027.ahir_200_alti.asil.isletme"
+            }
+          ]
+        },
+        {
+          "etiket": {
+            "tr": "Hayvan · 478.058 baş",
+            "en": "Animals · 478,058 head"
+          },
+          "dilimler": [
+            {
+              "ad": {
+                "tr": "200 baş ve üzeri ahır",
+                "en": "Barns of 200+ head"
+              },
+              "rol": "ikincil",
+              "deger": "@besilik.izin_listesi_2027.ahir_200_ve_ustu.asil.bas"
+            },
+            {
+              "ad": {
+                "tr": "200 başın altındaki ahır",
+                "en": "Barns under 200 head"
+              },
+              "rol": "vurgu",
+              "deger": "@besilik.izin_listesi_2027.ahir_200_alti.asil.bas"
+            }
+          ]
+        }
+      ]
+    },
+    "besilik_yolu": {
+      "tur": "islem_akisi",
+      "baslik": {
+        "tr": "Başvurudan teslime yedi adım",
+        "en": "Seven steps from application to delivery"
+      },
+      "kaynak": "HAYGEM · 2027 Besilik Sığır Talimatı · Et ve Süt Kurumu duyuruları ve sözleşme davetleri",
+      "not": {
+        "tr": "Davet duyuruları tebliğ hükmünde; süresinde imzalanmayan talep iptal ediliyor. Besici, besi süresince hayvanı satamıyor ve kendi adına bile olsa başka bir işletmeye götüremiyor.",
+        "en": "Invitation notices count as formal notification; a request not signed in time is cancelled. During fattening the fattener may not sell the animal or move it to another holding, even one in their own name."
+      },
+      "adimlar": [
+        {
+          "aktor": {
+            "tr": "Besici",
+            "en": "Fattener"
+          },
+          "baslik": {
+            "tr": "Başvuru il ya da ilçe müdürlüğüne",
+            "en": "Application to the provincial or district directorate"
+          },
+          "sure": {
+            "tr": "2027 için 5–16 Ekim 2026",
+            "en": "For 2027: 5–16 October 2026"
+          }
+        },
+        {
+          "aktor": {
+            "tr": "HAYGEM",
+            "en": "HAYGEM"
+          },
+          "baslik": {
+            "tr": "Kapasite TÜRKVET'ten sınanır, izin listesi yayımlanır",
+            "en": "Capacity is checked in TÜRKVET; the permit list is published"
+          }
+        },
+        {
+          "aktor": {
+            "tr": "ESK",
+            "en": "ESK"
+          },
+          "baslik": {
+            "tr": "Davet listesi kurumun sitesinde ilan edilir",
+            "en": "The invitation list is posted on the institution's website"
+          }
+        },
+        {
+          "aktor": {
+            "tr": "Besici ya da noter onaylı vekili",
+            "en": "Fattener or notarised proxy"
+          },
+          "baslik": {
+            "tr": "Sözleşme listede yazılı kombinada imzalanır",
+            "en": "The contract is signed at the plant named on the list"
+          },
+          "sure": {
+            "tr": "2027_8 ve 2027_9 listeleri: 4–14 Aralık 2026",
+            "en": "Lists 2027_8 and 2027_9: 4–14 December 2026"
+          },
+          "cikti": {
+            "tr": "Noter onaylı taahhütname",
+            "en": "Notarised undertaking"
+          }
+        },
+        {
+          "aktor": {
+            "tr": "Besici",
+            "en": "Fattener"
+          },
+          "baslik": {
+            "tr": "Bedel peşin ödenir",
+            "en": "The price is paid in advance"
+          },
+          "sure": {
+            "tr": "4–28 Aralık 2026",
+            "en": "4–28 December 2026"
+          }
+        },
+        {
+          "aktor": {
+            "tr": "ESK ve besici",
+            "en": "ESK and fattener"
+          },
+          "baslik": {
+            "tr": "Teslimle sorumluluk besiciye geçer",
+            "en": "On delivery, responsibility passes to the fattener"
+          },
+          "cikti": {
+            "tr": "Teslim-tesellüm tutanağı",
+            "en": "Delivery and receipt record"
+          }
+        },
+        {
+          "aktor": {
+            "tr": "Besici",
+            "en": "Fattener"
+          },
+          "baslik": {
+            "tr": "Hayvan en az dört ay beslenir",
+            "en": "The animal is fattened for at least four months"
+          },
+          "secenekler": [
+            {
+              "tr": "Geri alımsız: besi Bakanlık onaylı bir kesimhanede biter",
+              "en": "Without buy-back: fattening ends at a ministry-approved slaughterhouse"
+            },
+            {
+              "tr": "Geri alımlı: hayvan kesim için ESK'ye döner",
+              "en": "With buy-back: the animal returns to ESK for slaughter"
+            }
+          ]
+        }
+      ]
+    },
+    "besilik_fiyatlari": {
+      "tur": "siralama",
+      "ondalik": 0,
+      "baslik": {
+        "tr": "Besilik danaya dört fiyat",
+        "en": "Four prices for a feeder calf"
+      },
+      "birim": {
+        "tr": "lira · canlı kilogram, KDV hariç",
+        "en": "lira · per kg live weight, excl. VAT"
+      },
+      "kaynak": "Et ve Süt Kurumu · Aralık 2026 besilik sığır satış ve karkas geri alım fiyatları",
+      "not": {
+        "tr": "Aralık 2026 fiyat listesi. Bedel hafif grupta 300, ağır grupta 399 kilogram üzerinden hesaplanıyor. Aralık 2026 karkas geri alım fiyat listesinde karkasın kilogramı 605 lira (KDV hariç).",
+        "en": "December 2026 price list. The price is calculated on 300 kg for the light group and 399 kg for the heavy group. On the December 2026 carcass buy-back price list a kilogram of carcass is 605 lira (excluding VAT)."
+      },
+      "satirlar": [
+        {
+          "etiket": {
+            "tr": "Geri alımsız · 161–300 kg",
+            "en": "No buy-back · 161–300 kg"
+          },
+          "deger": "@besilik.fiyat_aralik_2026.satis.0.tl_canli_kg",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "Geri alımsız · 301–399 kg",
+            "en": "No buy-back · 301–399 kg"
+          },
+          "deger": "@besilik.fiyat_aralik_2026.satis.1.tl_canli_kg",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "Geri alımlı · 200 baş ve üzeri ahır",
+            "en": "Buy-back · barns of 200+ head"
+          },
+          "deger": "@besilik.fiyat_aralik_2026.satis.2.tl_canli_kg",
+          "rol": "ikincil"
+        },
+        {
+          "etiket": {
+            "tr": "Geri alımlı · 200 başın altındaki ahır",
+            "en": "Buy-back · barns under 200 head"
+          },
+          "deger": "@besilik.fiyat_aralik_2026.satis.3.tl_canli_kg",
+          "rol": "vurgu"
+        }
+      ]
+    },
+    "il_ilk_on": {
+      "tur": "siralama",
+      "ondalik": 0,
+      "baslik": {
+        "tr": "İthal danada Ankara önde: 75.490 baş",
+        "en": "Ankara leads: 75,490 head"
+      },
+      "birim": {
+        "tr": "baş · 2027 izinleri, asil sıra",
+        "en": "head · 2027 permits, main list"
+      },
+      "kaynak": "HAYGEM · 2027 Yılı Besilik Sığır İthalatı izin listeleri, il toplamları",
+      "not": {
+        "tr": "İlk on il, asil sıradaki 478.058 başın %62,9'unu alıyor; Ankara'nın payı %15,8. İzinler 75 ile yayılıyor.",
+        "en": "The top ten provinces take 62.9% of the 478,058 head on the main lists; Ankara's share is 15.8%. Permits are spread across 75 provinces."
+      },
+      "satirlar": [
+        {
+          "etiket": {
+            "tr": "Ankara",
+            "en": "Ankara"
+          },
+          "deger": "@besilik.izin_listesi_2027.il_ilk_on.0.bas",
+          "rol": "vurgu"
+        },
+        {
+          "etiket": {
+            "tr": "Kahramanmaraş",
+            "en": "Kahramanmaraş"
+          },
+          "deger": "@besilik.izin_listesi_2027.il_ilk_on.1.bas",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "Kayseri",
+            "en": "Kayseri"
+          },
+          "deger": "@besilik.izin_listesi_2027.il_ilk_on.2.bas",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "Konya",
+            "en": "Konya"
+          },
+          "deger": "@besilik.izin_listesi_2027.il_ilk_on.3.bas",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "Kırşehir",
+            "en": "Kırşehir"
+          },
+          "deger": "@besilik.izin_listesi_2027.il_ilk_on.4.bas",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "Malatya",
+            "en": "Malatya"
+          },
+          "deger": "@besilik.izin_listesi_2027.il_ilk_on.5.bas",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "Balıkesir",
+            "en": "Balıkesir"
+          },
+          "deger": "@besilik.izin_listesi_2027.il_ilk_on.6.bas",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "Şanlıurfa",
+            "en": "Şanlıurfa"
+          },
+          "deger": "@besilik.izin_listesi_2027.il_ilk_on.7.bas",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "Adana",
+            "en": "Adana"
+          },
+          "deger": "@besilik.izin_listesi_2027.il_ilk_on.8.bas",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "Gaziantep",
+            "en": "Gaziantep"
+          },
+          "deger": "@besilik.izin_listesi_2027.il_ilk_on.9.bas",
+          "rol": "sessiz"
+        }
+      ]
+    },
+    "damizlik_ve_stok": {
+      "tur": "kartlar",
+      "baslik": {
+        "tr": "Kesime değil, ahıra ve stoka",
+        "en": "For herds and stock, not slaughter"
+      },
+      "kaynak": "Et ve Süt Kurumu · 2024 Faaliyet Raporu · HAYGEM Bir Sürü Olsun Talimatı (2027)",
+      "not": {
+        "tr": "Bir Sürü Olsun'a TÜRKVET'te kapasitesi en fazla 200 baş olan işletmeler başvurabildi; başvuran, istediği her hayvan için 3.000 lira teminat yatırdı.",
+        "en": "Only holdings registered in TÜRKVET with a capacity of up to 200 head could apply to Bir Sürü Olsun; applicants lodged a deposit of 3,000 lira for each animal requested."
+      },
+      "kartlar": [
+        {
+          "ust": {
+            "tr": "Damızlık düve",
+            "en": "Breeding heifers"
+          },
+          "baslik": {
+            "tr": "TİGEM işletmelerine",
+            "en": "To TİGEM farms"
+          },
+          "govde": {
+            "tr": "Damızlık Düve Temini İşbirliği Protokolü kapsamında teslim edildi.",
+            "en": "Delivered under the Breeding Heifer Supply Cooperation Protocol."
+          },
+          "rakam": {
+            "deger": "@kirilma_2024.tigem_damizlik_bas",
+            "ondalik": 0,
+            "etiket": {
+              "tr": "baş · 2024",
+              "en": "head · 2024"
+            }
+          }
+        },
+        {
+          "ust": {
+            "tr": "Tampon stok",
+            "en": "Buffer stock"
+          },
+          "baslik": {
+            "tr": "Piyasaya müdahale için",
+            "en": "For market intervention"
+          },
+          "govde": {
+            "tr": "Besilik Sığır Temini İşbirliği Protokolü kapsamında TİGEM işletmelerine teslim edildi.",
+            "en": "Delivered to TİGEM farms under the Feeder Cattle Supply Cooperation Protocol."
+          },
+          "rakam": {
+            "deger": "@kirilma_2024.tigem_besilik_stok_bas",
+            "ondalik": 0,
+            "etiket": {
+              "tr": "baş · 2024",
+              "en": "head · 2024"
+            }
+          }
+        },
+        {
+          "ust": {
+            "tr": "Bir Sürü Olsun",
+            "en": "Bir Sürü Olsun"
+          },
+          "baslik": {
+            "tr": "15 gebe dişi, 1 erkek",
+            "en": "15 pregnant females, 1 male"
+          },
+          "govde": {
+            "tr": "Etçi ırk hayvanlar gruplar hâlinde yetiştiricilere veriliyor; her başvuru sahibi önce bir grup alıyor.",
+            "en": "Beef-breed animals go to breeders in groups (the project's name means 'Let There Be a Herd'); each applicant first receives one group."
+          },
+          "rakam": {
+            "deger": "@bir_suru.grup_toplam_bas",
+            "ondalik": 0,
+            "etiket": {
+              "tr": "baş · bir grup",
+              "en": "head · one group"
+            }
+          }
+        }
+      ]
+    },
+    "musteri_payi": {
+      "tur": "siralama",
+      "ondalik": 1,
+      "onek": {
+        "tr": "%",
+        "en": ""
+      },
+      "sonek": {
+        "tr": "",
+        "en": "%"
+      },
+      "baslik": {
+        "tr": "Etin %73,3'ü serbest müşteriye",
+        "en": "73.3% of the meat goes to private buyers"
+      },
+      "birim": {
+        "tr": "pay · satılan et ve et ürünü, kilogram",
+        "en": "share · meat and meat products sold, by weight"
+      },
+      "kaynak": "Et ve Süt Kurumu · 2025 Faaliyet Raporu, et satışlarının müşteriye göre dağılımı",
+      "not": {
+        "tr": "2025'te satılan et ve et ürünlerinin müşteriye göre dağılımı. Serbest müşteri gerçek ve tüzel kişiler; gövde etin neredeyse tamamı onlara gitti.",
+        "en": "Meat and meat products sold in 2025, by buyer. Private buyers are individuals and companies; almost all carcass meat went to them."
+      },
+      "satirlar": [
+        {
+          "etiket": {
+            "tr": "Serbest müşteri",
+            "en": "Private buyers"
+          },
+          "deger": "@satis.musteri_pay_yuzde.serbest_musteri",
+          "rol": "vurgu"
+        },
+        {
+          "etiket": {
+            "tr": "Milli Savunma Bakanlığı ve Jandarma",
+            "en": "Ministry of National Defence and Gendarmerie"
+          },
+          "deger": "@satis.musteri_pay_yuzde.ordu_msb_jandarma",
+          "rol": "ikincil"
+        },
+        {
+          "etiket": {
+            "tr": "Kurumun mağazaları",
+            "en": "The institution's own stores"
+          },
+          "deger": "@satis.musteri_pay_yuzde.magaza",
+          "rol": "sessiz"
+        },
+        {
+          "etiket": {
+            "tr": "Öteki kamu kurumları",
+            "en": "Other public bodies"
+          },
+          "deger": "@satis.musteri_pay_yuzde.kamu",
+          "rol": "sessiz"
+        }
+      ]
+    },
+    "ab_mudahale": {
+      "tur": "zaman_cizelgesi",
+      "baslik": {
+        "tr": "Avrupa'da süt tozu: alım, stok, satış",
+        "en": "Milk powder in the EU: buy, store, sell"
+      },
+      "kaynak": "AB Tüzükleri 1308/2013 ve 1370/2013 · Avrupa Komisyonu · TEPGE Süt Durum ve Tahmin 2025 · Et ve Süt Kurumu 2025 Faaliyet Raporu",
+      "not": {
+        "tr": "Kamu müdahalesi her yıl Şubat–Eylül arasında açık. Yağsız süt tozunda sabit alım fiyatı 100 kilogram için 169,80 avro; tereyağında 221,75 avro.",
+        "en": "Public intervention is open every year from February to September. The fixed buying-in price for skimmed milk powder is 169.80 euros per 100 kilograms; for butter, 221.75 euros."
+      },
+      "olaylar": [
+        {
+          "yil": 2016,
+          "baslik": {
+            "tr": "Mart: tavan doldu",
+            "en": "March: the ceiling is reached"
+          },
+          "aciklama": {
+            "tr": "Yağsız süt tozunda 109.000 tonluk sabit fiyat tavanı doldu. Konsey tavanı aynı yıl önce 218.000, sonra 350.000 tona çıkardı.",
+            "en": "The 109,000-tonne fixed-price ceiling for skimmed milk powder is reached. The Council raises it that year first to 218,000 and then to 350,000 tonnes."
+          }
+        },
+        {
+          "yil": 2016,
+          "baslik": {
+            "tr": "Kasım: depoda 355.000 ton",
+            "en": "November: 355,000 tonnes in store"
+          },
+          "aciklama": {
+            "tr": "Komisyon, Eylül 2014'ten bu yana depolanan tozun 355.000 tona ulaştığını açıkladı; stoktan ilk satış ihalesi 22.150 tonla açıldı.",
+            "en": "The Commission announces that powder stored since September 2014 has reached 355,000 tonnes; the first sale tender from the stock opens with 22,150 tonnes."
+          }
+        },
+        {
+          "yil": 2018,
+          "baslik": {
+            "tr": "Sabit fiyata sıfır tavan",
+            "en": "A zero ceiling at fixed price"
+          },
+          "aciklama": {
+            "tr": "Konsey 2018 ve 2019 için yağsız süt tozunda sabit fiyatlı alım tavanını sıfıra indirdi; müdahale alımı yalnız ihaleyle yapılır oldu.",
+            "en": "The Council sets the fixed-price ceiling for skimmed milk powder at zero for 2018 and 2019; intervention buying continues by tender only."
+          }
+        },
+        {
+          "yil": 2019,
+          "baslik": {
+            "tr": "Haziran: stok boşaldı",
+            "en": "June: the stock is cleared"
+          },
+          "aciklama": {
+            "tr": "2015–2017'de alınan 380.000 tonun son 162 tonu satıldı. Komisyona göre süt fiyatı 2016 yazında kilogram başına 26 sentti, Mayıs 2019'da 34 sent.",
+            "en": "The last 162 tonnes of the 380,000 tonnes bought in 2015–2017 are sold. According to the Commission, milk fetched 26 cents a kilogram in summer 2016 and 34 cents in May 2019."
+          }
+        },
+        {
+          "yil": 2025,
+          "baslik": {
+            "tr": "ESK: 34,9 milyon kilogram",
+            "en": "ESK: 34.9 million kilograms"
+          },
+          "aciklama": {
+            "tr": "Et ve Süt Kurumu yağsız süt tozu aldı: TEPGE'nin tahminine göre Türkiye üretiminin %38,3'ü. Toz beş e-ihaleyle, ihraç koşuluyla satıldı.",
+            "en": "The Meat and Milk Board buys skimmed milk powder: by TEPGE's estimate, 38.3% of Türkiye's output. The powder is sold in five e-tenders, on condition of export."
+          }
+        }
+      ]
+    },
+    "kunye_esk": {
+      "tur": "kunye",
+      "baslik": {
+        "tr": "Rakamlarla ESK 2025",
+        "en": "ESK in figures, 2025"
+      },
+      "kaynak": "Et ve Süt Kurumu · 2025 Faaliyet Raporu ve esk.gov.tr",
+      "not": {
+        "tr": "Sermayenin tamamı devlete ait. Kurum 2018'den 2022'ye her yıl faaliyet zararı verdi; 2023'ten bu yana kârda.",
+        "en": "The entire capital belongs to the state. The institution made an operating loss every year from 2018 to 2022; it has been in profit since 2023."
+      },
+      "kalemler": [
+        {
+          "deger": "@isyeri.isyeri_sayisi",
+          "ondalik": 0,
+          "etiket": {
+            "tr": "işyeri",
+            "en": "sites"
+          },
+          "alt": {
+            "tr": "2025 sonu",
+            "en": "end of 2025"
+          }
+        },
+        {
+          "deger": "@isyeri.buyukbas_kesim_toplam_gun_bas",
+          "ondalik": 0,
+          "etiket": {
+            "tr": "baş/gün büyükbaş kesim",
+            "en": "cattle a day, slaughter capacity"
+          },
+          "alt": {
+            "tr": "11 kombina",
+            "en": "11 plants"
+          }
+        },
+        {
+          "deger": "@magaza.magaza_sayisi",
+          "ondalik": 0,
+          "etiket": {
+            "tr": "satış mağazası",
+            "en": "stores"
+          },
+          "alt": {
+            "tr": "13 ilde",
+            "en": "in 13 provinces"
+          }
+        },
+        {
+          "deger": "@finans.net_satis_tl.2025",
+          "bolen": 1000000000,
+          "ondalik": 1,
+          "etiket": {
+            "tr": "milyar lira net satış",
+            "en": "billion lira net sales"
+          },
+          "alt": {
+            "tr": "2025",
+            "en": "2025"
+          }
+        },
+        {
+          "deger": "@finans.donem_net_kar_zarar_tl.2025",
+          "bolen": 1000000000,
+          "ondalik": 2,
+          "etiket": {
+            "tr": "milyar lira dönem net kârı",
+            "en": "billion lira net profit"
+          },
+          "alt": {
+            "tr": "2025",
+            "en": "2025"
+          }
+        },
+        {
+          "deger": "@finans.sermaye_kayitli_tl",
+          "bolen": 1000000000,
+          "ondalik": 3,
+          "etiket": {
+            "tr": "milyar lira kayıtlı sermaye",
+            "en": "billion lira registered capital"
+          },
+          "alt": {
+            "tr": "2,785 milyarı ödenmiş",
+            "en": "2.785 billion paid in"
+          }
+        }
+      ]
+    },
+    "net_satislar": {
+      "tur": "cizgi",
+      "bolen": 1000000000,
+      "ondalik": 1,
+      "baslik": {
+        "tr": "Net satışlar 2023'ten bu yana katlandı",
+        "en": "Net sales have multiplied since 2023"
+      },
+      "birim": {
+        "tr": "milyar lira · net satışlar, cari fiyatlarla",
+        "en": "billion lira · net sales, current prices"
+      },
+      "kaynak": "Et ve Süt Kurumu · Faaliyet Raporları 2009–2025, gelir tabloları",
+      "not": {
+        "tr": "Cari lira; enflasyondan arındırılmamış. Net satışlar 2022'de 2,57 milyar, 2025'te 71,8 milyar lira. 2025 satışlarının 30,7 milyar lirası canlı sığır satışından.",
+        "en": "Current lira, not adjusted for inflation. Net sales were 2.57 billion lira in 2022 and 71.8 billion in 2025. Of 2025 sales, 30.7 billion lira came from selling live cattle."
+      },
+      "seriler": [
+        {
+          "ad": {
+            "tr": "Net satışlar",
+            "en": "Net sales"
+          },
+          "rol": "vurgu",
+          "noktalar": {
+            "liste": "@turetilmis.net_satis_kayitlari",
+            "x": "yil",
+            "y": "tl"
+          }
+        }
+      ]
+    }
+  }
+}

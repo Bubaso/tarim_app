@@ -1,0 +1,109 @@
+{
+  "_kaynak": "ESK 2025 Yılı Faaliyet Raporu — Tablo 37, 39, 40, 41, 43 ve yağsız süt tozu satışı (s. 43–50)",
+  "_cekim": "2026-12-08",
+  "et_satisi_kg": {
+    "Büyükbaş Gövde Sığır Eti": 70613501,
+    "Büyükbaş Parça Sığır Eti": 13895381,
+    "Küçükbaş (Gövde + Parça)": 180930,
+    "Beyaz Et (Gövde + Parça)": 8525112,
+    "Şarküteri": 4396141,
+    "Toplam": 97611065
+  },
+  "musteri_kg": {
+    "Gövde Sığır": {
+      "msb": 29129,
+      "jandarma": 1427439,
+      "kamu": 595474,
+      "serbest_musteri": 68561459,
+      "magaza": 0,
+      "toplam": 70613501
+    },
+    "Parça Sığır": {
+      "msb": 5722338,
+      "jandarma": 664495,
+      "kamu": 785750,
+      "serbest_musteri": 1037641,
+      "magaza": 5685157,
+      "toplam": 13895381
+    },
+    "Küçükbaş": {
+      "msb": 115274,
+      "jandarma": 30443,
+      "kamu": 1295,
+      "serbest_musteri": 0,
+      "magaza": 33918,
+      "toplam": 180930
+    },
+    "Beyaz Et": {
+      "msb": 3368411,
+      "jandarma": 787104,
+      "kamu": 777806,
+      "serbest_musteri": 1424696,
+      "magaza": 2167095,
+      "toplam": 8525112
+    },
+    "Şarküteri": {
+      "msb": 1931707,
+      "jandarma": 244602,
+      "kamu": 127792,
+      "serbest_musteri": 488678,
+      "magaza": 1603363,
+      "toplam": 4396141
+    },
+    "Toplam": {
+      "msb": 11166859,
+      "jandarma": 3154083,
+      "kamu": 2288117,
+      "serbest_musteri": 71512475,
+      "magaza": 9489533,
+      "toplam": 97611065
+    }
+  },
+  "musteri_toplam_ozet": {
+    "serbest_musteri": 71512475,
+    "ordu_msb_jandarma": 14320942,
+    "magaza": 9489533,
+    "kamu": 2288117,
+    "toplam": 97611065,
+    "serbest_musteri_pay_yuzde": 73.3,
+    "ordu_pay_yuzde": 14.7,
+    "magaza_pay_yuzde": 9.7,
+    "kamu_pay_yuzde": 2.3
+  },
+  "_musteri_notu": "Ordu = Milli Savunma Bakanlığı + Jandarma Genel Komutanlığı (raporun kendi grafiklerinde 'ORDU'). Serbest müşteri = gerçek ve tüzel kişiler.",
+  "canli_hayvan_satisi_bas": {
+    "Besilik": 427413,
+    "Damızlık": 22874,
+    "Kasaplık Hayvanlardan Elde Edilen Ürün": 22981,
+    "Toplam": 473268
+  },
+  "yan_urun_kg": {
+    "Büyükbaş": 38007066,
+    "Kanatlı": 2098692,
+    "Küçükbaş": 245011,
+    "Toplam": 40350769
+  },
+  "yagsiz_sut_tozu_satisi": {
+    "e_ihale_sayisi": 5,
+    "ihrac_kosullu_satilan_ton": 20092,
+    "devreden_ton": 15218,
+    "kombina_kg": {
+      "Denizli": 6347238,
+      "Sincan": 13101250,
+      "Sakarya": 1873482
+    },
+    "kombina_toplam_kg": 21321970
+  },
+  "_smp_notu": "Raporun metni 20.092 ton 'satışı tamamlanmıştır' diyor; aynı sayfadaki kombina tablosu 21.321.970 kg. İkisi farklı ölçü (ihale ile kesinleşen ↔ yıl içinde teslim edilen) olabilir; metne yalnız birinin kendi etiketiyle girer.",
+  "sut_urunu_satisi_kg": {
+    "Beyaz Peynir": 126089,
+    "Kaşar Peyniri": 475815,
+    "Tost Peyniri": 583999,
+    "Lor Peyniri": 37968,
+    "1 kg’lık Tereyağı": 1008799,
+    "25 kg’lık Dondurulmuş Tereyağ": 3491384,
+    "Krema": 2760754,
+    "Peynir Altı Suyu": 7172384,
+    "Toplam": 15657192
+  }
+}

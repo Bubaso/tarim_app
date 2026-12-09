@@ -1,0 +1,172 @@
+{
+  "_kaynak": "ESK 2025 Yılı Faaliyet Raporu, Tablo 2: Kombinalar ve Kapasiteleri (s. 9)",
+  "_cekim": "2026-12-08",
+  "isyeri_sayisi": 14,
+  "et_kombinalari": [
+    {
+      "ad": "Adana Et Kombinası",
+      "buyukbas_kesim_gun_bas": 200,
+      "kucukbas_kesim_gun_bas": 2200,
+      "depo_ton": 2193
+    },
+    {
+      "ad": "Ağrı Et Kombinası",
+      "buyukbas_kesim_gun_bas": 80,
+      "kucukbas_kesim_gun_bas": 500,
+      "depo_ton": 294
+    },
+    {
+      "ad": "Bingöl Et Kombinası",
+      "buyukbas_kesim_gun_bas": 176,
+      "kucukbas_kesim_gun_bas": 1760,
+      "depo_ton": 2130
+    },
+    {
+      "ad": "Denizli Et Kombinası",
+      "buyukbas_kesim_gun_bas": 150,
+      "kucukbas_kesim_gun_bas": 400,
+      "depo_ton": 1555
+    },
+    {
+      "ad": "Diyarbakır Et Kombinası",
+      "buyukbas_kesim_gun_bas": 200,
+      "kucukbas_kesim_gun_bas": 2000,
+      "depo_ton": 666
+    },
+    {
+      "ad": "Erzurum Et Kombinası",
+      "buyukbas_kesim_gun_bas": 200,
+      "kucukbas_kesim_gun_bas": 1490,
+      "depo_ton": 1529
+    },
+    {
+      "ad": "İstanbul Et İşletmesi",
+      "buyukbas_kesim_gun_bas": null,
+      "kucukbas_kesim_gun_bas": null,
+      "depo_ton": 496
+    },
+    {
+      "ad": "Sakarya Et Kombinası",
+      "buyukbas_kesim_gun_bas": null,
+      "kucukbas_kesim_gun_bas": null,
+      "depo_ton": null
+    },
+    {
+      "ad": "Sincan Et Kombinası",
+      "buyukbas_kesim_gun_bas": 40,
+      "kucukbas_kesim_gun_bas": 200,
+      "depo_ton": 428
+    },
+    {
+      "ad": "Sivas Et Kombinası",
+      "buyukbas_kesim_gun_bas": 50,
+      "kucukbas_kesim_gun_bas": 395,
+      "depo_ton": 1073
+    },
+    {
+      "ad": "Trabzon Et Kombinası",
+      "buyukbas_kesim_gun_bas": 40,
+      "kucukbas_kesim_gun_bas": 70,
+      "depo_ton": 575
+    },
+    {
+      "ad": "Van Et Kombinası",
+      "buyukbas_kesim_gun_bas": 70,
+      "kucukbas_kesim_gun_bas": 200,
+      "depo_ton": 1506
+    },
+    {
+      "ad": "Yozgat Et ve Süt Kombinası",
+      "buyukbas_kesim_gun_bas": 100,
+      "kucukbas_kesim_gun_bas": 300,
+      "depo_ton": 640
+    }
+  ],
+  "erzincan_tavuk": {
+    "kanatli_kesim_saat_adet": 8000,
+    "depo_ton": 1750
+  },
+  "yozgat_sut": {
+    "cig_sut_isleme_ton": 45,
+    "depo_ton": 90
+  },
+  "sakarya_ara": {
+    "tarih": "2025-12-26",
+    "_cumle": "Makamın 26.12.2025 tarihli Olurları gereği, Sakarya Et Kombinasının faaliyetlerine deprem riski nedeniyle ara verilmiştir."
+  },
+  "acilis_yili": {
+    "Adana": {
+      "ilk": 1975,
+      "yeni_kombina": null
+    },
+    "Ağrı": {
+      "ilk": 1976,
+      "yeni_kombina": 2006
+    },
+    "Sincan": {
+      "ilk": 1973,
+      "yeni_kombina": null
+    },
+    "Bingöl": {
+      "ilk": 1988,
+      "yeni_kombina": null
+    },
+    "Denizli": {
+      "ilk": 2014,
+      "yeni_kombina": null
+    },
+    "Diyarbakır": {
+      "ilk": 1973,
+      "yeni_kombina": null
+    },
+    "Erzincan": {
+      "ilk": 2016,
+      "yeni_kombina": null
+    },
+    "Erzurum": {
+      "ilk": 1953,
+      "yeni_kombina": 2017
+    },
+    "Sakarya": {
+      "ilk": 1978,
+      "yeni_kombina": null
+    },
+    "Sivas": {
+      "ilk": 2017,
+      "yeni_kombina": null
+    },
+    "Van": {
+      "ilk": 1980,
+      "yeni_kombina": 2020
+    },
+    "Yozgat": {
+      "ilk": 2011,
+      "yeni_kombina": null
+    }
+  },
+  "yozgat_sut_isletmesi_eklendi": 2022,
+  "_acilis_dipnot": "*Yeni Kombina **Kombinaya Süt İşletmesi eklendi",
+  "_acilis_serh": {
+    "Trabzon": {
+      "2024": 2022,
+      "2025": 2023
+    }
+  },
+  "_acilis_2018_eski_sema": {
+    "Adana": 1975,
+    "Ağrı": 1976,
+    "Sincan": 1973,
+    "Bingöl": 1988,
+    "Denizli": 2013,
+    "Diyarbakır": 1973,
+    "Erzincan": 2016,
+    "Erzurum": 2017,
+    "Sakarya": 1978,
+    "Sivas": 2017,
+    "Van": 2018,
+    "Yozgat": 2017
+  },
+  "_acilis_notu": "Fiziki Yapı tablosu, 2020-2025 raporları (aynı şema, aynı dipnot). Altı raporun aynı yılı verdiği kombinalar acilis_yili'nda; ayrışan Trabzon _acilis_serh'te, metne yıl girmez. 2018 tablosu başka şemada (kayıtta, hakem değil).",
+  "buyukbas_kesim_toplam_gun_bas": 1306,
+  "_kesim_toplam_notu": "Raporun basılı bir toplamı yok; tablo satırlarının toplamı. İstanbul Et İşletmesi ve Sakarya tire taşıyor, toplama girmiyor."
+}

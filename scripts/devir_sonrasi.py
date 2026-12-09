@@ -21,8 +21,11 @@ import sys
 import urllib.request
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
-SLUG = "turkseker"
-BEKLENEN_BASLANGIC = "2026-11-25T21:00:00+00:00"
+# 10 Aralık 2026 devri: Türkşeker → Et ve Süt Kurumu. Önceki devirde (TİGEM →
+# Türkşeker) aynı betik SLUG="turkseker" ile koştu.
+SLUG = "esk"
+ONCEKI = "turkseker"
+BEKLENEN_BASLANGIC = "2026-12-09T21:00:00+00:00"
 
 
 def env():
@@ -49,7 +52,7 @@ def main():
                     "&slug=eq." + SLUG)
     if not satir:
         print("✗ Veritabanında %s satırı yok — göç uygulanmamış." % SLUG)
-        print("  Önce: mv content/dossiers/turkseker/beklemede/*.sql "
+        print("  Önce: mv content/dossiers/%s/beklemede/*.sql " % SLUG +
               "supabase/migrations/ && supabase db push")
         return 1
     d = satir[0]
@@ -63,12 +66,14 @@ def main():
     print("· veritabanı: %s published · %s → %s"
           % (SLUG, d["starts_at"][:16], (d["ends_at"] or "")[:16]))
 
-    tigem = q(U, K, "country_dossiers?select=slug,status,ends_at&slug=eq.tigem")
-    if tigem and not (tigem[0]["ends_at"] or "").startswith(BEKLENEN_BASLANGIC[:16]):
-        print("✗ TİGEM bitişi %s — Türkşeker başlangıcıyla aynı olmalı."
-              % tigem[0]["ends_at"])
+    # Önceki dosya devirden sonra arşivlenince anon anahtarı onu göremeyebilir;
+    # satır yoksa sınama atlanıyor (devir zaten olmuş demektir).
+    onceki = q(U, K, "country_dossiers?select=slug,status,ends_at&slug=eq." + ONCEKI)
+    if onceki and not (onceki[0]["ends_at"] or "").startswith(BEKLENEN_BASLANGIC[:16]):
+        print("✗ Türkşeker bitişi %s — ESK başlangıcıyla aynı olmalı."
+              % onceki[0]["ends_at"])
         return 1
-    print("· TİGEM bitişi Türkşeker başlangıcına eşit ✓ (boşluksuz devir)")
+    print("· Türkşeker bitişi ESK başlangıcına eşit ✓ (boşluksuz devir)")
 
     # ── bayrağı çevir ────────────────────────────────────────────────────
     yol = KOK / "content" / "dossiers" / SLUG / "yayin.json"
