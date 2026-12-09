@@ -808,15 +808,20 @@ yayınından ve Wikimedia Commons'tan. Her karenin altında konusu, kaydı ve
 
 ## 22. Kaynakça
 
-- **TÜRKŞEKER — Şeker Sektör Raporu 2025.** Türkiye Şeker Fabrikaları A.Ş.
-  Sektörün tarihsel gelişimi, kota tabloları (Tablo 23, 24), üretici ve
-  üretim tabloları (Tablo 26, 27), ithalat tablosu (Tablo 36).
-- **TÜRKŞEKER — 2024-2028 Stratejik Plan.** Türkiye Şeker Fabrikaları A.Ş.
-  Kurumsal tarihçe, personel tabloları (Tablo 16, 17, 18), gayrimenkul
-  tablosu (Tablo 21).
-- **4634 sayılı Şeker Kanunu.** 19 Nisan 2001. Kota rejimi, fiyat esasları.
-- **Türkiye Şeker Fabrikaları A.Ş. Ana Statüsü.**
-- **FAOSTAT — Production: Crops and livestock products.** Türkiye şeker
-  pancarı üretim, alan ve verim serisi, 1961-2024.
-- **USDA Foreign Agricultural Service — Production, Supply and
-  Distribution.** Dünya ve Türkiye şeker üretim, tüketim ve ticaret verileri.
+**TÜRKŞEKER — Şeker Sektör Raporu 2025.** Türkiye Şeker Fabrikaları A.Ş.
+Sektörün tarihsel gelişimi, kota tabloları (Tablo 23, 24), üretici ve
+üretim tabloları (Tablo 26, 27), ithalat tablosu (Tablo 36).
+
+**TÜRKŞEKER — 2024-2028 Stratejik Plan.** Türkiye Şeker Fabrikaları A.Ş.
+Kurumsal tarihçe, personel tabloları (Tablo 16, 17, 18), gayrimenkul
+tablosu (Tablo 21).
+
+**4634 sayılı Şeker Kanunu.** 19 Nisan 2001. Kota rejimi, fiyat esasları.
+
+**Türkiye Şeker Fabrikaları A.Ş. Ana Statüsü.**
+
+**FAOSTAT — Production: Crops and livestock products.** Türkiye şeker
+pancarı üretim, alan ve verim serisi, 1961-2024.
+
+**USDA Foreign Agricultural Service — Production, Supply and
+Distribution.** Dünya ve Türkiye şeker üretim, tüketim ve ticaret verileri.

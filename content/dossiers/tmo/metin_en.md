@@ -66,10 +66,13 @@ When the war ended the list narrowed and TMO returned to its core field. But one
 
 It is not hard to see the same mechanism working today:
 
-- Between **2006 and 2009**, and again in **April 2017**, it was charged with buying hazelnuts. Türkiye leads the world market in hazelnuts, and price swings feed straight into the income of the Black Sea coast.
-- In **2017**, for the first time in its history, it bought raisins.
-- **2019** brought dried figs, **2020** dried apricots. All three are export crops of the Aegean and Mediterranean, and in all three the price can swing hard with world demand.
-- In **2021** it bought onions and table potatoes. This one was different: crops the producer could not place on the market were purchased and distributed free of charge to those in need. What was done there was not a market intervention but a relief operation.
+Between **2006 and 2009**, and again in **April 2017**, it was charged with buying hazelnuts. Türkiye leads the world market in hazelnuts, and price swings feed straight into the income of the Black Sea coast.
+
+In **2017**, for the first time in its history, it bought raisins.
+
+**2019** brought dried figs, **2020** dried apricots. All three are export crops of the Aegean and Mediterranean, and in all three the price can swing hard with world demand.
+
+In **2021** it bought onions and table potatoes. This one was different: crops the producer could not place on the market were purchased and distributed free of charge to those in need. What was done there was not a market intervention but a relief operation.
 
 In recent years one more duty arrived, arguably from outside agriculture: control of hemp cultivation for pharmaceutical active ingredients.
 

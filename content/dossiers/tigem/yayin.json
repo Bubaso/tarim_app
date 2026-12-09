@@ -8,7 +8,7 @@
  "name_en": "TİGEM — General Directorate of Agricultural Enterprises",
  "kurulus_belgesi": "95 sayılı Kanun Hükmünde Kararname · RG 28/10/1983 · 18205 Mükerrer — ve Ana Statü · RG 2/2/2022 · 31738",
  "_kurulus_belgesi_notu": "İKİ belge yazılı. Kurumun kendi sayfası 1984 diyor; birincil belge 28 Ekim 1983'te yayımlanan KHK/95. 1984'te olan, KİT çerçevesinin 60 sayılı KHK'den 233'e geçmesi. Üçüncü tarih 1994: 4046'nın 35. maddesiyle KİK'ten İDT'ye.",
- "status": "published",
+ "status": "archived",
  "_status_devir_notu": "YAYINDA. Devir 12 Kasım 2026'da yapıldı (göç 20261112140000). Pencere 11 Kasım 23:30 → 25 Kasım 23:30 UTC, yani İstanbul saatiyle 12 Kasım 02:30 → 26 Kasım 02:30. Bitiş günü bilerek böyle: Türkşeker dosyası 26 Kasım 2026'da, ilk Türk şekerinin yüzüncü yılında devralıyor.",
  "_status_notu": "HENÜZ YAYINDA DEĞİL. Devir AÇIK ONAY ister (§8/devir kuralı ve kullanıcı kuralı). Ayrıca Supabase şu an erişime kapalı; devir (tur 10) o çözülmeden yapılamaz.",
  "pencere": {

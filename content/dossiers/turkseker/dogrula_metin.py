@@ -179,7 +179,9 @@ for dil, m in METIN.items():
 for dil, m in METIN.items():
     B = bolumler(m)
     son = B.get(max(B, key=int), "") if B else ""
-    if son.count("- **") < 4:
+    # Kalem = kalın başlıkla açılan paragraf. "- **" sayılıyordu; çizici
+    # listeyi desteklemediği için kaynakça 8 Aralık 2026'da paragrafa çevrildi.
+    if len(re.findall(r"(?m)^\*\*[^*\n]+\*\*", son)) < 4:
         hata.append(f"9/{dil} · kaynakça dörtten az kalem taşıyor")
 
 # ── 10 · TR ve EN bölüm bölüm aynı yapıda ────────────────────────────

@@ -42,6 +42,15 @@ const _islemTarif = {
       'aktor': {'tr': 'il müdürlüğü', 'en': 'the provincial directorate'},
       'sure': {'tr': '15 gün', 'en': '15 days'},
       'cikti': {'tr': 'Tescil belgesi', 'en': 'Certificate of registration'},
+      'aciklama': {
+        'tr': 'Kayıt il müdürlüğünde tutulur.',
+        'en': 'The register is kept at the provincial directorate.',
+      },
+    },
+    {
+      'baslik': {'tr': 'Bildirim', 'en': 'Notification'},
+      // Boş açıklama satır açmamalı.
+      'aciklama': {'tr': '', 'en': ''},
     },
   ],
 };
@@ -187,6 +196,23 @@ void main() {
     }
     // Çıktı belgesi ekranda duruyor: adımın sonunda eline ne geçtiği.
     expect(find.text('Tescil belgesi'), findsOneWidget);
+  });
+
+  testWidgets('adım açıklaması çiziliyor, boş açıklama satır açmıyor',
+      (tester) async {
+    // 8 Aralık 2026'ya kadar `aciklama` hiç okunmuyordu; Türkşeker'in
+    // `pancarin_yolu` adımlarındaki açıklamalar okura ulaşmıyordu.
+    tester.view.physicalSize = const Size(500, 3000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    expect(islem.adimlar[2].aciklama?.tr, 'Kayıt il müdürlüğünde tutulur.');
+    await tester.pumpWidget(_sarmala(islem, isEn: false));
+    expect(find.text('Kayıt il müdürlüğünde tutulur.'), findsOneWidget);
+    expect(find.text(''), findsNothing);
+    await tester.pumpWidget(_sarmala(islem, isEn: true));
+    expect(find.text('The register is kept at the provincial directorate.'),
+        findsOneWidget);
   });
 
   testWidgets('her seçenek KENDİ satırında', (tester) async {

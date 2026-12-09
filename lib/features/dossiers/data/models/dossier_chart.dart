@@ -803,6 +803,11 @@ class AkisAdimi {
   /// Adımın sonunda eline geçen belge.
   final DossierText? cikti;
 
+  /// Adımın bir iki cümlelik açıklaması. 8 Aralık 2026'ya kadar okunmuyordu:
+  /// Türkşeker'in `pancarin_yolu` adımları bu alanı taşıyordu ve okura hiç
+  /// görünmüyordu (avansın faizsiz, bedelin yaklaşık yüzde 35'i olması gibi).
+  final DossierText? aciklama;
+
   /// Bir adımın alternatif yolları AYRI satırlara gidiyor ("noterde" *ya da*
   /// "ihtiyar heyetinde"). Tek satıra sıkışırsa okur bunun bir SEÇİM olduğunu
   /// fark etmiyor, zorunlu iki adım sanıyor.
@@ -813,6 +818,7 @@ class AkisAdimi {
     this.aktor,
     this.sure,
     this.cikti,
+    this.aciklama,
     this.secenekler = const [],
   });
 
@@ -824,6 +830,7 @@ class AkisAdimi {
       aktor: DossierText.tryFrom(j['aktor']),
       sure: DossierText.tryFrom(j['sure']),
       cikti: DossierText.tryFrom(j['cikti']),
+      aciklama: DossierText.tryFrom(j['aciklama']),
       secenekler: _liste2(j['secenekler'])
           .map(DossierText.tryFrom)
           .whereType<DossierText>()

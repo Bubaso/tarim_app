@@ -516,8 +516,8 @@
       },
       "kaynak": "TÜRKŞEKER · Şeker Sektör Raporu 2025 · 4634 sayılı Şeker Kanunu, madde 4",
       "not": {
-        "tr": "Sözleşmeli üretimin Türkiye'de ilk ve en yaygın uygulandığı ürün şeker pancarıdır. Pancar bir münavebe bitkisi: bölgeye göre üç ya da dört yılda bir ekiliyor. Süreler belgelerde yazılı olmadığı için boş bırakıldı.",
-        "en": "Sugar beet is the crop for which contract farming was first and is most widely used in Türkiye. Beet is a rotation crop, sown every three or four years depending on the region. Durations are left blank because the documents do not state them."
+        "tr": "Sözleşmeli üretimin Türkiye'de ilk ve en yaygın uygulandığı ürün şeker pancarıdır. Pancar bir münavebe bitkisi: bölgeye göre üç ya da dört yılda bir ekiliyor.",
+        "en": "Sugar beet is the crop for which contract farming was first and is most widely used in Türkiye. Beet is a rotation crop, sown every three or four years depending on the region."
       },
       "adimlar": [
         {
@@ -533,7 +533,7 @@
             "tr": "Her yıl ekimden önce Şeker Pancarı Üretim Sözleşmesi yapılır.",
             "en": "A Sugar Beet Production Contract is made each year before sowing."
           },
-          "belge": {
+          "cikti": {
             "tr": "Şeker Pancarı Üretim Sözleşmesi",
             "en": "Sugar Beet Production Contract"
           }

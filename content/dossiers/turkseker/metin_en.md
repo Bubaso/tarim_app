@@ -852,15 +852,20 @@ carries its subject, its record and its author beneath it.
 
 ## 22. Sources
 
-- **TÜRKŞEKER — Sugar Sector Report 2025.** Türkiye Şeker Fabrikaları A.Ş.
-  Historical development of the sector, quota tables (Tables 23, 24), grower
-  and production tables (Tables 26, 27), import table (Table 36).
-- **TÜRKŞEKER — Strategic Plan 2024-2028.** Türkiye Şeker Fabrikaları A.Ş.
-  Institutional history, staff tables (Tables 16, 17, 18), property table
-  (Table 21).
-- **Sugar Law 4634.** 19 April 2001. Quota regime, pricing principles.
-- **Articles of Association of Türkiye Şeker Fabrikaları A.Ş.**
-- **FAOSTAT — Production: Crops and livestock products.** Türkiye sugar beet
-  production, area and yield series, 1961-2024.
-- **USDA Foreign Agricultural Service — Production, Supply and
-  Distribution.** World and Türkiye sugar production, consumption and trade.
+**TÜRKŞEKER — Sugar Sector Report 2025.** Türkiye Şeker Fabrikaları A.Ş.
+Historical development of the sector, quota tables (Tables 23, 24), grower
+and production tables (Tables 26, 27), import table (Table 36).
+
+**TÜRKŞEKER — Strategic Plan 2024-2028.** Türkiye Şeker Fabrikaları A.Ş.
+Institutional history, staff tables (Tables 16, 17, 18), property table
+(Table 21).
+
+**Sugar Law 4634.** 19 April 2001. Quota regime, pricing principles.
+
+**Articles of Association of Türkiye Şeker Fabrikaları A.Ş.**
+
+**FAOSTAT — Production: Crops and livestock products.** Türkiye sugar beet
+production, area and yield series, 1961-2024.
+
+**USDA Foreign Agricultural Service — Production, Supply and
+Distribution.** World and Türkiye sugar production, consumption and trade.

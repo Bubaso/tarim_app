@@ -1034,6 +1034,17 @@ class _AdimGovdesi extends StatelessWidget {
                   .copyWith(fontSize: 12, height: 1.4),
             ),
           ),
+        // Açıklama künyenin altında, mürekkep renginde: künye "kim, ne kadar",
+        // açıklama "ne oluyor". Boş metin satır açmaz.
+        if (a.aciklama != null && a.aciklama!.of(isEn).isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              a.aciklama!.of(isEn),
+              style: AppTypography.meta(context, color: tema.murekkep)
+                  .copyWith(fontSize: 12.5, height: 1.45),
+            ),
+          ),
         // Seçenekler AYRI satırlarda ve her biri kendi işaretiyle. Virgülle
         // birleştirilseydi okur bunu bir seçim değil, art arda iki iş sanardı.
         for (final s in a.secenekler)

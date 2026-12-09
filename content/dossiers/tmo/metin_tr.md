@@ -90,15 +90,18 @@ değiştirmeye gerek yoktur; bir kararla ürün listesine ekleme yapılır.
 
 Bu mekanizmanın bugün de çalıştığını görmek zor değil:
 
-- **2006–2009** arasında ve yeniden **Nisan 2017**'de kabuklu fındık alımıyla
-  görevlendirildi. Fındık, Türkiye'nin dünya pazarında lider olduğu bir üründür ve fiyat
-  dalgalanması doğrudan Karadeniz'in gelirini etkiler.
-- **2017**'de, tarihinde ilk defa, çekirdeksiz kuru üzüm aldı.
-- **2019**'da kuru incir, **2020**'de kuru kayısı listeye girdi. Üçü de Ege ve Akdeniz'in
-  ihracat ürünleri; üçünde de fiyat, dünya talebine bağlı olarak sert oynayabiliyor.
-- **2021**'de kuru soğan ve yemeklik patates alındı. Bu sonuncusu farklıydı: üreticinin
-  piyasaya arz edemediği ürün satın alındı ve ihtiyaç sahiplerine ücretsiz dağıtıldı.
-  Yani yapılan iş bir piyasa müdahalesi değil, bir yardım operasyonuydu.
+**2006–2009** arasında ve yeniden **Nisan 2017**'de kabuklu fındık alımıyla
+görevlendirildi. Fındık, Türkiye'nin dünya pazarında lider olduğu bir üründür ve fiyat
+dalgalanması doğrudan Karadeniz'in gelirini etkiler.
+
+**2017**'de, tarihinde ilk defa, çekirdeksiz kuru üzüm aldı.
+
+**2019**'da kuru incir, **2020**'de kuru kayısı listeye girdi. Üçü de Ege ve Akdeniz'in
+ihracat ürünleri; üçünde de fiyat, dünya talebine bağlı olarak sert oynayabiliyor.
+
+**2021**'de kuru soğan ve yemeklik patates alındı. Bu sonuncusu farklıydı: üreticinin
+piyasaya arz edemediği ürün satın alındı ve ihtiyaç sahiplerine ücretsiz dağıtıldı.
+Yani yapılan iş bir piyasa müdahalesi değil, bir yardım operasyonuydu.
 
 Son yıllarda kuruma tarım dışından sayılabilecek bir görev daha verildi: ilaç etken
 maddesi üretimi amaçlı kenevir yetiştiriciliğinin kontrolü.

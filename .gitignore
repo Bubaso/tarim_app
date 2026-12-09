@@ -152,3 +152,8 @@ content/**/_raw/**/*.mp4
 content/**/_raw/**/*.mov
 content/**/_raw/**/*.mp3
 content/**/_raw/**/*.wav
+
+# ESK davet listeleri ve HAYGEM izin listelerinin metin dökümleri maskeli
+# besici adı ve işletme numarası taşıyor (9 Aralık 2026). Kayıtları
+# content/dossiers/_ortak/ham_kaynaklar.json'da.
+content/dossiers/esk/_raw/kaynak_dosyalari/

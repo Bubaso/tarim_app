@@ -18,13 +18,9 @@
       "olaylar": [
         {
           "yil": 1938,
-          "yil_ek": {
-            "tr": "13 Temmuz",
-            "en": "13 July"
-          },
           "baslik": {
-            "tr": "Kuruluş: buğday ve uyuşturucu madde tekeli",
-            "en": "Founding: wheat and the narcotics monopoly"
+            "tr": "13 Temmuz: kuruluş, buğday ve uyuşturucu madde tekeli",
+            "en": "13 July: founding, wheat and the narcotics monopoly"
           },
           "aciklama": {
             "tr": "3491 sayılı Kanun. Alım yeri ve fiyatı Bakanlar Kurulu kararına bırakıldı.",
@@ -33,13 +29,9 @@
         },
         {
           "yil": 1939,
-          "yil_ek": {
-            "tr": "27 Ekim",
-            "en": "27 Oct"
-          },
           "baslik": {
-            "tr": "Arpa ve yulaf",
-            "en": "Barley and oats"
+            "tr": "27 Ekim: arpa ve yulaf",
+            "en": "27 October: barley and oats"
           },
           "aciklama": {
             "tr": "",
@@ -48,13 +40,9 @@
         },
         {
           "yil": 1940,
-          "yil_ek": {
-            "tr": "28 Kasım",
-            "en": "28 Nov"
-          },
           "baslik": {
-            "tr": "Çavdar",
-            "en": "Rye"
+            "tr": "28 Kasım: çavdar",
+            "en": "28 November: rye"
           },
           "aciklama": {
             "tr": "",
@@ -63,13 +51,9 @@
         },
         {
           "yil": 1941,
-          "yil_ek": {
-            "tr": "25 Nisan",
-            "en": "25 Apr"
-          },
           "baslik": {
-            "tr": "Mısır",
-            "en": "Maize"
+            "tr": "25 Nisan: mısır",
+            "en": "25 April: maize"
           },
           "aciklama": {
             "tr": "",
@@ -78,13 +62,9 @@
         },
         {
           "yil": 1941,
-          "yil_ek": {
-            "tr": "13 Ağustos",
-            "en": "13 Aug"
-          },
           "baslik": {
-            "tr": "Kuru fasulye ve pirinç",
-            "en": "Dry beans and rice"
+            "tr": "13 Ağustos: kuru fasulye ve pirinç",
+            "en": "13 August: dry beans and rice"
           },
           "aciklama": {
             "tr": "Savaş yıllarında liste tarımı aştı: benzin, otomobil lastiği, kahve, margarin, et kavurması.",
