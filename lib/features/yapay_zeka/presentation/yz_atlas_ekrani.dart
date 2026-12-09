@@ -227,10 +227,19 @@ String yzAtlasAciklama(bool en) => en
 double yzAtlasYogunluk(int n, int enCok) =>
     n <= 0 ? 0 : 0.15 + 0.85 * math.log(1 + n) / math.log(1 + math.max(enCok, n));
 
-/// Kayıtlı hücrenin rengi: bölümün çelik mavisi (veri ızgarası, karar 43),
-/// açığından koyusuna. Kayıtsız hücre soluk, beyaz.
+/// Atlasın renk ölçeği: açık yapraktan koyu yeşile. Önce bölümün çelik
+/// mavisiydi (karar 43); merkez sayfanın yeşil karolarının arasında ayrı
+/// bir dünya gibi duruyordu — estetik turunda (kullanıcı, 9 Aralık 2026)
+/// sayfanın ailesine çekildi.
+const Color kYzAtlasAcik = Color(0xFFDDEBD6);
+const Color kYzAtlasKoyu = Color(0xFF2B6328);
+
+/// Atlasın yazı ve simge rengi (sayılar, il adları): koyu yaprak.
+const Color kYzAtlasYazi = Color(0xFF2F5F2B);
+
+/// Kayıtlı hücrenin rengi: açığından koyusuna. Kayıtsız hücre soluk, beyaz.
 Color yzAtlasRengi(int n, int enCok) =>
-    n <= 0 ? YzRenk.yuzey : Color.lerp(YzRenk.makineAcik, YzRenk.makine, yzAtlasYogunluk(n, enCok))!;
+    n <= 0 ? YzRenk.yuzey : Color.lerp(kYzAtlasAcik, kYzAtlasKoyu, yzAtlasYogunluk(n, enCok))!;
 
 String _kayitSayisi(int n, bool en) => en ? (n == 1 ? '1 entry' : '$n entries') : '$n kayıt';
 
@@ -341,7 +350,7 @@ class _YzAtlasIzgarasiState extends State<YzAtlasIzgarasi> {
   Widget _hucre(YzAtlasIl il, double boy, bool en) {
     final n = widget.kayitlar[il.plaka]?.sayi ?? 0;
     final t = yzAtlasYogunluk(n, widget.enCok);
-    final yazi = n == 0 ? YzRenk.soluk : (t > 0.55 ? Colors.white : YzRenk.makine);
+    final yazi = n == 0 ? YzRenk.soluk : (t > 0.55 ? Colors.white : kYzAtlasYazi);
     final secili = widget.secili == il.plaka;
     final uzerinde = _uzerinde == il.plaka && !secili;
     final kose = BorderRadius.circular(widget.telefon ? 2 : 4);
@@ -469,7 +478,7 @@ class _Lejant extends StatelessWidget {
     // Beş kademe: 1'den en çoğa, yoğunluk eşit aralıklı.
     final kademeler = [
       for (var i = 0; i < 5; i++)
-        Color.lerp(YzRenk.makineAcik, YzRenk.makine,
+        Color.lerp(kYzAtlasAcik, kYzAtlasKoyu,
             yzAtlasYogunluk(1, ust) + (1 - yzAtlasYogunluk(1, ust)) * i / 4)!,
     ];
     return Semantics(
@@ -536,7 +545,7 @@ class _EnCokIller extends StatelessWidget {
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     Text(k.il.ad, style: YzYazi.govde(boy: 16)),
                     const SizedBox(width: 8),
-                    Text('${k.sayi}', style: YzYazi.veri(boy: 12.5, renk: YzRenk.makine, kalinlik: FontWeight.w600)),
+                    Text('${k.sayi}', style: YzYazi.veri(boy: 12.5, renk: kYzAtlasYazi, kalinlik: FontWeight.w600)),
                   ]),
                 ),
               ),
@@ -573,7 +582,7 @@ class _IlListesi extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
               child: Row(children: [
                 Expanded(child: Text(k.il.ad, style: YzYazi.govde(boy: 17))),
-                Text(_kayitSayisi(k.sayi, en), style: YzYazi.veri(boy: 12.5, renk: YzRenk.makine)),
+                Text(_kayitSayisi(k.sayi, en), style: YzYazi.veri(boy: 12.5, renk: kYzAtlasYazi)),
                 const SizedBox(width: 4),
                 const Icon(Icons.chevron_right_rounded, color: YzRenk.soluk, size: 20),
               ]),
@@ -627,7 +636,7 @@ class _IlKayitlari extends StatelessWidget {
             Text.rich(
               TextSpan(children: [
                 TextSpan(text: ad, style: YzYazi.baslik(18)),
-                TextSpan(text: '  $n', style: YzYazi.veri(boy: 13, renk: YzRenk.makine, kalinlik: FontWeight.w600)),
+                TextSpan(text: '  $n', style: YzYazi.veri(boy: 13, renk: kYzAtlasYazi, kalinlik: FontWeight.w600)),
               ]),
             ),
             const SizedBox(height: 10),

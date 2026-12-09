@@ -1473,6 +1473,43 @@ Bilinen sınırlar: büyük yazı boyunda (s > 1) 0,6 ekran sınırı tek cümle
 paragraflarda tutmuyor (s=1,4'te en büyük blok 0,92). GA panel ayarları
 sahibe: GA_AYARLARI.md. Çerezli GA için açık rıza sorusu hukukçuya.
 
+## Tur 17 — MERKEZ SAYFANIN ESTETİĞİ · 9 Aralık 2026 — DAĞITIM BEKLİYOR
+
+Kullanıcı: "yapay zeka ve tarım sayfasının anasayfasını daha çekici hale
+getirmek için neler yapabiliriz. sayfa estetiğinden bahsediyorum" — yedi
+öneriden "merkez sayfa için tüm önerilerini hepsini yap". Metne dokunulmadı.
+
+1. **Kapakta uydudan bugün.** §19'daki NDVI penceresi (`YzUzaydanBugun`)
+   `kapak: true` ile: en son gün, kaydırıcısız; künye ve kaynak altında,
+   masaüstünde lejant. Geniş ekranda (≥ 1000) yazının sağında 460 px,
+   daha darda altında. "Son 12 ayı kaydırarak inceleyin" ve haritaya
+   dokunuş §19 › Ne yapıyor'u açar. Yüklenemezse hiçbir şey çizilmez.
+2. **Karolarda başlığın görseli.** `karo_gorselleri.json` (başlık → kendi
+   görseli, odak) → `karo_gorseli_uret.py` (Pillow, boru hattının sanal
+   ortamı) → `web/yz/karo/<slug>.webp` (520 × 208, 5:2; 27 dosya ~435 KB)
+   ve `yz_karo_gorselleri.g.dart`. Görselin kaynak satırı ipucunda.
+   Görsel gorseller.json'dan silinirse karo kaydı da silinir; üretici
+   eksik görselde durur, test artık dosyayı yakalar. Grafik ve toplantı
+   fotoğrafı yerine konuyu tek bakışta anlatan kare seçildi.
+3. **Grup tonları ve dolu satırlar.** `kYzGrupTonlari`: Çerçeve kâğıt,
+   takvim toprak, üretim yaprak, zincir buğday, altyapı gök, Dünya ve
+   Türkiye deniz, eleştiri kiremit. Grubun adı tonunda, küçük karesi ve
+   başlık sayısıyla. Masaüstünde satır en çok 4 (Çerçeve 3) karo ve
+   karolar satırı dolduruyor.
+4. **Atlas yeşil ölçekte** (`kYzAtlasAcik` → `kYzAtlasKoyu`); sayılar koyu
+   yaprak. Bağlantılar çelik mavisi kaldı.
+5. **Sahadan şeridi.** Merkez için seçilen kareler büyük (16:10), altında
+   künyenin başı (iki satır) ve kaynak; telefonda yana kayıyor.
+6. **Ritim.** Atlas tam genişlikte bir ton koyu bantta (`kYzBantZemini`);
+   bölüm başlıkları 30 px (telefonda 24); bölüm arası 56 px (36).
+7. **Hareket.** Karolar sayfa açılırken sırayla beliriyor (1,1 sn, tek
+   denetleyici); masaüstünde fareyle üstüne gelince 3 px kalkıp gölge
+   alıyor. Hareket azaltmada ikisi de yok. Görseller yüklenince yumuşakça.
+
+Merkez sayfanın kodu erteli pakette; ilk yük (main.dart.js) değişmedi.
+Testler: `test/yz_estetik_test.dart` (yeni), `yz_mobil_merkez_test` ve
+`yz_sahadan_test` yeni düzene göre.
+
 ## Tur 16 — KAPSAMLI TARAMA VE YAZIM TURU · 9 Aralık 2026 — DAĞITIM BEKLİYOR
 
 Kullanıcı: "panelde kapsamlı taramayı başlat diye bir şey var … sonunda ne

@@ -373,9 +373,13 @@ class YzHaberListesi extends ConsumerWidget {
 
 /// Bölüm başlığı (h2) — sayfa içi.
 class YzBolumBasligi extends StatelessWidget {
-  const YzBolumBasligi(this.metin, {super.key, this.alt, this.vurgu});
+  const YzBolumBasligi(this.metin, {super.key, this.alt, this.vurgu, this.boy = 22});
   final String metin;
   final String? alt;
+
+  /// Başlığın punto boyu; merkez sayfanın bölümleri daha büyük (estetik
+  /// turu, 9 Aralık 2026).
+  final double boy;
 
   /// Açıklamanın önünde, ayrı vurguyla duran cümle (ısı haritası, karar 63).
   final String? vurgu;
@@ -386,7 +390,8 @@ class YzBolumBasligi extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Semantics(header: true, child: Text(metin, style: YzYazi.baslik(22))),
+            Semantics(header: true, child: Text(metin, style: YzYazi.baslik(boy))),
+            if (boy > 22) const SizedBox(height: 2),
             if (vurgu != null) ...[
               const SizedBox(height: 6),
               Text(vurgu!,

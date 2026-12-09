@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/utils/turkce_metin.dart';
 import '../data/yz_iskelet.g.dart';
 import '../data/yz_metinler.g.dart';
 import 'yz_atlas_ekrani.dart' show YzAtlasGovdesi, yzAtlasAciklama;
@@ -11,6 +13,7 @@ import 'yz_parcalar.dart';
 import 'yz_paylas_satiri.dart';
 import 'yz_sahadan_ekrani.dart' show YzSahadanKarti;
 import 'yz_tasarim.dart';
+import 'yz_uzaydan_bugun.dart' show YzUzaydanBugun;
 
 /// Yapay Zeka ve Dijital Tarım — merkez sayfa (karar 8: merkez + alt sayfalar).
 ///
@@ -27,6 +30,18 @@ import 'yz_tasarim.dart';
 /// 27 Kasım 2026: gizle, yerine Türkiye haritası). Isı haritasının kodu ve
 /// verisi yerinde; başlık sayfalarındaki kaynak karnesi satırı etkilenmez.
 const bool kYzIsiHaritasiGorunur = false;
+
+/// Atlas bandının zemini (estetik turu, 9 Aralık 2026): sayfa zemininden
+/// bir ton koyu, yeşile eğilen; bant sayfayı tek düze bir uzunluktan
+/// bölümlere ayırıyor.
+const Color kYzBantZemini = Color(0xFFE7EDE3);
+
+/// Kapaktaki uydu haritasının açtığı yer: §19'da canlı pencerenin durduğu
+/// alt başlık.
+String yzKapakHaritaAdresi(bool en) => Uri(
+      path: yzBaslikPath('uydu-ve-uzaktan-algilama'),
+      queryParameters: {'bolum': etiketSlug(en ? 'What it does' : 'Ne yapıyor')},
+    ).toString();
 
 class YzMerkezEkrani extends StatelessWidget {
   const YzMerkezEkrani({super.key});
@@ -50,11 +65,90 @@ class YzMerkezEkrani extends StatelessWidget {
             // (yzTelefon); alt yazı ile düzen hiç ayrışmasın.
             final telefon = yzTelefon(context);
             final yan = dar ? 16.0 : 32.0;
+            // Kapak: geniş ekranda uydu haritası yazının sağında, daha
+            // dar ekranda altında (estetik turu, 9 Aralık 2026).
+            final kapakYaninda = kis.maxWidth >= 1000;
+            final yonlendirici = GoRouter.maybeOf(context);
+            final kapak = YzUzaydanBugun(
+              key: const ValueKey('yz-merkez-kapak'),
+              en: en,
+              kapak: true,
+              kapakDokunus: yonlendirici == null ? null : () => context.push(yzKapakHaritaAdresi(en)),
+            );
+            // Bölüm: ortalanmış, en çok 1120 piksel, yan payıyla.
+            Widget kesim(Widget cocuk, {double ust = 0, double alt = 0}) => Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1120),
+                    child: Padding(padding: EdgeInsets.fromLTRB(yan, ust, yan, alt), child: cocuk),
+                  ),
+                );
+            final bolumBoyu = telefon ? 24.0 : 30.0;
+            final bolumArasi = telefon ? 36.0 : 56.0;
+            final yazilar = Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(en ? 'SECTION · REFERENCE FILE' : 'BÖLÜM · BAŞVURU DOSYASI',
+                    style: YzYazi.ustEtiket(renk: YzRenk.makine)),
+                const SizedBox(height: 12),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 680),
+                  child: Semantics(
+                    header: true,
+                    child: Text(en ? kYzAdEn : kYzAdTr,
+                        style: YzYazi.baslik(dar ? 34 : 50).copyWith(height: 1.06, letterSpacing: dar ? -0.6 : -1.2)),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 620),
+                  child: Text(
+                    en
+                        ? 'Where artificial intelligence and digital technology in farming stand today: a reference file built on measured, sourced figures and scanned on a regular schedule.'
+                        : 'Yapay zekâ ve dijital teknolojiler tarımda bugün nerede duruyor: ölçülmüş, kaynaklı rakamlar üzerine kurulan ve düzenli taranan bir başvuru dosyası.',
+                    style: YzYazi.govde(boy: dar ? 18 : 20),
+                  ),
+                ),
+                const SizedBox(height: 22),
+                // Bölüm içi arama (karar 60): tarayıcının "sayfada
+                // bul"u tuval metnini bulamıyor. Telefonda kutu yok
+                // (kullanıcı, 18 Kas 2026: "gerek yok"); arama üst
+                // şeritteki simgeden açılıyor.
+                if (!telefon) ...[
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 620),
+                    child: const YzAramaKutusu(),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                // Kaldığınız yer ya da nereden başlamalı (karar 60).
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 620),
+                  child: const YzYonSatiri(),
+                ),
+                const SizedBox(height: 14),
+                Wrap(spacing: 18, runSpacing: 6, children: [
+                  Text(
+                    en ? '${kYzBasliklar.length} headings' : '${kYzBasliklar.length} başlık',
+                    // Telefonda düz, küçük yazı (★10); masaüstünde mono.
+                    style: telefon
+                        ? yzMerkezMeta()
+                        : YzYazi.veri(boy: 13, renk: YzRenk.murekkep),
+                  ),
+                  if (sonGuncelleme != null)
+                    Text(
+                      en
+                          ? 'last updated ${yzTarih(sonGuncelleme, true)}'
+                          : 'son güncelleme ${yzTarih(sonGuncelleme, false)}',
+                      style: telefon ? yzMerkezMeta() : YzYazi.veri(boy: 13),
+                    ),
+                ]),
+              ],
+            );
             return SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // ── GİRİŞ: tarlanın üstünde ızgara ──
+                  // ── GİRİŞ: tarlanın üstünde ızgara, yanında uydudan bugün ──
                   Stack(children: [
                     const Positioned.fill(
                       child: CustomPaint(painter: TarlaIzgarasi()),
@@ -68,138 +162,116 @@ class YzMerkezEkrani extends StatelessWidget {
                         child: Container(
                           width: double.infinity,
                           padding: EdgeInsets.fromLTRB(yan, dar ? 28 : 56, yan, dar ? 28 : 48),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(en ? 'SECTION · REFERENCE FILE' : 'BÖLÜM · BAŞVURU DOSYASI',
-                                  style: YzYazi.ustEtiket(renk: YzRenk.makine)),
-                              const SizedBox(height: 12),
-                              ConstrainedBox(
-                                constraints: const BoxConstraints(maxWidth: 680),
-                                child: Semantics(
-                                  header: true,
-                                  child: Text(en ? kYzAdEn : kYzAdTr,
-                                      style: YzYazi.baslik(dar ? 32 : 46)),
-                                ),
-                              ),
-                              const SizedBox(height: 16),
-                              ConstrainedBox(
-                                constraints: const BoxConstraints(maxWidth: 620),
-                                child: Text(
-                                  en
-                                      ? 'Where artificial intelligence and digital technology in farming stand today: a reference file built on measured, sourced figures and scanned on a regular schedule.'
-                                      : 'Yapay zekâ ve dijital teknolojiler tarımda bugün nerede duruyor: ölçülmüş, kaynaklı rakamlar üzerine kurulan ve düzenli taranan bir başvuru dosyası.',
-                                  style: YzYazi.govde(boy: dar ? 18 : 20),
-                                ),
-                              ),
-                              const SizedBox(height: 22),
-                              // Bölüm içi arama (karar 60): tarayıcının "sayfada
-                              // bul"u tuval metnini bulamıyor. Telefonda kutu yok
-                              // (kullanıcı, 18 Kas 2026: "gerek yok"); arama üst
-                              // şeritteki simgeden açılıyor.
-                              if (!telefon) ...[
-                                ConstrainedBox(
-                                  constraints: const BoxConstraints(maxWidth: 620),
-                                  child: const YzAramaKutusu(),
-                                ),
-                                const SizedBox(height: 12),
-                              ],
-                              // Kaldığınız yer ya da nereden başlamalı (karar 60).
-                              ConstrainedBox(
-                                constraints: const BoxConstraints(maxWidth: 620),
-                                child: const YzYonSatiri(),
-                              ),
-                              const SizedBox(height: 14),
-                              Wrap(spacing: 18, runSpacing: 6, children: [
-                                Text(
-                                  en ? '${kYzBasliklar.length} headings' : '${kYzBasliklar.length} başlık',
-                                  // Telefonda düz, küçük yazı (★10); masaüstünde mono.
-                                  style: telefon
-                                      ? yzMerkezMeta()
-                                      : YzYazi.veri(boy: 13, renk: YzRenk.murekkep),
-                                ),
-                                if (sonGuncelleme != null)
-                                  Text(
-                                    en
-                                        ? 'last updated ${yzTarih(sonGuncelleme, true)}'
-                                        : 'son güncelleme ${yzTarih(sonGuncelleme, false)}',
-                                    style: telefon ? yzMerkezMeta() : YzYazi.veri(boy: 13),
-                                  ),
-                              ]),
-                            ],
-                          ),
+                          child: kapakYaninda
+                              ? Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                                  Expanded(child: yazilar),
+                                  const SizedBox(width: 40),
+                                  SizedBox(width: 460, child: kapak),
+                                ])
+                              : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                  yazilar,
+                                  SizedBox(height: dar ? 22 : 28),
+                                  ConstrainedBox(constraints: const BoxConstraints(maxWidth: 620), child: kapak),
+                                ]),
                         ),
                       ),
                     ),
                   ]),
-                  // ── HARİTA ve HABERLER ──
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 1120),
-                      child: Padding(
-                        padding: EdgeInsets.fromLTRB(yan, 12, yan, 48),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            // Paylaş ikonları (kullanıcı, 19 Kas 2026): "Başlıklar"
-                            // ve "Son haberler" başlıklarının hemen üstünde;
-                            // bağlantı bu sayfayı açıyor.
+                  // ── BAŞLIKLAR ──
+                  kesim(
+                    ust: 12,
+                    alt: bolumArasi,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // Paylaş ikonları (kullanıcı, 19 Kas 2026): "Başlıklar"
+                        // ve "Son haberler" başlıklarının hemen üstünde;
+                        // bağlantı bu sayfayı açıyor.
+                        Align(
+                            alignment: Alignment.centerLeft,
+                            child: YzPaylasSatiri(en: en, key: const ValueKey('yz-paylas-basliklar'))),
+                        const SizedBox(height: 12),
+                        // Açıklamanın ilk cümlesi başlıkların; "Bir
+                        // teknoloji seçin…" cümlesi çiplerin bandında
+                        // (mizansen turu, 28 Kasım 2026; metin aynı).
+                        YzBolumBasligi(
+                          en ? 'The headings' : 'Başlıklar',
+                          boy: bolumBoyu,
+                          alt: en
+                              ? 'From the soil to the market, in the order of the farming year.'
+                              : 'Topraktan pazara, tarım yılının sırasıyla.',
+                        ),
+                        const YzHarita(),
+                        // Isı haritası okura gösterilmiyor (kullanıcı, 27 Kasım
+                        // 2026): yerinde Türkiye Dijital Tarım Atlası'nın
+                        // kendisi. Kod ve veri yerinde; [kYzIsiHaritasiGorunur]
+                        // açılınca geri gelir.
+                        if (kYzIsiHaritasiGorunur) ...[
+                          const SizedBox(height: 34),
+                          const YzIsiHaritasiBolumu(),
+                        ],
+                      ],
+                    ),
+                  ),
+                  // ── ATLAS: tam genişlikte, bir ton koyu bant ──
+                  // Türkiye Dijital Tarım Atlası: illerine dokunulan harita
+                  // doğrudan sayfada (giriş kartı yok).
+                  DecoratedBox(
+                    key: const ValueKey('yz-merkez-atlas-bandi'),
+                    decoration: const BoxDecoration(
+                      color: kYzBantZemini,
+                      border: Border(
+                        top: BorderSide(color: YzRenk.cizgi),
+                        bottom: BorderSide(color: YzRenk.cizgi),
+                      ),
+                    ),
+                    child: kesim(
+                      ust: telefon ? 30 : 44,
+                      alt: telefon ? 30 : 48,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          YzBolumBasligi(
+                            en ? kYzAtlasAdEn : kYzAtlasAdTr,
+                            boy: bolumBoyu,
+                            alt: yzAtlasAciklama(en),
+                          ),
+                          const YzAtlasGovdesi(key: ValueKey('yz-merkez-atlas')),
+                        ],
+                      ),
+                    ),
+                  ),
+                  // ── SAHADAN ve SON HABERLER ──
+                  // Sahadan galerisinin şeridi; altında son haberler
+                  // (madde 28: manşet + üç yan haber; haber yoksa
+                  // başlığıyla birlikte hiç çizilmiyor).
+                  kesim(
+                    ust: bolumArasi,
+                    alt: 48,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const YzSahadanKarti(),
+                        YzHaberBlogu(
+                          key: const ValueKey('yz-merkez-haberleri'),
+                          ust: [
+                            SizedBox(height: bolumArasi),
                             Align(
                                 alignment: Alignment.centerLeft,
-                                child: YzPaylasSatiri(en: en, key: const ValueKey('yz-paylas-basliklar'))),
+                                child: YzPaylasSatiri(en: en, key: const ValueKey('yz-paylas-haberler'))),
                             const SizedBox(height: 12),
-                            // Açıklamanın ilk cümlesi başlıkların; "Bir
-                            // teknoloji seçin…" cümlesi çiplerin bandında
-                            // (mizansen turu, 28 Kasım 2026; metin aynı).
                             YzBolumBasligi(
-                              en ? 'The headings' : 'Başlıklar',
+                              en ? 'Latest news' : 'Son haberler',
+                              boy: bolumBoyu,
                               alt: en
-                                  ? 'From the soil to the market, in the order of the farming year.'
-                                  : 'Topraktan pazara, tarım yılının sırasıyla.',
+                                  ? 'News from the portal that carries a concrete statement about these technologies, each under its heading.'
+                                  : 'Portaldaki haberlerden bu teknolojilere dair somut bir bilgi taşıyanlar, her biri kendi başlığının altında.',
                             ),
-                            const YzHarita(),
-                            // Isı haritası okura gösterilmiyor (kullanıcı, 27 Kasım
-                            // 2026): yerinde Türkiye Dijital Tarım Atlası'nın
-                            // kendisi. Kod ve veri yerinde; [kYzIsiHaritasiGorunur]
-                            // açılınca geri gelir.
-                            if (kYzIsiHaritasiGorunur) ...[
-                            const SizedBox(height: 34),
-                            const YzIsiHaritasiBolumu(),
-                            ],
-                            // Türkiye Dijital Tarım Atlası: illerine dokunulan
-                            // harita doğrudan sayfada (giriş kartı yok).
-                            const SizedBox(height: 34),
-                            YzBolumBasligi(
-                              en ? kYzAtlasAdEn : kYzAtlasAdTr,
-                              alt: yzAtlasAciklama(en),
-                            ),
-                            const YzAtlasGovdesi(key: ValueKey('yz-merkez-atlas')),
-                            // Sahadan galerisinin kartı; altında son haberler
-                            // (madde 28: manşet + üç yan haber; haber yoksa
-                            // başlığıyla birlikte hiç çizilmiyor).
-                            const SizedBox(height: 34),
-                            const YzSahadanKarti(),
-                            YzHaberBlogu(
-                              key: const ValueKey('yz-merkez-haberleri'),
-                              ust: [
-                                const SizedBox(height: 34),
-                                Align(
-                                    alignment: Alignment.centerLeft,
-                                    child: YzPaylasSatiri(en: en, key: const ValueKey('yz-paylas-haberler'))),
-                                const SizedBox(height: 12),
-                                YzBolumBasligi(
-                                  en ? 'Latest news' : 'Son haberler',
-                                  alt: en
-                                      ? 'News from the portal that carries a concrete statement about these technologies, each under its heading.'
-                                      : 'Portaldaki haberlerden bu teknolojilere dair somut bir bilgi taşıyanlar, her biri kendi başlığının altında.',
-                                ),
-                              ],
-                            ),
-                            // "Bu dosya nasıl güncel tutuluyor" bölümü kaldırıldı
-                            // (kullanıcı, 18 Kas 2026).
                           ],
                         ),
-                      ),
+                        // "Bu dosya nasıl güncel tutuluyor" bölümü kaldırıldı
+                        // (kullanıcı, 18 Kas 2026).
+                      ],
                     ),
                   ),
                 ],

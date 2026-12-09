@@ -248,6 +248,10 @@ class _Baglanti extends StatelessWidget {
 class YzSahadanKarti extends StatelessWidget {
   const YzSahadanKarti({super.key});
 
+  // Estetik turu (kullanıcı, 9 Aralık 2026): üç küçük kare yerine geniş bir
+  // şerit — sahibin merkez için seçtiği kareler büyük, her birinin altında
+  // künyesinin başı ve kaynağı. Telefonda kareler yana kayıyor. Bütün kart
+  // galeriyi açıyor.
   @override
   Widget build(BuildContext context) {
     final en = yzIsEn(context);
@@ -255,53 +259,69 @@ class YzSahadanKarti extends StatelessWidget {
     final yonlendirici = GoRouter.maybeOf(context);
     final ad = en ? kYzSahadanAdEn : kYzSahadanAdTr;
     final aciklama = yzSahadanAciklamasi(en);
-    final resimler = _KucukResimler(
-      kareler: [for (final k in kYzSahadan) if (k.merkez) k],
-      genislik: telefon ? 64 : 72,
-      en: en,
-    );
-    const ok = Icon(Icons.arrow_forward_rounded, color: YzRenk.makine);
+    final kareler = [for (final k in kYzSahadan) if (k.merkez) k];
+    final baglanti = Row(mainAxisSize: MainAxisSize.min, children: [
+      Text(en ? 'Open the gallery' : 'Galeriyi açın',
+          style: YzYazi.baslik(14.5, renk: YzRenk.makine).copyWith(fontWeight: FontWeight.w600)),
+      const SizedBox(width: 6),
+      const Icon(Icons.arrow_forward_rounded, size: 18, color: YzRenk.makine),
+    ]);
+    final ust = Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+      Expanded(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(ad, style: YzYazi.baslik(telefon ? 22 : 26).copyWith(height: 1.2)),
+          const SizedBox(height: 6),
+          Text(aciklama, style: YzYazi.govde(boy: 15.5, renk: YzRenk.soluk).copyWith(height: 1.45)),
+        ]),
+      ),
+      if (!telefon) ...[const SizedBox(width: 24), baglanti],
+    ]);
+    final Widget seritler;
+    if (telefon) {
+      seritler = SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        clipBehavior: Clip.none,
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          for (var i = 0; i < kareler.length; i++) ...[
+            if (i > 0) const SizedBox(width: 10),
+            SizedBox(width: 248, child: _SahadanSeritKaresi(kare: kareler[i], en: en, telefon: true)),
+          ],
+        ]),
+      );
+    } else {
+      seritler = Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        for (var i = 0; i < kareler.length; i++) ...[
+          if (i > 0) const SizedBox(width: 14),
+          Expanded(child: _SahadanSeritKaresi(kare: kareler[i], en: en, telefon: false)),
+        ],
+      ]);
+    }
     return Semantics(
       button: true,
       child: Material(
         key: const ValueKey('yz-sahadan-karti'),
         color: YzRenk.yuzey,
-        borderRadius: BorderRadius.circular(6),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+          side: const BorderSide(color: YzRenk.cizgi),
+        ),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
-          borderRadius: BorderRadius.circular(6),
           onTap: yonlendirici == null ? null : () => context.push(yzSahadanPath),
-          child: Container(
-            padding: EdgeInsets.all(telefon ? 14 : 18),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: YzRenk.cizgi),
-            ),
-            child: telefon
-                ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Expanded(child: Text(ad, style: YzYazi.baslik(19).copyWith(height: 1.25))),
-                      const SizedBox(width: 8),
-                      ok,
-                    ]),
-                    const SizedBox(height: 6),
-                    Text(aciklama, style: YzYazi.govde(boy: 15.5, renk: YzRenk.soluk).copyWith(height: 1.45)),
-                    const SizedBox(height: 12),
-                    resimler,
-                  ])
-                : Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-                    Expanded(
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(ad, style: YzYazi.baslik(21).copyWith(height: 1.25)),
-                        const SizedBox(height: 6),
-                        Text(aciklama,
-                            style: YzYazi.govde(boy: 15.5, renk: YzRenk.soluk).copyWith(height: 1.45)),
-                      ]),
-                    ),
-                    const SizedBox(width: 24),
-                    resimler,
-                    const SizedBox(width: 18),
-                    ok,
-                  ]),
+          child: Padding(
+            padding: EdgeInsets.all(telefon ? 14 : 22),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              ust,
+              SizedBox(height: telefon ? 14 : 18),
+              seritler,
+              if (telefon) ...[
+                const SizedBox(height: 8),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 40),
+                  child: Align(alignment: Alignment.centerLeft, child: baglanti),
+                ),
+              ],
+            ]),
           ),
         ),
       ),
@@ -309,44 +329,44 @@ class YzSahadanKarti extends StatelessWidget {
   }
 }
 
-/// Merkez kartının küçük resimleri (4:3, aralarında 6 piksel).
-class _KucukResimler extends StatelessWidget {
-  const _KucukResimler({required this.kareler, required this.genislik, required this.en});
-  final List<YzSahadanKare> kareler;
-  final double genislik;
+/// Şeridin bir karesi: fotoğraf (16:10), künyesinin başı (iki satır) ve
+/// kaynağı. Künyenin tamamı galeride.
+class _SahadanSeritKaresi extends StatelessWidget {
+  const _SahadanSeritKaresi({required this.kare, required this.en, required this.telefon});
+  final YzSahadanKare kare;
   final bool en;
+  final bool telefon;
 
   @override
   Widget build(BuildContext context) {
-    final boy = (genislik * 3 / 4).roundToDouble();
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (var i = 0; i < kareler.length; i++) ...[
-          if (i > 0) const SizedBox(width: 6),
-          Tooltip(
-            message: kareler[i].kaynak(en),
-            waitDuration: const Duration(milliseconds: 300),
-            child: ClipRRect(
-              key: ValueKey('yz-sahadan-kucuk-${kareler[i].harf}'),
-              borderRadius: BorderRadius.circular(3),
-              child: SizedBox(
-                width: genislik,
-                height: boy,
-                child: ColoredBox(
-                  color: YzRenk.cizgi,
-                  child: Image.network(
-                    kareler[i].adres,
-                    fit: BoxFit.cover,
-                    excludeFromSemantics: true,
-                    errorBuilder: (c, h, x) => const SizedBox.shrink(),
-                  ),
-                ),
-              ),
+    final hareketsiz = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      ClipRRect(
+        key: ValueKey('yz-sahadan-kucuk-${kare.harf}'),
+        borderRadius: BorderRadius.circular(5),
+        child: AspectRatio(
+          aspectRatio: 16 / 10,
+          child: ColoredBox(
+            color: YzRenk.cizgi,
+            child: Image.network(
+              kare.adres,
+              fit: BoxFit.cover,
+              excludeFromSemantics: true,
+              errorBuilder: (c, h, x) => const SizedBox.shrink(),
+              frameBuilder: (c, child, k, esZamanli) => esZamanli || hareketsiz
+                  ? child
+                  : AnimatedOpacity(opacity: k == null ? 0 : 1, duration: const Duration(milliseconds: 280), child: child),
             ),
           ),
-        ],
-      ],
-    );
+        ),
+      ),
+      const SizedBox(height: 8),
+      Text(kare.kunye(en),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: YzYazi.govde(boy: telefon ? 13.5 : 14, renk: YzRenk.murekkep).copyWith(height: 1.4)),
+      const SizedBox(height: 3),
+      Text(kare.kaynak(en), maxLines: 1, overflow: TextOverflow.ellipsis, style: YzYazi.veri(boy: 10.5, renk: YzRenk.soluk)),
+    ]);
   }
 }

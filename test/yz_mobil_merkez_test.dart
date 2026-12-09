@@ -171,10 +171,17 @@ void main() {
       expect(t.widget<Text>(find.text('${kYzBasliklar.length} başlık')).style!.color,
           YzRenk.murekkep);
       expect(find.textContaining('karolar o teknolojinin'), findsOneWidget);
-      // Olağan karo 196 piksel genişliğinde; Çerçeve'nin üç karosu daha
-      // büyük (mizansen turu, 28 Kasım 2026).
-      expect(t.getSize(find.widgetWithText(YzBaslikKarosu, 'Toprak ve arazi')).width, 196);
-      expect(t.getSize(find.byType(YzBaslikKarosu).first).width, greaterThan(196));
+      // Çerçeve'nin üç karosu takvimin karolarından büyük (mizansen turu,
+      // 28 Kasım 2026). Estetik turu (9 Aralık 2026): karolar satırı
+      // dolduruyor — takvimin dördüncü karosu ve oku, Çerçeve'nin üçüncü
+      // karosuyla aynı yerde bitiyor.
+      final toprak = t.getRect(find.widgetWithText(YzBaslikKarosu, 'Toprak ve arazi'));
+      expect(toprak.width, greaterThan(180));
+      expect(t.getSize(find.byType(YzBaslikKarosu).first).width, greaterThan(toprak.width));
+      final sulama = t.getRect(find.widgetWithText(YzBaslikKarosu, 'Sulama ve su yönetimi'));
+      final tarihce = t.getRect(find.widgetWithText(YzBaslikKarosu, 'Kısa tarihçe'));
+      expect(sulama.top, toprak.top, reason: 'takvimin ilk satırı dört karo');
+      expect((sulama.right + 22 - tarihce.right).abs(), lessThan(5), reason: 'satır dolu');
 
       await t.ensureVisible(_cip('Dil modelleri'));
       await t.pumpAndSettle();

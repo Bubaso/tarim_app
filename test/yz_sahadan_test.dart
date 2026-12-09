@@ -606,8 +606,12 @@ void main() {
           for (final h in merkez) {
             expect(find.byKey(ValueKey('yz-sahadan-kucuk-$h')), findsOneWidget);
           }
-          // Küçük resmin kaynağı ipucunda.
-          expect(find.byTooltip(_kare(merkez.first).kaynak(dil == 'en')), findsOneWidget);
+          // Estetik turu (9 Aralık 2026): kareler büyük, her birinin altında
+          // künyesinin başı ve kaynağı (ipucu değil, görünür satır).
+          for (final h in merkez) {
+            expect(find.text(_kare(h).kaynak(dil == 'en')), findsOneWidget);
+            expect(find.text(_kare(h).kunye(dil == 'en')), findsOneWidget);
+          }
           final r = t.getRect(find.byKey(const ValueKey('yz-sahadan-karti')));
           expect(r.right, lessThanOrEqualTo(olcu.width + 0.01));
           _solCizgiYok(t);

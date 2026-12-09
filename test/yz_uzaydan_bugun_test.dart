@@ -141,12 +141,14 @@ void main() {
       expect(yzEnSonAday(DateTime.utc(2028, 3, 1, 8)), DateTime.utc(2028, 2, 29));
     });
 
-    test('404 geri adımı: hedeften başlayıp yedi gün, ay ve yıl dönümünde doğru', () {
+    test('404 geri adımı: hedeften başlayıp kYzDenemeGunu gün, ay ve yıl dönümünde doğru', () {
       final g = yzDenenecekGunler(DateTime.utc(2026, 11, 24));
       expect(g.length, kYzDenemeGunu);
       expect(g.first, DateTime.utc(2026, 11, 24));
       expect(g[1], DateTime.utc(2026, 11, 23));
-      expect(g.last, DateTime.utc(2026, 11, 18));
+      expect(g.last, DateTime.utc(2026, 11, 24 - kYzDenemeGunu + 1));
+      // 9 Aralık 2026: yayımlanmış en son gün dünden 8 gün geriydi.
+      expect(kYzDenemeGunu, greaterThanOrEqualTo(14));
       expect(yzDenenecekGunler(DateTime.utc(2026, 3, 2)).take(4).map(yzGibsTarih),
           ['2026-03-02', '2026-03-01', '2026-02-28', '2026-02-27']);
       expect(yzDenenecekGunler(DateTime.utc(2028, 3, 1)).take(3).map(yzGibsTarih),
@@ -217,7 +219,9 @@ void main() {
       expect(kiyi.map((u) => u.pathSegments.skip(u.pathSegments.length - 3).join('/')).toSet(),
           {for (final (y, x) in kYzTurkiyeKesiti.dosemeler) '6/$y/$x.png'});
       expect(g.ndviGunleri.toSet(), {'2026-11-24'});
-      expect(g.istekler[15].toString(), endsWith('/6/24/38.png'), reason: 'önce ortadaki döşeme yoklanıyor');
+      // Yoklama okyanustaki küçük döşemeyle (~1 KB), Türkiye döşemesiyle değil.
+      expect(g.istekler[15], yzNdviYoklamasi(DateTime.utc(2026, 11, 24)));
+      expect(g.istekler[15].toString(), endsWith('/6/24/20.png'));
       expect(_hazir(t), isTrue);
       expect(_tarih(t), '24 Kasım 2026');
       expect(find.text('MODIS (Terra) bitki örtüsü endeksi (NDVI), 8 günlük kayan bileşik, 24 Kasım 2026'),
@@ -245,6 +249,24 @@ void main() {
       expect(t.takeException(), isNull);
     });
 
+    testWidgets('8 gün gecikme (9 Aralık 2026 gibi): iki turda bulunuyor, Türkiye döşemesi yalnız o gün için', (t) async {
+      String gunu(Uri u) => u.pathSegments[u.pathSegments.indexOf('default') + 1];
+      final g = _Gibs()
+        ..durum = (u) => u.path.contains(kYzNdviKatmani) && gunu(u).compareTo('2026-11-16') > 0 ? 404 : 200;
+      await t.pumpWidget(_uygulama(_pencere(g)));
+      for (var i = 0; i < 8; i++) {
+        await t.pump();
+      }
+      expect(_tarih(t), '16 Kasım 2026');
+      final ndvi = g.istekler.where((u) => u.path.contains(kYzNdviKatmani)).toList();
+      final yoklama = ndvi.where((u) => u.path.endsWith('/6/24/20.png')).toList();
+      expect(yoklama.length, kYzDenemeGunu, reason: 'aday + kalan günler, her biri bir kez');
+      expect(yoklama.first, yzNdviYoklamasi(DateTime.utc(2026, 11, 24)));
+      final turkiye = ndvi.where((u) => !u.path.endsWith('/6/24/20.png')).map(gunu).toSet();
+      expect(turkiye, {'2026-11-16'});
+      expect(t.takeException(), isNull);
+    });
+
     testWidgets('bir döşemesi 404 olan gün de atlanıyor', (t) async {
       final g = _Gibs()..durum = (u) => u.path.contains('/2026-11-24/') && u.path.endsWith('/6/25/40.png') ? 404 : 200;
       await t.pumpWidget(_uygulama(_pencere(g)));
@@ -254,10 +276,10 @@ void main() {
       expect(_tarih(t), '23 Kasım 2026');
     });
 
-    testWidgets('yedi gün üst üste 404: blok hiç çizilmiyor', (t) async {
+    testWidgets('kYzDenemeGunu gün üst üste 404: blok hiç çizilmiyor', (t) async {
       final g = _Gibs()..durum = (u) => u.path.contains(kYzNdviKatmani) ? 404 : 200;
       await t.pumpWidget(_uygulama(_pencere(g)));
-      for (var i = 0; i < 12; i++) {
+      for (var i = 0; i < 3 * kYzDenemeGunu; i++) {
         await t.pump();
       }
       expect(g.ndviGunleri.length, kYzDenemeGunu, reason: 'her gün için tek yoklama');

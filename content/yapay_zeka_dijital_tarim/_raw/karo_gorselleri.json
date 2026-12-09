@@ -1,0 +1,32 @@
+{
+  "_ne": "Merkez sayfadaki başlık karolarının görseli (estetik turu, 9 Aralık 2026). Her karo kendi başlığının gorseller.json'daki bir görselini taşır; karo_gorseli_uret.py onu 5:2 kırpıp web/yz/karo/<slug>.webp yazar ve yz_karo_gorselleri.g.dart'ı üretir. odak: kırpmanın kaydığı yer (0 sol/üst, 1 sağ/alt). Görsel gorseller.json'dan silinirse (kural 12) buradaki kayıt da silinir; üretici eksik görseli durdurur.",
+  "karolar": {
+    "bugun-nerede-duruyoruz": {"gorsel": "b01-turkiye-de-ilaclama-dronu-kayseri", "odak": 0.5},
+    "kavramlar": {"gorsel": "b02-uydu-konumuyla-otomatik-dumenleme", "odak": 0.5},
+    "tarihce": {"gorsel": "b03-landsat-1-uydusu", "odak": 0.4},
+    "toprak-ve-arazi": {"gorsel": "b04-turkiye-de-detayli-toprak-etudu", "odak": 0.5},
+    "tohum-islah-genetik": {"gorsel": "b05-hizli-islah-serasi", "odak": 0.5},
+    "ekim-ve-degisken-oran": {"gorsel": "b06-bitki-ortusu-sensoruyle-azot", "odak": 0.5},
+    "sulama-ve-su": {"gorsel": "b07-dijital-sulama-yonetim-sistemi-disu", "odak": 0.5},
+    "goruntu-isleme-ve-hedefli-ilaclama": {"gorsel": "b08-john-deere-see-spray-ultimate", "odak": 0.5},
+    "urun-izleme-ve-verim-tahmini": {"gorsel": "b09-turkiye-olceginde-arazi-ortusu-ve", "odak": 0.92},
+    "hasat-ve-robotik": {"gorsel": "b10-sweeper-biber-hasat-robotu", "odak": 0.5},
+    "hasat-sonrasi": {"gorsel": "b11-optik-lazer-ayiklama-makinesi", "odak": 0.5},
+    "hayvancilik": {"gorsel": "b12-sagim-robotu", "odak": 0.5},
+    "sera-ve-kontrollu-ortam": {"gorsel": "b13-turkiye-de-jeotermal-isitmali-modern", "odak": 0.5},
+    "su-urunleri": {"gorsel": "b14-turkiye-de-deniz-kafeslerinde-balik", "odak": 0.5},
+    "ormancilik": {"gorsel": "b15-uydudan-orman-yangini-manavgat-ve", "odak": 0.5},
+    "pazar-fiyat-tedarik": {"gorsel": "b16-toptanci-hali", "odak": 0.5},
+    "iklim-risk-sigorta": {"gorsel": "b17-uydudan-kuraklik-izleme-turkiye-de", "odak": 0.5},
+    "danismanlik-ve-dil-modelleri": {"gorsel": "b18-africarice-in-riceadvice-uygulamasi", "odak": 0.5},
+    "uydu-ve-uzaktan-algilama": {"gorsel": "b19-imece-yer-gozlem-uydusu", "odak": 0.5},
+    "sensorler-ve-iot": {"gorsel": "b20-lorawan-ile-calisan-traktor-izleme", "odak": 0.5},
+    "veri-sahiplik-platform": {"gorsel": "b21-2025-genel-tarim-sayimi-nin-saha", "odak": 0.5},
+    "dunyada-durum": {"gorsel": "b22-kisan-e-mitra-sohbet-robotunun", "odak": 0.5},
+    "turkiyede-durum": {"gorsel": "b23-uzaktan-algilamayla-urun-belirleme", "odak": 0.5},
+    "mevzuat-ve-politika": {"gorsel": "b24-otonom-mobil-tarim-makinesi", "odak": 0.5},
+    "turkiye-dizini": {"gorsel": "b25-agcurate-platformu-uydu-ve-makine", "odak": 0.5},
+    "riskler-ve-sinirlar": {"gorsel": "b26-tanzanya-tarla-deneyinden-manyok", "odak": 0.5},
+    "basarisizliklar-ve-abartilar": {"gorsel": "b27-appharvest-in-morehead-sera-ciftligi", "odak": 0.5}
+  }
+}

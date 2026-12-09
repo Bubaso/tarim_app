@@ -19,13 +19,17 @@ import 'yz_tasarim.dart';
 ///     ve sınırlar ("© OpenStreetMap contributors, Natural Earth"). İkisi de
 ///     `GoogleMapsCompatible_Level9` matrisinde; z6'da 5 × 3 döşeme.
 ///   · Tarih: varsayılan en son yayımlanmış gün. Aday dünün UTC tarihi;
-///     döşeme 404 dönerse bir gün geri, en çok [kYzDenemeGunu] gün (arşivdeki
-///     boş günler de böyle atlanıyor). GIBS'in verdiği TEK tarih yazılıyor:
-///     bileşiğin hangi 8 günü kapsadığı GIBS'in belgelerinde yazmıyor.
+///     yayımlanmamışsa (404) geriye, en çok [kYzDenemeGunu] gün (arşivdeki
+///     boş günler de böyle atlanıyor). Yoklama okyanustaki küçük bir döşemeyle
+///     ([yzNdviYoklamasi], ~1 KB): önce aday tek başına, yoksa kalan günler
+///     aynı anda (9 Aralık 2026: yayımlanmış en son gün 8 gün gerideydi,
+///     sırayla yoklama kapağı saniyelerce boş bırakıyordu). GIBS'in verdiği
+///     TEK tarih yazılıyor: bileşiğin hangi 8 günü kapsadığı GIBS'in
+///     belgelerinde yazmıyor.
 ///   · Kaydırıcı: son 12 ay, 13 aylık durak (her ayın aynı günü; ilki ile
 ///     sonuncusu bir yıl arayla). Sürüklerken tarih anında, döşemeler
 ///     300 ms durunca ya da bırakınca.
-///   · Hata (404 dışı yanıt, ağ yok, art arda 7 gün 404): ilk yüklemede blok
+///   · Hata (404 dışı yanıt, ağ yok, art arda [kYzDenemeGunu] gün 404): ilk yüklemede blok
 ///     hiç çizilmez; sonradan seçilen tarih yüklenemezse kaydırıcı gösterilen
 ///     tarihe döner. Yükleme boyunca aynı boyda yer tutucu.
 ///   · Döşemeler tek tuvalde, kenar yumuşatmasız çiziliyor: ölçeklenince
@@ -52,7 +56,10 @@ const String kYzGibsMatrisi = 'GoogleMapsCompatible_Level9';
 const int kYzDosemeBoyu = 256;
 
 /// En son tarih yayımlanmamışsa (404) geriye kaç gün deneniyor (hedef dahil).
-const int kYzDenemeGunu = 7;
+/// 7'ydi; 9 Aralık 2026'da GIBS'te yayımlanmış en son gün 1 Aralık'tı (dünden
+/// 8 gün geri): yedi gün yetmedi, pencere hem §19'da hem kapakta gizlendi.
+/// Her boş gün tek bir küçük 404 yoklaması.
+const int kYzDenemeGunu = 16;
 
 /// Kaydırıcının kapsadığı ay sayısı (durak sayısı bir fazlası).
 const int kYzAySayisi = 12;
@@ -148,6 +155,11 @@ List<DateTime> yzDuraklar(DateTime enSon) => [for (var k = kYzAySayisi; k >= 0; 
 Uri yzNdviDosemesi(DateTime gun, int z, int y, int x) =>
     Uri.parse('$kYzGibsWmts/$kYzNdviKatmani/default/${yzGibsTarih(gun)}/$kYzGibsMatrisi/$z/$y/$x.png');
 
+/// Günün yayımlanıp yayımlanmadığını soran döşeme: Kuzey Atlas
+/// okyanusunda (z6, satır 24, sütun 20), içi boş, ~1 KB. Yayımlanmamış gün
+/// GIBS'te her döşemede 404.
+Uri yzNdviYoklamasi(DateTime gun) => yzNdviDosemesi(gun, kYzKesitDuzeyi, 24, 20);
+
 Uri yzSinirDosemesi(int z, int y, int x) =>
     Uri.parse('$kYzGibsWmts/$kYzSinirKatmani/default/$kYzGibsMatrisi/$z/$y/$x.png');
 
@@ -241,9 +253,20 @@ List<(double, String)> yzLejantYerleri(double genislik, bool en, double Function
 // ── Pencere ─────────────────────────────────────────────────────────────
 
 class YzUzaydanBugun extends StatefulWidget {
-  const YzUzaydanBugun({super.key, required this.en, this.dosemeSaglayici, this.simdi});
+  const YzUzaydanBugun(
+      {super.key, required this.en, this.dosemeSaglayici, this.simdi, this.kapak = false, this.kapakDokunus});
 
   final bool en;
+
+  /// Merkez sayfanın kapağı (estetik turu, kullanıcı 9 Aralık 2026): aynı
+  /// harita, en son gün; kaydırıcı yok. Künye ve kaynak altında, masaüstünde
+  /// lejant da. Yüklenemezse kapakta hiçbir şey çizilmez, giriş yazısı
+  /// tek başına kalır.
+  final bool kapak;
+
+  /// Kapakta haritaya ve "Son 12 ay" bağlantısına dokununca (§19'daki
+  /// pencere).
+  final VoidCallback? kapakDokunus;
 
   /// Döşemenin görsel sağlayıcısı; yoksa [saglayici] (ağdan).
   final ImageProvider Function(Uri adres)? dosemeSaglayici;
@@ -381,21 +404,31 @@ class _YzUzaydanBugunState extends State<YzUzaydanBugun> {
       }
       _sinir = g;
     }
-    final (oy, ox) = k.orta;
-    for (final gun in yzDenenecekGunler(_duraklar[durak])) {
-      // Önce bir döşeme: gün yayımlanmamışsa 15 istek boşa gitmesin.
-      final yoklama = await _coz(yzNdviDosemesi(gun, k.z, oy, ox));
-      if (!gecerli()) {
-        yoklama.bilgi?.dispose();
-        return;
+    // Yoklama: önce aday gün tek başına (çoğunlukla yayımlanmış); gerekirse
+    // kalan günler aynı anda. Gün yayımlanmamışsa 15 döşeme boşa istenmiyor.
+    final gunler = yzDenenecekGunler(_duraklar[durak]);
+    final yoklamalar = <_Cozum>[];
+    Future<bool> yokla() async {
+      final yeni = yoklamalar.isEmpty
+          ? [await _coz(yzNdviYoklamasi(gunler.first))]
+          : await Future.wait([for (final gun in gunler.skip(yoklamalar.length)) _coz(yzNdviYoklamasi(gun))]);
+      for (final y in yeni) {
+        y.bilgi?.dispose();
       }
+      yoklamalar.addAll(yeni);
+      return gecerli();
+    }
+
+    for (var i = 0; i < gunler.length; i++) {
+      if (i >= yoklamalar.length && !await yokla()) return;
+      final yoklama = yoklamalar[i];
+      final gun = gunler[i];
       if (yoklama.yok) continue;
       if (yoklama.hata != null) {
         _basarisiz();
         return;
       }
       final (s, g) = await _hepsi([for (final (y, x) in k.dosemeler) yzNdviDosemesi(gun, k.z, y, x)]);
-      yoklama.bilgi?.dispose();
       if (!gecerli()) {
         _birak(g);
         return;
@@ -472,6 +505,7 @@ class _YzUzaydanBugunState extends State<YzUzaydanBugun> {
   @override
   Widget build(BuildContext context) {
     if (_durum == _Durum.gizli) return const SizedBox.shrink();
+    if (widget.kapak) return _kapakCiz(context);
     final en = widget.en;
     final telefon = yzTelefon(context);
     final hareketsiz = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
@@ -566,6 +600,135 @@ class _YzUzaydanBugunState extends State<YzUzaydanBugun> {
           ),
         ),
       ]),
+    );
+  }
+
+  /// Kapak: harita (yüklenince yumuşakça beliriyor), sol üstte adı,
+  /// altında masaüstünde lejant, künye, kaynak ve §19'a bağlantı.
+  Widget _kapakCiz(BuildContext context) {
+    final en = widget.en;
+    final telefon = yzTelefon(context);
+    final hareketsiz = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final hazir = _durum == _Durum.hazir;
+    final gun = _gosterilen ?? _duraklar.last;
+    final kunye = yzUzaydanKunyesi(gun, en);
+    final dokunus = widget.kapakDokunus;
+    final harita = LayoutBuilder(builder: (context, kis) {
+      final w = kis.maxWidth;
+      final h = (w / kYzTurkiyeKesiti.oran).roundToDouble();
+      return SizedBox(
+        width: w,
+        height: h,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(6),
+          child: Stack(children: [
+            const Positioned.fill(child: ColoredBox(color: kYzHaritaZemini)),
+            Positioned.fill(
+              child: Semantics(
+                image: true,
+                label: hazir ? kunye : null,
+                child: AnimatedOpacity(
+                  opacity: hazir ? 1 : 0,
+                  duration: hareketsiz ? Duration.zero : const Duration(milliseconds: 520),
+                  curve: Curves.easeOut,
+                  child: CustomPaint(
+                    key: const ValueKey('yz-uzaydan-kapak-harita'),
+                    painter: _KesitBoyaci(kYzTurkiyeKesiti, _ndvi, _sinir),
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 10,
+              top: 10,
+              child: ExcludeSemantics(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: YzRenk.yuzey.withValues(alpha: 0.88),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Text(en ? 'FROM SPACE TODAY' : 'UZAYDAN BUGÜN',
+                      style: YzYazi.ustEtiket(renk: YzRenk.makine).copyWith(fontSize: 10.5)),
+                ),
+              ),
+            ),
+            if (dokunus != null)
+              Positioned.fill(
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: InkWell(onTap: hazir ? dokunus : null, excludeFromSemantics: true),
+                ),
+              ),
+            // Kenar: tuvalin üstünde ince çizgi.
+            Positioned.fill(
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(color: YzRenk.murekkep.withValues(alpha: 0.12)),
+                  ),
+                ),
+              ),
+            ),
+          ]),
+        ),
+      );
+    });
+    final kunyeYazisi = telefon
+        ? YzYazi.govde(boy: 13, renk: YzRenk.soluk).copyWith(height: 1.35)
+        : YzYazi.govde(boy: 13.5, renk: YzRenk.soluk).copyWith(height: 1.4);
+    final kaynakYazisi = YzYazi.veri(boy: telefon ? 10 : 10.5, renk: YzRenk.soluk);
+    final alt = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (!telefon) ...[
+        const SizedBox(height: 10),
+        _YzNdviLejanti(en: en),
+      ],
+      const SizedBox(height: 8),
+      Text(kunye, style: kunyeYazisi),
+      const SizedBox(height: 2),
+      Text(yzUzaydanKaynagi(en), style: kaynakYazisi),
+      if (dokunus != null)
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Semantics(
+            link: true,
+            child: InkWell(
+              onTap: hazir ? dokunus : null,
+              borderRadius: BorderRadius.circular(4),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 40),
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 2, right: 8),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Flexible(
+                      child: Text(en ? 'Slide through the last 12 months' : 'Son 12 ayı kaydırarak inceleyin',
+                          style: GoogleFonts.outfit(fontSize: 13.5, fontWeight: FontWeight.w600, color: YzRenk.makine)),
+                    ),
+                    const SizedBox(width: 4),
+                    const Icon(Icons.arrow_forward_rounded, size: 16, color: YzRenk.makine),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+        ),
+    ]);
+    return Column(
+      key: const ValueKey('yz-uzaydan-kapak'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        harita,
+        // Künye yer tutuyor ama gün belli olana dek görünmüyor.
+        ExcludeSemantics(
+          excluding: !hazir,
+          child: AnimatedOpacity(
+            opacity: hazir ? 1 : 0,
+            duration: hareketsiz ? Duration.zero : const Duration(milliseconds: 320),
+            child: alt,
+          ),
+        ),
+      ],
     );
   }
 
