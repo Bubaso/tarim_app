@@ -1,6 +1,6 @@
 {
   "_ne": "§22 Dünyada durum: bölge bölge — kilitli kayıt",
-  "guncellendi": "2026-11-17",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Her kaynağın `alinti` listesi belgenin kendisinden BİREBİR; dogrula_alintilar.py her birini `dosya`da arar.",
   "_nitelik_tanimi": {
     "RESMI": "Devletin, istatistik kurumunun ya da hükümetler arası kuruluşun resmî yayını",
@@ -289,6 +289,44 @@
         "Designate a centre of excellence to conduct research and build a knowledge base on use cases in agriculture on the continent to facilitate the sharing of experiences and solutions.",
         "In Africa, the rapid adoption of smartphones and increased use of the Internet, which has jumped from 20% in 2015 to 40% in 2023",
         "Data from the Center of Intellectual Property and Information Technology Law (CIPIT) shows that Africa has more than 2,400 organisations working on AI innovation, 41% of which are startups operating in various industries, including health, agriculture, education, law, and insurance."
+      ]
+    },
+    "hindistan_pib_2026_agristack_aralik": {
+      "nitelik": "RESMI",
+      "kunye": "Press Information Bureau (PIB Research), Hindistan Hükümeti. 5 Aralık 2026. AgriStack — Building Digital Public Infrastructure for Indian Agriculture (arka plan notu). Release ID 2345904. Yeni Delhi.",
+      "adres": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345904&reg=3&lang=1",
+      "dosya": "kaynak_dosyalari/pib_2026_agristack.html",
+      "kimlik_crore_2026_11": 11.64,
+      "kimlik_milyon_2026_11": 116.4,
+      "_turetme": "116,4 milyon = 11,64 crore × 10 milyon (1 crore = 10 milyon; kayıttaki hindistan_pib_2026_agristack).",
+      "alinti": [
+        "As of 30 November 2026, the Government had achieved its target of creating 11.64 crore Farmer IDs, five months ahead of schedule."
+      ]
+    },
+    "israil_iia_2026": {
+      "nitelik": "RESMI",
+      "kunye": "Israel Innovation Authority. 2026. Annual Report: The State of High-Tech 2026. Mayıs 2026.",
+      "adres": "https://innovationisrael.org.il/en/wp-content/uploads/sites/3/2026/05/The-State-of-High-Tech-2026Eng.pdf",
+      "dosya": "kaynak_dosyalari/iia_2026_state_of_hightech.pdf",
+      "otorite_payi_tarim_gida_su_yuzde": 11,
+      "ozel_sermaye_payi_tarim_gida_su_yuzde": 1,
+      "veri_yili": 2025,
+      "_not": "Kategori 2025 raporundan farklı: tarım teknolojisi, gıda teknolojisi ve su (enerji yok); 2025 raporundaki %23/%4 ile karşılaştırılmaz.",
+      "alinti": [
+        "The fields of agri-tech, food-tech and water also account for about 11% of the Authority’s investments, compared with only about 1% of private capital investments.",
+        "Distribution of Innovation Authority and Private Sector Investments in Early Stages, by field, 2025 (%)"
+      ]
+    },
+    "ab_2026_edic_tarim_gida": {
+      "nitelik": "RESMI",
+      "kunye": "Avrupa Komisyonu (Shaping Europe's digital future). 1 Ekim 2026. EDIC for Agri-Food launched to support digital innovation across Europe's food and agriculture sector.",
+      "adres": "https://digital-strategy.ec.europa.eu/en/news/edic-agri-food-launched-support-digital-innovation-across-europes-food-and-agriculture-sector",
+      "dosya": "kaynak_dosyalari/ab_2026_edic_agrifood.html",
+      "alinti": [
+        "Publication 01 October 2026",
+        "The European Digital Infrastructure Consortium for Agri-Food (EDIC for Agri-Food) has officially been established",
+        "The EDIC for Agri-Food brings together Austria, Croatia, Finland, France, Italy, the Netherlands, Poland, Romania, Slovenia and the region of Flanders alongside observers Germany, Ireland, Latvia and Spain.",
+        "One of the first missions of the EDIC for Agri-Food will be to develop a common Digital Farm ID."
       ]
     }
   },

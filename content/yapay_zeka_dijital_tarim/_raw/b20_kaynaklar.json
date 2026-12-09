@@ -1,6 +1,6 @@
 {
   "_ne": "§20 Sensörler ve tarımsal nesnelerin interneti — kilitli kayıt",
-  "guncellendi": "2026-11-17",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Her kaynağın `alinti` listesi belgenin kendisinden BİREBİR; dogrula_alintilar.py her birini `dosya`da arar.",
   "_nitelik_tanimi": {
     "HAKEMLI": "Hakemli dergide yayımlanmış çalışma",
@@ -216,6 +216,19 @@
         "Dünya Bankası tarafından finanse edilen “Türkiye İklim, Akıllı ve Rekabetçi Tarımsal Büyüme Projesi”",
         "TAGEM&FAO Teknik İş birliği Projesi olan Dijital Köyler Girişimi ( Digital Villages Initiative-DVI) 2023 yılında başlatılan ve faydalanıcıları Arnavutluk, Bosna Hersek, Gürcistan ve Türkiye olan Proje",
         "31.12.2025 yılında tamamlanan proje kapsamında Ankara Güdül-Boyalı'da Bir köy Dijital Merkezi oluşturularak kullanıcıların hizmetine sunulmuştur."
+      ]
+    },
+    "uab_2025_faaliyet_raporu": {
+      "nitelik": "RESMI",
+      "kunye": "T.C. Ulaştırma ve Altyapı Bakanlığı. Şubat 2026. 2025 Yılı Faaliyet Raporu. Ankara.",
+      "adres": "https://www.uab.gov.tr/media/xt0poywx/2025-yili-faaliyet-raporu.pdf",
+      "dosya": "kaynak_dosyalari/uab_2025_faaliyet_raporu.pdf",
+      "mobil_yeni_yerlesim_2025": 179,
+      "mobil_toplam_yerlesim_2025": 3700,
+      "_not": "Bakan'ın Şubat 2025'te andığı 233 yerleşimlik plan bu raporda geçmiyor; rapor 2025'te 179 yerleşime altyapı götürüldüğünü yazıyor. Aynı raporun sabit kablosuz rakamı (yaklaşık 1.500 yerleşim ve 489 askerî birlik/karakol) metindeki 2.044 ile tutmuyor; metin sabit kablosuz rakamını değiştirmedi (farklı sayım olabilir).",
+      "alinti": [
+        "Evrensel hizmet kapsamında mobil haberleşme altyapısı kurulan mevcut 3.521 yerleşim yerine ilave olarak 2025 yılında 179 yerleşim yerine daha altyapı götürülmüştür.",
+        "Evrensel hizmet kapsamında mobil haberleşme hizmeti götürülen toplam yerleşim yeri sayısı 3.700’e ulaşmıştır."
       ]
     }
   },

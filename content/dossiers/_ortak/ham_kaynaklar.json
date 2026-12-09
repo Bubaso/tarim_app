@@ -3,8 +3,8 @@
  "_neden": "Ham PDF/ZIP/fotoğraflar .git'i 581 MB'a çıkardı ve push'lar zaman aşımına uğramaya başladı (12 Kasım 2026'da 408).",
  "_uyari": "git rm --cached GEÇMİŞİ küçültmez; eski blob'lar .git içinde kalır. Küçültmek geçmişi yeniden yazıp force-push demek, yapılmadı.",
  "_tarih": "2026-12-08",
- "dosya_sayisi": 665,
- "toplam_bayt": 1675371012,
+ "dosya_sayisi": 700,
+ "toplam_bayt": 1740699494,
  "kaynak_adresi_olmayan": 78,
  "dosyalar": [
   {
@@ -7201,6 +7201,426 @@
     "lisans": "kamu belgesi (Tarım ve Orman Bakanlığı)",
     "lisans_adresi": null,
     "_not": "BİRİNCİL — TAGEM'e bağlı enstitünün sitesi; proje ortaklığı duyurusu."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/ab_2023_makine_tuzugu_duzeltme.html",
+   "bayt": 16322,
+   "sha256": "4ed0f240b8b721eaf089f4f9933fb7e5b3cffc3fd90c447ec7cb9ca435a7dca0",
+   "kaynak": {
+    "adres": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1230R(01)",
+    "atif": "Avrupa Birliği",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi. EUR-Lex komut satırı isteklerine 202 boş sayfa döndürüyor; sayfa tarayıcıda açılıp belge (document.outerHTML) kaydedildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/ab_2025_otp_sadelestirme_pecons49.pdf",
+   "bayt": 655688,
+   "sha256": "84bd727cabbc05318f12cef136ebfe57d7d7e83ddbb48526000967283bb1da6f",
+   "kaynak": {
+    "adres": "https://data.consilium.europa.eu/doc/document/PE-49-2025-INIT/en/pdf",
+    "atif": "Avrupa Birliği",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/ab_2026_edic_agrifood.html",
+   "bayt": 52904,
+   "sha256": "6f4983e7544ef7606dba48828c2bf0ddd6a216e1c77b4f3e21b7f88d42741f0e",
+   "kaynak": {
+    "adres": "https://digital-strategy.ec.europa.eu/en/news/edic-agri-food-launched-support-digital-innovation-across-europes-food-and-agriculture-sector",
+    "atif": "Avrupa Birliği",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/ankara_ilm_2026_beyan_kontrol.html",
+   "bayt": 192393,
+   "sha256": "0ac8fa95af25492e2a3a17191b9d13fb7a9057c56e7a54a006c95da3981515f2",
+   "kaynak": {
+    "adres": "https://ankara.tarimorman.gov.tr/Duyuru/401/2026-Yili-Uzaktan-Algilama-Ve-Yapay-Zek%C3%A2-Destekli-Urun-Tespiti-Beyan-Kontrol-Raporlari-Askiya-Cikarilmistir",
+    "atif": "Ankara İl Tarım ve Orman Müdürlüğü",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/bm_2026_sdg_hedef14.html",
+   "bayt": 64533,
+   "sha256": "14d9b50e72ca2559fff7007acbe5d93836ac50ddd725f6bdad5380c039b3814e",
+   "kaynak": {
+    "adres": "https://unstats.un.org/sdgs/report/2026/goal-14/",
+    "atif": "Birleşmiş Milletler",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/bsgm_2026_bagis_19m.html",
+   "bayt": 102082,
+   "sha256": "41fb54d206ddbeb56defde98db7bbba6e0537bf2c35317bb1bc477e32294b9cc",
+   "kaynak": {
+    "adres": "https://www.tarimorman.gov.tr/BSGM/Duyuru/226/Yeni-Bagis-Cihazi-Takilmamis-19-Metre-Ve-Uzeri-Balikci-Gemi-Sahibi_donatanlarinin-Dikkatine",
+    "atif": "T.C. Tarım ve Orman Bakanlığı, Balıkçılık ve Su Ürünleri Genel Müdürlüğü",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/db_2025_tucsap_kredi_degisiklik.pdf",
+   "bayt": 510916,
+   "sha256": "4e32bdc0d9132cd946be7e862fbe489bd345e2cf1af9a35b74d0c4a5e1730367",
+   "kaynak": {
+    "adres": "https://documents.worldbank.org/curated/en/099010526090513027/pdf/P175011-932de55e-c7b7-41d7-b530-9ac4cf1255a3.pdf",
+    "atif": "Dünya Bankası",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/db_2025_tucsap_yeniden_yapilandirma.pdf",
+   "bayt": 519279,
+   "sha256": "756472dfe6adaf2140521a9fe785eb73f232cedb409e9f62e2cb2432e3cae38d",
+   "kaynak": {
+    "adres": "https://documents.worldbank.org/curated/en/099122325135030554/pdf/P175011-45632189-5743-4d3a-ac18-08331fbaf107.pdf",
+    "atif": "Dünya Bankası",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/db_2026_small_ai_hindistan.html",
+   "bayt": 27953,
+   "sha256": "1a9b0d6773836e6ae7280215e88ad97485ec49e3c3b0551f08bc145f85756752",
+   "kaynak": {
+    "adres": "https://www.worldbank.org/en/news/feature/2026/08/27/small-ai-transforms-farming-in-india",
+    "atif": "Dünya Bankası",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/db_2026_tucsap_isr8.pdf",
+   "bayt": 166400,
+   "sha256": "04588af7092cdc072842883caa7e4db16122e2b08755effc4be075d3cfd33bd3",
+   "kaynak": {
+    "adres": "https://documents.worldbank.org/curated/en/099060826080542544/pdf/P175011-7fa73cc7-9b37-434a-a943-a76bc604da49.pdf",
+    "atif": "Dünya Bankası",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/esa_2026_s2a_kampanya.html",
+   "bayt": 112708,
+   "sha256": "b0469982e73cc795bdd67bc041b8536c9fdde2b8ba4ab93832a34370d2e931a3",
+   "kaynak": {
+    "adres": "https://sentinels.copernicus.eu/-/sentinel-2a-extension-campaign-prolonged-until-the-end-of-2026",
+    "atif": "ESA / Copernicus",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/fao_2026_sofia_bulten.html",
+   "bayt": 68437,
+   "sha256": "c29e5f072aaa96f95069d6b2080549672d16fcc2211ede6e93288df414e29ef3",
+   "kaynak": {
+    "adres": "https://www.fao.org/newsroom/detail/sofia-2026--global-fisheries-and-aquaculture-production-reaches-new-highs/en",
+    "atif": "FAO",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/gao_2026_gida_tarim_siber.html",
+   "bayt": 275248,
+   "sha256": "d3e5395b00e3e9a8eb463e3a29378c52557f90e13c36771b66ea58c528669ecf",
+   "kaynak": {
+    "adres": "https://files.gao.gov/reports/GAO-27-108656/index.html",
+    "atif": "U.S. Government Accountability Office",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/gunduz_2024_kamkat_robot.pdf",
+   "bayt": 2015623,
+   "sha256": "6760f3679b4b972ee91b543add67a7005b982c68c075ee6e4c6aa8aee88e7a32",
+   "kaynak": {
+    "adres": "https://dergipark.org.tr/tr/download/article-file/2750006",
+    "atif": "Gazi Üniversitesi Mühendislik Mimarlık Fakültesi Dergisi (DergiPark)",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/haygem_2025_genomik_destek.html",
+   "bayt": 170607,
+   "sha256": "61bf670532890149f6876d957c3125ef8c226a9acbf12bdfd4a631b5c1fc009d",
+   "kaynak": {
+    "adres": "https://www.tarimorman.gov.tr/HAYGEM/Haber/388/2024-2026-Yillarinda-Yapilacak-Hayvancilik-Desteklemelerine-Iliskin-Cumhurbaskanligi-Karari-Yayinlandi",
+    "atif": "T.C. Tarım ve Orman Bakanlığı, Hayvancılık Genel Müdürlüğü",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/ibb_2026_iyi_tarim_izmir.html",
+   "bayt": 390313,
+   "sha256": "4fb07ef1bca2de544f417ca4bd4478f146f20f00f26148373876881cc6da850c",
+   "kaynak": {
+    "adres": "https://www.izmir.bel.tr/tr/Haberler/izmirli-ciftcinin-dijital-yol-arkadasi-iyi-tarim-izmir/59747/156",
+    "atif": "İzmir Büyükşehir Belediyesi",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/iea_2026_energy_ai_ozet.html",
+   "bayt": 374548,
+   "sha256": "adbbbd92c0bd68af952633c8031c379e7ad78f0898774a5d212ecb29e3aa19ea",
+   "kaynak": {
+    "adres": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+    "atif": "IEA",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/iia_2026_state_of_hightech.pdf",
+   "bayt": 17875983,
+   "sha256": "1c201602dd7e268b5ba749e15a79974c58475c9b502254571bf9f09bb9e6eec8",
+   "kaynak": {
+    "adres": "https://innovationisrael.org.il/en/wp-content/uploads/sites/3/2026/05/The-State-of-High-Tech-2026Eng.pdf",
+    "atif": "Israel Innovation Authority",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/kacir_2026_bilge_sektorel.html",
+   "bayt": 52582,
+   "sha256": "154930a81c6e6d9a8d7b31d70ddc5552544154912337daff09e30c5e350ac40d",
+   "kaynak": {
+    "adres": "https://mehmetfatihkacir.com/haber/turkiyenin-yerli-dil-modeli-bilge-gelistiricilerin-kullanimina-aciliyor",
+    "atif": "Sanayi ve Teknoloji Bakanı M. F. Kacır (resmî site)",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/koparan_2025_kiraz_tez.html",
+   "bayt": 622422,
+   "sha256": "19324b0fbe5bd036b2f8fbe34faeec9a2e525a5e83f1fcf0deda59227890b307",
+   "kaynak": {
+    "adres": "http://hdl.handle.net/20.500.12575/94190",
+    "atif": "Ankara Üniversitesi açık arşivi",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/pib_2026_agristack.html",
+   "bayt": 264545,
+   "sha256": "36b2518e80d76d9d1c00ff54bbe5b8049c1ce528858023a3b974c874c7dcecd4",
+   "kaynak": {
+    "adres": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345904&reg=3&lang=1",
+    "atif": "Press Information Bureau, Hindistan Hükümeti",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/tarsim_2026_parsel_bazli.html",
+   "bayt": 35480,
+   "sha256": "f07d61ee4be044de4a042407c33a702c7cdf903fe4bd567c765a36f4f2c66c5d",
+   "kaynak": {
+    "adres": "https://www.tarsim.gov.tr/haber-duyuru/TarmveOrmanBakanmzSaynIbrahimYUMAKLIDevletDestekliTarmSigortalarnnKapsamnHerGeenGnGeniletiyoruz",
+    "atif": "TARSİM",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/ticaret_2026_yesil_mutabakat_duyuru.html",
+   "bayt": 63720,
+   "sha256": "090511fb208b05897227acbd5dc71d3f1d8347607c7fb9e796fbf2ee1c82f8c3",
+   "kaynak": {
+    "adres": "https://ticaret.gov.tr/haberler/yesil-mutabakat-eylem-plani-20262030-yayimlandi",
+    "atif": "T.C. Ticaret Bakanlığı",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/ticaret_2026_yesil_mutabakat_eylem_plani.pdf",
+   "bayt": 24722970,
+   "sha256": "490c1415262053a9619324b34ee81a37b127a6290d4b624c3e9bfccc1530a5d5",
+   "kaynak": {
+    "adres": "https://ticaret.gov.tr/data/6af2bb11269de173e872a5f6/Ye%C5%9Fil%20Mutabakat%20Eylem%20Plan%C4%B1%20(2026%20-%202030)_Son.pdf",
+    "atif": "T.C. Ticaret Bakanlığı",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/tob_2026_butce_tbmm.html",
+   "bayt": 272978,
+   "sha256": "426c41e9fda4926944c3cf54d2a1fd3cb5541642b3965206ce62b1facb72e8f5",
+   "kaynak": {
+    "adres": "https://www.tarimorman.gov.tr/Haber/7402",
+    "atif": "T.C. Tarım ve Orman Bakanlığı",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/tob_2026_buyukbas_destek_tablosu.html",
+   "bayt": 319220,
+   "sha256": "6669199d94051ed7dc661ce81ca1e3e586d2dd67c5ec8685300bff75d4495192",
+   "kaynak": {
+    "adres": "https://www.tarimorman.gov.tr/Konular/Tarimsal-Destekler/Hayvancilik-Desteklemeleri/b%C3%BCy%C3%BCkba%C5%9F-hayvanc%C4%B1l%C4%B1k-desteklemeleri",
+    "atif": "T.C. Tarım ve Orman Bakanlığı",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/tob_2026_gekis_kars.html",
+   "bayt": 244924,
+   "sha256": "f386d80e3565f887725c5b3a66e507d6b96a8cde45cf22078226cbd29e0ef076",
+   "kaynak": {
+    "adres": "https://www.tarimorman.gov.tr/Haber/7211/Bakan-Yumakli-Acikladi-17-Milyon-Buyukbasa-Dijital-Kupe-Geliyor",
+    "atif": "T.C. Tarım ve Orman Bakanlığı",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/tob_2026_milli_vizyon_zirvesi.html",
+   "bayt": 275175,
+   "sha256": "2de8d04ea092eada990cf2cc02dd6563dd54e0d20a3891772ea66aa18cc10652",
+   "kaynak": {
+    "adres": "https://www.tarimorman.gov.tr/Haber/7405",
+    "atif": "T.C. Tarım ve Orman Bakanlığı",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/trgm_2026_lpis_cks_kontrol.html",
+   "bayt": 121752,
+   "sha256": "7b4e3096cecfe03347c0eacd474f4bafb7af883f8fd00d452ea4b1450d3decf3",
+   "kaynak": {
+    "adres": "https://www.tarimorman.gov.tr/TRGM/Haber/995/Lpis-Sureclerinde-Veri-Dogrulugu-Ve-Saha-Kontrolu-Icin-Yol-Haritasi-Belirlendi",
+    "atif": "T.C. Tarım ve Orman Bakanlığı, Tarım Reformu Genel Müdürlüğü",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/trgm_2026_takis_egitim.html",
+   "bayt": 239381,
+   "sha256": "3ccb76979ca3ed9eaf9b4aa66de2e586100c4b7f309055f8305becbe833e9525",
+   "kaynak": {
+    "adres": "https://www.tarimorman.gov.tr/Haber/7435",
+    "atif": "T.C. Tarım ve Orman Bakanlığı, Tarım Reformu Genel Müdürlüğü",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/tubitak_uzay_2025_gokturk2b.html",
+   "bayt": 417708,
+   "sha256": "d8320472cd2b0226a2db6bb7ec4c244047cc7d327c5abe22a0fa94e4e1b7b21c",
+   "kaynak": {
+    "adres": "https://uzay.tubitak.gov.tr/imece-uydusu-gokturk-2b-adiyla-hava-kuvvetleri-komutanligi-envanterine-alindi/",
+    "atif": "TÜBİTAK UZAY",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/tubitak_uzay_imece2_3.html",
+   "bayt": 670948,
+   "sha256": "56923773b5a1d7a1e23890822d3e3c3bd27e28dabd2e6cddf5a2bfb96b4ddb64",
+   "kaynak": {
+    "adres": "https://uzay.tubitak.gov.tr/en/imece-2-ve-imece-3/",
+    "atif": "TÜBİTAK UZAY",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/uab_2025_faaliyet_raporu.pdf",
+   "bayt": 8794562,
+   "sha256": "c2a53d8cfdfef04cceba5c73d581c70d95869a2711e1fdbaaa4f62ed0a2595e1",
+   "kaynak": {
+    "adres": "https://www.uab.gov.tr/media/xt0poywx/2025-yili-faaliyet-raporu.pdf",
+    "atif": "T.C. Ulaştırma ve Altyapı Bakanlığı",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/usgs_2024_landsat_degerleme_2023.pdf",
+   "bayt": 4413396,
+   "sha256": "1acbd99ea13c82db4281a4f5f48f3ec8e3595f9a169421cbc1d9a21e4fd2f266",
+   "kaynak": {
+    "adres": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/Economic%20Valuation%20of%20Landsat%20and%20Landsat%20Next%2C%202023_508.pdf",
+    "atif": "U.S. Geological Survey",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — birincil kaynak, yayımlayan kurumun sitesinden indirildi."
+   }
+  },
+  {
+   "yol": "content/yapay_zeka_dijital_tarim/_raw/kaynak_dosyalari/db_2026_tucsap_toprak_etudu_bildirimleri.json",
+   "bayt": 204782,
+   "sha256": "8bdec38d8ada4376984cdddc1488fe55c4c797a0ccf4d360bc51266d272f0334",
+   "kaynak": {
+    "adres": "https://search.worldbank.org/api/v2/procnotices?format=json&project_id=P175011&qterm=soil%20survey&rows=60",
+    "atif": "Dünya Bankası tedarik bildirimleri (Procurement Notices API) — TUCSAP (P175011), toprak etüdü",
+    "lisans": "kamu belgesi / kurumun kendi yayını (kısa alıntı)",
+    "lisans_adresi": null,
+    "_not": "Kapsamlı tarama turu (9 Aralık 2026) — Dünya Bankası'nın kendi tedarik kaydı; W.TRGM.CS1.1-03 ihale ilanı (04.08.2025) ve 15 sözleşme kararı (15-19 Ocak 2026)."
    }
   }
  ],

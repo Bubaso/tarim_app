@@ -1,0 +1,699 @@
+ 
+    
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>TARSİM | Tarım Sigortaları</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Exo&family=Open+Sans:wght@500;700&display=swap"
+          rel="stylesheet">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/solid.css" integrity="sha384-Tv5i09RULyHKMwX0E8wJUqSOaXlyu3SQxORObAI08iUwIalMmN5L6AvlPX2LMoSE" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/fontawesome.css" integrity="sha384-jLKHWM3JRmfMU0A5x5AkjWkw/EYfGUAGagvnfryNV3F9VqM98XiIH7VBGVoxVSc7" crossorigin="anonymous"/>
+
+    <link href="https://fonts.googleapis.com/css2?family=Exo&family=Open+Sans&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/assets/css/main-class.css" rel="stylesheet">
+
+    <link href="https://www.tarsim.gov.tr/assets/pflip/css/pdfflip.css" rel="stylesheet" type="text/css"/>
+    <link rel="stylesheet" href="https://www.tarsim.gov.tr/assets/pflip/css/bookshelf.css"/>
+     
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+    <style>
+    .sub-content{
+    text-align: justify;
+}
+
+.bself {
+  position: relative;
+}
+
+.bself:hover .bself-text {
+  display: block;
+}
+
+
+.bself-text {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.8); /* Arka plan rengi ve opaklık ayarları */
+  padding: 10px;
+  box-sizing: border-box;
+}
+.raf {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1rem;
+  border-radius: 2px;
+  z-index: 1;
+  box-shadow: 0px -5px 3px 0px rgba(170, 170, 170, 0.2), 0px 15px 20px 0px rgba(170, 170, 170, 0.7), 0px 5px 5px 0px rgba(119, 119, 119, 0.3);
+}
+
+.faq-group{
+  font-size:14px;
+}
+
+.faq-group-title{
+  font-size:14px;
+}
+.s-page-h{
+font-size:40px;
+}
+
+.insurance-list{
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 10px 10px;
+    margin:0;
+    list-style:none;
+    width: 100%;
+    height: 100%;
+}
+.insurance-list li{
+    list-style:none;
+    height:100px;
+    margin:0;
+    text-align:center;
+    box-shadow: 0 10px 20px -10px rgb(0 0 0 / 20%);
+    -webkit-transition: all 0.5s;
+    -moz-transition: all 0.5s;
+    -o-transition: all 0.5s;
+    transition: all 0.5s;
+}
+
+.insurance-list li:hover{
+    box-shadow: 0 10px 20px -10px rgb(0 0 0 / 40%);
+
+}
+
+.ins-img {
+    -webkit-transition: -webkit-transform .9s cubic-bezier(.19,1,.22,1);
+    transition: transform .9s cubic-bezier(.19,1,.22,1);
+    max-width: 100%;
+height: auto;
+    border: 0;
+}
+.ins-img:hover {
+    -webkit-transform: scale(1.1);
+    transform: scale(1.1);
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1050;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    outline: 0;
+}
+
+
+.is_shown {
+    opacity: 1 !important;
+    visibility: visible !important;
+    -webkit-transform: scale(1);
+    -ms-transform: scale(1);
+    transform: scale(1);
+    display: block !important
+}
+
+.il-isimleri{
+  position: absolute !important;
+  top: 90% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  padding: 10px !important;
+}
+
+ .bookshelf-2022 {
+      width: 900px;
+      margin: 5rem auto;
+      text-align: center;
+      position: relative;
+    }
+
+    .book-grid-2022 {
+      z-index: 2;
+      position: relative;
+      transform: translateY(-15px);
+    }
+
+    .book-grid-2022 ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .book-grid-2022 ul li {
+      justify-self: center;
+    }
+
+    .book-grid-2022 ul img {
+      display: block;
+      box-shadow: 0px -5px 20px 2px rgba(0, 0, 0, 0.3);
+      width: 100px;
+      height: 150px;
+      -o-object-fit: cover;
+      object-fit: cover;
+    }
+
+    .shelf-shadows-2022 {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1rem;
+      border-radius: 2px;
+      z-index: 1;
+      box-shadow: 0px -5px 3px 0px rgba(170, 170, 170, 0.2), 0px 15px 20px 0px rgba(170, 170, 170, 0.7), 0px 5px 5px 0px rgba(119, 119, 119, 0.3);
+    }
+
+    .shelf-2022 {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1rem;
+      background-color: #f9f9f9;
+      border-radius: 2px;
+      z-index: 3;
+    }
+
+.blog-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; 
+}
+
+.col-lg-3 {
+    flex: 0 0 20%;
+    max-width: 20%;
+    padding: 15px;
+}
+
+.blog-img img {
+    max-width: 100%;
+    height: auto; 
+}
+
+.news-img img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 768px) {
+    .col-lg-3 {
+        flex: 0 0 100%; 
+        max-width: 100%; 
+    }
+}
+
+.sub-content li {
+    line-height: 2; 
+}
+
+.searchResultEl{
+    border-radius:10px;
+    background-color:#F2F2F2;
+    padding:10px;
+}
+
+    </style>
+</head>
+<body onload="setOnLoad()">
+
+<div class="row container mx-auto mt-3">
+  <div class="col-5 col-md-4">
+    <div class="row">
+      <div class="col-md-3 col-6">
+       <a href="https://www.tarimorman.gov.tr/"> <img
+          alt=""
+          src="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=400&type=image/png"
+          width="80px"
+        /></a>
+      </div>
+      <div class="col-md-3 col-6">
+        <a href="https://www.hmb.gov.tr/"><img
+          alt=""
+          src="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=401&type=image/png"
+          width="80px"
+          style="margin-left:0"
+        /></a>
+      </div>
+    </div>
+  </div>
+  <div class="col-2 text-center"></div>
+  <div class="col-5 text-end">
+<a href="https://turkiyeyuzyili.com/anasayfa ">    
+<img
+      src="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=271&type=image/png"
+      width="120"
+    />
+</a>
+  </div>
+</div>
+<hr class="mx-auto d-flex container" style="opacity: 0.1" />
+
+
+<div class="sticky-top" style="z-index:999">
+  <nav class="navbar navbar-expand-lg shadow-sm bg-light navbar-light ">
+    <div class="container">
+      <a class="navbar-brand mb-2" href="/"><img
+              src="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=272&type=image/png"></a>
+      <a class="d-none d-sm-block" href="tel:172"><img src="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=273&type=image/png"></a>
+      <a class="navbar-brand " href="#"></a>
+      <div class="d-flex justify-content-start align-items-center">
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+</div>
+      <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+        <ul class="nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a href="/" class="nav-link">Anasayfa</a>
+          </li>
+          <li class="nav-item" onclick="showMenu('m-aboutUs')">
+            <label class="nav-link" role="button">
+              Hakkımızda
+            </label>
+          </li>
+          <li class="nav-item" onclick="showMenu('m-insurances')">
+            <label class="nav-link" role="button">
+              Sigortalar
+            </label>
+          </li>
+          <li class="nav-item" onclick="showMenu('m-legislation')">
+            <label class="nav-link" role="button">
+              Mevzuat
+            </label>
+          </li>
+          <li class="nav-item">
+         <a href="/subPage/iletisim"><label class="nav-link" style="cursor:pointer">İletişim</label></a> 
+          </li>
+        </ul>
+        <div class="search m-2">
+          <a class=" nav-link" href="/subPage/searchPage">
+<i class="bi bi-search"></i>
+</a>
+        </div>
+        <div class="language">
+          <a class=" nav-link" href="/en"><b>EN</b></a>
+        </div>
+      </div>
+    </div>
+
+  </nav>
+  <div class="menu justify-content-center align-self-center p-5 " id="m-aboutUs">
+    <div class="row">
+      <div class="col-6 d-none d-sm-block">
+        <div class="justify-content-center align-self-center text-center">
+          <img alt="..." class="rounded-4 shadow"
+               height="300" src="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=278&type=image/png" width="400">
+        </div>
+      </div>
+      <div class="col-md-3 col-6 justify-content-center align-self-center">
+        <ul class="list-group">
+
+          <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/kurum-hakkinda">Kurum Hakkında</a></li>
+
+<li class="list-group-item"><a class="hover-underline-animation" href="/subPage/kurum-politikamiz">Kurum Politikamız</a></li>
+
+          <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/misyon-vizyon">Misyon ve Vizyon</a></li>
+
+<li class="list-group-item"><a class="hover-underline-animation" href="/subPage/yonetim-kurulu">Yönetim Kurulu</a></li>
+
+<li class="list-group-item"><a class="hover-underline-animation" href="/subPage/sigorta-sirketleri">Sigorta Şirketleri</a></li>
+
+
+         
+        </ul>
+      </div>
+      <div class="col-md-3 col-6 justify-content-center align-self-center">
+        <ul class="list-group">
+
+
+          <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/kurum-tanitim-sunumu">Kurum Tanıtım Sunumu</a></li>
+
+<li class="list-group-item"><a class="hover-underline-animation" href="/subPage/faaliyet-raporlari">Faaliyet Raporları</a></li>
+
+<li class="list-group-item"><a class="hover-underline-animation" href="/subPage/tanitim-ve-basin-odasi">Tanıtım ve Basın Odası</a></li>
+
+ <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/sikca-sorulan-sorular">Sıkça Sorulan Sorular</a></li>
+
+
+          <li class="list-group-item" style="visibility: hidden">s</li>
+
+
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu justify-content-center align-self-center p-5" id="m-insurances">
+    <div class="row">
+      <div class="col-6 d-none d-sm-block">
+        <div class="justify-content-center align-self-center text-center ">
+          <img alt="..." class="rounded-4 shadow-sm "
+               height="300" src="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=279&type=image/png" width="400">
+        </div>
+      </div>
+      <div class="col-md-3 col-6 justify-content-center align-self-center">
+        <ul class="list-group">
+         <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/bitkisel-urun-sigortasi">Bitkisel Ürün Sigortası</a></li>
+          <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/sera-sigortasi">Sera Sigortası</a></li>
+          <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/koy-bazli-verim-sigortasi">Köy Bazlı Verim Sigortası</a></li>
+          <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/gelir-koruma-sigortasi">Gelir Koruma Sigortası</a></li>          
+          <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/temel-sigorta-paketi">Temel Sigorta Paketi</a></li>
+          <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/katilim-sigortaciligi">Katılım Sigortacılığı</a></li>
+<li class="list-group-item"><a class="hover-underline-animation" href="/subPage/tanimlar">Tanımlar</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3 col-6 justify-content-center align-self-center">
+        <ul class="list-group">
+          
+          <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/buyukbas-hayvan-hayat-sigortasi">Büyükbaş Hayvan Hayat Sigortası</a></li>
+          <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/kucukbas-hayvan-hayat-sigortasi">Küçükbaş Hayvan Hayat Sigortası</a></li>
+          <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/aricilik-sigortasi">Arıcılık Sigortası</a></li>
+          <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/kumes-hayvanlari-sigortasi">Kümes Hayvanları Hayat Sigortası</a></li>
+          <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/su-urunleri-hayat-sigortasi">Su Ürünleri Hayat Sigortası</a></li>
+          <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/ipek-bocegi-sigortasi ">İpek Böceği Sigortası</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu justify-content-center align-self-center p-5" id="m-legislation">
+    <div class="row">
+      <div class="col-6 d-none d-sm-block">
+        <div class="justify-content-center align-self-center text-center">
+          <img alt="..." class="rounded-4"
+               height="300" src="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=280&type=image/png" width="400">
+        </div>
+      </div>
+      <div class="col-md-3 col-6 justify-content-center align-self-center">
+        <ul class="list-group">
+
+     <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/kanunlar">Kanunlar</a></li>
+
+     <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/cumhurbaskani-kararlari">Cumhurbaşkanı Kararları</a></li>
+
+     <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/bakanlar-kurulu-kararlari">Bakanlar Kurulu Kararları</a></li>
+          
+     <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/yonetmelikler">Yönetmelikler</a></li>
+
+     <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/yonergeler">Yönergeler</a></li>
+
+          
+
+          
+        </ul>
+      </div>
+
+
+      <div class="col-md-3 col-6 justify-content-center align-self-center">
+        <ul class="list-group">
+
+<li class="list-group-item"><a class="hover-underline-animation" href="/subPage/mevzuat-ve-duyurular">Mevzuat ve Duyurular</a></li>
+
+<li class="list-group-item"><a class="hover-underline-animation" href="/subPage/genel-sartlar">Genel Şartlar</a></li>
+
+<li class="list-group-item"><a class="hover-underline-animation" href="/subPage/tarife-ve-talimatlar">Tarife ve Talimatlar</a></li>
+
+<li class="list-group-item"><a class="hover-underline-animation" href="/subPage/musterek-sigorta-ve-muafiyetler">Müşterek Sigorta ve Muafiyetler</a></li>
+
+          <li class="list-group-item"><a class="hover-underline-animation" href="/subPage/tehlike-bolgeleri">Tehlike Bölgeleri</a></li>
+
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+    <div class="container" id="banner" ></div>
+    <div class="s-banner container-fluid">
+        <img src="/assets/img/s-banner/sub_carousel_2.jpg" class="img-fluid" width="100%">
+    </div>
+    <div class="container mt-5">
+        <nav style="--bs-breadcrumb-divider: '>>';" aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="/">Anasayfa</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Haberler</li>
+            </ol>
+        </nav>
+    </div>
+<div class="container mb-5">
+    <h1 class="s-page-h text-center">Tarım ve Orman Bakanımız Sayın İbrahim YUMAKLI: "Devlet Destekli Tarım Sigortalarının Kapsamını Her Geçen Gün Genişletiyoruz"</h1>
+    <h4 class="bus-aciklama text-center"></h4>
+</div>
+<section class="sub-content">
+    <div class="container">
+        <div class="row">
+<div class="col-12 col-sm-12 col-md-12 col-lg-12 text-justify sub-main"><div class="text-center mb-5"><img width="600px" src='https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruFile?id=675&type=image/jpeg' alt="..." class="img-thumbnail"></div><p style="margin-top:0cm;text-align:justify"><span style="font-size:12.0pt">Tarım ve Orman Bakanımız Sayın İbrahim YUMAKLI, tarımsal &uuml;retimin en &ouml;nemli sacayaklarından biri olan Devlet Destekli Tarım Sigortaları Havuzu&#39;nun (TARSİM) kapsamının her ge&ccedil;en g&uuml;n genişletildiğini belirterek, 2027 yılından itibaren teminat d&ouml;nemi &ouml;ncesi yaşanan don hadisesine karşı kapsama altına alınan &uuml;r&uuml;n sayısının 9&#39;dan 25&#39;e &ccedil;ıkarıldığını, Temel Sigorta Paketi&#39;ne de 16 &uuml;r&uuml;n daha dahil edilerek teminatın 25 &uuml;r&uuml;ne &ccedil;ıkarıldığı bildirdi.<o:p></o:p></span></p>
+
+<p style="margin-top:0cm;text-align:justify;box-sizing: border-box;margin-bottom:
+1rem"><span style="font-size:12.0pt">Bakanımız Sayın İbrahim YUMAKLI, 2027 yılında uygulanacak TARSİM yeniliklerine ilişkin yazılı a&ccedil;ıklamada bulunarak, iklim krizi ve doğal afetlerin tarım &uuml;zerindeki olumsuz etkilerini en aza indirmeyi hedeflediklerini, &uuml;reticilerin emeklerini g&uuml;vence altına almak i&ccedil;in sigorta kapsamını her ge&ccedil;en yıl daha da b&uuml;y&uuml;tt&uuml;klerini dile getirdi.<o:p></o:p></span></p>
+
+<p style="margin-top:0cm;text-align:justify;box-sizing: border-box;margin-bottom:
+1rem"><strong><span style="font-size:12.0pt;font-family:&quot;Calibri&quot;,sans-serif">16 &Uuml;r&uuml;ne Daha Teminat D&ouml;nemi &Ouml;ncesi Yaşanan Don Hadisesi Teminatı</span></strong><span style="font-size:12.0pt"><o:p></o:p></span></p>
+
+<p style="margin-top:0cm;text-align:justify;box-sizing: border-box;margin-bottom:
+1rem"><span style="font-size:12.0pt">Yeni d&uuml;zenlemeyle birlikte Bitkisel &Uuml;r&uuml;n Sigortası ve Temel Sigorta Paketi&#39;nde teminat kapsamının genişletildiğinin altını &ccedil;izen Bakanımız Sayın İbrahim YUMAKLI, yenilikler hakkında şu bilgileri verdi:<o:p></o:p></span></p>
+
+<p style="margin-top:0cm;text-align:justify;box-sizing: border-box;margin-bottom:
+1rem"><span style="font-size:12.0pt">&ldquo;Daha &ouml;nce kayısı, elma, armut, ayva, şeftali, nektarin, erik, kiraz ve vişne &uuml;r&uuml;nlerinde uygulanan don hadisesi teminatına; ceviz, badem, Trabzon hurması, dut, nar, incir, kivi, h&uuml;nnap, yenid&uuml;nya, muşmula, kızılcık, kuşburnu, alı&ccedil;, ke&ccedil;iboynuzu, muz ve kestane olmak &uuml;zere 16 yeni &uuml;r&uuml;n daha eklendi.<o:p></o:p></span></p>
+
+<p style="margin-top:0cm;text-align:justify;box-sizing: border-box;margin-bottom:
+1rem"><span style="font-size:12.0pt">Ayrıca Gelir Koruma Sigortası kapsamında mevcut buğday, arpa ve &ccedil;avdar &uuml;r&uuml;nlerine ek olarak tritikale de teminat altına alındı. &Uuml;reticilerden gelen talepler doğrultusunda pelemir &uuml;r&uuml;n&uuml; de TARSİM kapsamına d&acirc;hil edilirken, enginar &uuml;r&uuml;n&uuml;nde &ccedil;ok yıllık yetiştiricilikte dolu paket teminat başlangı&ccedil; esasları yeniden belirlendi.&quot;<o:p></o:p></span></p>
+
+<p style="margin-top:0cm;text-align:justify;box-sizing: border-box;margin-bottom:
+1rem"><strong><span style="font-size:12.0pt;font-family:&quot;Calibri&quot;,sans-serif">Tekirdağ, Şanlıurfa ve Kayseri&#39;de Pilot Uygulama</span></strong><span style="font-size:
+12.0pt"><o:p></o:p></span></p>
+
+<p style="margin-top:0cm;text-align:justify;box-sizing: border-box;margin-bottom:
+1rem"><span style="font-size:12.0pt">Bakanımız Sayın İbrahim YUMAKLI, başta kuraklık olmak &uuml;zere &uuml;reticilerimizin K&ouml;y Bazlı Verim Sigortası teminatlarında yer alan &uuml;r&uuml;nlerde yaşanan verim kayıplarını parsel bazında g&uuml;vence altına alan Parsel Bazlı Verim Sigortası&#39;nın pilot olarak Tekirdağ ilinden sonra Şanlıurfa ve Kayseri illerinde de uygulanmaya başlanacağını ve akabinde t&uuml;m T&uuml;rkiye&#39;de hayata ge&ccedil;eceğini a&ccedil;ıkladı. Bunun yanı sıra şeker pancarı tohumluk &uuml;retiminde, yaban domuzunun erkek bitkileri yemesi nedeniyle oluşan verim kayıpları ile baraj kapaklarının a&ccedil;ılması sonucu meydana gelen sel ve su baskını hasarlarının da teminat kapsamına eklendiğini aktardı.&nbsp;<o:p></o:p></span></p>
+
+<p style="margin-top:0cm;text-align:justify;box-sizing: border-box;margin-bottom:
+1rem"><strong><span style="font-size:12.0pt;font-family:&quot;Calibri&quot;,sans-serif">B&uuml;y&uuml;kbaş Hayvan Hayat ve Arıcılık Sigortasında &Ouml;nemli Destekler</span></strong><span style="font-size:12.0pt"><o:p></o:p></span></p>
+
+<p style="margin-top:0cm;text-align:justify;box-sizing: border-box;margin-bottom:
+1rem"><span style="font-size:12.0pt">B&uuml;y&uuml;kbaş Hayvan Hayat Sigortalarında da &uuml;retici lehine kritik adımlar atıldığını ifade eden Bakanımız Sayın İbrahim YUMAKLI, d&uuml;zenlemeleri ş&ouml;yle sıraladı:<o:p></o:p></span></p>
+
+<p style="margin-top:0cm;text-align:justify;box-sizing: border-box;margin-bottom:
+1rem"><span style="font-size:12.0pt">&ldquo;İnfertilite (kısırlık) nedeniyle oluşan mecburi kesim hasarlarında poli&ccedil;e d&ouml;neminde buzağılamış olma şartı, poli&ccedil;e başlangıcından 120 g&uuml;n &ouml;ncesine &ccedil;ekildi.<o:p></o:p></span></p>
+
+<p style="margin-top:0cm;text-align:justify;box-sizing: border-box;margin-bottom:
+1rem"><span style="font-size:12.0pt">Geniş kapsamlı tarifede yetiştiriciler, talepleri halinde buzağılarını 1. g&uuml;nden itibaren sigortalatabilecek.<o:p></o:p></span></p>
+
+<p style="margin-top:0cm;text-align:justify;box-sizing: border-box;margin-bottom:
+1rem"><span style="font-size:12.0pt">S&uuml;re&ccedil;lerin daha şeffaf ve hızlı takibi i&ccedil;in Bakanlığın G&uuml;venli Elektronik K&uuml;pe İzleme Sistemi (GEKİS) ile TARSİM entegrasyonu sağlandı.<o:p></o:p></span></p>
+
+<p style="margin-top:0cm;text-align:justify;box-sizing: border-box;margin-bottom:
+1rem"><span style="font-size:12.0pt">Arıcılık Sigortasında ise kar yağışından kaynaklı heyelan hasarları teminat kapsamına alınırken, kovan bedeli 5.500 TL&#39;den 6.500 TL&#39;ye y&uuml;kseltildi.&quot;<o:p></o:p></span></p>
+
+<p style="margin-top:0cm;text-align:justify;box-sizing: border-box;margin-bottom:
+1rem"><strong><span style="font-size:12.0pt;font-family:&quot;Calibri&quot;,sans-serif">Seracılara ve Gazi Yakınlarına İndirim M&uuml;jdesi</span></strong><span style="font-size:12.0pt"><o:p></o:p></span></p>
+
+<p style="margin-top:0cm;text-align:justify;box-sizing: border-box;margin-bottom:
+1rem"><span style="font-size:12.0pt">Seracılık faaliyetlerini desteklemek amacıyla Sera Sigortasında &ouml;rt&uuml; onarım masrafının 6.500 TL&#39;den 8.500 TL&#39;ye &ccedil;ıkarıldığını vurgulayan Bakanımız Sayın İbrahim YUMAKLI, &ldquo;Modernize edilen seralarda poli&ccedil;e primi &uuml;zerinden %5 prim indirimi uygulanacak olup, risk inceleme &ccedil;alışmalarındaki &ouml;l&ccedil;&uuml;m toleransı %15&#39;ten %20&#39;ye y&uuml;kseltildi. Sosyal destekler kapsamında ise mevcutta şehit yakınları ve gazilere uygulanan indirim imkanı, gazi yakınları i&ccedil;in de ge&ccedil;erli hale getirildi.&quot; ifadelerini kullandı.&nbsp;<o:p></o:p></span></p>
+
+<p style="margin-top:0cm;text-align:justify;box-sizing: border-box;margin-bottom:
+1rem"><span style="font-size:12.0pt">Tarım ve Orman Bakanımız Sayın İbrahim YUMAKLI, tarımsal &uuml;retimin en &ouml;nemli sacayaklarından biri olan tarım sigortaları alanında da t&uuml;m paydaşlarla g&uuml;&ccedil;l&uuml; bir iş birliği i&ccedil;inde, sistemin geliştirilmesine, &uuml;retici ve yetiştiricilerin faaliyetlerinin devamlılığına katkı sağlamak &uuml;zere &ccedil;alışmalar y&uuml;r&uuml;tt&uuml;klerine işaret ederek şunları kaydetti: &ldquo;Tarım Sigortaları Kanunu ile 2006 yılında faaliyetlerine başlayan TARSİM Sistemi, tarım sigortaları alanında d&uuml;nyadaki en başarılı Kamu - &Ouml;zel Sekt&ouml;r - STK iş birliği modellerinden biri haline gelmiştir.&nbsp; Sigortalanabilir ve &ouml;l&ccedil;&uuml;lebilir nitelikteki t&uuml;m risklerin kapsama alınması y&ouml;n&uuml;nde yoğun &ccedil;alışmalar ger&ccedil;ekleştirdiğimiz sistemin teminat kapsamı, risk ve &uuml;r&uuml;n bazında her yıl genişletilmektedir. 2027 yılı d&uuml;zenlemelerimiz ile şemsiyeyi daha da genişletmiş olduk. &Ccedil;alışmalarımızda her zaman b&uuml;y&uuml;k desteğini g&ouml;rd&uuml;ğ&uuml;m&uuml;z Cumhurbaşkanımız Sayın Recep Tayyip ERDOĞAN&#39;a bu vesileyle t&uuml;m &uuml;reticilerimiz adına teşekk&uuml;r ediyorum. Yeni d&uuml;zenlemelerimiz hayırlı, uğurlu ve bereketli olsun.&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <o:p></o:p></span></p>
+</div>        </div>
+    </div>
+</section>
+
+<footer class="footer p-5 mt-5 text-light text-center">
+  <img alt="" src="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=274&type=image/png"><br><br>
+  <p>Sahrayıcedit Mah. Atatürk Cad. No:48 34734
+    Kadıköy / İSTANBUL</p>
+<p>ALO TARSİM 172 - Faks: 0216 322 00 93</p>
+  <div class="row col-md-4 col-12 mx-auto">
+  
+<ul class="mt-1" style="list-style-type: none;display: flex;
+  justify-content: space-between;">
+  <li style="float: left;"> <a href="https://www.facebook.com/tarimsigortalari"> <i
+        class="bi bi-facebook sm-icon col"></i></a> </li>
+  <li style="float: left;"> <a href="https://www.instagram.com/tarim_sigortasi/"> <i
+        class="bi bi-instagram sm-icon col"></i></a> </li>
+  <li style="float: left;"> <a href="https://www.linkedin.com/company/tarsim/"> <i
+        class="bi bi-linkedin sm-icon col"></i></a> </li>
+  <li style="float: left;"> <a href="https://www.youtube.com/@tarsim4534"> <i class="bi bi-youtube sm-icon col"></i></a>
+  </li>
+
+  <li style="float: left;">
+    <a href="https://twitter.com/tarim_sigortasi">
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+        class="bi bi-twitter-x sm-icon col" viewBox="0 0 16 16">
+        <path
+          d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865l8.875 11.633Z" />
+      </svg>
+    </a>
+  </li>
+  <li>
+    <a rel="me" href="https://sosyal.teknofest.app/@tarim_sigortasi">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="30" height="30" role="img" aria-label="Turuncu logo" class="sm-icon col" fill="currentColor">
+
+  <path class="st0" d="M26.61,14.28H1.63v71.55h24.98V14.28ZM31.59,14.28l12.61,36.14,9.56,27.39c1.67,4.8,6.21,8.02,11.29,8.02h16.48l-12.36-35.41-12.62-36.14h-24.97ZM74.18,47.5c0,1.34.22,2.66.66,3.93l11.95,34.4h.4c6.61,0,11.96-5.35,11.96-11.96V14.28h-24.98v33.22Z"/>
+</svg>
+    </a>
+  </li>
+</ul>
+  
+  
+    
+   
+   
+
+  </div>
+  <div class="row mt-5" >
+    <div class="col-md-3">
+      <h5 class="f-header">Hakkımızda</h5>
+      <ul class="f-bullet">
+      	<li><a href="/subPage/kurum-hakkinda" style="text-decoration:none; color:white;">Kurum Hakkında</a></li>
+      	<li><a href="/subPage/kurum-politikamiz">Kurum Politikamız</a></li>
+        <li><a href="/subPage/misyon-vizyon">Misyon ve Vizyon</a></li>
+        <li><a href="/subPage/yonetim-kurulu">Yönetim Kurulu</a></li>
+        <li><a href="/subPage/tanitim-ve-basin-odasi">Tanıtım ve Basın Odası</a></li>
+        <li><a href="/subPage/kurum-tanitim-sunumu">Kurum Tanıtım Sunumu</a></li>
+        <li><a href="/subPage/faaliyet-raporlari">Faaliyet Raporları</a></li>
+        <li><a href="https://web.tarsim.gov.tr/zk/bilgiFormu.jsp?L3oyiwsFoKYZsMdEHz4P4dI5AK2=LKAKJDSD4872">İletişim Formu</a></li>
+        <li><a href="/subPage/sigorta-sirketleri">Sigorta Şirketleri</a></li>
+
+
+      </ul>
+    </div>
+    <div class="col-md-3">
+      <h5 class="f-header">Sigortalar</h5>
+      <ul class="f-bullet">
+        <li><a href="/subPage/bitkisel-urun-sigortasi">Bitkisel Ürün Sigortası</a></li>
+      
+<li><a href="/subPage/sera-sigortasi">Sera Sigortası</a></li>
+<li><a href="/subPage/koy-bazli-verim-sigortasi">Köy Bazlı Verim Sigortası</a></li>  
+<li><a href="/subPage/gelir-koruma-sigortasi">Gelir Koruma Sigortası</a></li>
+<li><a href="/subPage/temel-sigorta-paketi">Temel Sigorta Paketi</a></li>
+<li><a href="/subPage/katilim-sigortaciligi">Katılım Sigortacılığı</a></li>
+<li><a href="/subPage/buyukbas-hayvan-hayat-sigortasi">Büyükbaş Hayvan Hayat Sigortası</a></li>
+<li><a href="/subPage/kucukbas-hayvan-hayat-sigortasi">Küçükbaş Hayvan Hayat Sigortası</a></li>
+<li><a href="/subPage/aricilik-sigortasi">Arıcılık Sigortası</a></li>
+<li><a href="/subPage/kumes-hayvanlari-sigortasi">Kümes Hayvanları Hayat Sigortası</a></li>
+<li><a href="/subPage/su-urunleri-hayat-sigortasi">Su Ürünleri Hayat Sigortası</a></li>     
+<li><a href="/subPage/ipek-bocegi-sigortasi">İpek Böceği Sigortası</a></li>
+        
+       
+
+      </ul>
+    </div>
+    <div class="col-md-3">
+      <h5 class="f-header">Mevzuat</h5>
+      <ul class="f-bullet">
+        <li><a href="/subPage/kanunlar">Kanunlar</a></li>
+        <li><a href="/subPage/yonetmelikler">Yönetmelikler</a></li>
+        <li><a href="/subPage/cumhurbaskani-kararlari">Cumhurbaşkanı Kararları</a></li>
+        <li><a href="/subPage/bakanlar-kurulu-kararlari">Bakanlar Kurulu Kararları</a></li>
+        <li><a href="/subPage/yonergeler">Yönergeler</a></li>
+        <li><a href="/subPage/mevzuat-ve-duyurular">Mevzuat Duyuruları</a></li>
+        <li><a href="/subPage/musterek-sigorta-ve-muafiyetler">Müşterek Sigorta ve Muafiyetler</a></li>
+        <li><a href="/subPage/genel-sartlar">Genel Şartlar</a></li>
+        <li><a href="/subPage/tarife-ve-talimatlar">Tarife ve Talimatlar</a></li>
+        <li><a href="/subPage/tehlike-bolgeleri">Tehlike Bölgeleri</a></li>
+      </ul>
+    </div>
+    <div class="col-md-3">
+      <label class="f-header">Yasal Bilgilendirme</label>
+      <ul class="f-bullet">
+        <li class="pa-icon">
+          <a href="#collapse-4" title="" data-bs-toggle="collapse"> <i class="p-icon fas fa-plus"></i>
+            Kişisel Verilerin Korunması
+          </a>
+      </li>
+      <div id="collapse-4" class="collapse">
+        
+        <li><a href="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=473&type=image/png" target="_blank">Kişisel Verilerin Korunması ve İşlenmesi Politikası</a></li>
+        <li><a href="https://www.tarsim.gov.tr/staticweb/krm-web/mevzuatlar/KVKK-basvuru-formu.pdf" target="_blank">Kişisel Verilerin Korunması Kanunu Kapsamında İlgili Kişi Başvuru Formu</a></li>
+
+                <li class="pa-icon">
+                    <a href="#collapse-1" title="" data-bs-toggle="collapse"> <i class="p-icon fas fa-plus"></i>
+                        Aydınlatma Metinleri
+                    </a>
+                </li>
+                <div id="collapse-1" class="collapse">
+                    <li class="pa-icon">
+                        <a href="#collapse-2" title="" data-bs-toggle="collapse"> <i class="p-icon fas fa-plus"></i>
+                            Tarım Sigortaları Havuzu
+                        </a>
+                    </li>
+                    <div id="collapse-2" class="collapse">
+                        <li><a href="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=552&type=image/png" target="_blank">Üretici</a></li>
+                        <li><a href="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=553&type=image/png" target="_blank">Eksper</a></li>
+                        <li><a href="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=554&type=image/png" target="_blank">Potansiyel Ürün ve Hizmet Alıcısı</a></li>
+                        <li><a href="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=555&type=image/png" target="_blank">Tedarikçi Yetkilisi</a></li>
+                        <li><a href="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=556&type=image/png" target="_blank">Tedarikçi Çalışanı</a></li>
+                        <li><a href="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=557&type=image/png" target="_blank">Çağrı Merkezi</a></li>
+                        <li><a href="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=558&type=image/png" target="_blank">Sigorta ve Acente Çalışanı</a></li>
+                        <li><a href="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=559&type=image/png" target="_blank">Dijital Asistan</a></li>
+                        <li><a href="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=560&type=image/png" target="_blank">WEB İletişim Formu</a></li>
+                    </div>
+                    <li class="pa-icon">
+                        <a href="#collapse-3" title="" data-bs-toggle="collapse"> <i class="p-icon fas fa-plus"></i>
+                            Tarım Sigortaları Havuz İşletmesi A.Ş.
+                        </a>
+                    </li>
+                    <div id="collapse-3" class="collapse">
+                        <li><a href="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=548&type=image/png" target="_blank">Çalışan Adayı</a></li>
+                        <li><a href="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=549&type=image/png" target="_blank">Tedarikçi Yetkilisi</a></li>
+                        <li><a href="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=550&type=image/png" target="_blank">Tedarikçi Çalışanı</a></li>
+                        <li><a href="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=551&type=image/png" target="_blank">Ziyaretçi</a></li>
+                    </div>
+                </div>
+    </div>
+        
+
+        <li><a href="https://web.tarsim.gov.tr/tzk/hakSahipSorgu.jsp?_key_=sss" target="_blank">Hak Sahiplerince Aranmayan Paralar</a></li>
+<li><a href="https://trsm.tarsim.gov.tr/rest/api/anonymous/getKMHaberDuyuruDokumanFile?id=386&type=image/png" target="_blank">Yanlış Sigorta Uygulamaları Bilgilendirmesi</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/script/main-class.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.0/jquery-ui.min.js"></script>
+<script>
+
+function search(page,language){
+var term = document.getElementById("searchInput").value;
+window.location.href = "/"+page+"/search/"+language+"/"+term;
+}
+
+document.getElementById("searchInput").addEventListener("keypress", function(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    document.getElementById("searchButton").click();
+  }
+});
+</script>
+</body>
+</html>

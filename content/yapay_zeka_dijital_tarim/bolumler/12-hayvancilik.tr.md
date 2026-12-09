@@ -1,6 +1,6 @@
 # 12 · Hayvancılık
 
-Hayvancılıkta ölçülmüş büyük bir etki sensörden değil genomdan geliyor: ABD'de Holstein ırkında genomik seçilim, boğa babalarının kuşak aralığını yaklaşık **7** yıldan **2,5** yılın altına indirdi ve verim özelliklerinde yıllık genetik ilerlemeyi **%50-100** artırdı. Sürüyü hayvan hayvan izleyen sensörlerin karnesi daha zayıf: süt sığırı için piyasadaki refah teknolojilerinin çoğu bağımsız bir doğrulamadan geçmemiş. Yapay zekâyla mastitis ve topallık tespiti umut verici, ama birleşik kanıtın kesinliği düşük. Türkiye'de hayvancılık destekleri artık genomik testi teşvik ediyor ve yerli bir elektronik küpe sistemi yolda.
+Hayvancılıkta ölçülmüş büyük bir etki sensörden değil genomdan geliyor: ABD'de Holstein ırkında genomik seçilim, boğa babalarının kuşak aralığını yaklaşık **7** yıldan **2,5** yılın altına indirdi ve verim özelliklerinde yıllık genetik ilerlemeyi **%50-100** artırdı. Sürüyü hayvan hayvan izleyen sensörlerin karnesi daha zayıf: süt sığırı için piyasadaki refah teknolojilerinin çoğu bağımsız bir doğrulamadan geçmemiş. Yapay zekâyla mastitis ve topallık tespiti umut verici, ama birleşik kanıtın kesinliği düşük. Türkiye'de hayvancılık destekleri genomik testi teşvik ediyor ve yerli bir elektronik küpe sistemi Ağustos 2026'da tanıtıldı.
 
 ## Ne yapıyor
 
@@ -39,6 +39,6 @@ Tek çalışmalar çok daha yüksek rakamlar bildirebiliyor. Muğla Sıtkı Koç
 
 Bakanlığın Haziran 2026 verisine göre Türkiye'de **17,6** milyon sığır, **49,5** milyon koyun ve **11,3** milyon keçi var. 2027 Programı'na göre süt üretimi 2024'te **22,5** milyon tondan 2025'te yaklaşık **21,4** milyon tona geriledi. Program genetik kapasiteyi suni tohumlamayı yaygınlaştırarak geliştirmeyi amaçlıyor; sığır varlığında kültür ırkı oranı 2025'te **%48,8**, 2027 hedefi **%49,5**.
 
-Politika tarafında iki adım var. Hayvancılık desteklerini düzenleyen karar Eylül 2026'da değiştirildi; genomik test yaptırılan damızlık dişi buzağılar için ilave katsayı getirildi. 2027'de ise yerli imkânlarla geliştirilen Güvenli Elektronik Küpe ve İzleme Sistemi uygulamaya konulacak. Yapay zekâ tarafında hayvan hastalıklarında yapay zekâ tabanlı erken teşhis ve uyarı sistemi geliştirecek VetAlarm projesi 2025'te onaylandı.
+Politika tarafında iki adım var. Hayvancılık desteklerini düzenleyen karar Eylül 2026'da değiştirildi; genomik test yaptırılan damızlık dişi buzağılar için ilave katsayı getirildi. Bakanlığın verilerine göre genomik test desteği 2025'te buzağı başına **2.100** TL'ydi, 2026'da dişi buzağı başına **4.000** TL. Yerli imkânlarla geliştirilen Güvenli Elektronik Küpe ve İzleme Sistemi Ağustos 2026'da tanıtıldı; Bakan ilk uygulama noktası olarak Kars'ı seçtiklerini söyledi. 2027 Programı sistemin 2027'de uygulamaya konulmasını öngörüyor. Yapay zekâ tarafında hayvan hastalıklarında yapay zekâ tabanlı erken teşhis ve uyarı sistemi geliştirecek VetAlarm projesi 2025'te onaylandı.
 
 [[gorsel:b12-guvenli-elektronik-kupe-ve-izleme]]

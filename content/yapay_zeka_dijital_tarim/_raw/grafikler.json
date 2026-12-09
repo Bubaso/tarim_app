@@ -3352,8 +3352,8 @@
     "en": "The ministry's AI strategy document: from plans to today"
    },
    "aciklama": {
-    "tr": "Bakan planlarını Mayıs 2025'te sıraladı; 23-24 Ekim 2025'te belgeye altlık olacak çalıştay yapıldı; 24 Kasım 2025'te belge yılın başında paylaşılacak diye anıldı; 4 Haziran 2026'da 'hazırladık' denildi; Kasım 2026 itibarıyla metin yayımlanmadı.",
-    "en": "The minister set out the plans in May 2025; a workshop to underpin the document was held on 23–24 October 2025; on 24 November 2025 it was said the document would be shared early in the year; on 4 June 2026 the ministry said it had been prepared; as of November 2026 the text had not been published."
+    "tr": "Bakan planlarını Mayıs 2025'te sıraladı; 23-24 Ekim 2025'te belgeye altlık olacak çalıştay yapıldı; 24 Kasım 2025'te belge yılın başında paylaşılacak diye anıldı; 4 Haziran 2026'da 'hazırladık' denildi; 25 Kasım 2026'da yeniden anıldı; Aralık 2026 itibarıyla metin yayımlanmadı.",
+    "en": "The minister set out the plans in May 2025; a workshop to underpin the document was held on 23–24 October 2025; on 24 November 2025 it was said the document would be shared early in the year; on 4 June 2026 the ministry said it had been prepared; it was mentioned again on 25 November 2026; as of December 2026 the text had not been published."
    },
    "kaynak": {
     "tr": "Kaynak: Tarım ve Orman Bakanlığı (2025, 2026); Bilgi Teknolojileri Genel Müdürlüğü (2025)",
@@ -3439,14 +3439,29 @@
     },
     {
      "kategori": {
-      "tr": "Kasım 2026 itibarıyla metin yayımlanmadı",
-      "en": "Text still unpublished as of November 2026"
+      "tr": "2027 bütçe sunumunda yeniden anıldı",
+      "en": "Mentioned again at the 2027 budget hearing"
+     },
+     "dizi": "vaat",
+     "deger": 2026.8978,
+     "ek": {
+      "tr": "25 Kasım 2026",
+      "en": "25 November 2026"
+     },
+     "kayit": "b23_kaynaklar.json",
+     "kaynak": "tob_2026_butce_tbmm",
+     "alinti": "25.11.2026"
+    },
+    {
+     "kategori": {
+      "tr": "Aralık 2026 itibarıyla metin yayımlanmadı",
+      "en": "Text still unpublished as of December 2026"
      },
      "dizi": "durum",
-     "deger": 2026.8333,
+     "deger": 2026.9167,
      "ek": {
-      "tr": "Kasım 2026",
-      "en": "November 2026"
+      "tr": "Aralık 2026",
+      "en": "December 2026"
      },
      "kayit": "b23_kaynaklar.json",
      "kaynak": "bakanlik_belgesi",
@@ -3614,17 +3629,17 @@
       "en": "Machinery Regulation applies"
      },
      "dizi": "makine-tuzugu",
-     "deger": 2027.0349,
+     "deger": 2027.0511,
      "ek": {
-      "tr": "14 Ocak 2027",
-      "en": "14 January 2027"
+      "tr": "20 Ocak 2027",
+      "en": "20 January 2027"
      },
      "kayit": "b24_kaynaklar.json",
      "kaynak": "ab_makine_tuzugu",
      "alan": "uygulama"
     }
    ],
-   "yer": "Makine Tüzüğü (2023/1230) 14 Ocak 2027'den itibaren uygulanacak. Makine öğrenmesiyle"
+   "yer": "Makine Tüzüğü (2023/1230) 20 Ocak 2027'den itibaren uygulanacak. Makine öğrenmesiyle"
   },
   "b25-ekosistem-baslangic-yillari": {
    "baslik_no": 25,

@@ -22,7 +22,7 @@ According to Eurostat's July 2026 analysis based on the 2023 farm structure surv
 
 [[grafik:b22-ab-dijital-araclar]]
 
-In the common agricultural policy (2023-2027), digitalisation is a cross-cutting goal together with knowledge and innovation. According to the Commission's implementation highlights, more than **20,000** farms received support to adopt digital technologies; in the same period income support reached **5.6** million farms. In its vision for agriculture and food, the Commission proposed an EU-wide digital strategy for agriculture.
+In the common agricultural policy (2023-2027), digitalisation is a cross-cutting goal together with knowledge and innovation. According to the Commission's implementation highlights, more than **20,000** farms received support to adopt digital technologies; in the same period income support reached **5.6** million farms. In its vision for agriculture and food, the Commission proposed an EU-wide digital strategy for agriculture. In October 2026 a European Digital Infrastructure Consortium (EDIC) for agri-food was set up: bringing together nine member states and the region of Flanders, it has as one of its first missions the development of a common Digital Farm ID.
 
 ## China: a state plan and machine scale
 
@@ -34,7 +34,7 @@ According to a report published in August 2026 by the Cyberspace Administration 
 
 ## India: IDs and a chatbot
 
-In 2024 India launched a Digital Agriculture Mission with a budget of **2,817** crore rupees (**1** crore is **10** million). Its backbone is AgriStack: each farmer is given an ID by matching farmers' details with digitised land records. As of 3 August 2026, **10.31** crore, or more than **103** million, farmer IDs had been created; the target for 2026-27 is **11** crore. Farmer registries are kept at state level and the states own the data; AI and machine learning are among the methods envisaged for yield estimation on this infrastructure.
+In 2024 India launched a Digital Agriculture Mission with a budget of **2,817** crore rupees (**1** crore is **10** million). Its backbone is AgriStack: each farmer is given an ID by matching farmers' details with digitised land records. The number of farmer IDs, **10.31** crore or more than **103** million on 3 August 2026, reached **11.64** crore, or more than **116** million, by 30 November 2026; the 2026-27 target of **11** crore was exceeded, five months ahead of schedule according to the government. Farmer registries are kept at state level and the states own the data; AI and machine learning are among the methods envisaged for yield estimation on this infrastructure.
 
 [[gorsel:b22-kisan-e-mitra-sohbet-robotunun]]
 
@@ -42,7 +42,7 @@ According to a government note of February 2026, Kisan e-Mitra, a voice-enabled 
 
 ## Israel: companies, not farms
 
-In Israel digital agriculture is measured through the technology sector rather than farms. According to the Israel Innovation Authority's 2025 report, the country has more than **1,500** active deep-tech companies, and Israeli deep-tech companies in medical devices, agriculture and food attract about **9-10%** of global investment in these fields. But only **2.4%** of new technology companies founded in 2022-2024 are in agricultural technology. The Authority counts agricultural technology among the sectors with low or medium access to private capital; it directs about **23%** of its own investments to food, agriculture, water and energy, while these sectors receive **4%** of private early-stage investment. According to its own announcement, Start-Up Nation Central, which promotes Israel's start-up ecosystem, counts more than **750** companies in agriculture and food technology, with more than **30%** of investment going to robotics and farm equipment.
+In Israel digital agriculture is measured through the technology sector rather than farms. According to the Israel Innovation Authority's 2025 report, the country has more than **1,500** active deep-tech companies, and Israeli deep-tech companies in medical devices, agriculture and food attract about **9-10%** of global investment in these fields. But only **2.4%** of new technology companies founded in 2022-2024 are in agricultural technology. The Authority counts agricultural technology among the sectors with low or medium access to private capital; according to the Authority's 2026 report, agricultural technology, food technology and water accounted in 2025 for about **11%** of the Authority's early-stage investments, but only about **1%** of private capital investments. According to its own announcement, Start-Up Nation Central, which promotes Israel's start-up ecosystem, counts more than **750** companies in agriculture and food technology, with more than **30%** of investment going to robotics and farm equipment.
 
 ## Africa: the gap between registered and active
 

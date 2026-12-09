@@ -1,6 +1,6 @@
 {
   "_ne": "§12 Hayvancılık — kilitli kayıt",
-  "guncellendi": "2026-11-17",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Her kaynağın `alinti` listesi belgenin kendisinden BİREBİR; dogrula_alintilar.py her birini `dosya`da arar.",
   "_nitelik_tanimi": {
     "HAKEMLI": "Hakemli dergide yayımlanmış çalışma",
@@ -8,6 +8,39 @@
     "RESMI": "Resmî Gazete'de yayımlanmış birincil metin"
   },
   "kaynaklar": {
+    "tob_2026_gekis_kars": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Tarım ve Orman Bakanlığı. 7.08.2026. Bakan Yumaklı Açıkladı: 17 Milyon Büyükbaşa Dijital Küpe Geliyor (haber).",
+      "adres": "https://www.tarimorman.gov.tr/Haber/7211/Bakan-Yumakli-Acikladi-17-Milyon-Buyukbasa-Dijital-Kupe-Geliyor",
+      "dosya": "kaynak_dosyalari/tob_2026_gekis_kars.html",
+      "alinti": [
+        "7.08.2026",
+        "Bakan Yumaklı programda yaptığı konuşmada, projenin ilk uygulama noktası olarak Kars'ı özellikle seçtiklerini"
+      ],
+      "_kopya": "b23_kaynaklar.json · tob_2026_gekis_kars"
+    },
+    "tob_2026_buyukbas_destek_tablosu": {
+      "nitelik": "RESMI",
+      "kunye": "Tarım ve Orman Bakanlığı. Büyükbaş Hayvancılık Desteklemeleri Birim Fiyatları — 2026 Yılı Büyükbaş Hayvancılık Destekleri (sayfa, erişim 9 Aralık 2026).",
+      "adres": "https://www.tarimorman.gov.tr/Konular/Tarimsal-Destekler/Hayvancilik-Desteklemeleri/b%C3%BCy%C3%BCkba%C5%9F-hayvanc%C4%B1l%C4%B1k-desteklemeleri",
+      "dosya": "kaynak_dosyalari/tob_2026_buyukbas_destek_tablosu.html",
+      "genomik_test_destegi_2026_tl": 4000,
+      "alinti": [
+        "2026 Yılı Büyükbaş Hayvancılık Destekleri",
+        "Genomik test desteği (dişi buzağı) 4.000"
+      ]
+    },
+    "haygem_2025_destek": {
+      "nitelik": "RESMI",
+      "kunye": "Tarım ve Orman Bakanlığı, Hayvancılık Genel Müdürlüğü. 15.09.2025. 2024-2026 Yıllarında Yapılacak Hayvancılık Desteklemelerine İlişkin Cumhurbaşkanlığı Kararı Yayınlandı (haber).",
+      "adres": "https://www.tarimorman.gov.tr/HAYGEM/Haber/388/2024-2026-Yillarinda-Yapilacak-Hayvancilik-Desteklemelerine-Iliskin-Cumhurbaskanligi-Karari-Yayinlandi",
+      "dosya": "kaynak_dosyalari/haygem_2025_genomik_destek.html",
+      "genomik_test_destegi_2025_tl": 2100,
+      "alinti": [
+        "15.09.2025",
+        "Genomik test desteği: Buzağı başına 2.100 TL'ye çıkarılmıştır."
+      ]
+    },
     "garcia_ruiz_2016": {
       "nitelik": "HAKEMLI",
       "kunye": "García-Ruiz A., Cole J.B., VanRaden P.M., Wiggans G.R., Ruiz-López F.J., Van Tassell C.P. 2016. Changes in genetic selection differentials and generation intervals in US Holstein dairy cattle as a result of genomic selection. PNAS 113(28).",

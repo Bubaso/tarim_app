@@ -1,6 +1,6 @@
 # 4 · Soil and land
 
-Soil cannot be measured everywhere: it is sampled at a few points, and a model fills the gaps between them. In digital soil mapping that model is fed with satellite, terrain and climate data, and AI works inside it. SoilGrids, the method's global-scale example, uses machine learning to map the soils of the whole world: it captures broad patterns well and can be wrong at the scale of a single field. In Türkiye detailed soil surveys are under way, and the ministry has also opened a tender for digital soil maps.
+Soil cannot be measured everywhere: it is sampled at a few points, and a model fills the gaps between them. In digital soil mapping that model is fed with satellite, terrain and climate data, and AI works inside it. SoilGrids, the method's global-scale example, uses machine learning to map the soils of the whole world: it captures broad patterns well and can be wrong at the scale of a single field. In Türkiye detailed soil surveys are under way, and the ministry has opened tenders for digital soil maps and awarded some of them.
 
 ## What it does
 
@@ -50,4 +50,4 @@ The 2027 Annual Programme treats soil data as the basis for land-use decisions a
 
 The programme also plans an annual national land-cover map, and work on the data infrastructure and methodology for analysing water erosion and sediment yield based on climate projections.
 
-The tender the ministry opened in December 2025, under the Türkiye Climate Smart and Competitive Agricultural Growth Project financed by a World Bank loan, covers soil survey and classification, soil analyses and the preparation of detailed digital soil maps. It spans **5.16** million hectares of farmland in **13** provinces (the full project boundary is **12.3** million hectares); the work is divided into **10** lots and runs for **600** days. How the maps will be produced, and whether machine learning will be used, has not been announced.
+The tender the ministry opened in December 2025, under the Türkiye Climate Smart and Competitive Agricultural Growth Project financed by a World Bank loan, covers soil survey and classification, soil analyses and the preparation of detailed digital soil maps. It spans **5.16** million hectares of farmland in **13** provinces (the full project boundary is **12.3** million hectares); the work is divided into **10** lots and runs for **600** days. Another tender under the same project, announced in May 2025, covered **5.46** million hectares of farmland in **11** provinces from Adana to Şanlıurfa in **15** lots; according to the World Bank's procurement records, all **15** lots were awarded in January 2026 under **600**-day contracts. How the maps will be produced, and whether machine learning will be used, has not been announced.

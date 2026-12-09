@@ -88,7 +88,7 @@
 
 **Natural language processing** (*Doğal dil işleme*). A field within AI that focuses on processing human language: teaching computers to process what a user said or typed using linguistic rules. *Source: UK Government, Artificial Intelligence Playbook (2025); Google, Machine Learning Glossary.* · Appears in Advisory services and language models.
 
-**NDVI** (*NDVI*). An index that quantifies vegetation greenness, calculated as a ratio between red and near-infrared values. It is used to understand vegetation density and assess changes in plant health. *Source: US Geological Survey (USGS).* · Appears in Seed, breeding and genetics; Crop monitoring and yield forecasting.
+**NDVI** (*NDVI*). An index that quantifies vegetation greenness, calculated as a ratio between red and near-infrared values. It is used to understand vegetation density and assess changes in plant health. *Source: US Geological Survey (USGS).* · Appears in Seed, breeding and genetics; Sowing and variable-rate application; Crop monitoring and yield forecasting.
 
 ## O
 
@@ -102,7 +102,7 @@
 
 **Precision** (*Kesinlik*). A metric for classification models: when the model predicted the positive class, the percentage of those predictions that were correct. *Source: Google, Machine Learning Glossary.* · Appears in Advisory services and language models.
 
-**Precision farming** (*Hassas tarım*). A management strategy that gathers, processes and analyses temporal, spatial and individual data and combines them with other information, to manage variation in the field accurately and to support management decisions. *Source: FAO, The State of Food and Agriculture 2022, glossary.* · Appears in Where things stand today; Terms; A short history; Sowing and variable-rate application; The world, region by region; Türkiye directory; Risks and limits.
+**Precision farming** (*Hassas tarım*). A management strategy that gathers, processes and analyses temporal, spatial and individual data and combines them with other information, to manage variation in the field accurately and to support management decisions. *Source: FAO, The State of Food and Agriculture 2022, glossary.* · Appears in Where things stand today; Terms; A short history; Sowing and variable-rate application; Satellites and remote sensing; The world, region by region; Türkiye directory; Risks and limits.
 
 **Precision livestock farming** (*Hassas hayvancılık*). A data-based livestock management strategy that monitors and controls individual animal or group productivity, environment, health and welfare continuously, in real time and automatically. *Source: FAO, The State of Food and Agriculture 2022, glossary.* · Appears in Livestock.
 

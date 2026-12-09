@@ -22,7 +22,7 @@ Eurostat'ın 2023 çiftlik yapı araştırmasına dayanan Temmuz 2026 tarihli an
 
 [[grafik:b22-ab-dijital-araclar]]
 
-Ortak tarım politikasında (2023-2027) dijitalleşme, bilgi ve yenilikle birlikte yatay bir hedef. Komisyon'un uygulama özetine göre **20.000**'i aşkın çiftlik dijital teknolojiye geçmek için destek aldı; aynı dönemde gelir desteği **5,6** milyon çiftliğe ulaştı. Komisyon, tarım ve gıda vizyonunda AB çapında bir dijital tarım stratejisi önerdi.
+Ortak tarım politikasında (2023-2027) dijitalleşme, bilgi ve yenilikle birlikte yatay bir hedef. Komisyon'un uygulama özetine göre **20.000**'i aşkın çiftlik dijital teknolojiye geçmek için destek aldı; aynı dönemde gelir desteği **5,6** milyon çiftliğe ulaştı. Komisyon, tarım ve gıda vizyonunda AB çapında bir dijital tarım stratejisi önerdi. Ekim 2026'da tarım ve gıda için bir Avrupa Dijital Altyapı Konsorsiyumu (EDIC) kuruldu: dokuz üye devleti ve Flaman bölgesini bir araya getiren konsorsiyumun ilk görevlerinden biri ortak bir Dijital Çiftlik Kimliği geliştirmek.
 
 ## Çin: devlet planı ve makine ölçeği
 
@@ -34,7 +34,7 @@ Ortak tarım politikasında (2023-2027) dijitalleşme, bilgi ve yenilikle birlik
 
 ## Hindistan: kimlik ve sohbet robotu
 
-Hindistan 2024'te **2.817** crore rupi bütçeli bir Dijital Tarım Misyonu başlattı (**1** crore, **10** milyon eder). Misyonun omurgası AgriStack: çiftçi bilgileri dijital tapu kayıtlarıyla eşleştirilerek her çiftçiye bir kimlik veriliyor. 3 Ağustos 2026 itibarıyla **10,31** crore, yani **103** milyonu aşkın çiftçi kimliği oluşturuldu; 2026-27 hedefi **11** crore. Çiftçi kayıtları eyaletler düzeyinde tutuluyor ve verinin sahibi eyaletler; yapay zekâ ve makine öğrenmesi, bu altyapıda verim tahmini için öngörülen yöntemlerden biri.
+Hindistan 2024'te **2.817** crore rupi bütçeli bir Dijital Tarım Misyonu başlattı (**1** crore, **10** milyon eder). Misyonun omurgası AgriStack: çiftçi bilgileri dijital tapu kayıtlarıyla eşleştirilerek her çiftçiye bir kimlik veriliyor. 3 Ağustos 2026'da **10,31** crore, yani **103** milyonu aşkın olan çiftçi kimliği sayısı 30 Kasım 2026'da **11,64** crore'a, yani **116** milyonu aşkına ulaştı; **11** crore'luk 2026-27 hedefi aşıldı ve hükümete göre bu, son tarihten beş ay önce oldu. Çiftçi kayıtları eyaletler düzeyinde tutuluyor ve verinin sahibi eyaletler; yapay zekâ ve makine öğrenmesi, bu altyapıda verim tahmini için öngörülen yöntemlerden biri.
 
 [[gorsel:b22-kisan-e-mitra-sohbet-robotunun]]
 
@@ -42,7 +42,7 @@ Hükümetin Şubat 2026 notuna göre 2023'te başlatılan, sesle çalışan yapa
 
 ## İsrail: çiftlik değil şirket
 
-İsrail'de dijital tarım çiftlikler değil, teknoloji sektörü üzerinden ölçülüyor. İsrail İnovasyon Otoritesi'nin 2025 raporuna göre ülkede **1.500**'ü aşkın aktif derin teknoloji şirketi var ve tıbbi cihaz, tarım ve gıda alanlarındaki İsrailli derin teknoloji şirketleri bu alanlardaki küresel yatırımın yaklaşık **%9-10**'unu çekiyor. Ama 2022-2024'te kurulan yeni teknoloji şirketlerinin yalnız **%2,4**'ü tarım teknolojisinde. Otorite tarım teknolojisini özel sermayeye erişimi düşük ya da orta sektörler arasında sayıyor; kendi yatırımlarının yaklaşık **%23**'ünü gıda, tarım, su ve enerjiye ayırırken, özel erken aşama yatırımlarında bu sektörlerin payı **%4**. İsrail'in girişim ekosistemini tanıtan Start-Up Nation Central'ın kendi duyurusuna göre tarım ve gıda teknolojisinde **750**'yi aşkın şirket var ve yatırımların **%30**'undan fazlası robotik ve tarım ekipmanına gidiyor.
+İsrail'de dijital tarım çiftlikler değil, teknoloji sektörü üzerinden ölçülüyor. İsrail İnovasyon Otoritesi'nin 2025 raporuna göre ülkede **1.500**'ü aşkın aktif derin teknoloji şirketi var ve tıbbi cihaz, tarım ve gıda alanlarındaki İsrailli derin teknoloji şirketleri bu alanlardaki küresel yatırımın yaklaşık **%9-10**'unu çekiyor. Ama 2022-2024'te kurulan yeni teknoloji şirketlerinin yalnız **%2,4**'ü tarım teknolojisinde. Otorite tarım teknolojisini özel sermayeye erişimi düşük ya da orta sektörler arasında sayıyor; Otorite'nin 2026 raporuna göre 2025'te tarım teknolojisi, gıda teknolojisi ve su, Otorite'nin erken aşama yatırımlarının yaklaşık **%11**'ini, özel sermaye yatırımlarının ise yalnız yaklaşık **%1**'ini oluşturdu. İsrail'in girişim ekosistemini tanıtan Start-Up Nation Central'ın kendi duyurusuna göre tarım ve gıda teknolojisinde **750**'yi aşkın şirket var ve yatırımların **%30**'undan fazlası robotik ve tarım ekipmanına gidiyor.
 
 ## Afrika: kayıtlı ile kullanan arasındaki fark
 

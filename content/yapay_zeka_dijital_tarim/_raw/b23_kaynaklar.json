@@ -1,6 +1,6 @@
 {
   "_ne": "§23 Türkiye'de durum — kilitli kayıt",
-  "guncellendi": "2026-11-17",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Ayrıntılı alıntılar ve sayfa numaraları strateji_karsilastirma.json ile yillik_program_2027.json'da — oradaki her alıntı dogrula_alintilar.py ile PDF'in kendisinden sınanıyor.",
   "_nitelik_tanimi": {
     "RESMI": "Resmî Gazete'de yayımlanmış ya da yayımlayan kurumun sitesindeki birincil belge",
@@ -96,12 +96,13 @@
       "durum": "beklemede",
       "vaat": "24 Kasım 2025 · 2026 bütçesi TBMM Plan ve Bütçe Komisyonu — 'yılın başında' paylaşılacak (bakanlık sitesi)",
       "hazirlandi_beyani": "4 Haziran 2026 · AI Tomorrow Summit 2026 — 'hazırladık', 'en kısa zamanda paylaşacağız' (bakanlık sitesi; bkz. tob_2026_ai_tomorrow)",
-      "yayim": "16 Kasım 2026 taramasında yayımlanmış metin bulunamadı",
+      "yayim": "9 Aralık 2026 taramasında da yayımlanmış metin bulunamadı (16 Kasım taramasında da yoktu)",
       "_dayanak": [
         "tob_2026_ai_tomorrow",
         "tob_2025_ai_tomorrow"
       ],
-      "_bicim": "Belge yayımlanmadığı için dosyası yok; 'hazırladık' ve 'en kısa zamanda paylaşacağız' beyanları tob_2026_ai_tomorrow kaydının alıntılarında."
+      "_bicim": "Belge yayımlanmadığı için dosyası yok; 'hazırladık' ve 'en kısa zamanda paylaşacağız' beyanları tob_2026_ai_tomorrow kaydının alıntılarında.",
+      "yeniden_anildi": "25 Kasım 2026 · 2027 bütçesi TBMM Plan ve Bütçe Komisyonu (bakanlık sitesi; bkz. tob_2026_butce_tbmm)"
     },
     "trgm_2026_urun_belirleme": {
       "nitelik": "KURUMSAL",
@@ -252,6 +253,103 @@
         "İşlenmeyen tarım arazilerinin ve dikili alanların tespitine yönelik uydu görüntüleri, derin öğrenme ve yapay zekâ teknolojisinden faydalanılarak analiz çalışmaları yapılmıştır."
       ],
       "_kopya": "b19_kaynaklar.json · tob_2025_faaliyet_raporu"
+    },
+    "trgm_2026_lpis_cks_kontrol": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Tarım ve Orman Bakanlığı, Tarım Reformu Genel Müdürlüğü. 7.12.2026. LPIS Süreçlerinde Veri Doğruluğu ve Saha Kontrolü İçin Yol Haritası Belirlendi (haber).",
+      "adres": "https://www.tarimorman.gov.tr/TRGM/Haber/995/Lpis-Sureclerinde-Veri-Dogrulugu-Ve-Saha-Kontrolu-Icin-Yol-Haritasi-Belirlendi",
+      "dosya": "kaynak_dosyalari/trgm_2026_lpis_cks_kontrol.html",
+      "son_tarih": "11 Aralık 2026",
+      "_beyan": "Haberde doğruluk oranı yok.",
+      "alinti": [
+        "Ürün belirleme ve ÇKS doğrulama süreçleri çerçevesinde yürütülen askı, kontrol ve düzeltme işlemlerinin eksiksiz biçimde tamamlanması talimatı verilen toplantıda, bu süreçlere ilişkin hazırlanacak kontrol raporlarının en geç 11 Aralık 2026 tarihine kadar Genel Müdürlüğe iletilmesi karara bağlandı."
+      ]
+    },
+    "ankara_ilm_2026_beyan_kontrol": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Ankara İl Tarım ve Orman Müdürlüğü. 27.08.2026. 2026 Yılı Uzaktan Algılama ve Yapay Zekâ Destekli Ürün Tespiti Beyan Kontrol Raporları Askıya Çıkarılmıştır (duyuru).",
+      "adres": "https://ankara.tarimorman.gov.tr/Duyuru/401/2026-Yili-Uzaktan-Algilama-Ve-Yapay-Zek%C3%A2-Destekli-Urun-Tespiti-Beyan-Kontrol-Raporlari-Askiya-Cikarilmistir",
+      "dosya": "kaynak_dosyalari/ankara_ilm_2026_beyan_kontrol.html",
+      "alinti": [
+        "27.08.2026",
+        "uzaktan algılama, coğrafi bilgi sistemleri ve yapay zekâ destekli uydu takip yazılımları kullanılarak incelenmiş",
+        "çiftçi beyanları ile uydu tespitlerini karşılaştıran"
+      ]
+    },
+    "tob_2026_butce_tbmm": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Tarım ve Orman Bakanlığı. 25.11.2026. Tarım ve Orman Bakanlığının 2027 Yılı Bütçesi TBMM Plan ve Bütçe Komisyonunda (haber).",
+      "adres": "https://www.tarimorman.gov.tr/Haber/7402",
+      "dosya": "kaynak_dosyalari/tob_2026_butce_tbmm.html",
+      "_beyan": "Bakan beyanı; yangın risk tahmininin isabeti ve ürün belirlemenin doğruluğu açıklanmadı.",
+      "alinti": [
+        "25.11.2026",
+        "2026'da üretim planlaması kapsamındaki tüm ürünleri içerecek şekilde geliştirdik",
+        "bu yıl yapay zekâ destekli yangın risk tahmin sisteminin kullanılmaya başlandığını söyledi",
+        "Yapay Zekâ Destekli Dijital Dönüşüm Strateji Belgesi",
+        "2027'de Kırsal Kalkınma Yatırım Programı'nın yenileneceğini"
+      ]
+    },
+    "tob_2026_milli_vizyon_zirvesi": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Tarım ve Orman Bakanlığı. 27.11.2026. Bakan Yumaklı \"Tarımda Milli Vizyon Zirvesi\"nde konuştu (haber).",
+      "adres": "https://www.tarimorman.gov.tr/Haber/7405",
+      "dosya": "kaynak_dosyalari/tob_2026_milli_vizyon_zirvesi.html",
+      "yangin_risk_tahmini_dogruluk_beyani_yuzde": 90,
+      "_beyan": "Bakan beyanı; oranın nasıl ölçüldüğü açıklanmadı.",
+      "alinti": [
+        "yüzde 90'lar civarında doğru tahminleyen bir sistemi kullanıyoruz"
+      ]
+    },
+    "trgm_2026_takis_egitim": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Tarım ve Orman Bakanlığı, Tarım Reformu Genel Müdürlüğü. 8.12.2026. Tarımsal Kuraklık İzleme Sistemi (TAKİS) Eğitimleri Tamamlandı (haber).",
+      "adres": "https://www.tarimorman.gov.tr/Haber/7435",
+      "dosya": "kaynak_dosyalari/trgm_2026_takis_egitim.html",
+      "alinti": [
+        "8.12.2026",
+        "uydu tabanlı uzaktan algılama verilerinin TAKİS’e entegrasyonuna yönelik çalışmalar sürdürülüyor"
+      ]
+    },
+    "tob_2026_gekis_kars": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Tarım ve Orman Bakanlığı. 7.08.2026. Bakan Yumaklı Açıkladı: 17 Milyon Büyükbaşa Dijital Küpe Geliyor (haber).",
+      "adres": "https://www.tarimorman.gov.tr/Haber/7211/Bakan-Yumakli-Acikladi-17-Milyon-Buyukbasa-Dijital-Kupe-Geliyor",
+      "dosya": "kaynak_dosyalari/tob_2026_gekis_kars.html",
+      "alinti": [
+        "7.08.2026",
+        "Bakan Yumaklı programda yaptığı konuşmada, projenin ilk uygulama noktası olarak Kars'ı özellikle seçtiklerini"
+      ]
+    },
+    "ticaret_2026_yesil_mutabakat": {
+      "nitelik": "RESMI",
+      "kunye": "T.C. Ticaret Bakanlığı. 2026. Yeşil Mutabakat Eylem Planı 2026–2030. 2026/12 sayılı Cumhurbaşkanlığı Genelgesi ile Resmî Gazete'de yayımlandı (10 Kasım 2026, sayı 33426).",
+      "adres": "https://ticaret.gov.tr/data/6af2bb11269de173e872a5f6/Ye%C5%9Fil%20Mutabakat%20Eylem%20Plan%C4%B1%20(2026%20-%202030)_Son.pdf",
+      "dosya": "kaynak_dosyalari/ticaret_2026_yesil_mutabakat_eylem_plani.pdf",
+      "tarim_dijital_eylem_sayisi": 5,
+      "_not": "Hedef 5.6 'Tarımda dijitalleşme ve akıllı uygulamaların yaygınlaştırılması' altında 5.6.1-5.6.5; sorumlu/koordinatör kurum hepsinde Tarım ve Orman Bakanlığı. Eylem tablosunun sütunları hedef, eylem, takvim, sorumlu, ilgili kurumlar ve çıktılar: bütçe ya da sayısal hedef sütunu yok. Plandaki 'Dijital Sulama Yönetimi Sistemi' ile 2027 Programı'ndaki DİSU'nun aynı proje olduğu belgede söylenmiyor.",
+      "alinti": [
+        "“Tarımda dijitalleşme ve akıllı uygulamaların yaygınlaştırılması” sürdürülebilir üretim hedeflerine ulaşılması açısından stratejik önem taşımaktadır.",
+        "HEDEF EYLEM TAKVİM SORUMLU / KOORDİNATÖR KURUM İLGİLİ KURUM VE PAYDAŞLAR ÇIKTILAR",
+        "Ar-Ge çalışmalarıyla uzaktan algılama yöntemi ile elde edilen verilerin, sulama, kuraklık ve verim tahmini çerçevesinde değerlendirilmesi için bir “Dijital Sulama Yönetimi Sistemi” kurulması",
+        "Uydu görüntüleri ve yapay zekâ teknikleriyle su miktarının ve kalite parametrelerinin tespitine yönelik çalışmaların yürütülmesi",
+        "5.6.4. Entegre İdare ve Kontrol Sisteminin (EİKS) hayata geçirilmesi 2026-2028 Tarım ve Orman Bakanlığı",
+        "5.6.5. Dijitalleşme, yapay zekâ ve veriye dayalı iş modelleriyle akıllı tarım uygulamalarını yaygınlaştırılması 2026 Tarım ve Orman Bakanlığı",
+        "tarımsal faaliyetlerde dijital uygulamalarla ürün doğrulama, rekolte tahmini, yapay zekâ, coğrafi bilgi sistemlerinin oluşturulması"
+      ]
+    },
+    "ticaret_2026_yesil_mutabakat_duyuru": {
+      "nitelik": "RESMI",
+      "kunye": "T.C. Ticaret Bakanlığı. 10 Kasım 2026. Yeşil Mutabakat Eylem Planı (2026–2030) Yayımlandı (haber).",
+      "adres": "https://ticaret.gov.tr/haberler/yesil-mutabakat-eylem-plani-20262030-yayimlandi",
+      "dosya": "kaynak_dosyalari/ticaret_2026_yesil_mutabakat_duyuru.html",
+      "ana_baslik": 11,
+      "hedef": 41,
+      "eylem": 142,
+      "alinti": [
+        "2026/12 Sayılı Cumhurbaşkanlığı Genelgesi ile 10 Kasım 2026 tarihli ve 33426 sayılı Resmi Gazetede yayımlanmıştır.",
+        "11 ana başlık, 41 hedef ve 142 eylemden oluşmaktadır."
+      ]
     }
   },
   "turkiye": {
@@ -260,7 +358,6 @@
   },
   "_reddedilen": {
     "trakya_kuraklik_tahmini": "Gebze Teknik Üniversitesi ve Kırklareli'deki araştırma enstitüsünün derin öğrenmeyle kuraklık tahmini — yalnız ikincil haber (doğruluk oranları dahil). Kuyrukta; kaynağından okunmadan girmez.",
-    "yangin_karar_destek_bir_hafta": "Orman yangınlarında 'yapay zekâ tabanlı Karar Destek Sistemi ile riskin bir hafta önceden belirlenmesi' Bakan'ın beyanı olarak haberlerde geçiyor; bölümün haber akışında (§15) duruyor, metne birincil kaynak bulununca girer.",
     "merkezin_birimi": "Haberler merkezin TAGEM bünyesinde kurulduğunu yazıyor; Bakanlığın Haziran 2026 sayfası birimi ve yeri söylemiyor. Metin bağlı birimi yazmaz."
   }
 }

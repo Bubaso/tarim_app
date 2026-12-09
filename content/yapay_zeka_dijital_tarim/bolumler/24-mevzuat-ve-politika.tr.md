@@ -18,7 +18,7 @@ Tarım tüzüğe Ek I'den giriyor. Yapay zekâ, Ek I'de sayılan mevzuatın kaps
 
 Değişiklik tüzüğü (2026/1744) AB Resmî Gazetesi'nde 24 Temmuz 2026'da yayımlandı ve üç gün sonra yürürlüğe girdi. Değişiklik tüzüğü ertelemeyi şu gerekçelere dayandırıyor: standartların, ortak şartnamelerin ve yol gösterici belgelerin gecikmesi, ulusal yetkili makamların kurulmasındaki gecikme. Makine tüzüğüne eklenecek yapay zekâ gereklilikleri de en geç 2 Ağustos 2028'de uygulanacak.
 
-Yapay Zekâ Tüzüğü, Birlik pazarına yapay zekâ sistemi sunan sağlayıcılara nerede kurulmuş olurlarsa olsunlar uygulanıyor; AB'ye yapay zekâ bileşenli makine ya da tarım aracı satan Türkiye üreticileri de bu takvime bağlı. Makine öğrenmesiyle davranışını kendisi geliştiren güvenlik bileşenleri için Makine Tüzüğü'nün bağımsız değerlendirme şartı ise daha erken, 14 Ocak 2027'de başlıyor.
+Yapay Zekâ Tüzüğü, Birlik pazarına yapay zekâ sistemi sunan sağlayıcılara nerede kurulmuş olurlarsa olsunlar uygulanıyor; AB'ye yapay zekâ bileşenli makine ya da tarım aracı satan Türkiye üreticileri de bu takvime bağlı. Makine öğrenmesiyle davranışını kendisi geliştiren güvenlik bileşenleri için Makine Tüzüğü'nün bağımsız değerlendirme şartı ise daha erken, 20 Ocak 2027'de başlıyor.
 
 ## AB Veri Tüzüğü: makinenin verisi kimin
 
@@ -28,7 +28,7 @@ Tüzüğün gerekçesi tarımdaki en somut kaygıyı adıyla anıyor: veriyi tut
 
 ## AB Makine Tüzüğü: öğrenen güvenlik bileşeni
 
-Makine Tüzüğü (2023/1230) 14 Ocak 2027'den itibaren uygulanacak. Makine öğrenmesiyle davranışını kendisi geliştiren ve güvenlik işlevi üstlenen bileşenlerin ve sistemlerin uygunluk değerlendirmesini bağımsız bir üçüncü tarafa veriyor. Öğrenmeyen, yalnız programlandığı otomatik işi yapan yazılım bu kapsamın dışında. Tüzük otonom mobil makineyi ve onu uzaktan izleyen gözetmeni de tanımlıyor.
+Makine Tüzüğü (2023/1230) 20 Ocak 2027'den itibaren uygulanacak. Makine öğrenmesiyle davranışını kendisi geliştiren ve güvenlik işlevi üstlenen bileşenlerin ve sistemlerin uygunluk değerlendirmesini bağımsız bir üçüncü tarafa veriyor. Öğrenmeyen, yalnız programlandığı otomatik işi yapan yazılım bu kapsamın dışında. Tüzük otonom mobil makineyi ve onu uzaktan izleyen gözetmeni de tanımlıyor.
 
 [[gorsel:b24-otonom-mobil-tarim-makinesi]]
 
@@ -50,4 +50,4 @@ Türkiye'de bakanlığın yapay zekâ projelerinden birinin teknik isterleri, ya
 
 Türkiye Yapay Zekâ Eylem Planı'nın (2026-2030) 4. eylemi bir düzenleyici ortam kurmayı hedefliyor: "Vatandaşın haklarını koruyan ve yatırımcıya öngörülebilirlik sağlayan bir düzenleyici ortam kurulacaktır." Temeli "Avrupa Birliği'nin orantılı risk yaklaşımını dikkate alan ulusal yapay zekâ hukuki-etik çerçevesi" olacak. Risk düzeyine göre kademeli yükümlülükler tanımlanacak. İlk 12 ayın hedefleri orantılı risk rehberi ve sektör ekleri ile Ulusal Yapay Zekâ Etik Kurulu. Plan en az beş öncelikli sektörde düzenleyici deney alanı kurmayı da hedefliyor.
 
-Hangi sektörlere ek yazılacağı henüz belli değil. Plan deney alanları için öncelikli alanları sayarken başta finans, sağlık, enerji, mobilite ve telekomünikasyonu anıyor; tarım bu sayımda yok. Düzenleyici çerçeve eyleminin ana sorumlusu Sanayi ve Teknoloji Bakanlığı ile Siber Güvenlik Başkanlığı; iş birliği listesinde Tarım ve Orman Bakanlığı yok, yalnız genel olarak sektörel düzenleyiciler anılıyor. Tarım ve Orman Bakanlığı'nın kendi yapay zekâ strateji belgesi ise henüz yayımlanmadı.
+Hangi sektörlere ek yazılacağı henüz belli değil. Plan deney alanları için öncelikli alanları sayarken başta finans, sağlık, enerji, mobilite ve telekomünikasyonu anıyor; tarım bu sayımda yok. Düzenleyici çerçeve eyleminin ana sorumlusu Sanayi ve Teknoloji Bakanlığı ile Siber Güvenlik Başkanlığı; iş birliği listesinde Tarım ve Orman Bakanlığı yok, yalnız genel olarak sektörel düzenleyiciler anılıyor. Tarım ve Orman Bakanlığı'nın kendi yapay zekâ strateji belgesi ise henüz yayımlanmadı. Kasım 2026'da Resmî Gazete'de yayımlanan Yeşil Mutabakat Eylem Planı (2026-2030), Entegre İdare ve Kontrol Sistemi'nin hayata geçirilmesini 2026-2028'e yazdı; eylemin çıktıları arasında bir yönetmelik çıkarılması ve pilot çalışmalarla bir alan izleme sistemi geliştirilmesi var. Planın tarım eylemlerinde yapay zekâ bir yöntem olarak geçiyor, yapay zekâya özgü bir kural öngörülmüyor.

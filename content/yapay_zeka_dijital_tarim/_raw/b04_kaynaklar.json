@@ -1,6 +1,6 @@
 {
   "_ne": "§4 Toprak ve arazi — kilitli kayıt",
-  "guncellendi": "2026-11-16",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Her kaynağın `alinti` listesi belgenin kendisinden BİREBİR; dogrula_alintilar.py her birini `dosya`da arar.",
   "_nitelik_tanimi": {
     "HAKEMLI": "Hakemli dergide yayımlanmış çalışma",
@@ -130,6 +130,31 @@
         "15 ilde 3,5 milyon hektar tarım arazisinin detaylı toprak etütleri ve haritalandırılması çalışmalarına devam edilecektir.",
         "Ulusal arazi örtüsü haritası yıllık olarak üretilecek ve arazi üstünde meydana gelen değişimler raporlanacaktır.",
         "İklim projeksiyonlarına dayalı su erozyonu ve sediment verimi analizlerine yönelik veri altyapısı ve metodolojinin geliştirilmesi çalışmaları yürütülecektir."
+      ]
+    },
+    "dunya_bankasi_tucsap_toprak_bildirimleri": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Dünya Bankası. Tedarik bildirimleri (Procurement Notices), Türkiye İklim Akıllı ve Rekabetçi Tarımsal Büyüme Projesi (P175011), toprak etüdü — W.TRGM.CS1.1-03 ihale ilanı ve 15 sözleşme kararı (15-19 Ocak 2026). Erişim 9 Aralık 2026.",
+      "adres": "https://search.worldbank.org/api/v2/procnotices?format=json&project_id=P175011&qterm=soil%20survey&rows=60",
+      "dosya": "kaynak_dosyalari/db_2026_tucsap_toprak_etudu_bildirimleri.json",
+      "ihale_no": "W.TRGM.CS1.1-03",
+      "ilan_yili": 2025,
+      "il_sayisi": 11,
+      "tarim_alani_ha": 5459967,
+      "tarim_alani_milyon_ha": 5.46,
+      "_turetme": "5 459 967 ha → 5,46 milyon ha (yuvarlama). Sözleşme sayısı kayıttaki W.TRGM.CS1.1-03 'Contract Award' bildirimlerinin sayımı (15); her biri bir lot.",
+      "lot_sayisi": 15,
+      "sozlesme_sayisi": 15,
+      "sure_gun": 600,
+      "_not": "Metindeki Aralık 2025 ihalesi (W.TRGM.CS1.1-05, tob_ihale_2025) ayrı bir ihale; kayıtta onun için yalnız ihale ilanı var. Sözleşme bedelleri TL ve USD karışık olduğundan toplam yazılmadı.",
+      "alinti": [
+        "Published on \"Hurriyet\" Gazette dated 07-May-2025",
+        "Adana, Adıyaman, Diyarbakır, Elazığ, Gaziantep, Hatay, Kahramanmaraş, Kilis, Malatya, Osmaniye ve Şanlıurfa illerini kapsayan toplam Tarım Alanı 5.459.967,00 (ha)",
+        "15 lot olarak ihale edilecektir",
+        "Bid/Contract Reference No: W.TRGM.CS1.1-03",
+        "Scope of Contract: Lot 11 Malatya ili (tamamı)",
+        "Date Notification of Award Issued (YYYY/MM/DD) 2026/01/19",
+        "Duration of Contract 600 Day(s)"
       ]
     }
   },

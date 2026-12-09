@@ -439,8 +439,12 @@ Omnibus 2026/1744, Veri Tüzüğü 2023/2854, Makine Tüzüğü 2023/1230.
    erteledi ve makine tüzüğünü Ek I'in A bölümünden B bölümüne — tarım
    araçlarının yanına — taşıdı. Asıl metinle yetinilseydi §24 yanlış
    tarih yazacaktı.
-2. **Makine Tüzüğü 14 Ocak 2027'den uygulanıyor**, yaygın anılan 20 Ocak
-   değil — Yayın Ofisi'nin güncel resmî metni.
+2. ~~**Makine Tüzüğü 14 Ocak 2027'den uygulanıyor**, yaygın anılan 20 Ocak
+   değil — Yayın Ofisi'nin güncel resmî metni.~~ **YANLIŞTI (Tur 16, 9 Ara
+   2026):** özgün metin 14 Ocak diyor ama AB'nin 4.7.2023 tarihli düzeltme
+   ilanı (OJ L 169/35) 54. maddedeki tarihi **20 Ocak 2027** yaptı. Yerel
+   xhtml düzeltilmemiş özgün metindi. Ders: AB metninde tarih alınırken
+   düzeltme ilanı (corrigendum) da aranır. Kayıt `ab_makine_tuzugu_duzeltme`.
 
 #### Çeviri tırnak içine girmez
 
@@ -1108,7 +1112,7 @@ program uygulandığını yazıyor); cümle raporun dediğine göre kuruldu.
   kayıtta `_tutarsizlik` notu.
 - **§24:** "2028'den önce bağlayıcı AB gerekliliği yok" yanlıştı — Makine
   Tüzüğü'nün öğrenen güvenlik bileşenleri için bağımsız değerlendirme şartı
-  14 Ocak 2027'de başlıyor. Deney alanlarının sektörleri "belli değil"
+  14 Ocak 2027'de başlıyor (Tur 16'da düzeltildi: düzeltme ilanıyla 20 Ocak 2027). Deney alanlarının sektörleri "belli değil"
   değil: plan finans, sağlık, enerji, mobilite ve telekomünikasyonu
   sayıyor; tarım yok (alıntı b24'e eklendi).
 - **§23, §25:** "merkezin bağlı birimi açıklanmadı" cümlesi çıktı
@@ -1468,6 +1472,88 @@ sorularının en uygununu yap". Beş grup paralel worktree'de yaptı, birleşti.
 Bilinen sınırlar: büyük yazı boyunda (s > 1) 0,6 ekran sınırı tek cümleli
 paragraflarda tutmuyor (s=1,4'te en büyük blok 0,92). GA panel ayarları
 sahibe: GA_AYARLARI.md. Çerezli GA için açık rıza sorusu hukukçuya.
+
+## Tur 16 — KAPSAMLI TARAMA VE YAZIM TURU · 9 Aralık 2026 — DAĞITIM BEKLİYOR
+
+Kullanıcı: "panelde kapsamlı taramayı başlat diye bir şey var … sonunda ne
+oldu, hatta bir şey oldu mu anlayamadım … kapsamlı taramayı burada yapalım
+ve bütün dosyaları gerektiği ve söz verdiğimiz gibi güncelleyelim" ve "sen
+ne gerekiyorsa yap … paneli temizlemeye çalış".
+
+**Teşhis.** Panel taraması çalışıyordu (8 Ara: 51 öneri). Eksik halka yazım
+turuydu: karar 17 gereği "Onayla" yayına koymaz, yazım turunun malzemesi
+yapar — ve yazım turu açılıştan beri hiç yapılmamıştı. Onaylananlar 18
+Kasım'dan beri kuyrukta işlenmeyi bekliyordu.
+
+**Tarama.** Altı araştırmacı §1-27'yi dört hedefe göre taradı (seriler,
+geleceğe dönük cümlelerin akıbeti, mevzuat, yeni gelişme; yönerge oturum
+notlarında). Her bulgu birincil belgeden birebir alıntıyla geldi; 35 belge
+indirilip `ham_kaynaklar.json`'a kaydedildi (665 → 700). §28 taranmadı.
+
+**Metne girenler.**
+- §3: iki Beltwide adresi intranet.cotton.org'a taşındı.
+- §4: CS1.1-03 ihalesinin 15 kısmı Ocak 2026'da sözleşmeye bağlandı
+  (Dünya Bankası tedarik kaydı); giriş cümlesi buna göre.
+- §6: tarla ürününde ölçüm yok cümlesi daraltıldı; Manisa kiraz doktora
+  tezi (2025) — değişken oranlı gübrede %24,6/%24,8/%33,3, suda %49,4,
+  verimde anlamlı fark yok. Tez `HAKEMLI` + `_nitelik_notu` (jüri).
+- §7: Yeşil Mutabakat Eylem Planı'nın Dijital Sulama Yönetimi Sistemi.
+- §9: AB OTP sadeleştirmesi (PE-CONS 49/25, 17 Ara 2025) — izlenen
+  desteklerde yerinde kontrol seçimlik; ÇKS kontrolü 2026'da yürütülüyor.
+- §10: "Türkiye görüntüde tanıma aşamasında" düzeltildi — kamkat robotu
+  (Gündüz vd. 2024, saksılı ağaç: tespit %93, hasat %75).
+- §12: genomik test desteği 2.100 → 4.000 TL; elektronik küpe Ağustos
+  2026'da Kars'ta tanıtıldı ("yolda" cümlesi düzeltildi).
+- §14: SOFIA 2026 (235 Mt, 103 Mt, %53, %72,6) ve BM SDG 2026 (%64,5 yeni
+  yöntem); BAGİS 19 m montajının büyük kısmı bitti.
+- §15: Bakan'ın yangın risk tahmini beyanı (yüzde 90'lar, ölçüm yöntemi
+  açıklanmadı); 776 kule, 14 İHA.
+- §17: TARSİM 2027 — dona karşı ürün 9 → 25; Parsel Bazlı Verim Sigortası
+  pilotu (Tekirdağ → Şanlıurfa, Kayseri).
+- §18: MahaVISTAAR (Dünya Bankası; 3 milyon+ indirme, etki ölçümü yok);
+  Sektörel Türkçe BDM çağrısında 10 proje.
+- §19: Landsat 2023 değerlemesi, Sentinel-2A kampanyası, GÖKTÜRK-2B,
+  İMECE-2/3 takvimi. §20: 2025 faaliyet raporu (179 yerleşim, 3.700).
+- §22: AgriStack 11,64 crore (30 Kas 2026), İsrail 2026 (%11/%1), EDIC.
+- §23: Yeşil Mutabakat Eylem Planı (11/41/142, beş tarım-dijital eylemi),
+  GEKİS, TAKİS, KKYP, ÇKS kontrolü, strateji belgesi (hâlâ yayımlanmadı).
+- §24: **Makine Tüzüğü 20 Ocak 2027** (düzeltme ilanı; yukarıdaki not),
+  Yeşil Mutabakat ve EİKS.
+- §25: Ürün Belirleme, Yangın KDS, TAKİS satırları; İyi Tarım İzmir yeni
+  satır; İMECE (GÖKTÜRK-2B).
+- §26: IEA Nisan 2026 (%17, 485 → 950 TWh); GAO Kasım 2026 fidye yazılımı.
+- §27: TUCSAP yeniden yapılandırması (16.996.124 euro, 42.500 göstergesi
+  düştü, hedef 21.000, ISR8 "orta derecede yetersiz"); Infarm idaresi bitti.
+- §1-27'nin hepsinde `guncellendi` 2026-12-09 (§28-29 eski tarihte).
+
+**Bilerek alınmayanlar** (zayıf kaynak): Besler %95 (şirket beyanı), Deere
+2026 rakamları (üçüncü taraf dökümü), TÜİK 2025 istihdam (ikincil), Vietnam
+Nông Ơi (ikincil), SSRN RCT (hakemsiz), DHA yangın rakamları, lisanslı depo
+287 (birim belirsiz), AppHarvest tasfiyesi (SEC 403), ECMWF AIFS-SUBS.
+
+**Panel temizliği** (veritabanı, `bekleyen_guncellemeler` ve
+`bolum_etiketleri`):
+- Sınırda 27 haber `kaldirildi` (editör; "bölüme ilişkin somut bilgi yok").
+  Yedek `~/Developer/tarim_wt/_notlar/yz_sinirda_yedek_20261209.json`.
+- Kuyrukta bekleyen 51 öneri: 4 onay (metne işlenen haberler: TRT yol
+  haritası, Sanayi Gazetesi dijital sulama, bütçe sunumu, Milli Vizyon
+  Zirvesi), 47 red — 26'sı `sayfa_degisti`, hepsi kurum ANA sayfası.
+- 18 Kasım'da onaylanmış 16 öneriye `karar_notu` (2'si işlendi: ÇKS, İyi
+  Tarım İzmir; 14'ü işlenmedi, gerekçeli).
+- Sonuç: Sınırda 0, Kuyruk 0.
+
+**Bilinen sorun — tarayıcının gürültüsü.** `yz_tarama.py`'nin "genel"
+listesi (`erisim.json`'daki AÇIK mevzuat/kurumsal ana sayfalar) süzgeçsiz:
+ana sayfaya eklenen her bağlantı `sayfa_degisti` önerisi oluyor. 8 Aralık
+taramasının 26 önerisi bunun; hiçbiri işe yaramadı. Düzeltme ayrı iş.
+
+**Doğrulama.** `dogrula_bolumler.py` (+ `--makbuz`) hatasız; alıntılar
+2.986 ✓; `_raw/*_test.py` OK; `flutter test test/yz_*.dart` 529/529.
+İlk yük main.dart.js 1.825.277 bayt gzip (tavan 1.830.000).
+Tuzaklar: `b09`, `b06` özel biçimli — json yeniden yazılmaz, metin düzeyinde
+eklenir. `iskelet_uret.py` metin değişince çalıştırılmalı (teknoloji izi ve
+kelime sayısı oradan; atlanırsa `yz_bolum_test` kırılıyor). Metinde
+"yazıldı/yazılıyor/yazılacak" geçemez (iskelet yer tutucusu bekçisi).
 
 ## Ölçüm — 19 Kasım 2026 (madde 15, 23, 24, 25)
 

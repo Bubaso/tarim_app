@@ -1,6 +1,6 @@
 {
   "_ne": "§3 Kısa tarihçe — kilitli kayıt",
-  "guncellendi": "2026-11-17",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Her kaynağın `alinti` listesi belgenin kendisinden BİREBİR; dogrula_alintilar.py her birini `dosya`da arar.",
   "_nitelik_tanimi": {
     "HAKEMLI": "Hakemli dergide ya da bildiri kitabında yayımlanmış çalışma",
@@ -118,7 +118,7 @@
     "lemmon_1986_beltwide": {
       "nitelik": "KURUMSAL",
       "kunye": "Lemmon H.E. 1986. Cotton Crop Management Expert System - COMAX (özet). 1986 Proceedings: Beltwide Cotton Production Research Conferences, s. 451. Memphis: National Cotton Council.",
-      "adres": "https://www.cotton.org/beltwide/proceedings/8395/abstracts/861.cfm",
+      "adres": "https://intranet.cotton.org/beltwide/proceedings/8395/abstracts/861.cfm",
       "dosya": "kaynak_dosyalari/lemmon_1986_beltwide_comax_ozet.html",
       "gossym_gelistirme": "twelve years",
       "sayfa": 451,
@@ -127,12 +127,13 @@
         "The third component to COMAX is a cotton plant model called GOSSYM.",
         "This model was developed by a team of agriculture researchers over a period of twelve years.",
         "Reprinted from 1986 Proceedings: Beltwide Cotton Production Research Conferences pg. 451"
-      ]
+      ],
+      "_adres_notu": "cotton.org/beltwide adresleri 2026 sonbaharında intranet.cotton.org'a taşındı; 9 Aralık 2026'da eski adres 404, yenisi 200."
     },
     "lambert_1989_beltwide": {
       "nitelik": "KURUMSAL",
       "kunye": "Lambert J.R. 1989. Crop Simulation for the Analysis and Management of Cotton Production Systems: Extension Applications (özet). Proceedings: 1989 Beltwide Cotton Production Conference, s. 14-15. Memphis: National Cotton Council.",
-      "adres": "https://www.cotton.org/beltwide/proceedings/8395/abstracts/1867.cfm",
+      "adres": "https://intranet.cotton.org/beltwide/proceedings/8395/abstracts/1867.cfm",
       "dosya": "kaynak_dosyalari/lambert_1989_beltwide_gossym_comax_yayim.html",
       "ciftci_1988": "Near 150",
       "yil": 1988,
@@ -141,7 +142,8 @@
         "Near 150 farmers used the model in 1988 from California to North Carolina.",
         "USDA ARS and ES have chosen GOSSYM-COMAX as the initial crop simulation model to implement on the farm.",
         "Reprinted from Proceedings: 1989 Beltwide Cotton Production Conference pp. 14 - 15"
-      ]
+      ],
+      "_adres_notu": "cotton.org/beltwide adresleri 2026 sonbaharında intranet.cotton.org'a taşındı; 9 Aralık 2026'da eski adres 404, yenisi 200."
     },
     "reagan_1983_gps_sivil": {
       "nitelik": "RESMI",

@@ -1307,12 +1307,12 @@
           "tr": 2
         },
         "tahmin": {
-          "en": 5,
-          "tr": 4
+          "en": 6,
+          "tr": 6
         },
         "uzaktan": {
-          "en": 7,
-          "tr": 7
+          "en": 9,
+          "tr": 9
         },
         "robotik": {
           "en": 4,
@@ -1400,12 +1400,12 @@
       "haber_alir": false,
       "teknoloji_izi": {
         "goruntu": {
-          "en": 6,
-          "tr": 7
+          "en": 7,
+          "tr": 8
         },
         "tahmin": {
-          "en": 6,
-          "tr": 5
+          "en": 7,
+          "tr": 7
         },
         "uzaktan": {
           "en": 12,

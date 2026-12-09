@@ -8,14 +8,15 @@ In Türkiye, work on AI and digital technology in agriculture is under way in fo
 
 | System or project | What it does | Status |
 |---|---|---|
-| Crop Identification by Remote Sensing · General Directorate of Agrarian Reform | Assesses reference parcels collected in the field together with satellite images; detects and classifies planted crops with machine learning | Applied for the first time in the 2025 production year |
+| Crop Identification by Remote Sensing · General Directorate of Agrarian Reform | Assesses reference parcels collected in the field together with satellite images; detects and classifies planted crops with machine learning | Applied for the first time in the 2025 production year; according to the minister, extended in 2026 to all crops in production planning and used to check ÇKS declarations |
 | Detection of idle land and orchards · Ministry of Agriculture and Forestry | Analyses satellite images with deep learning and AI to detect idle farmland and orchards | According to the ministry's 2025 administrative activity report, analyses have been carried out |
-| Forest fire Decision Support System · General Directorate of Forestry | Combines weather data, forest information system data, drone and satellite images; predicts the behaviour and spread of a fire with the help of AI | In use since 2022 |
+| Forest fire Decision Support System · General Directorate of Forestry | Combines weather data, forest information system data, drone and satellite images; predicts the behaviour and spread of a fire with the help of AI | In use since 2022; according to the minister, an AI-supported fire risk forecasting system came into use in 2026 |
 | AI-assisted analysis of BAGİS data · Ministry of Agriculture and Forestry | Will detect possible violations in prohibited areas from fishing-vessel tracking data and generate alerts | Technical requirements document published in June 2026 |
-| Agricultural Drought Monitoring System (TAKİS) | Monitors drought with satellite data in **7**-day periods | Work to forecast drought **1-4 weeks** ahead with AI is planned to start in 2027 |
+| Agricultural Drought Monitoring System (TAKİS) | Monitors drought in **7**-day periods; integration of satellite data into the system was still under way in December 2026 | Work to forecast drought **1-4 weeks** ahead with AI is planned to start in 2027 |
 | Three deep learning projects · TAGEM | Detecting diseases and pests in fruit species and vineyards; measuring sulphur dioxide and moisture in dried apricots; a prototype sprayer targeting weeds in maize and cotton | Started in 2025 |
 | VetAlarm · TAGEM | An AI-based early diagnosis and warning system for animal diseases | Approved in 2025 |
 | Autonomous greenhouse robot · Plant Protection Central Research Institute (project partner) | Fertilising, spraying and harvesting in a tomato greenhouse with AI and image processing | Started on 1 January 2026 with TÜBİTAK 1711 support; planned to finish by the end of 2027 |
+| İyi Tarım İzmir · İzmir Metropolitan Municipality | A mobile app offering farmers grant applications, early warnings from **13** stations and photo-based plant analysis; an AI-supported farming assistant module trained on İzmir's production data has been added | The municipality's November 2026 statement; user numbers and accuracy not disclosed |
 
 ## Public sector: registration, monitoring and warning systems
 
@@ -30,7 +31,7 @@ These systems are the digital record-keeping and measurement layer of agricultur
 | Digital Irrigation Management System (DİSU) · Ministry of Agriculture and Forestry | To be completed in 2027, according to the 2027 Annual Programme |
 | Agricultural Frost Warning System (ZDUS) · General Directorate of Meteorology | **5**-day frost forecasts and risk status by crop for every province and district |
 | Village-Based Yield Insurance · TARSİM | Started in 2017 as district-based drought yield insurance and has been village-based since 2021; in 2025 TARSİM carried out research on damage assessment with satellite images |
-| İMECE · TÜBİTAK UZAY | Türkiye's first domestically built sub-metre-resolution Earth observation satellite; launched on 15 April 2023; development of İMECE-2 and İMECE-3 is under way |
+| İMECE (GÖKTÜRK-2B) · TÜBİTAK UZAY | Türkiye's first domestically built sub-metre-resolution Earth observation satellite; launched on 15 April 2023, joined the Air Force Command's inventory as GÖKTÜRK-2B on 22 May 2025; İMECE-2 and İMECE-3 are scheduled for launch in the last quarter of 2027 and 2028 |
 
 ## Research and support programmes
 

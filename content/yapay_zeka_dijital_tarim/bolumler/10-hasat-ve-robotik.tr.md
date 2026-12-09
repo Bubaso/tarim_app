@@ -1,6 +1,6 @@
 # 10 · Hasat ve robotik
 
-Hasatta en zor iş, olgun meyveyi seçip ezmeden koparmak; hasat robotları da bu yüzden uzun süre laboratuvardan çıkamadı. 2014'te yayımlanan bir derlemede incelenen **50** robotun ortalama hasat başarısı **%66**, bir meyveyi toplama süresi **33** saniyeydi. Ticari bir serada sınanan bir biber robotunda ise başarı, büyük ölçüde bitkinin ona göre yetiştirilip yetiştirilmediğine bağlı çıktı; 2022 tarihli bir derlemeye göre bahçelerde yaygın kullanım hâlâ yok. Türkiye'den yayımlanmış çalışmalar şimdilik görüntüde meyveyi tanıma aşamasında.
+Hasatta en zor iş, olgun meyveyi seçip ezmeden koparmak; hasat robotları da bu yüzden uzun süre laboratuvardan çıkamadı. 2014'te yayımlanan bir derlemede incelenen **50** robotun ortalama hasat başarısı **%66**, bir meyveyi toplama süresi **33** saniyeydi. Ticari bir serada sınanan bir biber robotunda ise başarı, büyük ölçüde bitkinin ona göre yetiştirilip yetiştirilmediğine bağlı çıktı; 2022 tarihli bir derlemeye göre bahçelerde yaygın kullanım hâlâ yok. Türkiye'den yayımlanmış çalışmaların çoğu görüntüde meyveyi tanıma aşamasında; meyve koparıp başarısı ölçülen tek robot prototipi saksıdaki ağaçlarda denendi.
 
 ## Ne yapıyor
 
@@ -47,6 +47,6 @@ Türkiye'de hasadın makine tarafı klasik mekanizasyon. Bakanlığın verisine 
 
 [[gorsel:b10-parcali-arazi-yapisi-burdur-yesilova]]
 
-Araştırma tarafında Tekirdağ Namık Kemal Üniversitesi'nden Kahya, biri ekip arkadaşlarıyla yazdığı iki çalışmada (2024) patlıcan ve kabak hasadı için derin öğrenme tabanlı nesne tanıma modelleri eğitti. Ölçülen şey modelin doğrulama görüntülerinde meyveyi tanıma başarısı; robotun tarlada meyveyi koparıp koparamadığı değil. Bir hasat robotunun Türkiye'de tarlada ya da serada meyve topladığı ve başarısının ölçüldüğü bir deneme henüz yayımlanmadı. Hasat da yapabilecek otonom bir sera robotu ise TÜBİTAK desteğiyle 2026'da başlayan bir projede geliştiriliyor.
+Araştırma tarafında Tekirdağ Namık Kemal Üniversitesi'nden Kahya, biri ekip arkadaşlarıyla yazdığı iki çalışmada (2024) patlıcan ve kabak hasadı için derin öğrenme tabanlı nesne tanıma modelleri eğitti. Ölçülen şey modelin doğrulama görüntülerinde meyveyi tanıma başarısı; robotun tarlada meyveyi koparıp koparamadığı değil. İskenderun Teknik Üniversitesi'nden Gündüz, Dersuneli ve Kutlu (2024) ise kamkat için **6** eksenli kollu ve vakumlu tutuculu bir hasat robotu prototipi geliştirdi: saksılı kamkat ağaçlarında nesne tespit başarısı **%93**, hasat başarısı **%75** oldu. Bir hasat robotunun Türkiye'de tarlada ya da serada meyve topladığı ve başarısının ölçüldüğü bir deneme henüz yayımlanmadı. Hasat da yapabilecek otonom bir sera robotu ise TÜBİTAK desteğiyle 2026'da başlayan bir projede geliştiriliyor.
 
 [[gorsel:b10-yolov5-ile-serada-kabak-tanima]]

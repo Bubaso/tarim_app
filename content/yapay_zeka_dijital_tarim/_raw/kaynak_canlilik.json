@@ -1,11 +1,11 @@
 {
  "_ne": "Kaynak adreslerinin canlılık denetimi (kaynak_canlilik.py)",
- "tarih": "2026-11-18T18:29:39+00:00",
+ "tarih": "2026-12-09T18:06:18+00:00",
  "sayac": {
-  "acik": 205,
+  "acik": 222,
   "yonlendi": 0,
   "kisa": 4,
-  "engelli": 40,
+  "engelli": 23,
   "kapali": 4
  },
  "adresler": [
@@ -46,7 +46,7 @@
    "kod": 200,
    "son_adres": "https://developers.google.com/edge/mediapipe/solutions/vision/object_detector",
    "tur": "text/html; charset=utf-8",
-   "boy": 408676,
+   "boy": 409229,
    "adres": "https://ai.google.dev/edge/mediapipe/solutions/vision/object_detector",
    "kullanan": [
     "b29 · google_mediapipe_nesne_tespiti"
@@ -68,7 +68,7 @@
    "kod": 200,
    "son_adres": "https://arastirma.tarimorman.gov.tr/toprakgubre/Menu/180/Agrosens",
    "tur": "text/html; charset=utf-8",
-   "boy": 229852,
+   "boy": 230025,
    "adres": "https://arastirma.tarimorman.gov.tr/toprakgubre/Menu/180/Agrosens",
    "kullanan": [
     "b03 · tkb_2006_verim_bulteni",
@@ -81,7 +81,7 @@
    "kod": 200,
    "son_adres": "https://arastirma.tarimorman.gov.tr/zmmae/Haber/1063/Yapay-Zeka-Ve-Goruntu-Isleme-Tabanli-Hassas-Gubreleme-Ilaclama-Ve-Hasat-Yapabilen-Otonom-Sera-Robotu-Tasarimi-Ve-Gelistirilmesi",
    "tur": "text/html; charset=utf-8",
-   "boy": 150664,
+   "boy": 150676,
    "adres": "https://arastirma.tarimorman.gov.tr/zmmae/Haber/1063/Yapay-Zeka-Ve-Goruntu-Isleme-Tabanli-Hassas-Gubreleme-Ilaclama-Ve-Hasat-Yapabilen-Otonom-Sera-Robotu-Tasarimi-Ve-Gelistirilmesi",
    "kullanan": [
     "b10 · zmmae_2026_sera_robotu",
@@ -128,7 +128,7 @@
    "kod": 200,
    "son_adres": "https://bilgem.tubitak.gov.tr/yze-akilli-tarim-gida-ve-hayvancilik-alaninda-kabul-edilen-projeler/",
    "tur": "text/html; charset=UTF-8",
-   "boy": 793091,
+   "boy": 794568,
    "adres": "https://bilgem.tubitak.gov.tr/yze-akilli-tarim-gida-ve-hayvancilik-alaninda-kabul-edilen-projeler/",
    "kullanan": [
     "b13 · tubitak_1711_tarim_projeleri",
@@ -141,7 +141,7 @@
    "kod": 200,
    "son_adres": "https://bilgem.tubitak.gov.tr/yze-akilli-tarim-gida-ve-hayvancilik/",
    "tur": "text/html; charset=UTF-8",
-   "boy": 766043,
+   "boy": 767520,
    "adres": "https://bilgem.tubitak.gov.tr/yze-akilli-tarim-gida-ve-hayvancilik/",
    "kullanan": [
     "b25 · tubitak_yze_akilli_tarim_yetkinlik"
@@ -152,7 +152,7 @@
    "kod": 200,
    "son_adres": "https://cases.stretto.com/appharvest/",
    "tur": "text/html; charset=UTF-8",
-   "boy": 91433,
+   "boy": 91441,
    "adres": "https://cases.stretto.com/appharvest/",
    "kullanan": [
     "b01 · appharvest_2023_chapter11",
@@ -243,7 +243,7 @@
    "kod": 200,
    "son_adres": "https://developers.google.com/machine-learning/glossary",
    "tur": "text/html; charset=utf-8",
-   "boy": 794913,
+   "boy": 795089,
    "adres": "https://developers.google.com/machine-learning/glossary",
    "kullanan": [
     "b29 · google_ml_sozluk"
@@ -253,8 +253,8 @@
   {
    "kod": 200,
    "son_adres": "https://digital-strategy.ec.europa.eu/en/policies/data-spaces",
-   "tur": "text/html; charset=UTF-8",
-   "boy": 62455,
+   "tur": "text/html; charset=utf-8",
+   "boy": 63432,
    "adres": "https://digital-strategy.ec.europa.eu/en/policies/data-spaces",
    "kullanan": [
     "b21 · ab_veri_alanlari"
@@ -342,9 +342,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://link.springer.com/article/10.1007/s00122-016-2818-8?error=cookies_not_supported&code=0512e5ea-95e5-47aa-8121-1a4a6bdb9109",
+   "son_adres": "https://link.springer.com/article/10.1007/s00122-016-2818-8?error=cookies_not_supported&code=0fc57dea-07f2-44f5-a26c-3e2cc9663f57",
    "tur": "text/html; charset=utf-8",
-   "boy": 581698,
+   "boy": 584898,
    "adres": "https://doi.org/10.1007/s00122-016-2818-8",
    "kullanan": [
     "b05 · michel_2016"
@@ -353,9 +353,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://link.springer.com/article/10.1007/s10341-022-00800-9?error=cookies_not_supported&code=539f20c2-c6fd-467e-9061-efec849e8387",
+   "son_adres": "https://link.springer.com/article/10.1007/s10341-022-00800-9?error=cookies_not_supported&code=cbbcaca0-2589-41e8-bc57-d88a59d73806",
    "tur": "text/html; charset=utf-8",
-   "boy": 312100,
+   "boy": 315425,
    "adres": "https://doi.org/10.1007/s10341-022-00800-9",
    "kullanan": [
     "b06 · akdemir_2022",
@@ -365,9 +365,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://link.springer.com/article/10.1007/s11119-022-09913-3?error=cookies_not_supported&code=99fb1cb8-2039-44fa-8433-28937960159b",
+   "son_adres": "https://link.springer.com/article/10.1007/s11119-022-09913-3?error=cookies_not_supported&code=784a0a59-8731-4bc0-9546-5f2000bcb868",
    "tur": "text/html; charset=utf-8",
-   "boy": 679602,
+   "boy": 682948,
    "adres": "https://doi.org/10.1007/s11119-022-09913-3",
    "kullanan": [
     "b10 · zhou_2022"
@@ -376,9 +376,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://link.springer.com/article/10.1007/s11119-022-09925-z?error=cookies_not_supported&code=dc78c1aa-d34c-495e-90e1-770fb385ece5",
+   "son_adres": "https://link.springer.com/article/10.1007/s11119-022-09925-z?error=cookies_not_supported&code=06c5f0e3-c682-477b-8cc5-9bf6eda69cd5",
    "tur": "text/html; charset=utf-8",
-   "boy": 379050,
+   "boy": 382302,
    "adres": "https://doi.org/10.1007/s11119-022-09925-z",
    "kullanan": [
     "b28 · lapidus_2022"
@@ -387,9 +387,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://link.springer.com/article/10.1007/s11119-023-10018-8?error=cookies_not_supported&code=8657a348-d6ec-442e-a4e1-c20eb0b3093e",
+   "son_adres": "https://link.springer.com/article/10.1007/s11119-023-10018-8?error=cookies_not_supported&code=2c3b559a-aee3-4ecd-a9c4-fb6ee50154b9",
    "tur": "text/html; charset=utf-8",
-   "boy": 493757,
+   "boy": 497173,
    "adres": "https://doi.org/10.1007/s11119-023-10018-8",
    "kullanan": [
     "b06 · de_lara_2023"
@@ -398,9 +398,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://link.springer.com/article/10.1007/s40319-022-01191-w?error=cookies_not_supported&code=fb8be411-0ae1-458a-a1d1-1e86c0e00122",
+   "son_adres": "https://link.springer.com/article/10.1007/s40319-022-01191-w?error=cookies_not_supported&code=15a3c24c-fe75-4424-ac73-f1b088356e01",
    "tur": "text/html; charset=utf-8",
-   "boy": 701297,
+   "boy": 705066,
    "adres": "https://doi.org/10.1007/s40319-022-01191-w",
    "kullanan": [
     "b21 · atik_2022"
@@ -409,9 +409,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://link.springer.com/article/10.1007/s43154-020-00034-1?error=cookies_not_supported&code=ed9ab83f-041b-47c8-8784-93c3b79a88af",
+   "son_adres": "https://link.springer.com/article/10.1007/s43154-020-00034-1?error=cookies_not_supported&code=17c69aac-155b-4bd5-b9d3-db94257cc9aa",
    "tur": "text/html; charset=utf-8",
-   "boy": 377233,
+   "boy": 380401,
    "adres": "https://doi.org/10.1007/s43154-020-00034-1",
    "kullanan": [
     "b10 · kootstra_2021"
@@ -422,7 +422,7 @@
    "kod": 200,
    "son_adres": "https://linkinghub.elsevier.com/retrieve/pii/S002073738080054X",
    "tur": "text/html;charset=UTF-8",
-   "boy": 2741,
+   "boy": 2743,
    "adres": "https://doi.org/10.1016/S0020-7373(80)80054-X",
    "kullanan": [
     "b03 · michalski_chilausky_1980_ijmms"
@@ -433,7 +433,7 @@
    "kod": 200,
    "son_adres": "https://linkinghub.elsevier.com/retrieve/pii/S0308521X16303754",
    "tur": "text/html;charset=UTF-8",
-   "boy": 2655,
+   "boy": 2657,
    "adres": "https://doi.org/10.1016/j.agsy.2017.01.023",
    "kullanan": [
     "b02 · wolfert_2017_akilli_tarim",
@@ -445,7 +445,7 @@
    "kod": 200,
    "son_adres": "https://linkinghub.elsevier.com/retrieve/pii/S0308521X18300179",
    "tur": "text/html;charset=UTF-8",
-   "boy": 2769,
+   "boy": 2771,
    "adres": "https://doi.org/10.1016/j.agsy.2018.06.009",
    "kullanan": [
     "b09 · van_der_velde_nisini_2019"
@@ -456,7 +456,7 @@
    "kod": 200,
    "son_adres": "https://linkinghub.elsevier.com/retrieve/pii/S0308521X20308775",
    "tur": "text/html;charset=UTF-8",
-   "boy": 2668,
+   "boy": 2670,
    "adres": "https://doi.org/10.1016/j.agsy.2020.103016",
    "kullanan": [
     "b01 · paudel_2021",
@@ -468,7 +468,7 @@
    "kod": 200,
    "son_adres": "https://linkinghub.elsevier.com/retrieve/pii/S0378377423000136",
    "tur": "text/html;charset=UTF-8",
-   "boy": 2713,
+   "boy": 2715,
    "adres": "https://doi.org/10.1016/j.agwat.2023.108148",
    "kullanan": [
     "b01 · datta_taghvaeian_2023",
@@ -480,7 +480,7 @@
    "kod": 200,
    "son_adres": "https://linkinghub.elsevier.com/retrieve/pii/S0168169925004715",
    "tur": "text/html;charset=UTF-8",
-   "boy": 2718,
+   "boy": 2720,
    "adres": "https://doi.org/10.1016/j.compag.2025.110365",
    "kullanan": [
     "b01 · azghadi2025",
@@ -492,7 +492,7 @@
    "kod": 200,
    "son_adres": "https://linkinghub.elsevier.com/retrieve/pii/S2352009422001043",
    "tur": "text/html;charset=UTF-8",
-   "boy": 2732,
+   "boy": 2734,
    "adres": "https://doi.org/10.1016/j.geodrs.2022.e00584",
    "kullanan": [
     "b04 · kaya_2022"
@@ -503,7 +503,7 @@
    "kod": 200,
    "son_adres": "https://linkinghub.elsevier.com/retrieve/pii/S0304387824000166",
    "tur": "text/html;charset=UTF-8",
-   "boy": 2678,
+   "boy": 2680,
    "adres": "https://doi.org/10.1016/j.jdeveco.2024.103267",
    "kullanan": [
     "b28 · baul_2024"
@@ -514,7 +514,7 @@
    "kod": 200,
    "son_adres": "https://linkinghub.elsevier.com/retrieve/pii/S0743016718307769",
    "tur": "text/html;charset=UTF-8",
-   "boy": 2726,
+   "boy": 2728,
    "adres": "https://doi.org/10.1016/j.jrurstud.2019.01.023",
    "kullanan": [
     "b26 · rotz_2019_jrs"
@@ -525,7 +525,7 @@
    "kod": 200,
    "son_adres": "https://linkinghub.elsevier.com/retrieve/pii/S0034425714004179",
    "tur": "text/html;charset=UTF-8",
-   "boy": 2714,
+   "boy": 2716,
    "adres": "https://doi.org/10.1016/j.rse.2014.10.009",
    "kullanan": [
     "b19 · whitcraft_2015"
@@ -534,9 +534,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://www.nature.com/articles/s41477-017-0083-8?error=cookies_not_supported&code=f3aa92f8-b537-4cc6-8c58-67d4d2ce964d",
+   "son_adres": "https://www.nature.com/articles/s41477-017-0083-8?error=cookies_not_supported&code=f85b9026-3c61-4da2-8ba0-bd6cc9b7a1da",
    "tur": "text/html; charset=utf-8",
-   "boy": 390317,
+   "boy": 390749,
    "adres": "https://doi.org/10.1038/s41477-017-0083-8",
    "kullanan": [
     "b05 · watson_2018"
@@ -545,9 +545,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://www.nature.com/articles/s41559-023-02206-6?error=cookies_not_supported&code=2ab9289b-4444-4d13-9774-f29c0a7d6d39",
+   "son_adres": "https://www.nature.com/articles/s41559-023-02206-6?error=cookies_not_supported&code=5b0637d9-7555-4444-8230-48eec4fab1ce",
    "tur": "text/html; charset=utf-8",
-   "boy": 467601,
+   "boy": 468061,
    "adres": "https://doi.org/10.1038/s41559-023-02206-6",
    "kullanan": [
     "b15 · lang_2023"
@@ -556,9 +556,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://www.nature.com/articles/s41586-023-06825-8?error=cookies_not_supported&code=2c8fbac4-18b4-42e9-8a4d-3cc06c36975d",
+   "son_adres": "https://www.nature.com/articles/s41586-023-06825-8?error=cookies_not_supported&code=ad0f2a96-662f-484c-9974-3c90180c2a40",
    "tur": "text/html; charset=utf-8",
-   "boy": 490962,
+   "boy": 491420,
    "adres": "https://doi.org/10.1038/s41586-023-06825-8",
    "kullanan": [
     "b01 · paolo_2024",
@@ -568,9 +568,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://www.nature.com/articles/s41598-024-53916-1?error=cookies_not_supported&code=2c86538e-ab14-4ee8-bcfb-2ee580d0672f",
+   "son_adres": "https://www.nature.com/articles/s41598-024-53916-1?error=cookies_not_supported&code=3cbc7656-f881-4892-9755-a23c4d9123a5",
    "tur": "text/html; charset=utf-8",
-   "boy": 289735,
+   "boy": 279880,
    "adres": "https://doi.org/10.1038/s41598-024-53916-1",
    "kullanan": [
     "b01 · ibrahim_2024",
@@ -580,9 +580,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://www.nature.com/articles/s41598-025-05103-z?error=cookies_not_supported&code=ed69bfd2-a3e7-4eff-8f0c-993d8ac4e5c1",
+   "son_adres": "https://www.nature.com/articles/s41598-025-05103-z?error=cookies_not_supported&code=592f654f-085d-47b2-a73e-f6b7b9ddcb39",
    "tur": "text/html; charset=utf-8",
-   "boy": 419614,
+   "boy": 410282,
    "adres": "https://doi.org/10.1038/s41598-025-05103-z",
    "kullanan": [
     "b16 · manogna_2025"
@@ -591,9 +591,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://www.nature.com/articles/s41598-026-35003-9?error=cookies_not_supported&code=a326b1c5-1b7e-4fe2-8860-1c9875d6b61c",
+   "son_adres": "https://www.nature.com/articles/s41598-026-35003-9?error=cookies_not_supported&code=d4c467a3-73dd-4fb5-9c77-e7de57aee9df",
    "tur": "text/html; charset=utf-8",
-   "boy": 408822,
+   "boy": 409265,
    "adres": "https://doi.org/10.1038/s41598-026-35003-9",
    "kullanan": [
     "b18 · eldem_2026",
@@ -603,9 +603,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://www.nature.com/articles/s41893-020-00631-0?error=cookies_not_supported&code=d5b42c48-9618-4716-9b1d-93327419672b",
+   "son_adres": "https://www.nature.com/articles/s41893-020-00631-0?error=cookies_not_supported&code=41214790-0e30-43cd-b234-1984c488ec5e",
    "tur": "text/html; charset=utf-8",
-   "boy": 305687,
+   "boy": 306109,
    "adres": "https://doi.org/10.1038/s41893-020-00631-0",
    "kullanan": [
     "b01 · mehrabi_2021",
@@ -615,9 +615,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://www.nature.com/articles/s42256-022-00440-4?error=cookies_not_supported&code=20cc524d-afa1-4de7-982e-c1a9b592946a",
+   "son_adres": "https://www.nature.com/articles/s42256-022-00440-4?error=cookies_not_supported&code=b10780f9-5400-4418-9de4-d2093a297812",
    "tur": "text/html; charset=utf-8",
-   "boy": 294450,
+   "boy": 294802,
    "adres": "https://doi.org/10.1038/s42256-022-00440-4",
    "kullanan": [
     "b26 · tzachor_2022"
@@ -626,9 +626,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://www.nature.com/articles/s43016-021-00402-w?error=cookies_not_supported&code=0e7985f1-f40c-4239-8105-b98f5201df7d",
+   "son_adres": "https://www.nature.com/articles/s43016-021-00402-w?error=cookies_not_supported&code=47070df0-452f-461b-9384-12daeded22b1",
    "tur": "text/html; charset=utf-8",
-   "boy": 527256,
+   "boy": 527714,
    "adres": "https://doi.org/10.1038/s43016-021-00402-w",
    "kullanan": [
     "b13 · van_delden_2021"
@@ -637,9 +637,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://www.nature.com/articles/s43017-020-00122-y?error=cookies_not_supported&code=a7ac90d3-6b42-4511-9f9e-50fb0a65a066",
+   "son_adres": "https://www.nature.com/articles/s43017-020-00122-y?error=cookies_not_supported&code=f7391675-5db7-4af0-96fe-4e7f2a1a8916",
    "tur": "text/html; charset=utf-8",
-   "boy": 580763,
+   "boy": 581295,
    "adres": "https://doi.org/10.1038/s43017-020-00122-y",
    "kullanan": [
     "b17 · benami_2021"
@@ -782,9 +782,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://link.springer.com/article/10.1186/s12864-020-07319-x?error=cookies_not_supported&code=80057970-8235-490d-a8f7-51275d19cde6",
+   "son_adres": "https://link.springer.com/article/10.1186/s12864-020-07319-x?error=cookies_not_supported&code=976376ae-d9a5-419b-91dc-0b7cab0a609d",
    "tur": "text/html; charset=utf-8",
-   "boy": 649246,
+   "boy": 657850,
    "adres": "https://doi.org/10.1186/s12864-020-07319-x",
    "kullanan": [
     "b01 · montesinos_lopez_2021",
@@ -794,9 +794,9 @@
   },
   {
    "kod": 200,
-   "son_adres": "https://link.springer.com/journal/13007?error=cookies_not_supported&code=9e07725c-8624-42f2-a8cb-25f006f72712",
+   "son_adres": "https://link.springer.com/journal/13007?error=cookies_not_supported&code=5631080b-8752-444f-90ab-52fa5ae56dec",
    "tur": "text/html; charset=utf-8",
-   "boy": 214089,
+   "boy": 214839,
    "adres": "https://doi.org/10.1186/s13007-015-0056-8",
    "kullanan": [
     "b29 · walter_2015"
@@ -807,7 +807,7 @@
    "kod": 200,
    "son_adres": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0299058",
    "tur": "text/html;charset=UTF-8",
-   "boy": 216818,
+   "boy": 217173,
    "adres": "https://doi.org/10.1371/journal.pone.0299058",
    "kullanan": [
     "b15 · shamta_demir_2024",
@@ -819,7 +819,7 @@
    "kod": 200,
    "son_adres": "https://journals.plos.org/water/article?id=10.1371/journal.pwat.0000169",
    "tur": "text/html;charset=UTF-8",
-   "boy": 221265,
+   "boy": 221620,
    "adres": "https://doi.org/10.1371/journal.pwat.0000169",
    "kullanan": [
     "b07 · saikai_2023"
@@ -827,22 +827,21 @@
    "sinif": "acik"
   },
   {
-   "kod": null,
-   "son_adres": null,
-   "tur": "",
-   "boy": 0,
-   "hata": "<urlopen error [Errno 8] nodename nor servname provided, or not known>",
+   "kod": 200,
+   "son_adres": "https://journal.hep.com.cn/fase/EN/10.15302/J-FASE-2019261",
+   "tur": "text/html;charset=UTF-8",
+   "boy": 380401,
    "adres": "https://doi.org/10.15302/J-FASE-2019261",
    "kullanan": [
     "b05 · morgounov_2019_iwwip"
    ],
-   "sinif": "kapali"
+   "sinif": "acik"
   },
   {
    "kod": 200,
    "son_adres": "https://dergipark.org.tr/en/pub/ankutbd/article/1470111",
    "tur": "text/html; charset=UTF-8",
-   "boy": 110497,
+   "boy": 111995,
    "adres": "https://doi.org/10.15832/ankutbd.1470111",
    "kullanan": [
     "b14 · ozdemir_2025",
@@ -854,7 +853,7 @@
    "kod": 200,
    "son_adres": "https://dergipark.org.tr/en/pub/ankutbd/article/769200",
    "tur": "text/html; charset=UTF-8",
-   "boy": 91515,
+   "boy": 92064,
    "adres": "https://doi.org/10.15832/ankutbd.769200",
    "kullanan": [
     "b20 · civelek_2022",
@@ -863,15 +862,15 @@
    "sinif": "acik"
   },
   {
-   "kod": 301,
-   "son_adres": "http://agricecon.agriculturejournals.cz/doi/10.17221/401/2023-AGRICECON.html",
+   "kod": 200,
+   "son_adres": "http://agricecon.agriculturejournals.cz/artkey/age-202505-0001_the-path-to-smart-farming-profiling-farmers-adoption-of-technologies-in-t-rkiye.php",
    "tur": "text/html; charset=ISO-8859-2",
-   "boy": 0,
+   "boy": 69405,
    "adres": "https://doi.org/10.17221/401/2023-AGRICECON",
    "kullanan": [
     "b20 · guldal_2025"
    ],
-   "sinif": "kisa"
+   "sinif": "acik"
   },
   {
    "kod": 403,
@@ -901,7 +900,7 @@
    "kod": 200,
    "son_adres": "https://dergipark.org.tr/tr/pub/topraksu/article/338301",
    "tur": "text/html; charset=UTF-8",
-   "boy": 70761,
+   "boy": 71046,
    "adres": "https://doi.org/10.21657/topraksu.338301",
    "kullanan": [
     "b07 · akin_unlenen_2017",
@@ -921,21 +920,22 @@
    "sinif": "engelli"
   },
   {
-   "kod": 200,
-   "son_adres": "https://op.europa.eu/en/publication-detail/-/publication/40fe549e-cb49-11e7-a5d5-01aa75ed71a1/language-en",
-   "tur": "text/html;charset=UTF-8",
-   "boy": 458689,
+   "kod": null,
+   "son_adres": null,
+   "tur": "",
+   "boy": 0,
+   "hata": "The read operation timed out",
    "adres": "https://doi.org/10.2861/020809",
    "kullanan": [
     "b02 · eprs_stoa_2016_ozet"
    ],
-   "sinif": "acik"
+   "sinif": "kapali"
   },
   {
    "kod": 200,
    "son_adres": "https://op.europa.eu/en/publication-detail/-/publication/6a75e0ac-90ae-11e9-9369-01aa75ed71a1/language-en",
    "tur": "text/html;charset=UTF-8",
-   "boy": 450388,
+   "boy": 450948,
    "adres": "https://doi.org/10.2861/763030",
    "kullanan": [
     "b02 · eprs_stoa_2016_ek1"
@@ -946,7 +946,7 @@
    "kod": 200,
    "son_adres": "https://dergipark.org.tr/en/pub/yyutbd/article/1517109",
    "tur": "text/html; charset=UTF-8",
-   "boy": 103765,
+   "boy": 104238,
    "adres": "https://doi.org/10.29133/yyutbd.1517109",
    "kullanan": [
     "b10 · kahya_2024_kabak",
@@ -958,7 +958,7 @@
    "kod": 200,
    "son_adres": "https://dergipark.org.tr/en/pub/mediterranean/article/1199628",
    "tur": "text/html; charset=UTF-8",
-   "boy": 108118,
+   "boy": 109022,
    "adres": "https://doi.org/10.29136/mediterranean.1199628",
    "kullanan": [
     "b06 · wardami_2024"
@@ -969,7 +969,7 @@
    "kod": 200,
    "son_adres": "https://dergipark.org.tr/en/pub/turkjans/article/2021721",
    "tur": "text/html; charset=UTF-8",
-   "boy": 100144,
+   "boy": 100610,
    "adres": "https://doi.org/10.30910/turkjans.2021721",
    "kullanan": [
     "b01 · itmec_2026",
@@ -981,7 +981,7 @@
    "kod": 200,
    "son_adres": "https://pubs.usgs.gov/publication/ofr20191112",
    "tur": "text/html; charset=utf-8",
-   "boy": 57630,
+   "boy": 57731,
    "adres": "https://doi.org/10.3133/ofr20191112",
    "kullanan": [
     "b19 · usgs_2019_landsat"
@@ -992,7 +992,7 @@
    "kod": 200,
    "son_adres": "https://linkinghub.elsevier.com/retrieve/pii/S0022030209703479",
    "tur": "text/html;charset=UTF-8",
-   "boy": 2667,
+   "boy": 2669,
    "adres": "https://doi.org/10.3168/jds.2008-1646",
    "kullanan": [
     "b29 · hayes_2009"
@@ -1003,7 +1003,7 @@
    "kod": 200,
    "son_adres": "https://linkinghub.elsevier.com/retrieve/pii/S2666910226000554",
    "tur": "text/html;charset=UTF-8",
-   "boy": 2685,
+   "boy": 2687,
    "adres": "https://doi.org/10.3168/jdsc.2025-0983",
    "kullanan": [
     "b28 · eastwood_2026"
@@ -1014,7 +1014,7 @@
    "kod": 200,
    "son_adres": "https://dergipark.org.tr/en/pub/jotaf/article/1165105",
    "tur": "text/html; charset=UTF-8",
-   "boy": 108462,
+   "boy": 110059,
    "adres": "https://doi.org/10.33462/jotaf.1165105",
    "kullanan": [
     "b11 · gadalla_oztekin_2023",
@@ -1026,7 +1026,7 @@
    "kod": 200,
    "son_adres": "https://www.frontiersin.org/journals/agronomy/articles/10.3389/fagro.2025.1722488/full",
    "tur": "text/html;charset=utf-8",
-   "boy": 1102144,
+   "boy": 1105204,
    "adres": "https://doi.org/10.3389/fagro.2025.1722488",
    "kullanan": [
     "b01 · kortbein_2026",
@@ -1038,7 +1038,7 @@
    "kod": 200,
    "son_adres": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2016.01419/full",
    "tur": "text/html;charset=utf-8",
-   "boy": 724292,
+   "boy": 723327,
    "adres": "https://doi.org/10.3389/fpls.2016.01419",
    "kullanan": [
     "b01 · mohanty_2016",
@@ -1053,7 +1053,7 @@
    "kod": 200,
    "son_adres": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00272/full",
    "tur": "text/html;charset=utf-8",
-   "boy": 627506,
+   "boy": 634331,
    "adres": "https://doi.org/10.3389/fpls.2019.00272",
    "kullanan": [
     "b26 · ramcharan_2019"
@@ -1064,7 +1064,7 @@
    "kod": 200,
    "son_adres": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.590889/full",
    "tur": "text/html;charset=utf-8",
-   "boy": 900733,
+   "boy": 909033,
    "adres": "https://doi.org/10.3389/fpls.2020.590889",
    "kullanan": [
     "b28 · mrisho_2020"
@@ -1075,7 +1075,7 @@
    "kod": 200,
    "son_adres": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2024.1468676/full",
    "tur": "text/html;charset=utf-8",
-   "boy": 836427,
+   "boy": 853821,
    "adres": "https://doi.org/10.3389/fpls.2024.1468676",
    "kullanan": [
     "b18 · sahin_2025"
@@ -1086,7 +1086,7 @@
    "kod": 200,
    "son_adres": "https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2021.634338/full",
    "tur": "text/html;charset=utf-8",
-   "boy": 1342281,
+   "boy": 1356769,
    "adres": "https://doi.org/10.3389/fvets.2021.634338",
    "kullanan": [
     "b12 · stygar_2021"
@@ -1094,202 +1094,202 @@
    "sinif": "acik"
   },
   {
-   "kod": 403,
+   "kod": 200,
    "son_adres": "https://www.mdpi.com/2077-0472/13/11/2170",
-   "tur": "text/html",
-   "boy": 0,
+   "tur": "text/html;charset=utf-8",
+   "boy": 140890,
    "adres": "https://doi.org/10.3390/agriculture13112170",
    "kullanan": [
     "b21 · kaur_dara_2023"
    ],
-   "sinif": "engelli"
+   "sinif": "acik"
   },
   {
-   "kod": 403,
+   "kod": 200,
    "son_adres": "https://www.mdpi.com/2077-0472/14/2/206",
-   "tur": "text/html",
-   "boy": 0,
+   "tur": "text/html;charset=utf-8",
+   "boy": 646931,
    "adres": "https://doi.org/10.3390/agriculture14020206",
    "kullanan": [
     "b05 · benlioglu_2024"
    ],
-   "sinif": "engelli"
+   "sinif": "acik"
   },
   {
-   "kod": 403,
+   "kod": 200,
    "son_adres": "https://www.mdpi.com/2624-7402/3/3/37",
-   "tur": "text/html",
-   "boy": 0,
+   "tur": "text/html;charset=utf-8",
+   "boy": 380467,
    "adres": "https://doi.org/10.3390/agriengineering3030037",
    "kullanan": [
     "b12 · ghafoor_sitkowska_2021",
     "b25 · ghafoor_sitkowska_2021"
    ],
-   "sinif": "engelli"
+   "sinif": "acik"
   },
   {
-   "kod": 403,
+   "kod": 200,
    "son_adres": "https://www.mdpi.com/2073-4395/10/8/1157",
-   "tur": "text/html",
-   "boy": 0,
+   "tur": "text/html;charset=utf-8",
+   "boy": 786689,
    "adres": "https://doi.org/10.3390/agronomy10081157",
    "kullanan": [
     "b01 · aula_2020",
     "b06 · aula_2020"
    ],
-   "sinif": "engelli"
+   "sinif": "acik"
   },
   {
-   "kod": 403,
+   "kod": 200,
    "son_adres": "https://www.mdpi.com/2076-3417/12/16/8061",
-   "tur": "text/html",
-   "boy": 0,
+   "tur": "text/html;charset=utf-8",
+   "boy": 1486498,
    "adres": "https://doi.org/10.3390/app12168061",
    "kullanan": [
     "b16 · sendros_2022"
    ],
-   "sinif": "engelli"
+   "sinif": "acik"
   },
   {
-   "kod": 403,
+   "kod": 200,
    "son_adres": "https://www.mdpi.com/1999-4907/13/2/347",
-   "tur": "text/html",
-   "boy": 0,
+   "tur": "text/html;charset=utf-8",
+   "boy": 894379,
    "adres": "https://doi.org/10.3390/f13020347",
    "kullanan": [
     "b15 · abdikan_2022",
     "b25 · abdikan_2022"
    ],
-   "sinif": "engelli"
+   "sinif": "acik"
   },
   {
-   "kod": 403,
+   "kod": 200,
    "son_adres": "https://www.mdpi.com/2304-8158/15/3/447",
-   "tur": "text/html",
-   "boy": 0,
+   "tur": "text/html;charset=utf-8",
+   "boy": 555026,
    "adres": "https://doi.org/10.3390/foods15030447",
    "kullanan": [
     "b16 · karkanias_2026"
    ],
-   "sinif": "engelli"
+   "sinif": "acik"
   },
   {
-   "kod": 403,
+   "kod": 200,
    "son_adres": "https://www.mdpi.com/2304-8158/6/1/8",
-   "tur": "text/html",
-   "boy": 0,
+   "tur": "text/html;charset=utf-8",
+   "boy": 641513,
    "adres": "https://doi.org/10.3390/foods6010008",
    "kullanan": [
     "b11 · kumar_kalita_2017"
    ],
-   "sinif": "engelli"
+   "sinif": "acik"
   },
   {
-   "kod": 403,
+   "kod": 200,
    "son_adres": "https://www.mdpi.com/2571-9394/3/3/40",
-   "tur": "text/html",
-   "boy": 0,
+   "tur": "text/html;charset=utf-8",
+   "boy": 731901,
    "adres": "https://doi.org/10.3390/forecast3030040",
    "kullanan": [
     "b16 · menculini_2021"
    ],
-   "sinif": "engelli"
+   "sinif": "acik"
   },
   {
-   "kod": 403,
+   "kod": 200,
    "son_adres": "https://www.mdpi.com/2223-7747/13/15/2164",
-   "tur": "text/html",
-   "boy": 0,
+   "tur": "text/html;charset=utf-8",
+   "boy": 388538,
    "adres": "https://doi.org/10.3390/plants13152164",
    "kullanan": [
     "b01 · allmendinger2024",
     "b08 · allmendinger2024"
    ],
-   "sinif": "engelli"
+   "sinif": "acik"
   },
   {
-   "kod": 403,
+   "kod": 200,
    "son_adres": "https://www.mdpi.com/2072-4292/12/1/166",
-   "tur": "text/html",
-   "boy": 0,
+   "tur": "text/html;charset=utf-8",
+   "boy": 430495,
    "adres": "https://doi.org/10.3390/rs12010166",
    "kullanan": [
     "b01 · govil_2020",
     "b15 · govil_2020"
    ],
-   "sinif": "engelli"
+   "sinif": "acik"
   },
   {
-   "kod": 403,
+   "kod": 200,
    "son_adres": "https://www.mdpi.com/2072-4292/6/11/11182",
-   "tur": "text/html",
-   "boy": 0,
+   "tur": "text/html;charset=utf-8",
+   "boy": 578028,
    "adres": "https://doi.org/10.3390/rs61111182",
    "kullanan": [
     "b28 · lepage_2014"
    ],
-   "sinif": "engelli"
+   "sinif": "acik"
   },
   {
-   "kod": 403,
+   "kod": 200,
    "son_adres": "https://www.mdpi.com/1424-8220/19/8/1807",
-   "tur": "text/html",
-   "boy": 0,
+   "tur": "text/html;charset=utf-8",
+   "boy": 681456,
    "adres": "https://doi.org/10.3390/s19081807",
    "kullanan": [
     "b13 · hemming_2019"
    ],
-   "sinif": "engelli"
+   "sinif": "acik"
   },
   {
-   "kod": 403,
+   "kod": 200,
    "son_adres": "https://www.mdpi.com/1424-8220/20/22/6430",
-   "tur": "text/html",
-   "boy": 0,
+   "tur": "text/html;charset=utf-8",
+   "boy": 833452,
    "adres": "https://doi.org/10.3390/s20226430",
    "kullanan": [
     "b13 · hemming_2020"
    ],
-   "sinif": "engelli"
+   "sinif": "acik"
   },
   {
-   "kod": 403,
+   "kod": 200,
    "son_adres": "https://www.mdpi.com/1424-8220/23/8/3868",
-   "tur": "text/html",
-   "boy": 0,
+   "tur": "text/html;charset=utf-8",
+   "boy": 1198759,
    "adres": "https://doi.org/10.3390/s23083868",
    "kullanan": [
     "b11 · neupane_2023"
    ],
-   "sinif": "engelli"
+   "sinif": "acik"
   },
   {
-   "kod": 403,
+   "kod": 200,
    "son_adres": "https://www.mdpi.com/1424-8220/25/12/3583",
-   "tur": "text/html",
-   "boy": 0,
+   "tur": "text/html;charset=utf-8",
+   "boy": 1346682,
    "adres": "https://doi.org/10.3390/s25123583",
    "kullanan": [
     "b20 · miller_2025"
    ],
-   "sinif": "engelli"
+   "sinif": "acik"
   },
   {
-   "kod": 403,
+   "kod": 200,
    "son_adres": "https://www.mdpi.com/2071-1050/17/12/5456",
-   "tur": "text/html",
-   "boy": 0,
+   "tur": "text/html;charset=utf-8",
+   "boy": 912541,
    "adres": "https://doi.org/10.3390/su17125456",
    "kullanan": [
     "b16 · theofilou_2025"
    ],
-   "sinif": "engelli"
+   "sinif": "acik"
   },
   {
    "kod": 200,
    "son_adres": "https://dergipark.org.tr/tr/pub/akufemubid/article/890436",
    "tur": "text/html; charset=UTF-8",
-   "boy": 108524,
+   "boy": 109185,
    "adres": "https://doi.org/10.35414/akufemubid.890436",
    "kullanan": [
     "b09 · altun_turker_2021"
@@ -1300,7 +1300,7 @@
    "kod": 200,
    "son_adres": "https://www.rti.org:443/rti-press-publication/greenseeker-handheld-research-brief-farmer-technology-adoption-disadoption",
    "tur": "text/html; charset=utf-8",
-   "boy": 277147,
+   "boy": 277115,
    "adres": "https://doi.org/10.3768/rtipress.2017.rb.0014.1705",
    "kullanan": [
     "b28 · rti_2017_greenseeker"
@@ -1336,7 +1336,7 @@
    "kod": 200,
    "son_adres": "https://dergipark.org.tr/en/pub/bsagriculture/article/1304625",
    "tur": "text/html; charset=UTF-8",
-   "boy": 97627,
+   "boy": 96933,
    "adres": "https://doi.org/10.47115/bsagriculture.1304625",
    "kullanan": [
     "b16 · ozden_2023"
@@ -1347,7 +1347,7 @@
    "kod": 200,
    "son_adres": "https://dergipark.org.tr/tr/pub/rsgis/article/1268155",
    "tur": "text/html; charset=UTF-8",
-   "boy": 110922,
+   "boy": 111329,
    "adres": "https://doi.org/10.48123/rsgis.1268155",
    "kullanan": [
     "b09 · simsek_2023"
@@ -1358,7 +1358,7 @@
    "kod": 200,
    "son_adres": "https://dergipark.org.tr/tr/pub/rsgis/article/1309618",
    "tur": "text/html; charset=UTF-8",
-   "boy": 100856,
+   "boy": 101391,
    "adres": "https://doi.org/10.48123/rsgis.1309618",
    "kullanan": [
     "b09 · yasar_yagci_2024"
@@ -1392,7 +1392,7 @@
    "kod": 200,
    "son_adres": "https://dergipark.org.tr/en/pub/japro/article/1979815",
    "tur": "text/html; charset=UTF-8",
-   "boy": 106725,
+   "boy": 107286,
    "adres": "https://doi.org/10.56430/japro.1979815",
    "kullanan": [
     "b12 · erhan_yaganoglu_2026"
@@ -1453,7 +1453,7 @@
    "kod": 200,
    "son_adres": "https://esular.com/",
    "tur": "text/html; charset=utf-8",
-   "boy": 154092,
+   "boy": 150309,
    "adres": "https://esular.com/",
    "kullanan": [
     "b25 · esular_web"
@@ -1542,7 +1542,7 @@
    "kod": 200,
    "son_adres": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2234",
    "tur": "text/html; charset=utf-8",
-   "boy": 75191,
+   "boy": 75657,
    "adres": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2234",
    "kullanan": [
     "b05 · tob_tohum_uretim_2025"
@@ -1553,7 +1553,7 @@
    "kod": 200,
    "son_adres": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2260",
    "tur": "text/html; charset=utf-8",
-   "boy": 73334,
+   "boy": 73800,
    "adres": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2260",
    "kullanan": [
     "b10 · tob_makine_2025"
@@ -1564,7 +1564,7 @@
    "kod": 200,
    "son_adres": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2347",
    "tur": "text/html; charset=utf-8",
-   "boy": 76169,
+   "boy": 76635,
    "adres": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2347",
    "kullanan": [
     "b09 · tob_bitkisel_uretim_metaveri"
@@ -1575,7 +1575,7 @@
    "kod": 200,
    "son_adres": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2353",
    "tur": "text/html; charset=utf-8",
-   "boy": 77043,
+   "boy": 77509,
    "adres": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2353",
    "kullanan": [
     "b14 · tob_su_urunleri_2025"
@@ -1586,7 +1586,7 @@
    "kod": 200,
    "son_adres": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2363",
    "tur": "text/html; charset=utf-8",
-   "boy": 67362,
+   "boy": 67828,
    "adres": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2363",
    "kullanan": [
     "b15 · tob_ormancilik_2025"
@@ -1597,7 +1597,7 @@
    "kod": 200,
    "son_adres": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2385",
    "tur": "text/html; charset=utf-8",
-   "boy": 66344,
+   "boy": 66810,
    "adres": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2385",
    "kullanan": [
     "b12 · tob_hayvan_2026"
@@ -1619,7 +1619,7 @@
    "kod": 200,
    "son_adres": "https://lora-alliance.org/about-lorawan/",
    "tur": "text/html; charset=UTF-8",
-   "boy": 352787,
+   "boy": 391848,
    "adres": "https://lora-alliance.org/about-lorawan/",
    "kullanan": [
     "b29 · lora_alliance"
@@ -1627,20 +1627,19 @@
    "sinif": "acik"
   },
   {
-   "kod": null,
-   "son_adres": null,
-   "tur": "",
+   "kod": 202,
+   "son_adres": "https://natural-resources.canada.ca/maps-tools-publications/satellite-elevation-air-photos/multispectral-scanning",
+   "tur": "text/html; charset=UTF-8",
    "boy": 0,
-   "hata": "The read operation timed out",
    "adres": "https://natural-resources.canada.ca/maps-tools-publications/satellite-elevation-air-photos/multispectral-scanning",
    "kullanan": [
     "b29 · nrcan_cok_bantli"
    ],
-   "sinif": "kapali"
+   "sinif": "kisa"
   },
   {
    "kod": 200,
-   "son_adres": "https://ntrs.nasa.gov/api/citations/19790010237/downloads/19790010237.pdf",
+   "son_adres": "https://sti-public.s3.us-gov-west-1.amazonaws.com/19790010237/19790010237.pdf?AWSAccessKeyId=AKIASEVSKC455OUWOA4Z&Expires=1796839652&Signature=vWQoveKIc7qFp03iVewjhpbPoKM%3D",
    "tur": "application/pdf",
    "boy": 2000000,
    "adres": "https://ntrs.nasa.gov/api/citations/19790010237/downloads/19790010237.pdf",
@@ -1721,7 +1720,7 @@
    "kod": 200,
    "son_adres": "http://publications.europa.eu/resource/cellar/51ed7804-1617-11ee-806b-01aa75ed71a1/rdf/object/full",
    "tur": "application/rdf+xml;charset=UTF-8",
-   "boy": 1869021,
+   "boy": 1857597,
    "adres": "https://publications.europa.eu/resource/celex/32023R1230",
    "kullanan": [
     "b29 · ab_makine_tuzugu"
@@ -1755,7 +1754,7 @@
    "kod": 200,
    "son_adres": "https://science.nasa.gov/mission/landsat-1/",
    "tur": "text/html; charset=UTF-8",
-   "boy": 469367,
+   "boy": 482299,
    "adres": "https://science.nasa.gov/mission/landsat-1/",
    "kullanan": [
     "b03 · nasa_landsat1"
@@ -1766,7 +1765,7 @@
    "kod": 200,
    "son_adres": "https://science.nasa.gov/mission/landsat-2/",
    "tur": "text/html; charset=UTF-8",
-   "boy": 426323,
+   "boy": 437653,
    "adres": "https://science.nasa.gov/mission/landsat-2/",
    "kullanan": [
     "b03 · nasa_landsat2_lacie"
@@ -1777,7 +1776,7 @@
    "kod": 200,
    "son_adres": "https://science.nasa.gov/missions/landsat/landsat-science-team-members-support-the-free-and-open-landsat-data-policy/",
    "tur": "text/html; charset=UTF-8",
-   "boy": 270491,
+   "boy": 271579,
    "adres": "https://science.nasa.gov/missions/landsat/landsat-science-team-members-support-the-free-and-open-landsat-data-policy/",
    "kullanan": [
     "b03 · nasa_2019_landsat_acik_veri",
@@ -1786,22 +1785,21 @@
    "sinif": "acik"
   },
   {
-   "kod": null,
-   "son_adres": null,
-   "tur": "",
-   "boy": 0,
-   "hata": "<urlopen error [Errno 8] nodename nor servname provided, or not known>",
+   "kod": 200,
+   "son_adres": "https://scs.moa.gov.cn/zcjd/202410/t20241028_6465095.htm",
+   "tur": "text/html",
+   "boy": 60962,
    "adres": "https://scs.moa.gov.cn/zcjd/202410/t20241028_6465095.htm",
    "kullanan": [
     "b22 · cin_moa_2024"
    ],
-   "sinif": "kapali"
+   "sinif": "acik"
   },
   {
    "kod": 200,
    "son_adres": "https://sentiwiki.copernicus.eu/web/s2-mission",
    "tur": "text/html",
-   "boy": 123805,
+   "boy": 124300,
    "adres": "https://sentiwiki.copernicus.eu/web/s2-mission",
    "kullanan": [
     "b19 · sentiwiki_sentinel2",
@@ -1837,7 +1835,7 @@
    "kod": 200,
    "son_adres": "https://tubitak.gov.tr/en/node/15137",
    "tur": "text/html; charset=UTF-8",
-   "boy": 68618,
+   "boy": 68679,
    "adres": "https://tubitak.gov.tr/en/node/15137",
    "kullanan": [
     "b15 · tubitak_2013",
@@ -1875,7 +1873,7 @@
    "kod": 200,
    "son_adres": "https://tubitak.gov.tr/tr/haber/imece-icin-geri-sayim-basladi",
    "tur": "text/html; charset=UTF-8",
-   "boy": 72688,
+   "boy": 72629,
    "adres": "https://tubitak.gov.tr/tr/haber/imece-icin-geri-sayim-basladi",
    "kullanan": [
     "b19 · tubitak_2023_imece"
@@ -1886,7 +1884,7 @@
    "kod": 200,
    "son_adres": "https://tubitak.gov.tr/tr/haber/tasarimi-ve-uretimi-turkiyede-gerceklestirilen-ilk-yer-gozlem-uydumuz-rasat-9-yasinda",
    "tur": "text/html; charset=UTF-8",
-   "boy": 68021,
+   "boy": 67962,
    "adres": "https://tubitak.gov.tr/tr/haber/tasarimi-ve-uretimi-turkiyede-gerceklestirilen-ilk-yer-gozlem-uydumuz-rasat-9-yasinda",
    "kullanan": [
     "b03 · tubitak_2020_rasat"
@@ -1918,29 +1916,28 @@
    "sinif": "acik"
   },
   {
-   "kod": 404,
+   "kod": 200,
    "son_adres": "https://web.archive.org/web/20201110154816id_/https://www.smallrobotcompany.com/blog-posts/2020/7/17/meet-wilma-artificial-intelligence-for-per-plant-farming",
-   "tur": "text/html",
-   "boy": 0,
+   "tur": "text/html;charset=utf-8",
+   "boy": 84077,
    "adres": "https://web.archive.org/web/20201110154816id_/https://www.smallrobotcompany.com/blog-posts/2020/7/17/meet-wilma-artificial-intelligence-for-per-plant-farming",
    "kullanan": [
     "b01 · small_robot_company_2020_vaat",
     "b27 · small_robot_company_2020_vaat"
    ],
-   "sinif": "kapali"
+   "sinif": "acik"
   },
   {
-   "kod": null,
-   "son_adres": null,
-   "tur": "",
-   "boy": 0,
-   "hata": "<urlopen error [Errno 54] Connection reset by peer>",
+   "kod": 200,
+   "son_adres": "https://web.archive.org/web/20210408162556id_/https://investors.appharvest.com/news-releases/news-release-details/appharvest-acquires-agricultural-robotics-and-artificial/",
+   "tur": "text/html; charset=UTF-8",
+   "boy": 36430,
    "adres": "https://web.archive.org/web/20210408162556id_/https://investors.appharvest.com/news-releases/news-release-details/appharvest-acquires-agricultural-robotics-and-artificial/",
    "kullanan": [
     "b01 · appharvest_2021_root_ai",
     "b27 · appharvest_2021_root_ai"
    ],
-   "sinif": "engelli"
+   "sinif": "acik"
   },
   {
    "kod": 200,
@@ -1989,21 +1986,22 @@
    "sinif": "acik"
   },
   {
-   "kod": 200,
-   "son_adres": "https://www.agcurate.com/",
+   "kod": null,
+   "son_adres": null,
    "tur": "",
-   "boy": 704533,
+   "boy": 0,
+   "hata": "IncompleteRead(57183 bytes read)",
    "adres": "https://www.agcurate.com/",
    "kullanan": [
     "b25 · agcurate_web"
    ],
-   "sinif": "acik"
+   "sinif": "kapali"
   },
   {
    "kod": 200,
    "son_adres": "https://www.baibars.com.tr/",
    "tur": "text/html; charset=utf-8",
-   "boy": 105534,
+   "boy": 106528,
    "adres": "https://www.baibars.com.tr/",
    "kullanan": [
     "b25 · baibars_web"
@@ -2066,26 +2064,26 @@
    "sinif": "acik"
   },
   {
-   "kod": 200,
+   "kod": 404,
    "son_adres": "https://www.cotton.org/beltwide/proceedings/8395/abstracts/1867.cfm",
-   "tur": "text/html;charset=UTF-8",
-   "boy": 2741,
+   "tur": "text/html; charset=UTF-8",
+   "boy": 0,
    "adres": "https://www.cotton.org/beltwide/proceedings/8395/abstracts/1867.cfm",
    "kullanan": [
     "b03 · lambert_1989_beltwide"
    ],
-   "sinif": "acik"
+   "sinif": "kapali"
   },
   {
-   "kod": 200,
+   "kod": 404,
    "son_adres": "https://www.cotton.org/beltwide/proceedings/8395/abstracts/861.cfm",
-   "tur": "text/html;charset=UTF-8",
-   "boy": 3111,
+   "tur": "text/html; charset=UTF-8",
+   "boy": 0,
    "adres": "https://www.cotton.org/beltwide/proceedings/8395/abstracts/861.cfm",
    "kullanan": [
     "b03 · lemmon_1986_beltwide"
    ],
-   "sinif": "acik"
+   "sinif": "kapali"
   },
   {
    "kod": 200,
@@ -2113,7 +2111,7 @@
    "kod": 200,
    "son_adres": "https://www.doktar.com/tr/",
    "tur": "text/html",
-   "boy": 880152,
+   "boy": 883592,
    "adres": "https://www.doktar.com/tr/",
    "kullanan": [
     "b25 · doktar_web"
@@ -2123,8 +2121,8 @@
   {
    "kod": 200,
    "son_adres": "https://www.earthdata.nasa.gov/learn/earth-observation-data-basics/sar",
-   "tur": "text/html; charset=UTF-8",
-   "boy": 184571,
+   "tur": "text/html; charset=utf-8",
+   "boy": 326097,
    "adres": "https://www.earthdata.nasa.gov/learn/earth-observation-data-basics/sar",
    "kullanan": [
     "b29 · nasa_sar"
@@ -2148,7 +2146,7 @@
    "kod": 200,
    "son_adres": "https://www.ers.usda.gov/data-products/charts-of-note/107116",
    "tur": "text/html; charset=utf-8",
-   "boy": 38242,
+   "boy": 38350,
    "adres": "https://www.ers.usda.gov/data-products/charts-of-note/107116",
    "kullanan": [
     "b06 · usda_ers_2023"
@@ -2159,7 +2157,7 @@
    "kod": 200,
    "son_adres": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-2/facts-and-figures",
    "tur": "text/html; charset=UTF-8",
-   "boy": 177166,
+   "boy": 177654,
    "adres": "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-2/Facts_and_figures",
    "kullanan": [
     "b03 · esa_sentinel2_olgular"
@@ -2247,7 +2245,7 @@
    "kod": 200,
    "son_adres": "https://www.fao.org/newsroom/detail/disasters-cost-global-agriculture--3.26-trillion-over-three-decades--fao-report-reveals/en",
    "tur": "text/html; charset=utf-8",
-   "boy": 68381,
+   "boy": 68748,
    "adres": "https://www.fao.org/newsroom/detail/disasters-cost-global-agriculture--3.26-trillion-over-three-decades--fao-report-reveals/en",
    "kullanan": [
     "b17 · fao_2025_haber"
@@ -2258,7 +2256,7 @@
    "kod": 200,
    "son_adres": "https://www.fao.org/newsroom/detail/fao-report-global-fisheries-and-aquaculture-production-reaches-a-new-record-high/en",
    "tur": "text/html; charset=utf-8",
-   "boy": 74335,
+   "boy": 74739,
    "adres": "https://www.fao.org/newsroom/detail/fao-report-global-fisheries-and-aquaculture-production-reaches-a-new-record-high/en",
    "kullanan": [
     "b14 · fao_2024_sofia"
@@ -2269,7 +2267,7 @@
    "kod": 200,
    "son_adres": "https://www.fao.org/newsroom/detail/global-deforestation-slows--but-forests-remain-under-pressure--fao-report-shows/en",
    "tur": "text/html; charset=utf-8",
-   "boy": 69549,
+   "boy": 70304,
    "adres": "https://www.fao.org/newsroom/detail/global-deforestation-slows--but-forests-remain-under-pressure--fao-report-shows/en",
    "kullanan": [
     "b15 · fao_2025_fra"
@@ -2280,7 +2278,7 @@
    "kod": 200,
    "son_adres": "https://www.fao.org/statistics/highlights-archive/highlights-detail/on-the-international-day-of-awareness-of-food-loss-and-waste--learn-how-fao-is-leveraging-data-to-save-food-and-advance-the-2030-agenda/en",
    "tur": "text/html; charset=utf-8",
-   "boy": 64789,
+   "boy": 65378,
    "adres": "https://www.fao.org/statistics/highlights-archive/highlights-detail/on-the-international-day-of-awareness-of-food-loss-and-waste--learn-how-fao-is-leveraging-data-to-save-food-and-advance-the-2030-agenda/en",
    "kullanan": [
     "b11 · fao_2025_gida_kaybi_gunu"
@@ -2291,7 +2289,7 @@
    "kod": 200,
    "son_adres": "https://www.fao.org/sustainable-development-goals-data-portal/data/indicators/1231-global-food-losses/en",
    "tur": "text/html; charset=utf-8",
-   "boy": 101633,
+   "boy": 101345,
    "adres": "https://www.fao.org/sustainable-development-goals-data-portal/data/indicators/1231-global-food-losses/en",
    "kullanan": [
     "b11 · fao_sdg_1231"
@@ -2302,7 +2300,7 @@
    "kod": 200,
    "son_adres": "https://www.farms.com/news/farm-equipment/john-deere-customers-use-see-spray-technology-across-five-million-acres-in-2025-234561.aspx",
    "tur": "text/html; charset=utf-8",
-   "boy": 92695,
+   "boy": 92504,
    "adres": "https://www.farms.com/news/farm-equipment/john-deere-customers-use-see-spray-technology-across-five-million-acres-in-2025-234561.aspx",
    "kullanan": [
     "b08 · deere2025"
@@ -2313,7 +2311,7 @@
    "kod": 200,
    "son_adres": "https://www.farms.com/news/farm-equipment/see-spray-customers-see-59-average-herbicide-savings-in-2024-215613.aspx",
    "tur": "text/html; charset=utf-8",
-   "boy": 93240,
+   "boy": 93049,
    "adres": "https://www.farms.com/news/farm-equipment/see-spray-customers-see-59-average-herbicide-savings-in-2024-215613.aspx",
    "kullanan": [
     "b08 · deere2024"
@@ -2324,7 +2322,7 @@
    "kod": 200,
    "son_adres": "https://www.globalinclusiveinsuranceforum.org/faq-page",
    "tur": "text/html; charset=UTF-8",
-   "boy": 133385,
+   "boy": 119144,
    "adres": "https://www.globalinclusiveinsuranceforum.org/faq-page",
    "kullanan": [
     "b29 · ifc_giif_sss"
@@ -2390,7 +2388,7 @@
    "kod": 200,
    "son_adres": "https://www.gtu.edu.tr/icerik/2839/24930/display.aspx",
    "tur": "text/html; charset=utf-8",
-   "boy": 58177,
+   "boy": 59770,
    "adres": "https://www.gtu.edu.tr/icerik/2839/24930/display.aspx",
    "kullanan": [
     "b25 · gtu_mam_gida_arz_merkezi"
@@ -2401,7 +2399,7 @@
    "kod": 200,
    "son_adres": "https://www.harper-adams.ac.uk/blog/post/2717/hands-free-harvest-2022--another-successful-year-of-autonomous-farming",
    "tur": "text/html;charset=UTF-8",
-   "boy": 72277,
+   "boy": 72063,
    "adres": "https://www.harper-adams.ac.uk/blog/post/2717/hands-free-harvest-2022--another-successful-year-of-autonomous-farming",
    "kullanan": [
     "b28 · hau_2022_hff"
@@ -2412,7 +2410,7 @@
    "kod": 200,
    "son_adres": "https://www.harper-adams.ac.uk/news/203144/harvest-completed-at-worldfirst-project-to-farm-a-crop-exclusively-with-robots",
    "tur": "text/html;charset=UTF-8",
-   "boy": 57025,
+   "boy": 57360,
    "adres": "https://www.harper-adams.ac.uk/news/203144/harvest-completed-at-worldfirst-project-to-farm-a-crop-exclusively-with-robots",
    "kullanan": [
     "b28 · hau_2017_hfh"
@@ -2434,7 +2432,7 @@
    "kod": 200,
    "son_adres": "https://www.iea.org/reports/energy-and-ai/executive-summary",
    "tur": "text/html; charset=utf-8",
-   "boy": 257280,
+   "boy": 257516,
    "adres": "https://www.iea.org/reports/energy-and-ai/executive-summary",
    "kullanan": [
     "b26 · iea_2025_enerji_ve_yz"
@@ -2445,7 +2443,7 @@
    "kod": 200,
    "son_adres": "https://ijcai.org/proceedings/1983/63",
    "tur": "text/html; charset=UTF-8",
-   "boy": 63189,
+   "boy": 64521,
    "adres": "https://www.ijcai.org/proceedings/1983/63",
    "kullanan": [
     "b03 · michalski_baskin_1983_ijcai"
@@ -2475,21 +2473,21 @@
    "sinif": "acik"
   },
   {
-   "kod": 200,
+   "kod": 403,
    "son_adres": "https://www.karatay.edu.tr/tr/haber/2023/10/13/konya-da-universite-sanayi-is-birligiyle-tarim-makineleri-ileri-teknolojiyle-gelistiriliyor",
    "tur": "text/html; charset=UTF-8",
-   "boy": 151287,
+   "boy": 0,
    "adres": "https://www.karatay.edu.tr/tr/haber/2023/10/13/konya-da-universite-sanayi-is-birligiyle-tarim-makineleri-ileri-teknolojiyle-gelistiriliyor",
    "kullanan": [
     "b25 · karatay_akitek"
    ],
-   "sinif": "acik"
+   "sinif": "engelli"
   },
   {
    "kod": 200,
    "son_adres": "https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=16340&mevzuatTur=KurumVeKurulusYonetmeligi&mevzuatTertip=5",
    "tur": "application/pdf",
-   "boy": 176647,
+   "boy": 175987,
    "adres": "https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=16340&mevzuatTur=KurumVeKurulusYonetmeligi&mevzuatTertip=5",
    "kullanan": [
     "b16 · hks_yonetmelik",
@@ -2536,7 +2534,7 @@
    "kod": 200,
    "son_adres": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2296209&reg=3&lang=1",
    "tur": "text/html; charset=utf-8",
-   "boy": 90106,
+   "boy": 89936,
    "adres": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2296209&reg=3&lang=1",
    "kullanan": [
     "b22 · hindistan_pib_2026_agristack"
@@ -2546,8 +2544,8 @@
   {
    "kod": 200,
    "son_adres": "https://www.reaganlibrary.gov/archives/speech/statement-deputy-press-secretary-speakes-soviet-attack-korean-civilian-airliner-1",
-   "tur": "text/html; charset=UTF-8",
-   "boy": 43225,
+   "tur": "text/html; charset=utf-8",
+   "boy": 43819,
    "adres": "https://www.reaganlibrary.gov/archives/speech/statement-deputy-press-secretary-speakes-soviet-attack-korean-civilian-airliner-1",
    "kullanan": [
     "b03 · reagan_1983_gps_sivil"
@@ -2624,7 +2622,7 @@
    "kod": 200,
    "son_adres": "https://www.sanayi.gov.tr/assets/pdf/plan-program/TurkiyeYapayZekaEylemPlani20262030.pdf",
    "tur": "text/html",
-   "boy": 49300,
+   "boy": 46594,
    "adres": "https://www.sanayi.gov.tr/assets/pdf/plan-program/TurkiyeYapayZekaEylemPlani20262030.pdf",
    "kullanan": [
     "b02 · yz_eylem_plani_2026_2030",
@@ -2650,7 +2648,7 @@
    "kod": 200,
    "son_adres": "https://www.tarimorman.gov.tr/BSGM/Duyuru/221/Balikci-Gemilerine-Yeni-Bagis-Cihazi-Takilmasi-Hakkinda",
    "tur": "text/html; charset=utf-8",
-   "boy": 101653,
+   "boy": 102304,
    "adres": "https://www.tarimorman.gov.tr/BSGM/Duyuru/221/Balikci-Gemilerine-Yeni-Bagis-Cihazi-Takilmasi-Hakkinda",
    "kullanan": [
     "b14 · bsgm_bagis_2026"
@@ -2661,7 +2659,7 @@
    "kod": 200,
    "son_adres": "https://www.tarimorman.gov.tr/Duyuru/2462/Toprak-Etut-Ve-Siniflandirma-Ihalesi-W-Trgm-Cs1-1-05",
    "tur": "text/html; charset=utf-8",
-   "boy": 245872,
+   "boy": 247354,
    "adres": "https://www.tarimorman.gov.tr/Duyuru/2462/Toprak-Etut-Ve-Siniflandirma-Ihalesi-W-Trgm-Cs1-1-05",
    "kullanan": [
     "b04 · tob_ihale_2025"
@@ -2672,7 +2670,7 @@
    "kod": 200,
    "son_adres": "https://www.tarimorman.gov.tr/GKGM/Haber/1280/",
    "tur": "text/html; charset=utf-8",
-   "boy": 130725,
+   "boy": 132295,
    "adres": "https://www.tarimorman.gov.tr/GKGM/Haber/1280/",
    "kullanan": [
     "b28 · tob_gkgm_2026"
@@ -2683,7 +2681,7 @@
    "kod": 200,
    "son_adres": "https://www.tarimorman.gov.tr/Haber/6249/Orman-Yanginlariyla-Mucadelede-Kullanilan-Yapay-Zek%C3%A2-Sistemi-Uluslararasi-Odule-Aday",
    "tur": "text/html; charset=utf-8",
-   "boy": 242942,
+   "boy": 243938,
    "adres": "https://www.tarimorman.gov.tr/Haber/6249/Orman-Yanginlariyla-Mucadelede-Kullanilan-Yapay-Zek%C3%A2-Sistemi-Uluslararasi-Odule-Aday",
    "kullanan": [
     "b01 · tob_2024_karar_destek",
@@ -2697,7 +2695,7 @@
    "kod": 200,
    "son_adres": "https://www.tarimorman.gov.tr/Haber/7094/Bakan-Yumakli-Tarimda-Yerli-Ve-Milli-Teknoloji-Hamlesine-Iliskin-Kararliligimiz-Suruyor",
    "tur": "text/html; charset=utf-8",
-   "boy": 246653,
+   "boy": 247649,
    "adres": "https://www.tarimorman.gov.tr/Haber/7094/Bakan-Yumakli-Tarimda-Yerli-Ve-Milli-Teknoloji-Hamlesine-Iliskin-Kararliligimiz-Suruyor",
    "kullanan": [
     "b23 · tob_2026_ai_tomorrow",
@@ -2709,7 +2707,7 @@
    "kod": 200,
    "son_adres": "https://www.tarimorman.gov.tr/Konular/Cografi-Bilgi-Sistemleri/Projeler",
    "tur": "text/html; charset=utf-8",
-   "boy": 776240,
+   "boy": 777633,
    "adres": "https://www.tarimorman.gov.tr/Konular/Cografi-Bilgi-Sistemleri/Projeler",
    "kullanan": [
     "b03 · tob_cbs_projeler_tarbil"
@@ -2747,7 +2745,7 @@
    "kod": 200,
    "son_adres": "https://www.tarimorman.gov.tr/Sayfalar/GormeEngellilerDetay.aspx?OgeId=6614&Liste=Haber",
    "tur": "text/html; charset=utf-8",
-   "boy": 23873,
+   "boy": 23851,
    "adres": "https://www.tarimorman.gov.tr/Sayfalar/GormeEngellilerDetay.aspx?OgeId=6614&Liste=Haber",
    "kullanan": [
     "b17 · tob_2025_ai_tomorrow",
@@ -2780,7 +2778,7 @@
    "kod": 200,
    "son_adres": "https://www.tarimorman.gov.tr/TAGEM/Haber/344",
    "tur": "text/html; charset=utf-8",
-   "boy": 148938,
+   "boy": 149763,
    "adres": "https://www.tarimorman.gov.tr/TAGEM/Haber/344",
    "kullanan": [
     "b04 · tagem_2017"
@@ -2804,7 +2802,7 @@
    "kod": 200,
    "son_adres": "https://www.tarimorman.gov.tr/TRGM/Haber/912/Urun-Belirleme-Calismasi-Bolge-Degerlendirme-Toplantilari-Gerceklestirildi",
    "tur": "text/html; charset=utf-8",
-   "boy": 127279,
+   "boy": 130882,
    "adres": "https://www.tarimorman.gov.tr/TRGM/Haber/912/Urun-Belirleme-Calismasi-Bolge-Degerlendirme-Toplantilari-Gerceklestirildi",
    "kullanan": [
     "b01 · trgm_2026_urun_belirleme",
@@ -2818,7 +2816,7 @@
    "kod": 200,
    "son_adres": "https://www.tarimorman.gov.tr/btgm/Haber/138/Trgm-Ev-Sahipliginde-Gerceklestirilen-Tarim-Ve-Orman-Sektorunde-Yapay-Zek%C3%A2-Destekli-Dijital-Donusum-Calistayina-Destek-Verilerek-Aktif-Katilim-Saglandi",
    "tur": "text/html; charset=utf-8",
-   "boy": 111912,
+   "boy": 113325,
    "adres": "https://www.tarimorman.gov.tr/btgm/Haber/138/Trgm-Ev-Sahipliginde-Gerceklestirilen-Tarim-Ve-Orman-Sektorunde-Yapay-Zek%C3%A2-Destekli-Dijital-Donusum-Calistayina-Destek-Verilerek-Aktif-Katilim-Saglandi",
    "kullanan": [
     "b23 · btgm_2025_calistay"
@@ -2829,7 +2827,7 @@
    "kod": 200,
    "son_adres": "https://www.tarla.io/tr-TR",
    "tur": "text/html; charset=utf-8",
-   "boy": 170190,
+   "boy": 189141,
    "adres": "https://www.tarla.io/tr-TR",
    "kullanan": [
     "b25 · tarla_io_web"
@@ -2864,7 +2862,7 @@
    "son_adres": null,
    "tur": "",
    "boy": 0,
-   "hata": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.teknofest.org'. (_ssl.c:1129)>",
+   "hata": "<urlopen error [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)>",
    "adres": "https://www.teknofest.org/tr/yarismalar/tarim-teknolojileri-yarismasi/",
    "kullanan": [
     "b25 · teknofest_tarim"
@@ -2875,7 +2873,7 @@
    "kod": 200,
    "son_adres": "https://www.teknokurgu.com.tr/index.php/tr/",
    "tur": "text/html; charset=utf-8",
-   "boy": 144534,
+   "boy": 144550,
    "adres": "https://www.teknokurgu.com.tr/index.php/tr/",
    "kullanan": [
     "b25 · teknokurgu_web"
@@ -2886,7 +2884,7 @@
    "kod": 200,
    "son_adres": "https://www.uab.gov.tr/haberler/5-bin-565-yerlesim-yerine-elektronik-haberlesme-hizmeti",
    "tur": "text/html; charset=utf-8",
-   "boy": 80876,
+   "boy": 81601,
    "adres": "https://www.uab.gov.tr/haberler/5-bin-565-yerlesim-yerine-elektronik-haberlesme-hizmeti",
    "kullanan": [
     "b20 · uab_2025_evrensel_hizmet"
@@ -2908,7 +2906,7 @@
    "kod": 200,
    "son_adres": "https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index",
    "tur": "text/html; charset=utf-8",
-   "boy": 92259,
+   "boy": 93248,
    "adres": "https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index",
    "kullanan": [
     "b29 · usgs_ndvi"

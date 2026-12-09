@@ -44,7 +44,7 @@ Türkiye has a long record in early detection. According to a 2013 TÜBİTAK ann
 
 [[gorsel:b15-kamerali-insansiz-yangin-gozetleme]]
 
-According to a 2024 ministry news item, the General Directorate of Forestry has since 2022 used a domestically developed Decision Support System: it combines meteorological data, forest information system (ORBİS) data, UAV and satellite images; it estimates the likelihood and cause of fires and, with AI support, predicts a fire's behaviour and spread. The system was nominated for the World Summit on the Information Society Prizes of the International Telecommunication Union, a UN agency.
+According to a 2024 ministry news item, the General Directorate of Forestry has since 2022 used a domestically developed Decision Support System: it combines meteorological data, forest information system (ORBİS) data, UAV and satellite images; it estimates the likelihood and cause of fires and, with AI support, predicts a fire's behaviour and spread. The system was nominated for the World Summit on the Information Society Prizes of the International Telecommunication Union, a UN agency. In November 2026 the minister said that an AI-supported fire risk forecasting system had come into use this year and that it forecast the risk a week ahead with an accuracy of around **90** percent; how that rate was measured was not explained. According to the budget presentation to parliament in the same month, forests are watched around the clock from **14** UAVs and **776** towers.
 
 [[gorsel:b15-orman-genel-mudurlugu-nun-yapay-zeka]]
 

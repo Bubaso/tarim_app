@@ -751,7 +751,7 @@ const Map<String, YzGrafik> kYzGrafikler = {
     kimlik: "b23-strateji-belgesi-takvimi",
     tur: "zaman",
     baslikTr: "Bakanlığın yapay zekâ strateji belgesi: planlardan bugüne", baslikEn: "The ministry's AI strategy document: from plans to today",
-    aciklamaTr: "Bakan planlarını Mayıs 2025'te sıraladı; 23-24 Ekim 2025'te belgeye altlık olacak çalıştay yapıldı; 24 Kasım 2025'te belge yılın başında paylaşılacak diye anıldı; 4 Haziran 2026'da 'hazırladık' denildi; Kasım 2026 itibarıyla metin yayımlanmadı.", aciklamaEn: "The minister set out the plans in May 2025; a workshop to underpin the document was held on 23–24 October 2025; on 24 November 2025 it was said the document would be shared early in the year; on 4 June 2026 the ministry said it had been prepared; as of November 2026 the text had not been published.",
+    aciklamaTr: "Bakan planlarını Mayıs 2025'te sıraladı; 23-24 Ekim 2025'te belgeye altlık olacak çalıştay yapıldı; 24 Kasım 2025'te belge yılın başında paylaşılacak diye anıldı; 4 Haziran 2026'da 'hazırladık' denildi; 25 Kasım 2026'da yeniden anıldı; Aralık 2026 itibarıyla metin yayımlanmadı.", aciklamaEn: "The minister set out the plans in May 2025; a workshop to underpin the document was held on 23–24 October 2025; on 24 November 2025 it was said the document would be shared early in the year; on 4 June 2026 the ministry said it had been prepared; it was mentioned again on 25 November 2026; as of December 2026 the text had not been published.",
     kaynakTr: "Kaynak: Tarım ve Orman Bakanlığı (2025, 2026); Bilgi Teknolojileri Genel Müdürlüğü (2025)", kaynakEn: "Source: Ministry of Agriculture and Forestry (2025, 2026); Directorate General of Information Technologies (2025)",
     birimTr: "", birimEn: "",
     satici: false,
@@ -765,7 +765,8 @@ const Map<String, YzGrafik> kYzGrafikler = {
       YzGrafikNokta("Strateji ve eylem planına altlık çalıştay", "Workshop to underpin the strategy and action plan", "surec", 2025.8091, ekTr: "23-24 Ekim 2025", ekEn: "23–24 October 2025"),
       YzGrafikNokta("Bütçe sunumu: 'yılın başında paylaşılacak'", "Budget presentation: 'to be shared early in the year'", "vaat", 2025.8952, ekTr: "24 Kasım 2025", ekEn: "24 November 2025"),
       YzGrafikNokta("'Hazırladık, en kısa zamanda paylaşacağız'", "'We have prepared it and will share it soon'", "vaat", 2026.4247, ekTr: "4 Haziran 2026", ekEn: "4 June 2026"),
-      YzGrafikNokta("Kasım 2026 itibarıyla metin yayımlanmadı", "Text still unpublished as of November 2026", "durum", 2026.8333, ekTr: "Kasım 2026", ekEn: "November 2026"),
+      YzGrafikNokta("2027 bütçe sunumunda yeniden anıldı", "Mentioned again at the 2027 budget hearing", "vaat", 2026.8978, ekTr: "25 Kasım 2026", ekEn: "25 November 2026"),
+      YzGrafikNokta("Aralık 2026 itibarıyla metin yayımlanmadı", "Text still unpublished as of December 2026", "durum", 2026.9167, ekTr: "Aralık 2026", ekEn: "December 2026"),
     ],
   ),
   "b24-ab-mevzuat-takvimi": YzGrafik(
@@ -790,7 +791,7 @@ const Map<String, YzGrafik> kYzGrafikler = {
       YzGrafikNokta("Ek I: ürünün güvenlik bileşeni olan yüksek riskli sistemler (tarım araçları burada)", "Annex I: high-risk systems that are product safety components (farm vehicles fall here)", "yapay-zeka-tuzugu", 2028.586, ekTr: "2 Ağustos 2028", ekEn: "2 August 2028"),
       YzGrafikNokta("Veri Tüzüğü uygulanmaya başladı", "Data Act applies", "veri-tuzugu", 2025.6962, ekTr: "12 Eylül 2025", ekEn: "12 September 2025"),
       YzGrafikNokta("Bağlantılı ürünlerde tasarım yükümlülüğü", "Design obligations for connected products", "veri-tuzugu", 2026.6962, ekTr: "12 Eylül 2026", ekEn: "12 September 2026"),
-      YzGrafikNokta("Makine Tüzüğü uygulanmaya başlıyor", "Machinery Regulation applies", "makine-tuzugu", 2027.0349, ekTr: "14 Ocak 2027", ekEn: "14 January 2027"),
+      YzGrafikNokta("Makine Tüzüğü uygulanmaya başlıyor", "Machinery Regulation applies", "makine-tuzugu", 2027.0511, ekTr: "20 Ocak 2027", ekEn: "20 January 2027"),
     ],
   ),
   "b25-ekosistem-baslangic-yillari": YzGrafik(

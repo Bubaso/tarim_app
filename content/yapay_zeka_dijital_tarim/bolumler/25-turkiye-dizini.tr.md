@@ -8,14 +8,15 @@ Türkiye'de tarımda yapay zekâ ve dijital teknoloji üzerine çalışmalar dö
 
 | Sistem ya da proje | Ne yapıyor | Durum |
 |---|---|---|
-| Uzaktan Algılama ile Ürün Belirleme · Tarım Reformu Genel Müdürlüğü | Sahadan toplanan referans parselleri uydu görüntüleriyle birlikte değerlendiriyor; ekili ürünleri makine öğrenmesiyle tespit edip sınıflandırıyor | 2025 üretim yılında ilk kez uygulandı |
+| Uzaktan Algılama ile Ürün Belirleme · Tarım Reformu Genel Müdürlüğü | Sahadan toplanan referans parselleri uydu görüntüleriyle birlikte değerlendiriyor; ekili ürünleri makine öğrenmesiyle tespit edip sınıflandırıyor | 2025 üretim yılında ilk kez uygulandı; Bakan'a göre 2026'da üretim planlamasındaki bütün ürünlere genişletildi ve ÇKS beyan kontrolünde kullanılıyor |
 | İşlenmeyen arazi ve dikili alan tespiti · Tarım ve Orman Bakanlığı | Uydu görüntülerini derin öğrenme ve yapay zekâyla analiz ederek işlenmeyen tarım arazilerini ve dikili alanları tespit ediyor | Bakanlığın 2025 idare faaliyet raporuna göre analiz çalışmaları yapıldı |
-| Orman yangını Karar Destek Sistemi · Orman Genel Müdürlüğü | Meteoroloji verisini, orman bilgi sistemi verisini, İHA ve uydu görüntülerini birleştiriyor; yangının davranışını ve ilerleyişini yapay zekâ desteğiyle öngörüyor | 2022'den beri kullanılıyor |
+| Orman yangını Karar Destek Sistemi · Orman Genel Müdürlüğü | Meteoroloji verisini, orman bilgi sistemi verisini, İHA ve uydu görüntülerini birleştiriyor; yangının davranışını ve ilerleyişini yapay zekâ desteğiyle öngörüyor | 2022'den beri kullanılıyor; Bakan'a göre 2026'da yapay zekâ destekli yangın risk tahmin sistemi devreye girdi |
 | BAGİS verilerinin yapay zekâ destekli analizi · Tarım ve Orman Bakanlığı | Balıkçı gemilerinin izleme verisinden yasak alanlardaki olası ihlalleri tespit edip uyarı üretecek | Teknik ister dokümanı Haziran 2026'da yayımlandı |
-| Tarımsal Kuraklık İzleme Sistemi (TAKİS) | Kuraklığı uydu verileriyle **7** günlük periyotlarla izliyor | Kuraklığı yapay zekâyla **1-4 hafta** önceden tahmin etme çalışmalarının 2027'de başlatılması planlanıyor |
+| Tarımsal Kuraklık İzleme Sistemi (TAKİS) | Kuraklığı **7** günlük periyotlarla izliyor; uydu verisinin sisteme entegrasyonu Aralık 2026'da sürüyordu | Kuraklığı yapay zekâyla **1-4 hafta** önceden tahmin etme çalışmalarının 2027'de başlatılması planlanıyor |
 | Üç derin öğrenme projesi · TAGEM | Meyve türlerinde ve bağda hastalık ve zararlı tespiti; kuru kayısıda kükürtdioksit ve nem tayini; mısır ve pamukta yabancı ota hedefli ilaçlama makinesi prototipi | 2025'te başladı |
 | VetAlarm · TAGEM | Hayvan hastalıklarında yapay zekâ tabanlı erken teşhis ve uyarı sistemi | 2025'te onaylandı |
 | Otonom sera robotu · Zirai Mücadele Merkez Araştırma Enstitüsü (proje ortağı) | Yapay zekâ ve görüntü işlemeyle domates serasında gübreleme, ilaçlama ve hasat | TÜBİTAK 1711 desteğiyle 1 Ocak 2026'da başladı; 2027 sonunda tamamlanması planlanıyor |
+| İyi Tarım İzmir · İzmir Büyükşehir Belediyesi | Çiftçiye hibe başvurusu, **13** istasyonlu erken uyarı ve fotoğrafla bitki analizi sunan mobil uygulama; İzmir'in üretim verileriyle eğitilen yapay zekâ destekli bir tarım asistanı modülü eklendi | Belediyenin Kasım 2026 beyanı; kullanıcı sayısı ve isabet açıklanmadı |
 
 ## Kamu: kayıt, izleme ve uyarı sistemleri
 
@@ -30,7 +31,7 @@ Bu sistemler tarımın dijital kayıt ve ölçüm katmanı: bir modelin öğrene
 | Dijital Sulama Yönetim Sistemi (DİSU) · Tarım ve Orman Bakanlığı | 2027 Yıllık Programı'na göre 2027'de tamamlanacak |
 | Zirai Don Uyarı Sistemi (ZDUS) · Meteoroloji Genel Müdürlüğü | Bütün il ve ilçeler için bitki bazında **5** günlük don tahmini ve risk durumu |
 | Köy Bazlı Verim Sigortası · TARSİM | 2017'de ilçe bazlı kuraklık verim sigortası olarak başladı, 2021'den beri köy bazlı; TARSİM 2025'te uydu görüntüleriyle hasar tespiti üzerine araştırmalar yaptı |
-| İMECE · TÜBİTAK UZAY | Türkiye'nin metre altı çözünürlüklü ilk yerli yer gözlem uydusu; 15 Nisan 2023'te fırlatıldı; İMECE-2 ve İMECE-3'ün geliştirilmesi sürüyor |
+| İMECE (GÖKTÜRK-2B) · TÜBİTAK UZAY | Türkiye'nin metre altı çözünürlüklü ilk yerli yer gözlem uydusu; 15 Nisan 2023'te fırlatıldı, 22 Mayıs 2025'te Hava Kuvvetleri Komutanlığı envanterine GÖKTÜRK-2B adıyla alındı; İMECE-2'nin 2027'nin, İMECE-3'ün 2028'in son çeyreğinde fırlatılması planlanıyor |
 
 ## Araştırma ve destek programları
 

@@ -1001,26 +1001,27 @@
    "tur": "zaman_cizelgesi",
    "baslik_tr": "Bakanlığın yapay zekâ strateji belgesi: planlardan bugüne",
    "baslik_en": "The ministry's AI strategy document: from plans to today",
-   "aciklama_tr": "Bakan planlarını Mayıs 2025'te sıraladı; 23-24 Ekim 2025'te belgeye altlık olacak çalıştay yapıldı; 24 Kasım 2025'te belge yılın başında paylaşılacak diye anıldı; 4 Haziran 2026'da 'hazırladık' denildi; Kasım 2026 itibarıyla metin yayımlanmadı.",
-   "aciklama_en": "The minister set out the plans in May 2025; a workshop to underpin the document was held on 23–24 October 2025; on 24 November 2025 it was said the document would be shared early in the year; on 4 June 2026 the ministry said it had been prepared; as of November 2026 the text had not been published.",
+   "aciklama_tr": "Bakan planlarını Mayıs 2025'te sıraladı; 23-24 Ekim 2025'te belgeye altlık olacak çalıştay yapıldı; 24 Kasım 2025'te belge yılın başında paylaşılacak diye anıldı; 4 Haziran 2026'da 'hazırladık' denildi; 25 Kasım 2026'da yeniden anıldı; Aralık 2026 itibarıyla metin yayımlanmadı.",
+   "aciklama_en": "The minister set out the plans in May 2025; a workshop to underpin the document was held on 23–24 October 2025; on 24 November 2025 it was said the document would be shared early in the year; on 4 June 2026 the ministry said it had been prepared; it was mentioned again on 25 November 2026; as of December 2026 the text had not been published.",
    "birim": "tarih",
    "veri": [
     {"etiket_tr": "Bakan yapay zekâ planlarını sıraladı", "etiket_en": "Minister sets out AI plans", "deger": "23.05.2025", "tarih_iso": "2025-05-23", "dizi": "süreç", "kayit": "b23_kaynaklar.json", "kaynak": "tob_2025_ai_tomorrow", "alan": "", "alinti": "Yayın Tarihi : 23.05.2025"},
     {"etiket_tr": "Strateji ve eylem planına altlık çalıştay", "etiket_en": "Workshop to underpin the strategy and action plan", "deger": "23-24 Ekim 2025", "tarih_iso": "2025-10-23/2025-10-24", "dizi": "süreç", "kayit": "b23_kaynaklar.json", "kaynak": "btgm_2025_calistay", "alan": "calistay_tarihi"},
     {"etiket_tr": "Bütçe sunumu: 'yılın başında paylaşılacak'", "etiket_en": "Budget presentation: 'to be shared early in the year'", "deger": "24 Kasım 2025 · 2026 bütçesi TBMM Plan ve Bütçe Komisyonu — 'yılın başında' paylaşılacak (bakanlık sitesi)", "tarih_iso": "2025-11-24", "dizi": "vaat", "kayit": "b23_kaynaklar.json", "kaynak": "bakanlik_belgesi", "alan": "vaat"},
     {"etiket_tr": "'Hazırladık, en kısa zamanda paylaşacağız'", "etiket_en": "'We have prepared it and will share it soon'", "deger": "4 Haziran 2026", "tarih_iso": "2026-06-04", "dizi": "vaat", "kayit": "b23_kaynaklar.json", "kaynak": "tob_2026_ai_tomorrow", "alan": "yayim"},
-    {"etiket_tr": "Kasım 2026 itibarıyla metin yayımlanmadı", "etiket_en": "Text still unpublished as of November 2026", "deger": "beklemede", "tarih_iso": "2026-11", "dizi": "durum", "kayit": "b23_kaynaklar.json", "kaynak": "bakanlik_belgesi", "alan": "durum"}
+    {"etiket_tr": "2027 bütçe sunumunda yeniden anıldı", "etiket_en": "Mentioned again at the 2027 budget hearing", "deger": "25 Kasım 2026", "tarih_iso": "2026-11-25", "dizi": "vaat", "kayit": "b23_kaynaklar.json", "kaynak": "tob_2026_butce_tbmm", "alan": "", "alinti": "25.11.2026"},
+    {"etiket_tr": "Aralık 2026 itibarıyla metin yayımlanmadı", "etiket_en": "Text still unpublished as of December 2026", "deger": "beklemede", "tarih_iso": "2026-12", "dizi": "durum", "kayit": "b23_kaynaklar.json", "kaynak": "bakanlik_belgesi", "alan": "durum"}
    ],
    "kaynak_satiri_tr": "Kaynak: Tarım ve Orman Bakanlığı (2025, 2026); Bilgi Teknolojileri Genel Müdürlüğü (2025)",
    "kaynak_satiri_en": "Source: Ministry of Agriculture and Forestry (2025, 2026); Directorate General of Information Technologies (2025)",
-   "neden": "Beş tarihin aynı çizgide dizilmesi, 'yılın başında' denilen belgenin bekleme süresini metindeki ardışık tarihlerden daha somut gösteriyor.",
-   "cizim_notu": "24 Kasım 2025'ten Kasım 2026'ya kadar olan dönem 'bekleniyor' diye açık tonla taranabilir. Son noktanın tarihi kaydın taramasından (bakanlik_belgesi.yayim, 16 Kasım 2026) gelir; okura yalnız 'Kasım 2026 itibarıyla' yazılır."
+   "neden": "Altı tarihin aynı çizgide dizilmesi, 'yılın başında' denilen belgenin bekleme süresini metindeki ardışık tarihlerden daha somut gösteriyor.",
+   "cizim_notu": "24 Kasım 2025'ten Kasım 2026'ya kadar olan dönem 'bekleniyor' diye açık tonla taranabilir. Son noktanın tarihi kaydın taramasından (bakanlik_belgesi.yayim, 9 Aralık 2026) gelir; okura yalnız 'Aralık 2026 itibarıyla' yazılır."
   },
   {
    "id": "b24-ab-mevzuat-takvimi",
    "baslik_no": 24,
    "oncelik": 1,
-   "yer": "Makine Tüzüğü (2023/1230) 14 Ocak 2027'den itibaren uygulanacak. Makine öğrenmesiyle",
+   "yer": "Makine Tüzüğü (2023/1230) 20 Ocak 2027'den itibaren uygulanacak. Makine öğrenmesiyle",
    "tur": "zaman_cizelgesi",
    "baslik_tr": "Tarım makinesindeki yapay zekâyı ilgilendiren AB takvimi, 2025-2028",
    "baslik_en": "EU timeline for AI in farm machinery, 2025–2028",
@@ -1036,7 +1037,7 @@
     {"etiket_tr": "Ek I: ürünün güvenlik bileşeni olan yüksek riskli sistemler (tarım araçları burada)", "etiket_en": "Annex I: high-risk systems that are product safety components (farm vehicles fall here)", "deger": "2 Ağustos 2028", "tarih_iso": "2028-08-02", "dizi": "Yapay Zekâ Tüzüğü", "kayit": "b24_kaynaklar.json", "kaynak": "ab_dijital_omnibus", "alan": "ek_i_yuksek_risk"},
     {"etiket_tr": "Veri Tüzüğü uygulanmaya başladı", "etiket_en": "Data Act applies", "deger": "12 Eylül 2025", "tarih_iso": "2025-09-12", "dizi": "Veri Tüzüğü", "kayit": "b24_kaynaklar.json", "kaynak": "ab_veri_tuzugu", "alan": "uygulama"},
     {"etiket_tr": "Bağlantılı ürünlerde tasarım yükümlülüğü", "etiket_en": "Design obligations for connected products", "deger": "12 Eylül 2026 sonrasında piyasaya çıkan bağlantılı ürünler", "tarih_iso": "2026-09-12", "dizi": "Veri Tüzüğü", "kayit": "b24_kaynaklar.json", "kaynak": "ab_veri_tuzugu", "alan": "tasarim_yukumlulugu"},
-    {"etiket_tr": "Makine Tüzüğü uygulanmaya başlıyor", "etiket_en": "Machinery Regulation applies", "deger": "14 Ocak 2027", "tarih_iso": "2027-01-14", "dizi": "Makine Tüzüğü", "kayit": "b24_kaynaklar.json", "kaynak": "ab_makine_tuzugu", "alan": "uygulama"}
+    {"etiket_tr": "Makine Tüzüğü uygulanmaya başlıyor", "etiket_en": "Machinery Regulation applies", "deger": "20 Ocak 2027", "tarih_iso": "2027-01-20", "dizi": "Makine Tüzüğü", "kayit": "b24_kaynaklar.json", "kaynak": "ab_makine_tuzugu", "alan": "uygulama"}
    ],
    "kaynak_satiri_tr": "Kaynak: AB Resmî Gazetesi — Tüzük 2024/1689, 2026/1744, 2023/2854, 2023/1230",
    "kaynak_satiri_en": "Source: Official Journal of the EU — Regulations 2024/1689, 2026/1744, 2023/2854, 2023/1230",

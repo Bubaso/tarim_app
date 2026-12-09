@@ -1,6 +1,6 @@
 {
   "_ne": "§9 Ürün izleme ve verim tahmini — kilitli kayıt",
-  "guncellendi": "2026-11-16",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Her kaynağın `alinti` listesi belgenin kendisinden BİREBİR; dogrula_alintilar.py her birini `dosya`da arar.",
   "_nitelik_tanimi": {
     "HAKEMLI": "Hakemli dergide yayımlanmış çalışma",
@@ -8,6 +8,33 @@
     "RESMI": "Resmî gazetede yayımlanmış birincil metin (AB için Yayın Ofisi'nin resmî metni)"
   },
   "kaynaklar": {
+    "trgm_2026_lpis_cks_kontrol": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Tarım ve Orman Bakanlığı, Tarım Reformu Genel Müdürlüğü. 7.12.2026. LPIS Süreçlerinde Veri Doğruluğu ve Saha Kontrolü İçin Yol Haritası Belirlendi (haber).",
+      "adres": "https://www.tarimorman.gov.tr/TRGM/Haber/995/Lpis-Sureclerinde-Veri-Dogrulugu-Ve-Saha-Kontrolu-Icin-Yol-Haritasi-Belirlendi",
+      "dosya": "kaynak_dosyalari/trgm_2026_lpis_cks_kontrol.html",
+      "son_tarih": "11 Aralık 2026",
+      "_beyan": "Haberde doğruluk oranı yok.",
+      "alinti": [
+        "Ürün belirleme ve ÇKS doğrulama süreçleri çerçevesinde yürütülen askı, kontrol ve düzeltme işlemlerinin eksiksiz biçimde tamamlanması talimatı verilen toplantıda, bu süreçlere ilişkin hazırlanacak kontrol raporlarının en geç 11 Aralık 2026 tarihine kadar Genel Müdürlüğe iletilmesi karara bağlandı."
+      ],
+      "_kopya": "b23_kaynaklar.json · trgm_2026_lpis_cks_kontrol"
+    },
+    "ab_2025_otp_sadelestirme": {
+      "nitelik": "RESMI",
+      "kunye": "Avrupa Parlamentosu ve Konsey. 17 Aralık 2025. PE-CONS 49/25 — Regulation amending Regulation (EU) 2021/2115 … and Regulation (EU) 2021/2116 as regards suspensions of payments, annual performance clearance and controls and penalties (kabul edilen metin). Brüksel.",
+      "adres": "https://data.consilium.europa.eu/doc/document/PE-49-2025-INIT/en/pdf",
+      "dosya": "kaynak_dosyalari/ab_2025_otp_sadelestirme_pecons49.pdf",
+      "kabul_tarihi": "17 Aralık 2025",
+      "_not": "Resmî Gazete (OJ) yayım numarası bu belgede yok ('REGULATION (EU) .../...'); EUR-Lex otomatik okumaya kapalı olduğu için OJ künyesi doğrulanamadı. Metin düzenlemeyi numarasıyla anmıyor.",
+      "alinti": [
+        "Brussels, 17 December 2025",
+        "in Article 70, paragraph 2 is deleted",
+        "Member States shall annually assess the quality of the elements referred to in Articles 68, 69 and 70 in accordance with the methodology established at Union level.",
+        "However, Member States may choose not to carry out on-the-spot checks where the eligibility conditions of interventions are monitored under the area monitoring system referred to in Article 70.",
+        "Based on the first years of implementation, it appears redundant to carry out on-the-spot checks on interventions that are monitored by Copernicus Sentinels satellite data or other data with at least equivalent value"
+      ]
+    },
     "van_der_velde_nisini_2019": {
       "nitelik": "HAKEMLI",
       "kunye": "van der Velde M., Nisini L. 2019. Performance of the MARS-crop yield forecasting system for the European Union: Assessing accuracy, in-season, and year-to-year improvements from 1993 to 2015. Agricultural Systems 168: 203-212.",
@@ -61,6 +88,7 @@
       ]
     },
     "ab_2021_2116": {
+      "_degisiklik": "Yıllık kalite değerlendirmesini düzenleyen 70(2) Aralık 2025 sadeleştirmesiyle silindi; aynı yükümlülük yeni 70a'da arazi parsel ve coğrafi başvuru sistemleriyle birlikte duruyor (ab_2025_otp_sadelestirme). Metindeki cümle bu yüzden geçerli.",
       "nitelik": "RESMI",
       "kunye": "Regulation (EU) 2021/2116 of the European Parliament and of the Council of 2 December 2021 on the financing, management and monitoring of the common agricultural policy.",
       "tuzuk_no": "2021/2116",

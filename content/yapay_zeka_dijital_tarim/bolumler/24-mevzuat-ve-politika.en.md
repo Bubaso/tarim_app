@@ -18,7 +18,7 @@ Agriculture enters the Act through Annex I. AI counts as high-risk when it is a 
 
 The amending regulation (2026/1744) was published in the EU Official Journal on 24 July 2026 and entered into force three days later. The amending regulation gives its reasons: the delayed availability of standards, common specifications and guidance, and the delayed establishment of national competent authorities. The AI requirements to be added to the Machinery Regulation are also to apply by 2 August 2028.
 
-The AI Act applies to providers placing AI systems on the Union market wherever they are established; Turkish manufacturers selling AI-equipped machinery or farm vehicles into the EU are bound by the same timetable. The Machinery Regulation's third-party assessment requirement for safety components with self-evolving behaviour based on machine learning starts earlier, on 14 January 2027.
+The AI Act applies to providers placing AI systems on the Union market wherever they are established; Turkish manufacturers selling AI-equipped machinery or farm vehicles into the EU are bound by the same timetable. The Machinery Regulation's third-party assessment requirement for safety components with self-evolving behaviour based on machine learning starts earlier, on 20 January 2027.
 
 ## The EU Data Act: whose are the machine's data
 
@@ -28,7 +28,7 @@ The Act's recitals name the most concrete concern in farming: the company holdin
 
 ## The EU Machinery Regulation: safety components that learn
 
-The Machinery Regulation (2023/1230) applies from 14 January 2027. It assigns the conformity assessment of safety components and systems whose behaviour evolves through machine learning to an independent third party. Software that does not learn, and only executes the automated functions it was programmed for, falls outside that scope. The Regulation also defines autonomous mobile machinery and the supervisor who monitors it remotely.
+The Machinery Regulation (2023/1230) applies from 20 January 2027. It assigns the conformity assessment of safety components and systems whose behaviour evolves through machine learning to an independent third party. Software that does not learn, and only executes the automated functions it was programmed for, falls outside that scope. The Regulation also defines autonomous mobile machinery and the supervisor who monitors it remotely.
 
 [[gorsel:b24-otonom-mobil-tarim-makinesi]]
 
@@ -50,4 +50,4 @@ In Türkiye, the technical requirements of one of the ministry's AI projects sho
 
 Action 4 of the Türkiye AI Action Plan (2026-2030) aims to build a regulatory environment that protects citizens' rights and gives investors predictability. Its basis is to be a national legal-ethical framework that takes account of the European Union's proportionate risk approach, with obligations graded by risk level. The targets for the first 12 months are a proportionate-risk guide with sector annexes and a National AI Ethics Board. The plan also aims to set up regulatory sandboxes in at least five priority sectors.
 
-Which sectors will get annexes is not yet specified. In listing priority areas for the sandboxes, the plan names finance, health, energy, mobility and telecommunications in particular; agriculture is not among them. The lead institutions for the regulatory framework action are the Ministry of Industry and Technology and the Cybersecurity Directorate; the Ministry of Agriculture and Forestry is not on the list of partners, which names sectoral regulators only in general terms. The Ministry of Agriculture and Forestry's own AI strategy has not yet been published.
+Which sectors will get annexes is not yet specified. In listing priority areas for the sandboxes, the plan names finance, health, energy, mobility and telecommunications in particular; agriculture is not among them. The lead institutions for the regulatory framework action are the Ministry of Industry and Technology and the Cybersecurity Directorate; the Ministry of Agriculture and Forestry is not on the list of partners, which names sectoral regulators only in general terms. The Ministry of Agriculture and Forestry's own AI strategy has not yet been published. The Green Deal Action Plan (2026-2030), published in the Official Gazette in November 2026, sets putting the Integrated Administration and Control System into practice for 2026-2028; the action's outputs include issuing a regulation and developing an area monitoring system through pilot studies. AI appears in the plan's agricultural actions as a method; no AI-specific rule is foreseen.

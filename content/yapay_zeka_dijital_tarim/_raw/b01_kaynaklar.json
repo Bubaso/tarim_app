@@ -1,6 +1,6 @@
 {
   "_ne": "§1 Bugün nerede duruyoruz — kilitli kayıt. Bütün kaynaklar öbür başlıkların kayıtlarından seçili alan ve alıntılarla kopyalandı (_kopya).",
-  "guncellendi": "2026-11-17",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Her kaynağın `alinti` listesi belgenin kendisinden BİREBİR; dogrula_alintilar.py her birini `dosya`da arar.",
   "_nitelik_tanimi": {
     "HAKEMLI": "Hakemli dergide yayımlanmış çalışma",

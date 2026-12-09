@@ -1,6 +1,6 @@
 {
   "_ne": "§19 Uydu ve uzaktan algılama — kilitli kayıt",
-  "guncellendi": "2026-11-17",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Her kaynağın `alinti` listesi belgenin kendisinden BİREBİR; dogrula_alintilar.py her birini `dosya`da arar.",
   "_nitelik_tanimi": {
     "HAKEMLI": "Hakemli dergide yayımlanmış çalışma",
@@ -127,7 +127,7 @@
       "dosya": "kaynak_dosyalari/tubitak_2023_imece_geri_sayim.html",
       "proje_baslangic_yili": 2017,
       "tasarim_gorev_omru_yil": 5,
-      "_not": "Fırlatma öncesi duyuru: Hava Kuvvetleri envanterine girişi bir plan olarak yazılı; teslimi doğrulayan sonraki bir resmî metin okunmadı. Metin 'duyuruya göre ... girecekti' diye yazar.",
+      "_not": "Fırlatma öncesi duyuru: Hava Kuvvetleri envanterine girişi bir plan olarak yazılı. Teslim, TÜBİTAK UZAY'ın 27 Mayıs 2025 haberiyle doğrulandı (tubitak_uzay_2025_gokturk2b; kapsamlı tarama, 9 Aralık 2026).",
       "alinti": [
         "2017 yılında başlayan İMECE projesi, 6 yılda gelecek nesil uydu platformlarına temel oluşturacak önemli kazanımlar elde etti.",
         "Milli Savunma Bakanlığı ve Cumhurbaşkanlığı Savunma Sanayi Başkanlığı koordinasyonu ile yürütülen proje kapsamında geliştirilen İMECE Uydusu, yörüngedeki testleri tamamlandıktan sonra Hava Kuvvetleri Komutanlığı envanterine dahil olacak.",
@@ -172,6 +172,56 @@
       "_not": "Projenin Dünya Bankası finansmanını gösteren cümle (PDF s76).",
       "alinti": [
         "Dünya Bankası tarafından finanse edilen “Türkiye İklim, Akıllı ve Rekabetçi Tarımsal Büyüme Projesi”"
+      ]
+    },
+    "usgs_2024_landsat_2023": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Loomis J.B., Koontz S.R., Ravichandran P. 2024. Economic Valuation of Landsat and Landsat Next (2023). U.S. Geological Survey için hazırlanan rapor (teslim 30 Ağustos 2024).",
+      "adres": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/Economic%20Valuation%20of%20Landsat%20and%20Landsat%20Next%2C%202023_508.pdf",
+      "dosya": "kaynak_dosyalari/usgs_2024_landsat_degerleme_2023.pdf",
+      "yillik_fayda_2023_milyar_usd": 25.63,
+      "indirilen_sahne_2017_milyon": 22.1,
+      "erisilen_sahne_esdegeri_2023_milyon": 65.65,
+      "_not": "Kayıtlı doğrudan kullanıcılara fayda; 2017 değeri (usgs_2019_landsat) aynı yazar ekibinin önceki değerlemesi. 2017 sahne sayısı indirme, 2023'ünki 'sahne eşdeğeri' (terabayttan çevrilmiş): metin ikisini aynı ölçü diye yazmıyor.",
+      "alinti": [
+        "The product of 65.65 million scene-equivalents times $390.41 per scene yields an estimated value to direct registered Landsat users of $25.63 billion in 2023.",
+        "In 2017, 22.1 million scenes were downloaded from USGS EarthExplorer."
+      ]
+    },
+    "esa_2026_s2a_kampanya": {
+      "nitelik": "KURUMSAL",
+      "kunye": "ESA / Copernicus Sentinel Online. 30 Nisan 2026. Sentinel-2A Extension Campaign Prolonged Until the End of 2026.",
+      "adres": "https://sentinels.copernicus.eu/-/sentinel-2a-extension-campaign-prolonged-until-the-end-of-2026",
+      "dosya": "kaynak_dosyalari/esa_2026_s2a_kampanya.html",
+      "kampanya_bitis": "31 Aralık 2026",
+      "alinti": [
+        "Under this extension, Sentinel-2A will operate within the tailored operational scenario introduced in 2025 until 31 December 2026, increasing the availability of Sentinel-2 data beyond that of the nominal two-satellite constellation."
+      ]
+    },
+    "tubitak_uzay_2025_gokturk2b": {
+      "nitelik": "KURUMSAL",
+      "kunye": "TÜBİTAK UZAY. 27 Mayıs 2025. İMECE Uydusu, GÖKTÜRK-2B Adıyla Hava Kuvvetleri Komutanlığı Envanterine Alındı. Haber.",
+      "adres": "https://uzay.tubitak.gov.tr/imece-uydusu-gokturk-2b-adiyla-hava-kuvvetleri-komutanligi-envanterine-alindi/",
+      "dosya": "kaynak_dosyalari/tubitak_uzay_2025_gokturk2b.html",
+      "envantere_alinma": "22 Mayıs 2025",
+      "_not": "Aynı haberde Enstitü Müdürü projenin 2013'te başladığını söylüyor; metindeki 2017 TÜBİTAK'ın 2023 fırlatma duyurusundan (tubitak_2023_imece). İki tarih farklı aşamaları sayıyor olabilir; metin başlangıç yılını değiştirmedi.",
+      "alinti": [
+        "İMECE, 22 Mayıs 2025 tarihinde Hava Kuvvetleri Komutanlığı Ahlatlıbel Keşif Uydu Komutanlığı’nda düzenlenen törenle resmen envantere alındı.",
+        "Hava Kuvvetleri Komutanlığı envanterine kazandırılan İMECE uydusu, Hava Kuvvetleri Uydu İsimlendirme Standartları gereği ‘GÖKTÜRK-2B’ olarak adlandırılacaktır"
+      ]
+    },
+    "tubitak_uzay_imece2_3": {
+      "nitelik": "KURUMSAL",
+      "kunye": "TÜBİTAK UZAY. İMECE-2 ve İMECE-3 (High-Resolution Satellite Constellation Development Project). Proje sayfası (erişim 9 Aralık 2026).",
+      "adres": "https://uzay.tubitak.gov.tr/en/imece-2-ve-imece-3/",
+      "dosya": "kaynak_dosyalari/tubitak_uzay_imece2_3.html",
+      "imece2_planli_firlatma": "2027 4. çeyrek",
+      "imece3_planli_firlatma": "2028 4. çeyrek",
+      "_beyan": "Kurumun planı; fırlatma tarihi kurum beyanı.",
+      "alinti": [
+        "İMECE-2: Q4 2027",
+        "İMECE-3: Q4 2028",
+        "Precision Agriculture"
       ]
     }
   },

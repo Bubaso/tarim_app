@@ -592,6 +592,74 @@
    "kesit": null
   },
   {
+   "dosya": "kaynak_dosyalari/db_2025_tucsap_kredi_degisiklik.pdf",
+   "sha256": "4e32bdc0d9132cd946be7e862fbe489bd345e2cf1af9a35b74d0c4a5e1730367",
+   "alinti": "(3) Matching Grants under Part 3.B(i) of the Project 16,996,124 100%",
+   "nitelik": [
+    "KURUMSAL"
+   ],
+   "sayfa": 2,
+   "sayfa_sayisi": 6,
+   "yontem": "tam",
+   "kapsama": 1,
+   "kesit": "web/yz/makbuz/db_2025_tucsap_kredi_degisiklik-s2-1de80c9e78.webp",
+   "genislik": 319,
+   "yukseklik": 287,
+   "bayt": 13290,
+   "donus": 0
+  },
+  {
+   "dosya": "kaynak_dosyalari/db_2025_tucsap_yeniden_yapilandirma.pdf",
+   "sha256": "756472dfe6adaf2140521a9fe785eb73f232cedb409e9f62e2cb2432e3cae38d",
+   "alinti": "PDO 3- New (Combining PDO 3 and PDO4) Farmers applying improved agricultural technology/practices (CSA) (Number) Baseline: 0 End target: 21,000",
+   "nitelik": [
+    "KURUMSAL"
+   ],
+   "sayfa": 25,
+   "sayfa_sayisi": 35,
+   "yontem": "tam",
+   "kapsama": 1,
+   "kesit": "web/yz/makbuz/db_2025_tucsap_yeniden_yapilandirma-s25-e08cee5b07.webp",
+   "genislik": 484,
+   "yukseklik": 309,
+   "bayt": 15290,
+   "donus": 0
+  },
+  {
+   "dosya": "kaynak_dosyalari/db_2025_tucsap_yeniden_yapilandirma.pdf",
+   "sha256": "756472dfe6adaf2140521a9fe785eb73f232cedb409e9f62e2cb2432e3cae38d",
+   "alinti": "US$16 million reallocated from Subcomponent (SC) 3.2 to Subcomponent (SC) 3.1",
+   "nitelik": [
+    "KURUMSAL"
+   ],
+   "sayfa": 6,
+   "sayfa_sayisi": 35,
+   "yontem": "tam",
+   "kapsama": 1,
+   "kesit": "web/yz/makbuz/db_2025_tucsap_yeniden_yapilandirma-s6-4c69e79f43.webp",
+   "genislik": 1121,
+   "yukseklik": 183,
+   "bayt": 33848,
+   "donus": 0
+  },
+  {
+   "dosya": "kaynak_dosyalari/db_2026_tucsap_isr8.pdf",
+   "sha256": "04588af7092cdc072842883caa7e4db16122e2b08755effc4be075d3cfd33bd3",
+   "alinti": "0.00 Mar/2022 0.00 03-Oct-2025 0.00 08-May-2026 21,000 Mar/2028 Farmers applying improved agriculture technologies and practices (CSA) (Number)",
+   "nitelik": [
+    "KURUMSAL"
+   ],
+   "sayfa": 4,
+   "sayfa_sayisi": 10,
+   "yontem": "tam",
+   "kapsama": 1,
+   "kesit": "web/yz/makbuz/db_2026_tucsap_isr8-s4-36318c772b.webp",
+   "genislik": 757,
+   "yukseklik": 370,
+   "bayt": 29096,
+   "donus": 0
+  },
+  {
    "dosya": "kaynak_dosyalari/deere_2019_surdurulebilirlik_raporu.pdf",
    "sha256": "fdd91b1f38e4abe478ade7a535989e6dd29146f70e861a79344ff0139b1b969b",
    "alinti": "Blue River Technology’s innovation can reduce the use of herbicides by up to 90%",
@@ -1094,6 +1162,32 @@
    "kesit": null
   },
   {
+   "dosya": "kaynak_dosyalari/gunduz_2024_kamkat_robot.pdf",
+   "sha256": "6760f3679b4b972ee91b543add67a7005b982c68c075ee6e4c6aa8aee88e7a32",
+   "alinti": "In the first module, a 6-axis robot arm and a vacuum gripping that can perform the harvesting process is designed.",
+   "nitelik": [
+    "HAKEMLI"
+   ],
+   "sayfa": 1,
+   "sayfa_sayisi": 14,
+   "yontem": "tam",
+   "kapsama": 1,
+   "kesit": null
+  },
+  {
+   "dosya": "kaynak_dosyalari/gunduz_2024_kamkat_robot.pdf",
+   "sha256": "6760f3679b4b972ee91b543add67a7005b982c68c075ee6e4c6aa8aee88e7a32",
+   "alinti": "Nesne tespit başarısı %93 olup, saksılı kamkat ağaçlarında yapılan testler sonucunda %75 hasat başarısı elde edilmiştir.",
+   "nitelik": [
+    "HAKEMLI"
+   ],
+   "sayfa": 2,
+   "sayfa_sayisi": 14,
+   "yontem": "tam",
+   "kapsama": 1,
+   "kesit": null
+  },
+  {
    "dosya": "kaynak_dosyalari/hindistan_pib_2026_yz_tarim.pdf",
    "sha256": "b8e68fad942bf0a3da7e446411b18bb4e0364b45b521dc80ec4a0637e5b9fbdb",
    "alinti": "Against a target of 11 crore Farmer IDs by 2026–27, over 7.63 crore IDs have been generated as of 27 November 2025, including 1.93 crore IDs for women farmers.",
@@ -1176,6 +1270,23 @@
    "genislik": 1064,
    "yukseklik": 306,
    "bayt": 55292,
+   "donus": 0
+  },
+  {
+   "dosya": "kaynak_dosyalari/iia_2026_state_of_hightech.pdf",
+   "sha256": "1c201602dd7e268b5ba749e15a79974c58475c9b502254571bf9f09bb9e6eec8",
+   "alinti": "The fields of agri-tech, food-tech and water also account for about 11% of the Authority’s investments, compared with only about 1% of private capital investments.",
+   "nitelik": [
+    "RESMI"
+   ],
+   "sayfa": 60,
+   "sayfa_sayisi": 68,
+   "yontem": "tam",
+   "kapsama": 1,
+   "kesit": "web/yz/makbuz/iia_2026_state_of_hightech-s60-334f87d540.webp",
+   "genislik": 1221,
+   "yukseklik": 320,
+   "bayt": 63306,
    "donus": 0
   },
   {
@@ -2211,6 +2322,74 @@
    "donus": 0
   },
   {
+   "dosya": "kaynak_dosyalari/uab_2025_faaliyet_raporu.pdf",
+   "sha256": "c2a53d8cfdfef04cceba5c73d581c70d95869a2711e1fdbaaa4f62ed0a2595e1",
+   "alinti": "Evrensel hizmet kapsamında mobil haberleşme altyapısı kurulan mevcut 3.521 yerleşim yerine ilave olarak 2025 yılında 179 yerleşim yerine daha altyapı götürülmüştür.",
+   "nitelik": [
+    "RESMI"
+   ],
+   "sayfa": 95,
+   "sayfa_sayisi": 169,
+   "yontem": "tam",
+   "kapsama": 1,
+   "kesit": "web/yz/makbuz/uab_2025_faaliyet_raporu-s95-98f565c533.webp",
+   "genislik": 1400,
+   "yukseklik": 990,
+   "bayt": 36004,
+   "donus": 0
+  },
+  {
+   "dosya": "kaynak_dosyalari/uab_2025_faaliyet_raporu.pdf",
+   "sha256": "c2a53d8cfdfef04cceba5c73d581c70d95869a2711e1fdbaaa4f62ed0a2595e1",
+   "alinti": "Evrensel hizmet kapsamında mobil haberleşme hizmeti götürülen toplam yerleşim yeri sayısı 3.700’e ulaşmıştır.",
+   "nitelik": [
+    "RESMI"
+   ],
+   "sayfa": 66,
+   "sayfa_sayisi": 169,
+   "yontem": "tam",
+   "kapsama": 1,
+   "kesit": "web/yz/makbuz/uab_2025_faaliyet_raporu-s66-671dd6a1ad.webp",
+   "genislik": 1344,
+   "yukseklik": 1901,
+   "bayt": 223460,
+   "donus": 0
+  },
+  {
+   "dosya": "kaynak_dosyalari/usgs_2024_landsat_degerleme_2023.pdf",
+   "sha256": "1acbd99ea13c82db4281a4f5f48f3ec8e3595f9a169421cbc1d9a21e4fd2f266",
+   "alinti": "In 2017, 22.1 million scenes were downloaded from USGS EarthExplorer.",
+   "nitelik": [
+    "KURUMSAL"
+   ],
+   "sayfa": 9,
+   "sayfa_sayisi": 130,
+   "yontem": "tam",
+   "kapsama": 1,
+   "kesit": "web/yz/makbuz/usgs_2024_landsat_degerleme_2023-s9-f8ba86b72d.webp",
+   "genislik": 1050,
+   "yukseklik": 267,
+   "bayt": 50316,
+   "donus": 0
+  },
+  {
+   "dosya": "kaynak_dosyalari/usgs_2024_landsat_degerleme_2023.pdf",
+   "sha256": "1acbd99ea13c82db4281a4f5f48f3ec8e3595f9a169421cbc1d9a21e4fd2f266",
+   "alinti": "The product of 65.65 million scene-equivalents times $390.41 per scene yields an estimated value to direct registered Landsat users of $25.63 billion in 2023.",
+   "nitelik": [
+    "KURUMSAL"
+   ],
+   "sayfa": 9,
+   "sayfa_sayisi": 130,
+   "yontem": "tam",
+   "kapsama": 1,
+   "kesit": "web/yz/makbuz/usgs_2024_landsat_degerleme_2023-s9-391f63feb1.webp",
+   "genislik": 1050,
+   "yukseklik": 287,
+   "bayt": 61306,
+   "donus": 0
+  },
+  {
    "dosya": "kaynak_dosyalari/uyzs_2024_2025.pdf",
    "sha256": "7a99b2e50dd34cd940fc57c4c3b7ec18033da14673976b4d3bf9149f9869898f",
    "alinti": "71 Yapısal ve İş Gücü Dönüşümünü Hızlandırmak",
@@ -2400,6 +2579,23 @@
    "genislik": 389,
    "yukseklik": 268,
    "bayt": 15088,
+   "donus": 0
+  },
+  {
+   "dosya": "kaynak_dosyalari/yillik_program_2027.pdf",
+   "sha256": "3845918370c0759c40ccd479f5f04c96637d43ba48468c417acfe0a53a751d74",
+   "alinti": "31 Aralık 2025 tarihli Kırsal Kalkınma Desteklerine İlişkin Karar ile 3 Nisan 2026 tarihli Kırsal Kalkınma Yatırım Programı Çerçevesinde Yapılacak Desteklemeler Hakkında Tebliğ",
+   "nitelik": [
+    "RESMI"
+   ],
+   "sayfa": 178,
+   "sayfa_sayisi": 469,
+   "yontem": "tam",
+   "kapsama": 1,
+   "kesit": "web/yz/makbuz/yillik_program_2027-s178-20da4c1cd7.webp",
+   "genislik": 880,
+   "yukseklik": 270,
+   "bayt": 40400,
    "donus": 0
   },
   {

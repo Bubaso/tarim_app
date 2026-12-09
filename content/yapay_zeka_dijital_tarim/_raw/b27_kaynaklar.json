@@ -1,6 +1,6 @@
 {
   "_ne": "§27 Başarısız örnekler ve abartılar — kilitli kayıt",
-  "guncellendi": "2026-11-17",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Her kaynağın `alinti` listesi belgenin kendisinden BİREBİR; dogrula_alintilar.py her birini `dosya`da arar.",
   "_nitelik_tanimi": {
     "HAKEMLI": "Hakemli dergide yayımlanmış çalışma",
@@ -246,6 +246,45 @@
         "Reporting on this indicator is scheduled to begin in the third year of implementation (2025).",
         "Reporting of the indicator is delayed due to delays in the deployment of the grant financing (SC3.2) and activities under SC3.3.",
         "The development and use of the online system for land use planning and management proposed to start by 2025, considering the software development process."
+      ]
+    },
+    "dunya_bankasi_tucsap_yeniden_yapilandirma": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Dünya Bankası. Aralık 2025. Restructuring Paper on a Proposed Project Restructuring of Türkiye Climate Smart and Competitive Agricultural Growth Project (TUCSAP). Report No: RES01077.",
+      "adres": "https://documents.worldbank.org/curated/en/099122325135030554/pdf/P175011-45632189-5743-4d3a-ac18-08331fbaf107.pdf",
+      "dosya": "kaynak_dosyalari/db_2025_tucsap_yeniden_yapilandirma.pdf",
+      "hibe_altbileseninden_aktarilan_milyon_usd": 16,
+      "yeni_gosterge_hedef_2028": 21000,
+      "alinti": [
+        "US$16 million reallocated from Subcomponent (SC) 3.2 to Subcomponent (SC) 3.1",
+        "the infrastructure tender (Package I) for the Dikili Specialized Organized Industrial Zone Based on Agriculture (TDİOSB) supported under SC 3.1",
+        "PDO 3- New (Combining PDO 3 and PDO4) Farmers applying improved agricultural technology/practices (CSA) (Number) Baseline: 0 End target: 21,000",
+        "PDO 3. Farmers adopting Climate-Smart Agricultural (CSA) technologies (number) Dropped"
+      ]
+    },
+    "dunya_bankasi_tucsap_kredi_degisikligi": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Dünya Bankası (IBRD). Aralık 2025. Republic of Türkiye — Loan Number 9372-TR, TUCSAP: First Amendment to the Loan Agreement (değişiklik mektubu).",
+      "adres": "https://documents.worldbank.org/curated/en/099010526090513027/pdf/P175011-932de55e-c7b7-41d7-b530-9ac4cf1255a3.pdf",
+      "dosya": "kaynak_dosyalari/db_2025_tucsap_kredi_degisiklik.pdf",
+      "hibe_kategorisi_revize_avro": 16996124,
+      "alinti": [
+        "We also refer to the letter from the Borrower, dated December 23, 2025, requesting the Bank to amend the Loan Agreement.",
+        "(3) Matching Grants under Part 3.B(i) of the Project 16,996,124 100%"
+      ]
+    },
+    "dunya_bankasi_tucsap_isr8": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Dünya Bankası. 8 Haziran 2026. Implementation Status & Results Report: Turkey Climate Smart and Competitive Agricultural Growth Project (TUCSAP) (P175011), Seq No: 8.",
+      "adres": "https://documents.worldbank.org/curated/en/099060826080542544/pdf/P175011-7fa73cc7-9b37-434a-a943-a76bc604da49.pdf",
+      "dosya": "kaynak_dosyalari/db_2026_tucsap_isr8.pdf",
+      "yeni_gosterge_mayis_2026": 0,
+      "yeni_gosterge_hedef_2028": 21000,
+      "alinti": [
+        "Seq No: 8 | Archived on 08-Jun-2026",
+        "0.00 Mar/2022 0.00 03-Oct-2025 0.00 08-May-2026 21,000 Mar/2028 Farmers applying improved agriculture technologies and practices (CSA) (Number)",
+        "Overall Implementation Progress (IP) Moderately Unsatisfactory Moderately Unsatisfactory",
+        "However, budget constraints are affecting implementation, resulting in dropping some project activities."
       ]
     }
   },

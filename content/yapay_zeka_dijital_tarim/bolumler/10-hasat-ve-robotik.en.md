@@ -1,6 +1,6 @@
 # 10 · Harvesting and robotics
 
-The hardest job at harvest is picking ripe fruit selectively and detaching it without bruising, which is why harvesting robots long failed to leave the laboratory. In a review published in 2014, the **50** robots examined had an average harvest success of **66%** and took **33** seconds per fruit. With a pepper-harvesting robot tested in a commercial greenhouse, success turned out to depend heavily on whether the crop was grown to suit it, and according to a 2022 review, widespread use in orchards is still not in sight. Published work from Türkiye is so far at the stage of recognising fruit in images.
+The hardest job at harvest is picking ripe fruit selectively and detaching it without bruising, which is why harvesting robots long failed to leave the laboratory. In a review published in 2014, the **50** robots examined had an average harvest success of **66%** and took **33** seconds per fruit. With a pepper-harvesting robot tested in a commercial greenhouse, success turned out to depend heavily on whether the crop was grown to suit it, and according to a 2022 review, widespread use in orchards is still not in sight. Most published work from Türkiye is at the stage of recognising fruit in images; the only robot prototype that picked fruit and had its success measured was tested on potted trees.
 
 ## What it does
 
@@ -47,6 +47,6 @@ The 2027 Programme writes that the small-scale, fragmented and scattered land st
 
 [[gorsel:b10-parcali-arazi-yapisi-burdur-yesilova]]
 
-On the research side, in two 2024 studies, one of them with co-authors, Kahya of Tekirdağ Namık Kemal University trained deep-learning object-recognition models for harvesting eggplant and courgette. What was measured is the models' success in recognising fruit in validation images — not whether a robot detached fruit in the field. No trial in which a harvesting robot picked fruit in a field or greenhouse in Türkiye and had its success measured has yet been published. An autonomous greenhouse robot that will also be able to harvest, meanwhile, is being developed in a project that started with TÜBİTAK support in 2026.
+On the research side, in two 2024 studies, one of them with co-authors, Kahya of Tekirdağ Namık Kemal University trained deep-learning object-recognition models for harvesting eggplant and courgette. What was measured is the models' success in recognising fruit in validation images — not whether a robot detached fruit in the field. Gündüz, Dersuneli and Kutlu (2024) of İskenderun Technical University, meanwhile, developed a kumquat-harvesting robot prototype with a **6**-axis arm and a vacuum gripper: on potted kumquat trees its object-detection success was **93%** and its harvest success **75%**. No trial in which a harvesting robot picked fruit in a field or greenhouse in Türkiye and had its success measured has yet been published. An autonomous greenhouse robot that will also be able to harvest, meanwhile, is being developed in a project that started with TÜBİTAK support in 2026.
 
 [[gorsel:b10-yolov5-ile-serada-kabak-tanima]]

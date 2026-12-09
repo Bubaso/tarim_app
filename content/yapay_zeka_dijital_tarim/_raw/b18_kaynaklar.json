@@ -1,6 +1,6 @@
 {
   "_ne": "§18 Danışmanlık ve dil modelleri — kilitli kayıt",
-  "guncellendi": "2026-11-17",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Her kaynağın `alinti` listesi belgenin kendisinden BİREBİR; dogrula_alintilar.py her birini `dosya`da arar.",
   "_nitelik_tanimi": {
     "HAKEMLI": "Hakemli dergide yayımlanmış çalışma",
@@ -177,6 +177,31 @@
       "alinti": [
         "Tarımda suyun etkin ve verimli kullanımı için Genel Müdürlüğümüzce geliştirilen Sulama Yönetimi ve Bitki Su Tüketimi Sistemi (TAGEM-SuET) sistemi hem webde hem de mobilde Tarım Cebimde mobil uygulamasının “Su” sekmesinde üreticilere sulama konusunda hizmet vermektedir.",
         "Sistem ile üretici doğru sulama programına en kısa yoldan ulaşabilmektedir."
+      ]
+    },
+    "db_2026_mahavistaar": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Dünya Bankası. 27 Ağustos 2026. Small AI transforms farming in India (feature).",
+      "adres": "https://www.worldbank.org/en/news/feature/2026/08/27/small-ai-transforms-farming-in-india",
+      "dosya": "kaynak_dosyalari/db_2026_small_ai_hindistan.html",
+      "indirme_milyon_en_az": 3,
+      "_not": "İndirme sayısı kullanım ya da etki ölçüsü değil; kaynak verim, gelir ya da benimseme ölçümü vermiyor.",
+      "alinti": [
+        "MahaVISTAAR is a chatbot powered by generative AI.",
+        "Farmers can ask questions by voice or text on their phones in their own language.",
+        "In just a few months, it was downloaded more than 3 million times"
+      ]
+    },
+    "kacir_2026_sektorel_cagri": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Sanayi ve Teknoloji Bakanı M. F. Kacır (resmî site). 29 Temmuz 2026. Türkiye'nin yerli dil modeli 'BİLGE' geliştiricilerin kullanımına açılıyor (haber).",
+      "adres": "https://mehmetfatihkacir.com/haber/turkiyenin-yerli-dil-modeli-bilge-gelistiricilerin-kullanimina-aciliyor",
+      "dosya": "kaynak_dosyalari/kacir_2026_bilge_sektorel.html",
+      "desteklenen_proje": 10,
+      "_beyan": "Bakan beyanı; desteklenen projelerin listesi ve sektörleri yayımlanmadı.",
+      "alinti": [
+        "29 Temmuz 2026",
+        "Çağrıyla, Türkçe büyük dil modellerini sektörlerimizin özgün ihtiyaçlarına uyarlayacak 10 stratejik projeyi destekliyoruz."
       ]
     }
   },

@@ -1,6 +1,6 @@
 {
   "_ne": "§7 Sulama ve su yönetimi — kilitli kayıt",
-  "guncellendi": "2026-11-16",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Her kaynağın `alinti` listesi belgenin kendisinden BİREBİR; dogrula_alintilar.py her birini `dosya`da arar.",
   "_nitelik_tanimi": {
     "HAKEMLI": "Hakemli dergide yayımlanmış çalışma",
@@ -137,6 +137,24 @@
         "Tarımda suyun etkin ve verimli kullanımı için Genel Müdürlüğümüzce geliştirilen Sulama Yönetimi ve Bitki Su Tüketimi Sistemi (TAGEM-SuET) sistemi hem webde hem de mobilde Tarım Cebimde mobil uygulamasının “Su” sekmesinde üreticilere sulama konusunda hizmet vermektedir."
       ],
       "_kopya": "b23_kaynaklar.json · tagem_faaliyet_2025"
+    },
+    "ticaret_2026_yesil_mutabakat": {
+      "nitelik": "RESMI",
+      "kunye": "T.C. Ticaret Bakanlığı. 2026. Yeşil Mutabakat Eylem Planı 2026–2030. 2026/12 sayılı Cumhurbaşkanlığı Genelgesi ile Resmî Gazete'de yayımlandı (10 Kasım 2026, sayı 33426).",
+      "adres": "https://ticaret.gov.tr/data/6af2bb11269de173e872a5f6/Ye%C5%9Fil%20Mutabakat%20Eylem%20Plan%C4%B1%20(2026%20-%202030)_Son.pdf",
+      "dosya": "kaynak_dosyalari/ticaret_2026_yesil_mutabakat_eylem_plani.pdf",
+      "tarim_dijital_eylem_sayisi": 5,
+      "_not": "Hedef 5.6 'Tarımda dijitalleşme ve akıllı uygulamaların yaygınlaştırılması' altında 5.6.1-5.6.5; sorumlu/koordinatör kurum hepsinde Tarım ve Orman Bakanlığı. Eylem tablosunun sütunları hedef, eylem, takvim, sorumlu, ilgili kurumlar ve çıktılar: bütçe ya da sayısal hedef sütunu yok. Plandaki 'Dijital Sulama Yönetimi Sistemi' ile 2027 Programı'ndaki DİSU'nun aynı proje olduğu belgede söylenmiyor.",
+      "alinti": [
+        "“Tarımda dijitalleşme ve akıllı uygulamaların yaygınlaştırılması” sürdürülebilir üretim hedeflerine ulaşılması açısından stratejik önem taşımaktadır.",
+        "HEDEF EYLEM TAKVİM SORUMLU / KOORDİNATÖR KURUM İLGİLİ KURUM VE PAYDAŞLAR ÇIKTILAR",
+        "Ar-Ge çalışmalarıyla uzaktan algılama yöntemi ile elde edilen verilerin, sulama, kuraklık ve verim tahmini çerçevesinde değerlendirilmesi için bir “Dijital Sulama Yönetimi Sistemi” kurulması",
+        "Uydu görüntüleri ve yapay zekâ teknikleriyle su miktarının ve kalite parametrelerinin tespitine yönelik çalışmaların yürütülmesi",
+        "5.6.4. Entegre İdare ve Kontrol Sisteminin (EİKS) hayata geçirilmesi 2026-2028 Tarım ve Orman Bakanlığı",
+        "5.6.5. Dijitalleşme, yapay zekâ ve veriye dayalı iş modelleriyle akıllı tarım uygulamalarını yaygınlaştırılması 2026 Tarım ve Orman Bakanlığı",
+        "tarımsal faaliyetlerde dijital uygulamalarla ürün doğrulama, rekolte tahmini, yapay zekâ, coğrafi bilgi sistemlerinin oluşturulması"
+      ],
+      "_kopya": "b23_kaynaklar.json · ticaret_2026_yesil_mutabakat"
     }
   },
   "turkiye": {

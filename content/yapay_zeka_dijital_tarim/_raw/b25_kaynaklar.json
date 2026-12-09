@@ -1,6 +1,6 @@
 {
   "_ne": "§25 Türkiye dizini: girişimler, üniversiteler, kamu projeleri — kilitli kayıt",
-  "guncellendi": "2026-11-17",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Her kaynağın `alinti` listesi belgenin kendisinden BİREBİR; dogrula_alintilar.py her birini `dosya`da arar.",
   "_nitelik_tanimi": {
     "HAKEMLI": "Hakemli dergide yayımlanmış çalışma",
@@ -745,6 +745,98 @@
         "For GPS data gathering and transmission tests, the developed hardware was taken several places in Cukurova University Campus."
       ],
       "_kopya": "b20_kaynaklar.json · civelek_2022"
+    },
+    "trgm_2026_lpis_cks_kontrol": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Tarım ve Orman Bakanlığı, Tarım Reformu Genel Müdürlüğü. 7.12.2026. LPIS Süreçlerinde Veri Doğruluğu ve Saha Kontrolü İçin Yol Haritası Belirlendi (haber).",
+      "adres": "https://www.tarimorman.gov.tr/TRGM/Haber/995/Lpis-Sureclerinde-Veri-Dogrulugu-Ve-Saha-Kontrolu-Icin-Yol-Haritasi-Belirlendi",
+      "dosya": "kaynak_dosyalari/trgm_2026_lpis_cks_kontrol.html",
+      "son_tarih": "11 Aralık 2026",
+      "_beyan": "Haberde doğruluk oranı yok.",
+      "alinti": [
+        "Ürün belirleme ve ÇKS doğrulama süreçleri çerçevesinde yürütülen askı, kontrol ve düzeltme işlemlerinin eksiksiz biçimde tamamlanması talimatı verilen toplantıda, bu süreçlere ilişkin hazırlanacak kontrol raporlarının en geç 11 Aralık 2026 tarihine kadar Genel Müdürlüğe iletilmesi karara bağlandı."
+      ],
+      "_kopya": "b23_kaynaklar.json · trgm_2026_lpis_cks_kontrol"
+    },
+    "tob_2026_butce_tbmm": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Tarım ve Orman Bakanlığı. 25.11.2026. Tarım ve Orman Bakanlığının 2027 Yılı Bütçesi TBMM Plan ve Bütçe Komisyonunda (haber).",
+      "adres": "https://www.tarimorman.gov.tr/Haber/7402",
+      "dosya": "kaynak_dosyalari/tob_2026_butce_tbmm.html",
+      "_beyan": "Bakan beyanı; yangın risk tahmininin isabeti ve ürün belirlemenin doğruluğu açıklanmadı.",
+      "alinti": [
+        "25.11.2026",
+        "2026'da üretim planlaması kapsamındaki tüm ürünleri içerecek şekilde geliştirdik",
+        "bu yıl yapay zekâ destekli yangın risk tahmin sisteminin kullanılmaya başlandığını söyledi",
+        "Yapay Zekâ Destekli Dijital Dönüşüm Strateji Belgesi",
+        "2027'de Kırsal Kalkınma Yatırım Programı'nın yenileneceğini"
+      ],
+      "_kopya": "b23_kaynaklar.json · tob_2026_butce_tbmm"
+    },
+    "tob_2026_milli_vizyon_zirvesi": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Tarım ve Orman Bakanlığı. 27.11.2026. Bakan Yumaklı \"Tarımda Milli Vizyon Zirvesi\"nde konuştu (haber).",
+      "adres": "https://www.tarimorman.gov.tr/Haber/7405",
+      "dosya": "kaynak_dosyalari/tob_2026_milli_vizyon_zirvesi.html",
+      "yangin_risk_tahmini_dogruluk_beyani_yuzde": 90,
+      "_beyan": "Bakan beyanı; oranın nasıl ölçüldüğü açıklanmadı.",
+      "alinti": [
+        "yüzde 90'lar civarında doğru tahminleyen bir sistemi kullanıyoruz"
+      ],
+      "_kopya": "b23_kaynaklar.json · tob_2026_milli_vizyon_zirvesi"
+    },
+    "trgm_2026_takis_egitim": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Tarım ve Orman Bakanlığı, Tarım Reformu Genel Müdürlüğü. 8.12.2026. Tarımsal Kuraklık İzleme Sistemi (TAKİS) Eğitimleri Tamamlandı (haber).",
+      "adres": "https://www.tarimorman.gov.tr/Haber/7435",
+      "dosya": "kaynak_dosyalari/trgm_2026_takis_egitim.html",
+      "alinti": [
+        "8.12.2026",
+        "uydu tabanlı uzaktan algılama verilerinin TAKİS’e entegrasyonuna yönelik çalışmalar sürdürülüyor"
+      ],
+      "_kopya": "b23_kaynaklar.json · trgm_2026_takis_egitim"
+    },
+    "tubitak_uzay_2025_gokturk2b": {
+      "nitelik": "KURUMSAL",
+      "kunye": "TÜBİTAK UZAY. 27 Mayıs 2025. İMECE Uydusu, GÖKTÜRK-2B Adıyla Hava Kuvvetleri Komutanlığı Envanterine Alındı. Haber.",
+      "adres": "https://uzay.tubitak.gov.tr/imece-uydusu-gokturk-2b-adiyla-hava-kuvvetleri-komutanligi-envanterine-alindi/",
+      "dosya": "kaynak_dosyalari/tubitak_uzay_2025_gokturk2b.html",
+      "envantere_alinma": "22 Mayıs 2025",
+      "_not": "Aynı haberde Enstitü Müdürü projenin 2013'te başladığını söylüyor; metindeki 2017 TÜBİTAK'ın 2023 fırlatma duyurusundan (tubitak_2023_imece). İki tarih farklı aşamaları sayıyor olabilir; metin başlangıç yılını değiştirmedi.",
+      "alinti": [
+        "İMECE, 22 Mayıs 2025 tarihinde Hava Kuvvetleri Komutanlığı Ahlatlıbel Keşif Uydu Komutanlığı’nda düzenlenen törenle resmen envantere alındı.",
+        "Hava Kuvvetleri Komutanlığı envanterine kazandırılan İMECE uydusu, Hava Kuvvetleri Uydu İsimlendirme Standartları gereği ‘GÖKTÜRK-2B’ olarak adlandırılacaktır"
+      ],
+      "_kopya": "b19_kaynaklar.json · tubitak_uzay_2025_gokturk2b"
+    },
+    "tubitak_uzay_imece2_3": {
+      "nitelik": "KURUMSAL",
+      "kunye": "TÜBİTAK UZAY. İMECE-2 ve İMECE-3 (High-Resolution Satellite Constellation Development Project). Proje sayfası (erişim 9 Aralık 2026).",
+      "adres": "https://uzay.tubitak.gov.tr/en/imece-2-ve-imece-3/",
+      "dosya": "kaynak_dosyalari/tubitak_uzay_imece2_3.html",
+      "imece2_planli_firlatma": "2027 4. çeyrek",
+      "imece3_planli_firlatma": "2028 4. çeyrek",
+      "_beyan": "Kurumun planı; fırlatma tarihi kurum beyanı.",
+      "alinti": [
+        "İMECE-2: Q4 2027",
+        "İMECE-3: Q4 2028",
+        "Precision Agriculture"
+      ],
+      "_kopya": "b19_kaynaklar.json · tubitak_uzay_imece2_3"
+    },
+    "ibb_2026_iyi_tarim_izmir": {
+      "nitelik": "KURUMSAL",
+      "kunye": "İzmir Büyükşehir Belediyesi. 6 Kasım 2026. İzmirli çiftçinin dijital yol arkadaşı: İyi Tarım İzmir (haber).",
+      "adres": "https://www.izmir.bel.tr/tr/Haberler/izmirli-ciftcinin-dijital-yol-arkadasi-iyi-tarim-izmir/59747/156",
+      "dosya": "kaynak_dosyalari/ibb_2026_iyi_tarim_izmir.html",
+      "_beyan": "Belediyenin kendi beyanı; kullanıcı sayısı ve asistanın isabeti açıklanmadı. Kuyruktaki öneri (16 Kasım 2026'da onaylanmıştı) birincil kaynağıyla burada.",
+      "alinti": [
+        "6 Kasım 2026",
+        "İyi Tarım İzmir uygulamasına, İzmir’in üretim verilerinin ışığında eğitilen bir Yapay Zekâ Destekli Tarım Asistanı modülü eklendi.",
+        "Evrak yükü olmadan tek tıkla hibe ve destek başvurusu",
+        "İzmir genelindeki 13 erken uyarı tahmin istasyonundan",
+        "Fotoğrafını at bitkini analiz etsin"
+      ]
     }
   },
   "turkiye": {

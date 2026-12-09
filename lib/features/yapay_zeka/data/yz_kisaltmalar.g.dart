@@ -70,6 +70,7 @@ const Set<String> kYzKisaltmaDisi = {
   "GPT",
   "GSM",
   "GSYH",
+  "GÖKTÜRK-2B",
   "ID",
   "III",
   "IV",

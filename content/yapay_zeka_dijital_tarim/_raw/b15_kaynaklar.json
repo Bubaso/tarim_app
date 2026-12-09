@@ -1,6 +1,6 @@
 {
   "_ne": "§15 Ormancılık — kilitli kayıt",
-  "guncellendi": "2026-11-17",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Her kaynağın `alinti` listesi belgenin kendisinden BİREBİR; dogrula_alintilar.py her birini `dosya`da arar.",
   "_nitelik_tanimi": {
     "HAKEMLI": "Hakemli dergide yayımlanmış çalışma",
@@ -166,6 +166,34 @@
         "yaklaşık 28 bin personel ve 142 bini aşan gönüllü ile orman yangınlarına müdahale edilmektedir.",
         "Ülkemizde son 10 yıllık dönemde çıkan orman yangınlarının adet olarak yaklaşık"
       ]
+    },
+    "tob_2026_butce_tbmm": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Tarım ve Orman Bakanlığı. 25.11.2026. Tarım ve Orman Bakanlığının 2027 Yılı Bütçesi TBMM Plan ve Bütçe Komisyonunda (haber).",
+      "adres": "https://www.tarimorman.gov.tr/Haber/7402",
+      "dosya": "kaynak_dosyalari/tob_2026_butce_tbmm.html",
+      "_beyan": "Bakan beyanı; yangın risk tahmininin isabeti ve ürün belirlemenin doğruluğu açıklanmadı.",
+      "alinti": [
+        "25.11.2026",
+        "2026'da üretim planlaması kapsamındaki tüm ürünleri içerecek şekilde geliştirdik",
+        "bu yıl yapay zekâ destekli yangın risk tahmin sisteminin kullanılmaya başlandığını söyledi",
+        "Yapay Zekâ Destekli Dijital Dönüşüm Strateji Belgesi",
+        "2027'de Kırsal Kalkınma Yatırım Programı'nın yenileneceğini",
+        "Ormanların 14 insansız hava aracı ve 776 kuleden 7 gün 24 saat gözlendiğini"
+      ],
+      "_kopya": "b23_kaynaklar.json · tob_2026_butce_tbmm"
+    },
+    "tob_2026_milli_vizyon_zirvesi": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Tarım ve Orman Bakanlığı. 27.11.2026. Bakan Yumaklı \"Tarımda Milli Vizyon Zirvesi\"nde konuştu (haber).",
+      "adres": "https://www.tarimorman.gov.tr/Haber/7405",
+      "dosya": "kaynak_dosyalari/tob_2026_milli_vizyon_zirvesi.html",
+      "yangin_risk_tahmini_dogruluk_beyani_yuzde": 90,
+      "_beyan": "Bakan beyanı; oranın nasıl ölçüldüğü açıklanmadı.",
+      "alinti": [
+        "yüzde 90'lar civarında doğru tahminleyen bir sistemi kullanıyoruz"
+      ],
+      "_kopya": "b23_kaynaklar.json · tob_2026_milli_vizyon_zirvesi"
     }
   },
   "turkiye": {

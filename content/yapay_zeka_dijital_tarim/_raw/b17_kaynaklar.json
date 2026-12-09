@@ -1,6 +1,6 @@
 {
   "_ne": "§17 İklim, risk ve tarım sigortası — kilitli kayıt",
-  "guncellendi": "2026-11-17",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Her kaynağın `alinti` listesi belgenin kendisinden BİREBİR; dogrula_alintilar.py her birini `dosya`da arar.",
   "_nitelik_tanimi": {
     "HAKEMLI": "Hakemli dergide yayımlanmış çalışma",
@@ -234,6 +234,19 @@
         "Yapay Zekâ ile veri işleme ve analiz servisleri"
       ],
       "_kopya": "b20_kaynaklar.json · mgm_2026"
+    },
+    "tarsim_2026_2027_yenilikleri": {
+      "nitelik": "KURUMSAL",
+      "kunye": "TARSİM. 2026. Tarım ve Orman Bakanımız Sayın İbrahim YUMAKLI: \"Devlet Destekli Tarım Sigortalarının Kapsamını Her Geçen Gün Genişletiyoruz\" (2027 yeniliklerine ilişkin yazılı açıklama; haber, tarihsiz sayfa).",
+      "adres": "https://www.tarsim.gov.tr/haber-duyuru/TarmveOrmanBakanmzSaynIbrahimYUMAKLIDevletDestekliTarmSigortalarnnKapsamnHerGeenGnGeniletiyoruz",
+      "dosya": "kaynak_dosyalari/tarsim_2026_parsel_bazli.html",
+      "don_kapsami_urun_once": 9,
+      "don_kapsami_urun_2027": 25,
+      "_beyan": "Bakan açıklaması; hukuki dayanak 2027 prim desteği Cumhurbaşkanı Kararı (9 Aralık 2026'ya kadar yayımlanmadı). Parsel bazlı sigortada verimin nasıl ölçüleceği (eksper, uydu) açıklanmıyor; metin yöntem yazmıyor.",
+      "alinti": [
+        "2027 yılından itibaren teminat dönemi öncesi yaşanan don hadisesine karşı kapsama altına alınan ürün sayısının 9'dan 25'e çıkarıldığını",
+        "başta kuraklık olmak üzere üreticilerimizin Köy Bazlı Verim Sigortası teminatlarında yer alan ürünlerde yaşanan verim kayıplarını parsel bazında güvence altına alan Parsel Bazlı Verim Sigortası'nın pilot olarak Tekirdağ ilinden sonra Şanlıurfa ve Kayseri illerinde de uygulanmaya başlanacağını ve akabinde tüm Türkiye'de hayata geçeceğini açıkladı."
+      ]
     }
   },
   "turkiye": {

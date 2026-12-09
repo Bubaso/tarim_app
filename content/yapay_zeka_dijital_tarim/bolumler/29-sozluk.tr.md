@@ -66,7 +66,7 @@
 
 **Hassas hayvancılık** (*Precision livestock farming*). Tek tek hayvanların ya da grupların verimini, çevresini, sağlığını ve refahını sürekli, gerçek zamanlı ve otomatik olarak izleyip yöneten, veriye dayalı hayvancılık yönetim stratejisi. *Kaynak: FAO, Gıda ve Tarımın Durumu 2022, sözlük.* · Geçtiği başlıklar: Hayvancılık.
 
-**Hassas tarım** (*Precision farming*). Zamana, mekâna ve tek tek bitki ve hayvana ait verileri toplayıp işleyen ve başka bilgilerle birleştiren; tarladaki farklılıkları doğru yönetmek ve yönetim kararlarını desteklemek için kullanılan yönetim stratejisi. *Kaynak: FAO, Gıda ve Tarımın Durumu 2022, sözlük.* · Geçtiği başlıklar: Bugün nerede duruyoruz; Kavramlar; Kısa tarihçe; Ekim ve değişken oranlı uygulama; Dünyada durum; Türkiye dizini; Riskler ve sınırlar.
+**Hassas tarım** (*Precision farming*). Zamana, mekâna ve tek tek bitki ve hayvana ait verileri toplayıp işleyen ve başka bilgilerle birleştiren; tarladaki farklılıkları doğru yönetmek ve yönetim kararlarını desteklemek için kullanılan yönetim stratejisi. *Kaynak: FAO, Gıda ve Tarımın Durumu 2022, sözlük.* · Geçtiği başlıklar: Bugün nerede duruyoruz; Kavramlar; Kısa tarihçe; Ekim ve değişken oranlı uygulama; Uydu ve uzaktan algılama; Dünyada durum; Türkiye dizini; Riskler ve sınırlar.
 
 ## İ
 
@@ -98,7 +98,7 @@
 
 ## N
 
-**NDVI** (*NDVI*). Bitki örtüsünün yeşilliğini sayısal olarak ölçen indeks; kırmızı ve yakın kızılötesi ışık değerlerinin oranından hesaplanıyor. Bitki örtüsünün yoğunluğunu anlamakta ve bitki sağlığındaki değişimi değerlendirmekte kullanılıyor. *Kaynak: ABD Jeoloji Araştırmaları Kurumu (USGS).* · Geçtiği başlıklar: Tohum, ıslah ve genetik; Ürün izleme ve verim tahmini.
+**NDVI** (*NDVI*). Bitki örtüsünün yeşilliğini sayısal olarak ölçen indeks; kırmızı ve yakın kızılötesi ışık değerlerinin oranından hesaplanıyor. Bitki örtüsünün yoğunluğunu anlamakta ve bitki sağlığındaki değişimi değerlendirmekte kullanılıyor. *Kaynak: ABD Jeoloji Araştırmaları Kurumu (USGS).* · Geçtiği başlıklar: Tohum, ıslah ve genetik; Ekim ve değişken oranlı uygulama; Ürün izleme ve verim tahmini.
 
 **Nesne tanıma** (*Object recognition*). Bir görüntüde ya da videoda birden çok nesne türünün varlığını ve yerini belirleme; örneğin bir görüntüdeki köpekleri bulma. *Kaynak: Google AI Edge, MediaPipe Object Detector.* · Geçtiği başlıklar: Hasat ve robotik.
 

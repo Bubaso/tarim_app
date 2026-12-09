@@ -44,7 +44,7 @@ Erken tespitte Türkiye'nin geçmişi uzun. TÜBİTAK'ın 2013 duyurusuna göre 
 
 [[gorsel:b15-kamerali-insansiz-yangin-gozetleme]]
 
-Bakanlığın 2024 tarihli haberine göre Orman Genel Müdürlüğü 2022'den beri yerli imkânlarla geliştirilmiş bir Karar Destek Sistemi kullanıyor: meteoroloji verisini, orman bilgi sistemi (ORBİS) verisini, İHA ve uydu görüntülerini birleştiriyor. Sistem yangın çıkma olasılığını ve nedenini tahmin ediyor ve yapay zekâ desteğiyle yangının davranışını ve ilerleyişini öngörüyor. Sistem, BM'ye bağlı Uluslararası Telekomünikasyon Birliği'nin Dünya Bilgi Toplumu Zirvesi Ödülleri'ne aday gösterildi.
+Bakanlığın 2024 tarihli haberine göre Orman Genel Müdürlüğü 2022'den beri yerli imkânlarla geliştirilmiş bir Karar Destek Sistemi kullanıyor: meteoroloji verisini, orman bilgi sistemi (ORBİS) verisini, İHA ve uydu görüntülerini birleştiriyor. Sistem yangın çıkma olasılığını ve nedenini tahmin ediyor ve yapay zekâ desteğiyle yangının davranışını ve ilerleyişini öngörüyor. Sistem, BM'ye bağlı Uluslararası Telekomünikasyon Birliği'nin Dünya Bilgi Toplumu Zirvesi Ödülleri'ne aday gösterildi. Bakan Kasım 2026'da bu yıl yapay zekâ destekli bir yangın risk tahmin sisteminin kullanılmaya başlandığını ve sistemin riski bir hafta önceden yüzde **90**'lar civarında doğru tahmin ettiğini söyledi; oranın nasıl ölçüldüğü açıklanmadı. Aynı ay Meclis'teki bütçe sunumuna göre ormanlar **14** İHA ve **776** kuleden günün her saati gözleniyor.
 
 [[gorsel:b15-orman-genel-mudurlugu-nun-yapay-zeka]]
 

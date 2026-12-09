@@ -1,6 +1,6 @@
 {
   "_ne": "§14 Su ürünleri — kilitli kayıt",
-  "guncellendi": "2026-11-17",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Her kaynağın `alinti` listesi belgenin kendisinden BİREBİR; dogrula_alintilar.py her birini `dosya`da arar.",
   "_nitelik_tanimi": {
     "HAKEMLI": "Hakemli dergide yayımlanmış çalışma",
@@ -137,6 +137,48 @@
         "toplam 925 bin ton/yıl kapasiteli 2.502 su ürünleri yetiştiriciliği tesisi faaliyet göstermektedir.",
         "toplam 17 tür üretim planlamasına dâhil edilmiştir. Böylece ülkemizdeki su ürünleri üretiminin yüzde 80’i planlı üretim kapsamına alınmıştır.",
         "soğuk hava depolarında çapraz denetimler yapılmaktadır."
+      ]
+    },
+    "fao_2026_sofia": {
+      "nitelik": "KURUMSAL",
+      "kunye": "FAO. 16.06.2026. SOFIA 2026: Global fisheries and aquaculture production reaches new highs (haber).",
+      "adres": "https://www.fao.org/newsroom/detail/sofia-2026--global-fisheries-and-aquaculture-production-reaches-new-highs/en",
+      "dosya": "kaynak_dosyalari/fao_2026_sofia_bulten.html",
+      "veri_yili": 2024,
+      "toplam_uretim_milyon_ton": 235,
+      "yetistiricilik_su_hayvani_milyon_ton": 103,
+      "yetistiricilik_payi_yuzde": 53,
+      "surdurulebilir_stoktan_av_yuzde_2023": 72.6,
+      "_not": "Avlanan miktarın sürdürülebilir stoklardan gelen payı (%72,6) stok sayısına dayalı paydan (%64,5) farklı bir ölçü; metin ikisini ayrı yazıyor.",
+      "alinti": [
+        "SOFIA 2026 estimates global fisheries and aquaculture production reached a record 235 million tonnes in 2024",
+        "Aquaculture aquatic animal production topped 100 million tonnes for the first time in 2024, reaching 103 million tonnes",
+        "Aquaculture now provides 53 percent of total aquatic animal production",
+        "In 2023, 72.6 percent of all landings originated from biologically sustainable stocks"
+      ]
+    },
+    "bm_2026_sdg_hedef14": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Birleşmiş Milletler. 2026. The Sustainable Development Goals Report 2026 — Goal 14: Life below water (çevrim içi rapor).",
+      "adres": "https://unstats.un.org/sdgs/report/2026/goal-14/",
+      "dosya": "kaynak_dosyalari/bm_2026_sdg_hedef14.html",
+      "asiri_avlanan_stok_yuzde_2021": 35.5,
+      "surdurulebilir_stok_yuzde_2021": 64.5,
+      "_not": "FAO'nun yeni yöntemli değerlendirmesiyle 2021 değeri %64,5; SOFIA 2024'teki %62,3 (fao_2024_sofia) eski yöntem.",
+      "alinti": [
+        "The latest global assessment in 2021 shows that 35.5 per cent of assessed stocks were overfished, while only 64.5 per cent were within biologically sustainable levels."
+      ]
+    },
+    "bsgm_2026_bagis_19m": {
+      "nitelik": "KURUMSAL",
+      "kunye": "Tarım ve Orman Bakanlığı, Balıkçılık ve Su Ürünleri Genel Müdürlüğü. 20.11.2026. Yeni BAGİS Cihazı Takılmamış 19 Metre ve Üzeri Balıkçı Gemi Sahibi/Donatanlarının Dikkatine (duyuru).",
+      "adres": "https://www.tarimorman.gov.tr/BSGM/Duyuru/226/Yeni-Bagis-Cihazi-Takilmamis-19-Metre-Ve-Uzeri-Balikci-Gemi-Sahibi_donatanlarinin-Dikkatine",
+      "dosya": "kaynak_dosyalari/bsgm_2026_bagis_19m.html",
+      "gemi_boyu_m": 19,
+      "_beyan": "Duyuru takılan gemi sayısını vermiyor.",
+      "alinti": [
+        "Montaj sürecinin başlangıcında belirlenen 19 metre ve üzeri gemilerin büyük çoğunluğuna yeni cihaz montajları yapılmış",
+        "2026 yıl sonuna kadar süre verilmiştir"
       ]
     }
   },

@@ -1,6 +1,6 @@
 # 4 · Toprak ve arazi
 
-Toprağı her metrede ölçmek mümkün değil: birkaç noktada ölçülür, aradaki boşluğu bir model doldurur. Dijital toprak haritacılığında bu modeli uydu, arazi şekli ve iklim verisi besliyor; yapay zekâ da modelin içinde çalışıyor. Yöntemin küresel ölçekteki örneği SoilGrids, makine öğrenmesiyle bütün dünyanın toprak haritasını çıkarıyor: kaba desenleri iyi yakalıyor, tek bir tarlanın ölçeğinde yanılabiliyor. Türkiye'de detaylı toprak etüdü sürüyor; bakanlık dijital toprak haritaları için ihaleye de çıktı.
+Toprağı her metrede ölçmek mümkün değil: birkaç noktada ölçülür, aradaki boşluğu bir model doldurur. Dijital toprak haritacılığında bu modeli uydu, arazi şekli ve iklim verisi besliyor; yapay zekâ da modelin içinde çalışıyor. Yöntemin küresel ölçekteki örneği SoilGrids, makine öğrenmesiyle bütün dünyanın toprak haritasını çıkarıyor: kaba desenleri iyi yakalıyor, tek bir tarlanın ölçeğinde yanılabiliyor. Türkiye'de detaylı toprak etüdü sürüyor; bakanlık dijital toprak haritaları için ihalelere çıktı ve bir kısmını sözleşmeye bağladı.
 
 ## Ne yapıyor
 
@@ -50,4 +50,4 @@ Makine öğrenmesiyle toprak haritalama akademide de sınanıyor: Kaya ve arkada
 
 Program bunun yanında ulusal arazi örtüsü haritasının her yıl üretilmesini, iklim projeksiyonlarına dayalı su erozyonu ve sediment analizleri için de veri altyapısı ve yöntem geliştirme çalışmalarını öngörüyor.
 
-Bakanlığın Aralık 2025'te açtığı ihale, Dünya Bankası kredisiyle yürütülen Türkiye İklim Akıllı ve Rekabetçi Tarımsal Büyüme Projesi kapsamında; toprak etüdü ve sınıflandırmasını, toprak analizlerini ve detaylı dijital toprak haritalarının hazırlanmasını kapsıyor. İhale **13** ilde **5,16** milyon hektar tarım alanını içine alıyor (proje sınırının tamamı **12,3** milyon hektar); iş **10** kısma bölünmüş, süresi **600** gün. Haritaların hangi yöntemle, makine öğrenmesiyle mi üretileceği açıklanmadı.
+Bakanlığın Aralık 2025'te açtığı ihale, Dünya Bankası kredisiyle yürütülen Türkiye İklim Akıllı ve Rekabetçi Tarımsal Büyüme Projesi kapsamında; toprak etüdü ve sınıflandırmasını, toprak analizlerini ve detaylı dijital toprak haritalarının hazırlanmasını kapsıyor. İhale **13** ilde **5,16** milyon hektar tarım alanını içine alıyor (proje sınırının tamamı **12,3** milyon hektar); iş **10** kısma bölünmüş, süresi **600** gün. Aynı proje kapsamında Mayıs 2025'te ilan edilen başka bir ihale Adana'dan Şanlıurfa'ya **11** ilde **5,46** milyon hektar tarım alanını **15** kısımda kapsıyordu; Dünya Bankası'nın tedarik kayıtlarına göre **15** kısmın hepsi Ocak 2026'da **600** günlük sözleşmelerle firmalara verildi. Haritaların hangi yöntemle, makine öğrenmesiyle mi üretileceği açıklanmadı.

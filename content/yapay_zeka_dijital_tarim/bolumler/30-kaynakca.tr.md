@@ -24,6 +24,8 @@ Allmendinger A., Spaeth M., Saile M., Peteinatos G.G., Gerhards R. Agronomic and
 
 Altun M., Türker M. 2021. Çoklu zamanlı Sentinel-2 görüntülerinden tarımsal ürün tespiti: Mardin-Kızıltepe örneği. AKÜ FEMÜBİD 21. https://doi.org/10.35414/akufemubid.890436 · Ürün izleme ve verim tahmini
 
+Ankara İl Tarım ve Orman Müdürlüğü. 27.08.2026. 2026 Yılı Uzaktan Algılama ve Yapay Zekâ Destekli Ürün Tespiti Beyan Kontrol Raporları Askıya Çıkarılmıştır (duyuru). https://ankara.tarimorman.gov.tr/Duyuru/401/2026-Yili-Uzaktan-Algilama-Ve-Yapay-Zek%C3%A2-Destekli-Urun-Tespiti-Beyan-Kontrol-Raporlari-Askiya-Cikarilmistir · Türkiye'de durum
+
 AppHarvest, Inc. 24 Temmuz 2023. AppHarvest announces Chapter 11 filing to support a financial and operational transition (şirket basın bülteni, GlobeNewswire; investors.appharvest.com, İnternet Arşivi kopyası, 24 Temmuz 2023). https://web.archive.org/web/20230724195230id_/https://investors.appharvest.com/news-releases/news-release-details/appharvest-announces-chapter-11-filing-support-financial-and · Başarısız örnekler ve abartılar
 
 AppHarvest, Inc. 8 Nisan 2021. AppHarvest Acquires Agricultural Robotics and Artificial Intelligence Company Root AI to Increase Efficiency (şirket basın bülteni, GlobeNewswire; investors.appharvest.com, İnternet Arşivi kopyası, 8 Nisan 2021). https://web.archive.org/web/20210408162556id_/https://investors.appharvest.com/news-releases/news-release-details/appharvest-acquires-agricultural-robotics-and-artificial/ · Bugün nerede duruyoruz; Başarısız örnekler ve abartılar
@@ -37,6 +39,10 @@ Atik C. 2022. Towards Comprehensive European Agricultural Data Governance: Movin
 Aula L., Omara P., Nambi E., Oyebiyi F.B., Raun W.R. 2020. Review of active optical sensors for improving winter wheat nitrogen use efficiency. Agronomy 10(8): 1157. https://doi.org/10.3390/agronomy10081157 · Bugün nerede duruyoruz; Ekim ve değişken oranlı uygulama
 
 Avrupa Komisyonu. 2025. Commission Guidelines on the definition of an artificial intelligence system established by Regulation (EU) 2024/1689 (AI Act). Communication from the Commission, C(2025) 5053 final, Brüksel, 29.7.2025. https://ai-act-service-desk.ec.europa.eu/sites/default/files/2025-08/commission_guidelines_on_the_definition_of_an_artificial_intelligence_system_established_by_regulation_eu_20241689_ai_actenglish_nf2skcqfrtjdfggjavcodopcwz4_112455.PDF · Kavramlar
+
+Avrupa Komisyonu (Shaping Europe's digital future). 1 Ekim 2026. EDIC for Agri-Food launched to support digital innovation across Europe's food and agriculture sector. https://digital-strategy.ec.europa.eu/en/news/edic-agri-food-launched-support-digital-innovation-across-europes-food-and-agriculture-sector · Dünyada durum
+
+Avrupa Parlamentosu ve Konsey. 17 Aralık 2025. PE-CONS 49/25 — Regulation amending Regulation (EU) 2021/2115 … and Regulation (EU) 2021/2116 as regards suspensions of payments, annual performance clearance and controls and penalties (kabul edilen metin). Brüksel. https://data.consilium.europa.eu/doc/document/PE-49-2025-INIT/en/pdf · Ürün izleme ve verim tahmini
 
 Avrupa Parlamentosu ve Konsey. 2024. Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), 13 Haziran 2024. Official Journal of the European Union, L series, 2024/1689, 12.7.2024. https://publications.europa.eu/resource/celex/32024R1689 · Kavramlar; Mevzuat ve politika; Sözlük
 
@@ -59,6 +65,8 @@ BenimSürüm, ana sayfa, erişim 17.11.2026. https://www.benimsurum.com/ · Tür
 Benlioğlu B., Demirel F., Türkoğlu A., Haliloğlu K., Özaktan H., Kujawa S., Piekutowska M., Wojciechowski T., Niedbała G. 2024. Insights into drought tolerance of tetraploid wheat genotypes in the germination stage using machine learning algorithms. Agriculture 14(2). https://doi.org/10.3390/agriculture14020206 · Tohum, ıslah ve genetik
 
 Bilgi Teknolojileri Genel Müdürlüğü. 4.11.2025. TRGM ev sahipliğinde gerçekleştirilen 'Tarım ve Orman Sektöründe Yapay Zekâ Destekli Dijital Dönüşüm Çalıştayı'na destek verilerek aktif katılım sağlandı (haber). https://www.tarimorman.gov.tr/btgm/Haber/138/Trgm-Ev-Sahipliginde-Gerceklestirilen-Tarim-Ve-Orman-Sektorunde-Yapay-Zek%C3%A2-Destekli-Dijital-Donusum-Calistayina-Destek-Verilerek-Aktif-Katilim-Saglandi · Türkiye'de durum
+
+Birleşmiş Milletler. 2026. The Sustainable Development Goals Report 2026 — Goal 14: Life below water (çevrim içi rapor). https://unstats.un.org/sdgs/report/2026/goal-14/ · Su ürünleri
 
 BM Genel Kurulu. 1 Aralık 2016. Report of the open-ended intergovernmental expert working group on indicators and terminology relating to disaster risk reduction (A/71/644). https://documents.un.org/doc/undoc/gen/n16/410/23/pdf/n1641023.pdf · Sözlük
 
@@ -88,6 +96,8 @@ Copa-Cogeca, CEMA, Fertilizers Europe, CEETTAR, CEJA, ECPA, EFFAB, FEFAC, ESA. 2
 
 Copernicus SentiWiki (ESA). S2 Mission: Overview of Sentinel-2 Mission. https://sentiwiki.copernicus.eu/web/s2-mission (erişim 17 Kasım 2026). · Uydu ve uzaktan algılama; Sözlük
 
+Corrigendum to Regulation (EU) 2023/1230 of the European Parliament and of the Council of 14 June 2023 on machinery. Official Journal of the European Union L 169/35, 4.7.2023. https://eur-lex.europa.eu/eli/reg/2023/1230/corrigendum/2023-07-04/oj/eng · Mevzuat ve politika
+
 Cumhurbaşkanlığı. 2026. 2027 Yılı Cumhurbaşkanlığı Yıllık Programı (Cumhurbaşkanı Kararı, karar sayısı 11934). Resmî Gazete 27 Ekim 2026, sayı 33413 (Mükerrer). https://www.sbb.gov.tr/wp-content/uploads/2026/10/2027-yilli-cumhurbaskanligi-yillik-programi.pdf · Toprak ve arazi; Tohum, ıslah ve genetik; Ekim ve değişken oranlı uygulama; Sulama ve su yönetimi; Ürün izleme ve verim tahmini; Hasat ve robotik; Hasat sonrası; Hayvancılık; Sera ve kontrollü ortam; Su ürünleri; Ormancılık; Pazar, fiyat ve tedarik zinciri; İklim, risk ve tarım sigortası; Danışmanlık ve dil modelleri; Uydu ve uzaktan algılama; Veri; Türkiye'de durum; Türkiye dizini; Riskler ve sınırlar
 
 ## Ç
@@ -112,7 +122,17 @@ Digital Green. FarmerChat: Farming answers in seconds. https://www.digitalgreen.
 
 Doktar Technologies, ana sayfa (Türkçe), erişim 17.11.2026. https://www.doktar.com/tr/ · Türkiye dizini
 
+Dünya Bankası. 27 Ağustos 2026. Small AI transforms farming in India (feature). https://www.worldbank.org/en/news/feature/2026/08/27/small-ai-transforms-farming-in-india · Danışmanlık ve dil modelleri
+
 Dünya Bankası. 27 Kasım 2024. Implementation Status & Results Report: Turkey Climate Smart and Competitive Agricultural Growth Project (TUCSAP) (P175011), Seq No: 5. https://documents.worldbank.org/curated/en/099112724130524757/pdf/P1750111e0351b0911af591d4a379816e66.pdf · Başarısız örnekler ve abartılar
+
+Dünya Bankası. 8 Haziran 2026. Implementation Status & Results Report: Turkey Climate Smart and Competitive Agricultural Growth Project (TUCSAP) (P175011), Seq No: 8. https://documents.worldbank.org/curated/en/099060826080542544/pdf/P175011-7fa73cc7-9b37-434a-a943-a76bc604da49.pdf · Başarısız örnekler ve abartılar
+
+Dünya Bankası. Aralık 2025. Restructuring Paper on a Proposed Project Restructuring of Türkiye Climate Smart and Competitive Agricultural Growth Project (TUCSAP). Report No: RES01077. https://documents.worldbank.org/curated/en/099122325135030554/pdf/P175011-45632189-5743-4d3a-ac18-08331fbaf107.pdf · Başarısız örnekler ve abartılar
+
+Dünya Bankası (IBRD). Aralık 2025. Republic of Türkiye — Loan Number 9372-TR, TUCSAP: First Amendment to the Loan Agreement (değişiklik mektubu). https://documents.worldbank.org/curated/en/099010526090513027/pdf/P175011-932de55e-c7b7-41d7-b530-9ac4cf1255a3.pdf · Başarısız örnekler ve abartılar
+
+Dünya Bankası. Tedarik bildirimleri (Procurement Notices), Türkiye İklim Akıllı ve Rekabetçi Tarımsal Büyüme Projesi (P175011), toprak etüdü — W.TRGM.CS1.1-03 ihale ilanı ve 15 sözleşme kararı (15-19 Ocak 2026). Erişim 9 Aralık 2026. https://search.worldbank.org/api/v2/procnotices?format=json&project_id=P175011&qterm=soil%20survey&rows=60 · Toprak ve arazi
 
 ## E
 
@@ -123,6 +143,8 @@ ECMWF (Avrupa Orta Vadeli Hava Tahminleri Merkezi). 25.02.2025. ECMWF’s AI for
 Eldem A., Eldem H. 2026. The development and evaluation of agricultural question-answering systems based on large language models. Scientific Reports 16: 5357. https://doi.org/10.1038/s41598-026-35003-9 · Danışmanlık ve dil modelleri; Türkiye dizini
 
 Erhan M.K., Yağanoğlu A.M. 2026. Artificial intelligence-assisted disease and welfare detection in farm animals: a diagnostic test accuracy systematic review and meta-analysis. Journal of Agricultural Production 7(3). https://doi.org/10.56430/japro.1979815 · Hayvancılık
+
+ESA / Copernicus Sentinel Online. 30 Nisan 2026. Sentinel-2A Extension Campaign Prolonged Until the End of 2026. https://sentinels.copernicus.eu/-/sentinel-2a-extension-campaign-prolonged-until-the-end-of-2026 · Uydu ve uzaktan algılama
 
 ESA. Sentinel-2: Facts and figures. https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-2/Facts_and_figures (erişim 17 Kasım 2026). · Kısa tarihçe
 
@@ -145,6 +167,8 @@ Fabregas R., Kremer M., Schilbach F. 2019. Realizing the potential of digital de
 FAO. 07.06.2024. FAO Report: Global fisheries and aquaculture production reaches a new record high (SOFIA 2024). https://www.fao.org/newsroom/detail/fao-report-global-fisheries-and-aquaculture-production-reaches-a-new-record-high/en · Su ürünleri
 
 FAO. 14.11.2025. Disasters cost global agriculture $3.26 trillion over three decades, FAO report reveals. FAO Newsroom. https://www.fao.org/newsroom/detail/disasters-cost-global-agriculture--3.26-trillion-over-three-decades--fao-report-reveals/en · İklim, risk ve tarım sigortası
+
+FAO. 16.06.2026. SOFIA 2026: Global fisheries and aquaculture production reaches new highs (haber). https://www.fao.org/newsroom/detail/sofia-2026--global-fisheries-and-aquaculture-production-reaches-new-highs/en · Su ürünleri
 
 FAO. 2009. How to Feed the World in 2050. FAO Yüksek Düzeyli Uzmanlar Forumu (Roma, 12-13 Ekim 2009) için arka plan belgesi. Roma: FAO. https://www.fao.org/fileadmin/templates/wsfs/docs/expert_paper/How_to_Feed_the_World_in_2050.pdf · Başarısız örnekler ve abartılar
 
@@ -194,6 +218,8 @@ GPS.gov (National Coordination Office for Space-Based PNT). FAQ. https://www.gps
 
 Guldal H.T., Sanli H., Turker M. 2025. The path to smart farming: Profiling farmers' adoption of technologies in Türkiye. Agricultural Economics – Czech 71(5): 229–241. https://doi.org/10.17221/401/2023-agricecon · Sensörler ve tarımsal nesnelerin interneti
 
+Gündüz T., Dersuneli M., Kutlu Y. 2024. Kamkat meyvesi için derin öğrenmeye dayalı otonom hasat robotu tasarımı. Gazi Üniversitesi Mühendislik Mimarlık Fakültesi Dergisi 39(3): 1879-1892. https://doi.org/10.17341/gazimmfd.1199140 · Hasat ve robotik
+
 ## H
 
 Harper Adams University. 20 Eylül 2022. Hands Free Harvest 2022 - another successful year of autonomous farming. All Harper Blog. https://www.harper-adams.ac.uk/blog/post/2717/hands-free-harvest-2022--another-successful-year-of-autonomous-farming · Saha hikâyeleri
@@ -218,6 +244,8 @@ Ibrahim A., Senthilkumar K., Saito K. 2024. Evaluating responses by ChatGPT to f
 
 IEA. 2025. Energy and AI (Executive summary). Paris: Uluslararası Enerji Ajansı. https://www.iea.org/reports/energy-and-ai/executive-summary · Riskler ve sınırlar
 
+IEA. 2026. Key Questions on Energy and AI (Executive summary). Nisan 2026. Paris: Uluslararası Enerji Ajansı. https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary · Riskler ve sınırlar
+
 Infarm. 16 Aralık 2021. Infarm raises $200m to accelerate global expansion of climate-resilient vertical farms (şirket basın bülteni, infarm.com; İnternet Arşivi kopyası, 8 Aralık 2022). https://web.archive.org/web/20221208151556id_/https://www.infarm.com/news/infarm-raises-usd200m-to-accelerate-global-expansion-of-climate-resilient-vertical-farms · Bugün nerede duruyoruz; Başarısız örnekler ve abartılar
 
 Infarm. 2023. Infarm - Indoor Urban Farming GmbH enters administration: Important Update for Stakeholders (şirket duyurusu, infarm.com; İnternet Arşivi kopyası, 6 Aralık 2023). https://web.archive.org/web/20231206211829id_/https://www.infarm.com/news/infarm-indoor-urban-farming-gmbh-enters-administration-important-update-for-stakeholders · Bugün nerede duruyoruz; Başarısız örnekler ve abartılar
@@ -232,6 +260,8 @@ ISPA. ICPA Conference History. https://ispag.org/icpa/History (erişim 17 Kasım
 
 Israel Innovation Authority. 2025. The State of High-Tech 2025 — Annual Report (High-Tech Macro 2025). Aralık 2025. https://innovationisrael.org.il/wp-content/uploads/2025/12/Annual-Report-The-State-of-High-Tech-2025.pdf · Dünyada durum
 
+Israel Innovation Authority. 2026. Annual Report: The State of High-Tech 2026. Mayıs 2026. https://innovationisrael.org.il/en/wp-content/uploads/sites/3/2026/05/The-State-of-High-Tech-2026Eng.pdf · Dünyada durum
+
 ITU. 2026. Measuring digital development: Facts and Figures 2026 — Internet use in urban and rural areas. International Telecommunication Union, Telecommunication Development Bureau, Geneva. https://www.itu.int/itu-d/reports/statistics/2026/10/13/ff26-internet-use-in-urban-and-rural-areas/ · Sensörler ve tarımsal nesnelerin interneti
 
 ITU. 2026. Measuring digital development: Facts and Figures 2026 — Mobile network coverage in urban and rural areas. International Telecommunication Union, Telecommunication Development Bureau, Geneva. https://www.itu.int/itu-d/reports/statistics/2026/10/13/ff26-urban-rural-mobile-network-coverage/ · Sensörler ve tarımsal nesnelerin interneti
@@ -239,6 +269,8 @@ ITU. 2026. Measuring digital development: Facts and Figures 2026 — Mobile netw
 ## İ
 
 İtmeç M. 2026. Practices and Awareness of Drone-Based Pesticide Application Service Providers in Türkiye: A Survey Study. Türk Tarım ve Doğa Bilimleri Dergisi (Turkish Journal of Agricultural and Natural Sciences) 13(4): 761–773. https://doi.org/10.30910/turkjans.2021721 · Bugün nerede duruyoruz; Saha hikâyeleri
+
+İzmir Büyükşehir Belediyesi. 6 Kasım 2026. İzmirli çiftçinin dijital yol arkadaşı: İyi Tarım İzmir (haber). https://www.izmir.bel.tr/tr/Haberler/izmirli-ciftcinin-dijital-yol-arkadasi-iyi-tarim-izmir/59747/156 · Türkiye dizini
 
 ## J
 
@@ -266,6 +298,8 @@ Keskin M., Sekerli Y.E. 2016. Awareness and adoption of precision agriculture in
 
 Kootstra G., Wang X., Blok P.M., Hemming J., van Henten E. 2021. Selective harvesting robotics: current research, trends, and future directions. Current Robotics Reports 2(1). https://doi.org/10.1007/s43154-020-00034-1 · Hasat ve robotik
 
+Koparan M.H. 2025. Hassas tarım tekniklerinin bahçe bitkilerinde uygulanabilirliğinin belirlenmesi: Kiraz örneği (doktora tezi). Ankara Üniversitesi. http://hdl.handle.net/20.500.12575/94190 · Ekim ve değişken oranlı uygulama
+
 Kortbein S.L., Bathke K.J., Luck J.D., Puntel L., Thompson L.J., Balboa G.R. 2026. Active crop canopy sensors improve nitrogen use efficiency in dryland maize. Frontiers in Agronomy. https://doi.org/10.3389/fagro.2025.1722488 · Bugün nerede duruyoruz; Ekim ve değişken oranlı uygulama
 
 Krizhevsky A., Sutskever I., Hinton G.E. 2012. ImageNet Classification with Deep Convolutional Neural Networks. Advances in Neural Information Processing Systems 25 (NIPS 2012). https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf · Kısa tarihçe
@@ -280,7 +314,7 @@ LACIE Project Team (NASA, USDA, NOAA). 15 Ağustos 1978. Large Area Crop Invento
 
 Lam R., Sanchez-Gonzalez A., Willson M., Wirnsberger P., Fortunato M., Alet F., Ravuri S., Ewalds T., Eaton-Rosen Z., Hu W., Merose A., Hoyer S., Holland G., Vinyals O., Stott J., Pritzel A., Mohamed S., Battaglia P. 2023. Learning skillful medium-range global weather forecasting. Science 382(6677): 1416-1421. https://doi.org/10.1126/science.adi2336 · Bugün nerede duruyoruz; Kısa tarihçe; İklim, risk ve tarım sigortası
 
-Lambert J.R. 1989. Crop Simulation for the Analysis and Management of Cotton Production Systems: Extension Applications (özet). Proceedings: 1989 Beltwide Cotton Production Conference, s. 14-15. Memphis: National Cotton Council. https://www.cotton.org/beltwide/proceedings/8395/abstracts/1867.cfm · Kısa tarihçe
+Lambert J.R. 1989. Crop Simulation for the Analysis and Management of Cotton Production Systems: Extension Applications (özet). Proceedings: 1989 Beltwide Cotton Production Conference, s. 14-15. Memphis: National Cotton Council. https://intranet.cotton.org/beltwide/proceedings/8395/abstracts/1867.cfm · Kısa tarihçe
 
 Lang N., Jetz W., Schindler K., Wegner J.D. 2023. A high-resolution canopy height model of the Earth. Nature Ecology & Evolution 7(11). https://doi.org/10.1038/s41559-023-02206-6 · Ormancılık
 
@@ -292,7 +326,9 @@ Le Page M., Toumi J., Khabba S., Hagolle O., Tavernier A., Kharrou M.H., Er-Raki
 
 Lemmon H. 1986. Comax: an expert system for cotton crop management. Science 233(4759): 29-33. https://doi.org/10.1126/science.233.4759.29 · Kısa tarihçe
 
-Lemmon H.E. 1986. Cotton Crop Management Expert System - COMAX (özet). 1986 Proceedings: Beltwide Cotton Production Research Conferences, s. 451. Memphis: National Cotton Council. https://www.cotton.org/beltwide/proceedings/8395/abstracts/861.cfm · Kısa tarihçe
+Lemmon H.E. 1986. Cotton Crop Management Expert System - COMAX (özet). 1986 Proceedings: Beltwide Cotton Production Research Conferences, s. 451. Memphis: National Cotton Council. https://intranet.cotton.org/beltwide/proceedings/8395/abstracts/861.cfm · Kısa tarihçe
+
+Loomis J.B., Koontz S.R., Ravichandran P. 2024. Economic Valuation of Landsat and Landsat Next (2023). U.S. Geological Survey için hazırlanan rapor (teslim 30 Ağustos 2024). https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/Economic%20Valuation%20of%20Landsat%20and%20Landsat%20Next%2C%202023_508.pdf · Uydu ve uzaktan algılama
 
 LoRa Alliance. About LoRaWAN® — What is LoRaWAN®? https://lora-alliance.org/about-lorawan/ (erişim 17 Kasım 2026). · Sözlük
 
@@ -376,6 +412,8 @@ Poggio L., de Sousa L.M., Batjes N.H., Heuvelink G.B.M., Kempen B., Ribeiro E., 
 
 Press Information Bureau (PIB), Hindistan Hükümeti. 2026. Artificial Intelligence (AI) Transforming Indian Agriculture (arka plan notu, 14 Şubat 2026). Yeni Delhi. https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026214789901.pdf · Kısa tarihçe; Dünyada durum
 
+Press Information Bureau (PIB Research), Hindistan Hükümeti. 5 Aralık 2026. AgriStack — Building Digital Public Infrastructure for Indian Agriculture (arka plan notu). Release ID 2345904. Yeni Delhi. https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345904&reg=3&lang=1 · Dünyada durum
+
 Press Information Bureau (PIB), Tarım ve Çiftçi Refahı Bakanlığı. 2026. Implementation of AgriStack and Digital Agriculture Mission (Rajya Sabha yazılı yanıtı), 07.08.2026. Release ID 2296209. Yeni Delhi. https://www.pib.gov.in/PressReleasePage.aspx?PRID=2296209&reg=3&lang=1 · Dünyada durum
 
 ## R
@@ -407,6 +445,8 @@ Rotz S., Gravely E., Mosby I., Duncan E., Finnis E., Horgan M., LeBlanc J., Mart
 ## S
 
 Saikai Y., Peake A., Chenu K. 2023. Deep reinforcement learning for irrigation scheduling using high-dimensional sensor feedback. PLOS Water 2(9): e0000169. https://doi.org/10.1371/journal.pwat.0000169 · Sulama ve su yönetimi
+
+Sanayi ve Teknoloji Bakanı M. F. Kacır (resmî site). 29 Temmuz 2026. Türkiye'nin yerli dil modeli 'BİLGE' geliştiricilerin kullanımına açılıyor (haber). https://mehmetfatihkacir.com/haber/turkiyenin-yerli-dil-modeli-bilge-gelistiricilerin-kullanimina-aciliyor · Danışmanlık ve dil modelleri
 
 Santos Valle S., Kienzle J. 2020. Agriculture 4.0 – Agricultural robotics and automated equipment for sustainable crop production. Integrated Crop Management Vol. 24. Roma: FAO. ISSN 1020-4555. https://www.fao.org/3/cb2186en/CB2186EN.pdf (yönlendirme: openknowledge.fao.org bitstream 14fc8bf7-fdeb-4c7c-a2ed-b2d59118a70b) · Kavramlar
 
@@ -448,9 +488,21 @@ Tarım ve Orman Bakanlığı. 15.12.2025. Toprak Etüt ve Sınıflandırma İhal
 
 Tarım ve Orman Bakanlığı. 23.05.2025. Tarım ve Orman Bakanı Yumaklı, 'AI Tomorrow Summit 2025' etkinliğinde konuştu (haber). https://www.tarimorman.gov.tr/Sayfalar/GormeEngellilerDetay.aspx?OgeId=6614&Liste=Haber · İklim, risk ve tarım sigortası; Uydu ve uzaktan algılama; Türkiye'de durum
 
+Tarım ve Orman Bakanlığı. 25.11.2026. Tarım ve Orman Bakanlığının 2027 Yılı Bütçesi TBMM Plan ve Bütçe Komisyonunda (haber). https://www.tarimorman.gov.tr/Haber/7402 · Ormancılık; Türkiye'de durum; Türkiye dizini
+
+Tarım ve Orman Bakanlığı. 27.11.2026. Bakan Yumaklı "Tarımda Milli Vizyon Zirvesi"nde konuştu (haber). https://www.tarimorman.gov.tr/Haber/7405 · Ormancılık; Türkiye'de durum; Türkiye dizini
+
 Tarım ve Orman Bakanlığı. 29.03.2024. Orman Yangınlarıyla Mücadelede Kullanılan Yapay Zekâ Sistemi Uluslararası Ödüle Aday (haber). https://www.tarimorman.gov.tr/Haber/6249/Orman-Yanginlariyla-Mucadelede-Kullanilan-Yapay-Zek%C3%A2-Sistemi-Uluslararasi-Odule-Aday · Bugün nerede duruyoruz; Ormancılık; Türkiye'de durum; Türkiye dizini
 
 Tarım ve Orman Bakanlığı. 4.06.2026. Bakan Yumaklı: Tarımda yerli ve milli teknoloji hamlesine ilişkin kararlılığımız sürüyor (haber; AI Tomorrow Summit 2026 konuşması). https://www.tarimorman.gov.tr/Haber/7094/Bakan-Yumakli-Tarimda-Yerli-Ve-Milli-Teknoloji-Hamlesine-Iliskin-Kararliligimiz-Suruyor · Türkiye'de durum; Türkiye dizini
+
+Tarım ve Orman Bakanlığı. 7.08.2026. Bakan Yumaklı Açıkladı: 17 Milyon Büyükbaşa Dijital Küpe Geliyor (haber). https://www.tarimorman.gov.tr/Haber/7211/Bakan-Yumakli-Acikladi-17-Milyon-Buyukbasa-Dijital-Kupe-Geliyor · Hayvancılık; Türkiye'de durum
+
+Tarım ve Orman Bakanlığı, Balıkçılık ve Su Ürünleri Genel Müdürlüğü. 20.11.2026. Yeni BAGİS Cihazı Takılmamış 19 Metre ve Üzeri Balıkçı Gemi Sahibi/Donatanlarının Dikkatine (duyuru). https://www.tarimorman.gov.tr/BSGM/Duyuru/226/Yeni-Bagis-Cihazi-Takilmamis-19-Metre-Ve-Uzeri-Balikci-Gemi-Sahibi_donatanlarinin-Dikkatine · Su ürünleri
+
+Tarım ve Orman Bakanlığı. Büyükbaş Hayvancılık Desteklemeleri Birim Fiyatları — 2026 Yılı Büyükbaş Hayvancılık Destekleri (sayfa, erişim 9 Aralık 2026). https://www.tarimorman.gov.tr/Konular/Tarimsal-Destekler/Hayvancilik-Desteklemeleri/b%C3%BCy%C3%BCkba%C5%9F-hayvanc%C4%B1l%C4%B1k-desteklemeleri · Hayvancılık
+
+Tarım ve Orman Bakanlığı, Hayvancılık Genel Müdürlüğü. 15.09.2025. 2024-2026 Yıllarında Yapılacak Hayvancılık Desteklemelerine İlişkin Cumhurbaşkanlığı Kararı Yayınlandı (haber). https://www.tarimorman.gov.tr/HAYGEM/Haber/388/2024-2026-Yillarinda-Yapilacak-Hayvancilik-Desteklemelerine-Iliskin-Cumhurbaskanligi-Karari-Yayinlandi · Hayvancılık
 
 Tarım ve Orman Bakanlığı. Haziran 2026. Balıkçı Gemileri İzleme Sistemi (BAGİS) Verilerinin Yapay Zekâ Destekli Analizi Yoluyla Politika Geliştirme, Simülasyon ve Senaryo Üretiminin Sağlanması Projesi — teknik ister dokümanı (TÜBİTAK sitesinde). https://tubitak.gov.tr/sites/default/files/2026-06/TOB_Teknik_Ister_Dokumani.pdf · Su ürünleri; Türkiye'de durum; Mevzuat ve politika; Türkiye dizini
 
@@ -466,6 +518,10 @@ Tarım ve Orman Bakanlığı, Tarım Reformu Genel Müdürlüğü. 2026. İstati
 
 Tarım ve Orman Bakanlığı, Tarım Reformu Genel Müdürlüğü. 2026. İstatistik Bülteni: Ormancılık İstatistikleri, 2025. https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2363 · Ormancılık
 
+Tarım ve Orman Bakanlığı, Tarım Reformu Genel Müdürlüğü. 7.12.2026. LPIS Süreçlerinde Veri Doğruluğu ve Saha Kontrolü İçin Yol Haritası Belirlendi (haber). https://www.tarimorman.gov.tr/TRGM/Haber/995/Lpis-Sureclerinde-Veri-Dogrulugu-Ve-Saha-Kontrolu-Icin-Yol-Haritasi-Belirlendi · Ürün izleme ve verim tahmini; Türkiye'de durum; Türkiye dizini
+
+Tarım ve Orman Bakanlığı, Tarım Reformu Genel Müdürlüğü. 8.12.2026. Tarımsal Kuraklık İzleme Sistemi (TAKİS) Eğitimleri Tamamlandı (haber). https://www.tarimorman.gov.tr/Haber/7435 · Türkiye'de durum; Türkiye dizini
+
 Tarım ve Orman Bakanlığı, Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü (TAGEM). 13.09.2017. Ülkesel Toprak Bilgi Sistemi (haber). https://www.tarimorman.gov.tr/TAGEM/Haber/344 · Toprak ve arazi
 
 Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü (TAGEM). Ocak 2026. 2025 Yılı Birim Faaliyet Raporu. https://www.tarimorman.gov.tr/TAGEM/Belgeler/Faaliyet%20Raporlar%C4%B1/TAGEM%20Faaliyet%20Raporu%202025.pdf · Bugün nerede duruyoruz; Kısa tarihçe; Sulama ve su yönetimi; Görüntü işleme ve hedefli ilaçlama; Hayvancılık; Danışmanlık ve dil modelleri; Uydu ve uzaktan algılama; Sensörler ve tarımsal nesnelerin interneti; Türkiye'de durum; Türkiye dizini
@@ -473,6 +529,8 @@ Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü (TAGEM). Ocak 2026.
 Tarla Bitkileri Merkez Araştırma Enstitüsü, CBS ve Uzaktan Algılama Merkezi. Mayıs 2020. Tarımsal Ürün İzleme ve Verim Tahmin Bülteni, sayı 28. https://arastirma.tarimorman.gov.tr/toprakgubre/Menu/180/Agrosens · Ürün izleme ve verim tahmini
 
 Tarla.io, ana sayfa (tr-TR), erişim 17.11.2026. https://www.tarla.io/tr-TR · Türkiye dizini
+
+TARSİM. 2026. Tarım ve Orman Bakanımız Sayın İbrahim YUMAKLI: "Devlet Destekli Tarım Sigortalarının Kapsamını Her Geçen Gün Genişletiyoruz" (2027 yeniliklerine ilişkin yazılı açıklama; haber, tarihsiz sayfa). https://www.tarsim.gov.tr/haber-duyuru/TarmveOrmanBakanmzSaynIbrahimYUMAKLIDevletDestekliTarmSigortalarnnKapsamnHerGeenGnGeniletiyoruz · İklim, risk ve tarım sigortası
 
 TARSİM. Köy Bazlı Verim Sigortası — ürün sayfası. tarsim.gov.tr (tarihsiz; 17.11.2026'da indirildi). https://www.tarsim.gov.tr/subPage/koy-bazli-verim-sigortasi · İklim, risk ve tarım sigortası
 
@@ -498,7 +556,13 @@ T.C. Tarım ve Orman Bakanlığı, Gıda ve Kontrol Genel Müdürlüğü. 9 Mart
 
 T.C. Tarım ve Orman Bakanlığı, Strateji Geliştirme Başkanlığı. 2026. 2025 Yılı İdare Faaliyet Raporu. Ankara. https://www.tarimorman.gov.tr/SGB/Belgeler/Bakanl%C4%B1k_Faaliyet_Raporlar%C4%B1/2025%20YIL%C4%B0DARE%20FAAL%C4%B0YET.pdf · Danışmanlık ve dil modelleri; Uydu ve uzaktan algılama; Sensörler ve tarımsal nesnelerin interneti; Veri; Türkiye'de durum; Türkiye dizini
 
+T.C. Ticaret Bakanlığı. 10 Kasım 2026. Yeşil Mutabakat Eylem Planı (2026–2030) Yayımlandı (haber). https://ticaret.gov.tr/haberler/yesil-mutabakat-eylem-plani-20262030-yayimlandi · Türkiye'de durum
+
+T.C. Ticaret Bakanlığı. 2026. Yeşil Mutabakat Eylem Planı 2026–2030. 2026/12 sayılı Cumhurbaşkanlığı Genelgesi ile Resmî Gazete'de yayımlandı (10 Kasım 2026, sayı 33426). https://ticaret.gov.tr/data/6af2bb11269de173e872a5f6/Ye%C5%9Fil%20Mutabakat%20Eylem%20Plan%C4%B1%20(2026%20-%202030)_Son.pdf · Sulama ve su yönetimi; Türkiye'de durum; Mevzuat ve politika
+
 T.C. Ulaştırma ve Altyapı Bakanlığı. 2025. 5 Bin 565 Yerleşim Yerine Elektronik Haberleşme Hizmeti (Bakanlık haberi, 4 Şubat 2025). Ankara. https://www.uab.gov.tr/haberler/5-bin-565-yerlesim-yerine-elektronik-haberlesme-hizmeti · Sensörler ve tarımsal nesnelerin interneti
+
+T.C. Ulaştırma ve Altyapı Bakanlığı. Şubat 2026. 2025 Yılı Faaliyet Raporu. Ankara. https://www.uab.gov.tr/media/xt0poywx/2025-yili-faaliyet-raporu.pdf · Sensörler ve tarımsal nesnelerin interneti
 
 Tekno Kurgu Tarım Teknolojileri ve Dijital Çözümler, ana sayfa, erişim 17.11.2026. https://www.teknokurgu.com.tr/index.php/tr/ · Türkiye dizini
 
@@ -532,6 +596,10 @@ TÜBİTAK BİLGEM YZE, 'Akıllı Tarım, Gıda ve Hayvancılık' yetkinlik merke
 
 TÜBİTAK UZAY. 2026. TÜBİTAK UZAY Katalog (Haziran 2026). Ankara: TÜBİTAK Uzay Teknolojileri Araştırma Enstitüsü. https://uzay.tubitak.gov.tr/wp-content/uploads/sites/132/2026/06/TUBITAK-UZAY_catalog.pdf · Kısa tarihçe; Uydu ve uzaktan algılama; Türkiye dizini
 
+TÜBİTAK UZAY. 27 Mayıs 2025. İMECE Uydusu, GÖKTÜRK-2B Adıyla Hava Kuvvetleri Komutanlığı Envanterine Alındı. Haber. https://uzay.tubitak.gov.tr/imece-uydusu-gokturk-2b-adiyla-hava-kuvvetleri-komutanligi-envanterine-alindi/ · Uydu ve uzaktan algılama; Türkiye dizini
+
+TÜBİTAK UZAY. İMECE-2 ve İMECE-3 (High-Resolution Satellite Constellation Development Project). Proje sayfası (erişim 9 Aralık 2026). https://uzay.tubitak.gov.tr/en/imece-2-ve-imece-3/ · Uydu ve uzaktan algılama; Türkiye dizini
+
 Tzachor A., Devare M., King B., Avin S., Ó hÉigeartaigh S. 2022. Responsible artificial intelligence in agriculture requires systemic understanding of risks and externalities. Nature Machine Intelligence 4(2): 104–109. https://doi.org/10.1038/s42256-022-00440-4 · Riskler ve sınırlar
 
 ## U
@@ -539,6 +607,8 @@ Tzachor A., Devare M., King B., Avin S., Ó hÉigeartaigh S. 2022. Responsible a
 UCI Machine Learning Repository. Soybean (Large). https://archive.ics.uci.edu/dataset/90/soybean+large (erişim 17 Kasım 2026). · Kısa tarihçe
 
 Ulusal Yapay Zekâ Stratejisi 2024-2025 Eylem Planı (2021-2025 stratejisinin eylem planı). https://www.cottgroup.com/file/Ulusal_Yapay_Zeka_Stratejisi_2024_2025.pdf · Türkiye'de durum
+
+U.S. Government Accountability Office (GAO). Kasım 2026. Critical Infrastructure Protection: Further Action Needed to Enhance Cybersecurity of the Food and Agriculture Sector. GAO-27-108656. https://files.gao.gov/reports/GAO-27-108656/index.html · Riskler ve sınırlar
 
 USDA National Agricultural Statistics Service (NASS). 2025. Technology Use (Farm Computer Usage and Ownership), August 2025. ISSN 1949-0887. Washington, DC. https://esmis.nal.usda.gov/sites/default/release-files/h128nd689/bv73dz25x/1c18gf445/fmpc0825.txt (aynı yayının PDF'i: https://esmis.nal.usda.gov/sites/default/release-files/h128nd689/bv73dz25x/n8711q81s/fmpc0825.pdf — b22/nass_fmpc0825.pdf) · Bugün nerede duruyoruz; Dünyada durum
 

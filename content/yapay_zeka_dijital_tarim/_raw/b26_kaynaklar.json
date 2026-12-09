@@ -1,6 +1,6 @@
 {
   "_ne": "§26 Riskler ve sınırlar — kilitli kayıt",
-  "guncellendi": "2026-11-17",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Her kaynağın `alinti` listesi belgenin kendisinden BİREBİR; dogrula_alintilar.py her birini `dosya`da arar.",
   "_nitelik_tanimi": {
     "HAKEMLI": "Hakemli dergide yayımlanmış çalışma",
@@ -253,6 +253,38 @@
         "TOB 2020 anketine göre, çiftçilerin yüzde 3'ünden azı uzaktan algılama, sensörler ve IoT cihazları, çiftlik veya sürü yönetimi yazılımı, hassas tarım veya hayvancılık teknolojileri veya robotik uygulamalar gibi akıllı tarım teknolojilerini kullanmaktadır."
       ],
       "_kopya": "b02_kaynaklar.json · fao_ebrd_2025_turkiye"
+    },
+    "iea_2026_enerji_ve_yz": {
+      "nitelik": "KURUMSAL",
+      "kunye": "IEA. 2026. Key Questions on Energy and AI (Executive summary). Nisan 2026. Paris: Uluslararası Enerji Ajansı.",
+      "adres": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+      "dosya": "kaynak_dosyalari/iea_2026_energy_ai_ozet.html",
+      "talep_artisi_2025_yuzde": 17,
+      "veri_merkezi_elektrik_2025_twh": 485,
+      "tahmin_2030_twh": 950,
+      "kuresel_talep_payi_2030_yuzde": 3,
+      "_not": "Ajansın Nisan 2026 güncellemesi; 2024 rakamları (%1,5, 415 TWh) ve talep artışındaki pay (onda bir, %5) 2025 raporunda (iea_2025_enerji_ve_yz). 2025 raporundaki 945 TWh tahmini bu güncellemeyle 950 TWh oldu.",
+      "alinti": [
+        "The global electricity demand of data centres – the critical infrastructure for training and running AI models – grew by 17% in 2025, in line with IEA projections.",
+        "Our updated projections see electricity consumption from data centres roughly doubling from 485 TWh in 2025 to 950 TWh in 2030, accounting for around 3% of global electricity demand by that date.",
+        "Electricity consumption from AI-focused data centres grows much faster than overall data centre electricity consumption, tripling in this period."
+      ]
+    },
+    "gao_2026_gida_tarim_siber": {
+      "nitelik": "RESMI",
+      "kunye": "U.S. Government Accountability Office (GAO). Kasım 2026. Critical Infrastructure Protection: Further Action Needed to Enhance Cybersecurity of the Food and Agriculture Sector. GAO-27-108656.",
+      "adres": "https://files.gao.gov/reports/GAO-27-108656/index.html",
+      "dosya": "kaynak_dosyalari/gao_2026_gida_tarim_siber.html",
+      "fidye_olayi_2023": 167,
+      "fidye_olayi_2024": 206,
+      "fidye_olayi_2025": 295,
+      "fidye_olayi_2026_temmuz": 227,
+      "_not": "Sayılar sektörün bilgi paylaşım merkezinin (Food and Ag-ISAC) verisi; GAO aktarıyor. Kapsam bütün gıda ve tarım sektörü (işleyiciler dahil), yalnız çiftlikler değil.",
+      "alinti": [
+        "The Food and Ag-ISAC reported a total of 167 ransomware incidents in 2023, 206 in 2024, and 295 in 2025.",
+        "It reported 227 ransomware incidents in the FA sector through July 2026.",
+        "Increased use of technologies in the food and agriculture sector has made the sector more vulnerable to cybersecurity incidents, such as ransomware attacks."
+      ]
     }
   },
   "turkiye": {

@@ -1,6 +1,6 @@
 {
   "_ne": "§6 Ekim ve değişken oranlı uygulama — kilitli kayıt",
-  "guncellendi": "2026-11-17",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Her kaynağın `alinti` listesi belgenin kendisinden BİREBİR; dogrula_alintilar.py her birini `dosya`da arar.",
   "_nitelik_tanimi": {
     "HAKEMLI": "Hakemli dergide yayımlanmış çalışma",
@@ -8,6 +8,35 @@
     "RESMI": "Resmî Gazete'de yayımlanmış birincil metin"
   },
   "kaynaklar": {
+    "koparan_2025_kiraz": {
+      "nitelik": "HAKEMLI",
+      "_nitelik_notu": "Doktora tezi (Ankara Üniversitesi, 2025): dergi makalesi değil, tez jürisinin değerlendirmesinden geçmiş akademik çalışma. Metin bunu 'doktora tezi' diye açıkça yazıyor.",
+      "kunye": "Koparan M.H. 2025. Hassas tarım tekniklerinin bahçe bitkilerinde uygulanabilirliğinin belirlenmesi: Kiraz örneği (doktora tezi). Ankara Üniversitesi.",
+      "adres": "http://hdl.handle.net/20.500.12575/94190",
+      "dosya": "kaynak_dosyalari/koparan_2025_kiraz_tez.html",
+      "dogrulandigi_yer": "Ankara Üniversitesi Akademik Arşiv Sistemi öğe sayfası, tez özeti",
+      "il": "Manisa",
+      "sezonlar": [
+        2023,
+        2024
+      ],
+      "yonetim_bolgesi_sayisi": 3,
+      "vr1_tasarruf_2023_yuzde": {
+        "azot": 24.6,
+        "fosfor": 24.8,
+        "potasyum": 33.3
+      },
+      "vr1_sulama_suyu_tasarrufu_2023_yuzde": 49.4,
+      "_not": "Karşılaştırma VR1 bölgesi ile üreticinin tekdüze uyguladığı UR bölgesi arasında; gübre damla sulamayla (fertigasyon) verildi. Özet kâr ya da maliyet hesabı vermiyor; metin kâr yazmıyor.",
+      "alinti": [
+        "2023 ve 2024 üretim sezonlarında Manisa ili sınırlarında yürütülmüştür",
+        "arşiv NDVI (Normalized Difference Vegetation Index) verileri dayalı olarak üç farklı yönetim zonu belirlenmiş",
+        "2023 yılında UR'ye kıyasla VR1 zonunda azot (N) kullanımında %24,6, fosforda (P) %24,8 ve potasyumda (K) %33,3 oranında tasarruf sağlanırken",
+        "Sulama suyu kullanımında ise 2023 yılına kıyasla UR'ye göre VR1 zonunda %49,4",
+        "ürün verimi ve meyve kalite parametrelerinde zonlar arasında istatistiksel olarak anlamlı bir fark tespit edilmemiştir (p>0.05)",
+        "Koleksiyonlar 02-DOKTORA TEZLERİ"
+      ]
+    },
     "aula_2020": {
       "nitelik": "HAKEMLI",
       "kunye": "Aula L., Omara P., Nambi E., Oyebiyi F.B., Raun W.R. 2020. Review of active optical sensors for improving winter wheat nitrogen use efficiency. Agronomy 10(8): 1157.",

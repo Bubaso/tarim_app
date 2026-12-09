@@ -1,6 +1,6 @@
 {
   "_ne": "§10 Hasat ve robotik — kilitli kayıt",
-  "guncellendi": "2026-11-17",
+  "guncellendi": "2026-12-09",
   "_kural": "Metin bu kayıtlardan yazılır; burada olmayan rakam metne girmez (dogrula_bolumler.py). Her kaynağın `alinti` listesi belgenin kendisinden BİREBİR; dogrula_alintilar.py her birini `dosya`da arar.",
   "_nitelik_tanimi": {
     "HAKEMLI": "Hakemli dergide yayımlanmış çalışma",
@@ -8,6 +8,21 @@
     "KURUMSAL": "Kamu kurumunun kendi yayını"
   },
   "kaynaklar": {
+    "gunduz_2024_kamkat": {
+      "nitelik": "HAKEMLI",
+      "kunye": "Gündüz T., Dersuneli M., Kutlu Y. 2024. Kamkat meyvesi için derin öğrenmeye dayalı otonom hasat robotu tasarımı. Gazi Üniversitesi Mühendislik Mimarlık Fakültesi Dergisi 39(3): 1879-1892.",
+      "doi": "10.17341/gazimmfd.1199140",
+      "adres": "https://dergipark.org.tr/tr/download/article-file/2750006",
+      "dosya": "kaynak_dosyalari/gunduz_2024_kamkat_robot.pdf",
+      "nesne_tespit_basarisi_yuzde": 93,
+      "hasat_basarisi_yuzde": 75,
+      "_not": "İskenderun Teknik Üniversitesi; 6 eksenli kol, vakumlu tutucu, YOLOv7. Deneme saksılı ağaçlarda: tarla ya da sera denemesi değil.",
+      "alinti": [
+        "Department of Computer Engineering, Faculty of Engineering, İskenderun Technical University",
+        "In the first module, a 6-axis robot arm and a vacuum gripping that can perform the harvesting process is designed.",
+        "Nesne tespit başarısı %93 olup, saksılı kamkat ağaçlarında yapılan testler sonucunda %75 hasat başarısı elde edilmiştir."
+      ]
+    },
     "bac_2014": {
       "nitelik": "HAKEMLI",
       "kunye": "Bac C.W., van Henten E.J., Hemming J., Edan Y. 2014. Harvesting robots for high-value crops: state-of-the-art review and challenges ahead. Journal of Field Robotics 31(6).",
