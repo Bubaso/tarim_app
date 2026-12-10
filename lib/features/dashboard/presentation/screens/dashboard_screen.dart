@@ -20,6 +20,8 @@ import 'onay_kuyrugu_ekrani.dart';
 import 'hikaye_yonetimi_ekrani.dart';
 import 'hat_ekrani.dart';
 import '../widgets/red_gerekcesi.dart';
+// Düzeltme akışı (Faz 3): erteli — ilk yükün JS payı dolu.
+import '../widgets/duzeltme_notu.dart' deferred as duzeltme_notu;
 import '../../../yapay_zeka/presentation/yz_panel_ekrani.dart';
 import '../../../tarladan_paylasim/presentation/paylasim_panel_ekrani.dart';
 import '../../../sosyal_yayin/presentation/sosyal_panel_ekrani.dart';
@@ -332,6 +334,20 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> with SingleTi
       return;
     }
 
+    // DÜZELTME AKIŞI (Faz 3). Yayındaki haber değişiyorsa sorulur: küçük
+    // düzenleme mi, okura not düşülecek bir düzeltme mi? Not kayıt
+    // başarılı olunca yazılır; vazgeçilirse hiçbir şey kaydedilmez.
+    String? duzeltmeNotu;
+    final yayindakiId =
+        _editingArticle?.status == 'published' ? _editingArticle!.id : null;
+    if (yayindakiId != null) {
+      await duzeltme_notu.loadLibrary();
+      if (!mounted) return;
+      final cevap = await duzeltme_notu.duzeltmeSor(context);
+      if (cevap == null) return;
+      if (cevap.isNotEmpty) duzeltmeNotu = cevap;
+    }
+
     setState(() {
       _isSubmitting = true;
     });
@@ -414,6 +430,15 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> with SingleTi
         ? await repository.formdanKaydet(article)
         : (await repository.submitArticleByAuthor(article) ? null : 'Failed to insert');
 
+    String? notHatasi;
+    if (errorMessage == null && yayindakiId != null && duzeltmeNotu != null) {
+      notHatasi = await duzeltme_notu.duzeltmeKaydet(
+        haberId: yayindakiId,
+        aciklama: duzeltmeNotu,
+        cevir: repository.translateTextToEnglish,
+      );
+    }
+
     setState(() {
       _isSubmitting = false;
     });
@@ -423,8 +448,14 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> with SingleTi
         final loc = AppLocalizations.of(context);
         ScaffoldMessenger.of(context).showSnackBar(
            SnackBar(
-            content: Text(isEditing ? 'Makale başarıyla güncellendi!' : loc.translate('form_success')),
-            backgroundColor: Colors.green,
+            content: Text(notHatasi != null
+                ? 'Haber kaydedildi ama düzeltme notu yazılamadı: $notHatasi'
+                : (isEditing
+                    ? (duzeltmeNotu != null
+                        ? 'Haber düzeltildi; not künyede görünecek.'
+                        : 'Makale başarıyla güncellendi!')
+                    : loc.translate('form_success'))),
+            backgroundColor: notHatasi != null ? Colors.orange.shade800 : Colors.green,
           ),
         );
         _cancelEdit();

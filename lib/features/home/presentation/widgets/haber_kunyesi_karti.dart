@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../legal/data/legal_documents.dart' show kIletisimEposta;
 import '../../data/models/haber_kunyesi.dart';
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -18,6 +19,9 @@ import '../../data/models/haber_kunyesi.dart';
 //  yayımlandığı gün); `haber_kunyesi` cevabı gelince kaynağın kendi başlığı,
 //  saati ve aynı olayı veren öteki yayınlar ekleniyor. İstek düşerse ilk
 //  hâl kalıyor: eski "Orijinal Kaynağa Git" düğmesinin verdiğinden azı yok.
+//
+//  Düzeltme akışı: habere düşülmüş tarihli düzeltme notları künyenin
+//  başında, okurun hata bildireceği adres sonunda.
 //
 //  Paragrafın soluna dikey çizgi YOK (tasarım kararı); bloğu üstteki ince
 //  yatay çizgi ayırıyor.
@@ -128,7 +132,9 @@ class _HaberKunyesiKartiState extends State<HaberKunyesiKarti> {
     );
     final ana = k.kaynak;
     final derleme = k.derleme && ana == null && k.digerleri.isNotEmpty;
-    if (ana == null && !derleme) return const SizedBox.shrink();
+    if (ana == null && !derleme && k.duzeltmeler.isEmpty) {
+      return const SizedBox.shrink();
+    }
     final isEn = widget.isEn;
     final guncellendi = k.guncellendi;
     final not = GoogleFonts.inter(fontSize: 13, height: 1.45, color: widget.subtle);
@@ -138,6 +144,25 @@ class _HaberKunyesiKartiState extends State<HaberKunyesiKarti> {
       children: [
         Divider(height: 1, thickness: 1, color: widget.cizgi),
         const SizedBox(height: 22),
+        if (k.duzeltmeler.isNotEmpty) ...[
+          Text(isEn ? 'CORRECTION' : 'DÜZELTME', style: _etiket()),
+          const SizedBox(height: 8),
+          for (final d in k.duzeltmeler) ...[
+            Text.rich(
+              TextSpan(children: [
+                TextSpan(
+                  text: '${tarihSaat(d.zaman, saatKesin: true, isEn: isEn)}  ·  ',
+                  style: GoogleFonts.inter(
+                      fontSize: 13, fontWeight: FontWeight.w700, color: widget.onBg),
+                ),
+                TextSpan(text: d.metin(isEn: isEn)),
+              ]),
+              style: GoogleFonts.inter(fontSize: 14, height: 1.5, color: widget.onBg),
+            ),
+            const SizedBox(height: 8),
+          ],
+          const SizedBox(height: 18),
+        ],
         if (guncellendi != null) ...[
           // Ekin kendisi gövdenin sonunda, tarihli ara başlıkla duruyor.
           Text(
@@ -160,10 +185,10 @@ class _HaberKunyesiKartiState extends State<HaberKunyesiKarti> {
           ),
           const SizedBox(height: 4),
           for (final d in k.digerleri) _otekiSatir(d),
-        ] else ...[
+        ] else if (ana != null) ...[
           Text(isEn ? 'SOURCE' : 'KAYNAK', style: _etiket()),
           const SizedBox(height: 10),
-          _anaSatir(ana!),
+          _anaSatir(ana),
         ],
         if (!derleme && k.digerleri.isNotEmpty) ...[
           const SizedBox(height: 26),
@@ -172,7 +197,48 @@ class _HaberKunyesiKartiState extends State<HaberKunyesiKarti> {
           const SizedBox(height: 6),
           for (final d in k.digerleri) _otekiSatir(d),
         ],
+        const SizedBox(height: 22),
+        _bildir(),
       ],
+    );
+  }
+
+  /// Okurun hata bildirme yolu: haberin adresiyle hazır bir e-posta.
+  Widget _bildir() {
+    final isEn = widget.isEn;
+    final adres = 'https://tarimportali.net/haber/${widget.haberId}';
+    final posta = Uri(
+      scheme: 'mailto',
+      path: kIletisimEposta,
+      query: 'subject=${Uri.encodeComponent(isEn ? 'Correction request' : 'Düzeltme talebi')}'
+          '&body=${Uri.encodeComponent('${isEn ? 'Article' : 'Haber'}: $adres\n\n')}',
+    ).toString();
+    return Semantics(
+      link: true,
+      child: InkWell(
+        onTap: () => _ac(posta),
+        borderRadius: BorderRadius.circular(2),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Text.rich(
+            TextSpan(children: [
+              TextSpan(
+                  text: isEn
+                      ? 'Spotted an error in this article? Write to '
+                      : 'Bu haberde bir hata gördüyseniz yazın: '),
+              TextSpan(
+                text: kIletisimEposta,
+                style: TextStyle(
+                  color: widget.accent,
+                  decoration: TextDecoration.underline,
+                  decorationColor: widget.accent.withValues(alpha: 0.6),
+                ),
+              ),
+            ]),
+            style: GoogleFonts.inter(fontSize: 13, height: 1.45, color: widget.subtle),
+          ),
+        ),
+      ),
     );
   }
 

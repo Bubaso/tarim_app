@@ -17,6 +17,9 @@ import 'package:intl/intl.dart';
 //  taşıyor. Derlemede tek bir "kaynak" yok; `digerleri` muhabire giden
 //  kaynakların hepsi. Tarihli ek almış haberde `guncellendi` eki anı.
 //
+//  Düzeltme akışı (Faz 3, 20261210200000_duzeltme_akisi.sql): cevap,
+//  habere düşülmüş tarihli düzeltme notlarını da taşıyor (`duzeltmeler`).
+//
 //  Bu dosyayı yalnız erteli künye paketi içe aktarıyor; ilk yüke girmiyor.
 // ══════════════════════════════════════════════════════════════════════════
 
@@ -64,6 +67,29 @@ class KunyeKaynagi {
   }
 }
 
+/// Yayındaki habere düşülmüş tarihli düzeltme notu.
+class KunyeDuzeltmesi {
+  const KunyeDuzeltmesi({required this.zaman, required this.aciklama, this.aciklamaEn});
+
+  final DateTime zaman;
+  final String aciklama;
+  final String? aciklamaEn;
+
+  /// İngilizce sayfada çeviri yoksa Türkçe not gösterilir: notu saklamak,
+  /// dilini tutturmaktan önemli.
+  String metin({required bool isEn}) =>
+      isEn && (aciklamaEn ?? '').trim().isNotEmpty ? aciklamaEn!.trim() : aciklama;
+
+  static KunyeDuzeltmesi? fromJson(Object? ham) {
+    if (ham is! Map) return null;
+    final z = DateTime.tryParse((ham['zaman'] ?? '').toString())?.toUtc();
+    final a = (ham['aciklama'] ?? '').toString().trim();
+    if (z == null || a.isEmpty) return null;
+    final en = (ham['aciklama_en'] ?? '').toString().trim();
+    return KunyeDuzeltmesi(zaman: z, aciklama: a, aciklamaEn: en.isEmpty ? null : en);
+  }
+}
+
 /// Bir haberin künyesi.
 class HaberKunyesi {
   const HaberKunyesi({
@@ -71,9 +97,13 @@ class HaberKunyesi {
     this.digerleri = const [],
     this.derleme = false,
     this.guncellendi,
+    this.duzeltmeler = const [],
   });
 
   final KunyeKaynagi? kaynak;
+
+  /// Düzeltme notları, eskiden yeniye.
+  final List<KunyeDuzeltmesi> duzeltmeler;
 
   /// Aynı olayı veren öteki yayınlar; resmî olanlar başta, sonra saat sırası.
   final List<KunyeKaynagi> digerleri;
@@ -89,6 +119,7 @@ class HaberKunyesi {
   static HaberKunyesi fromJson(Object? ham) {
     if (ham is! Map) return const HaberKunyesi();
     final liste = ham['digerleri'];
+    final notlar = ham['duzeltmeler'];
     return HaberKunyesi(
       kaynak: KunyeKaynagi.fromJson(ham['kaynak']),
       digerleri: liste is List
@@ -97,6 +128,9 @@ class HaberKunyesi {
       derleme: ham['tur'] == 'derleme',
       guncellendi:
           DateTime.tryParse((ham['guncellendi'] ?? '').toString())?.toUtc(),
+      duzeltmeler: notlar is List
+          ? notlar.map(KunyeDuzeltmesi.fromJson).whereType<KunyeDuzeltmesi>().toList()
+          : const [],
     );
   }
 
@@ -128,6 +162,7 @@ class HaberKunyesi {
       digerleri: digerleri,
       derleme: derleme,
       guncellendi: guncellendi,
+      duzeltmeler: duzeltmeler,
     );
   }
 }

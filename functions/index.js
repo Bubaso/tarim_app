@@ -124,7 +124,45 @@ function kunyeZamani(k, isEn) {
 /// daha eski haberde işlev kaynak döndürmüyor ve künye haberin kendi
 /// satırından kuruluyor — uygulamadaki `HaberKunyesi.yedekle` ile aynı kural.
 /// İşleve ulaşılamazsa da aynı yedek: künye eksik çıkar, sayfa düşmez.
+///
+/// Düzeltme akışı (Faz 3, 20261210200000_duzeltme_akisi.sql): habere
+/// düşülmüş tarihli düzeltme notları künyenin başında, okurun hata
+/// bildireceği adres sonunda. Uygulamadaki künye kartıyla aynı düzen.
+const ILETISIM_EPOSTA = 'iletisim@tarimportali.net';
+
 function kunyeBloku(kunye, article, isEn) {
+  const notlar = (kunye && Array.isArray(kunye.duzeltmeler) ? kunye.duzeltmeler : [])
+    .map((d) => {
+      if (!d || !d.zaman) return null;
+      const metin = String((isEn && d.aciklama_en) || d.aciklama || '').trim();
+      return metin ? { zaman: d.zaman, metin } : null;
+    })
+    .filter(Boolean);
+  const duzeltme = notlar.length
+    ? `<h2>${isEn ? 'Correction' : 'Düzeltme'}</h2>` +
+      notlar
+        .map(
+          (d) =>
+            `<p><time datetime="${escapeHtml(d.zaman)}">` +
+            `${escapeHtml(kunyeZamani({ zaman: d.zaman, saat_kesin: true }, isEn))}</time>` +
+            ` · ${escapeHtml(d.metin)}</p>`,
+        )
+        .join('')
+    : '';
+  const icerik = kaynakKunyesi(kunye, article, isEn);
+  if (!duzeltme && !icerik) return '';
+  const adres = `${SITE_ORIGIN}/haber/${article.id}`;
+  const posta =
+    `mailto:${ILETISIM_EPOSTA}?subject=${encodeURIComponent(isEn ? 'Correction request' : 'Düzeltme talebi')}` +
+    `&body=${encodeURIComponent(`${isEn ? 'Article' : 'Haber'}: ${adres}\n\n`)}`;
+  const bildir =
+    `<p>${isEn ? 'Spotted an error in this article? Write to' : 'Bu haberde bir hata gördüyseniz yazın:'} ` +
+    `<a href="${escapeHtml(posta)}">${ILETISIM_EPOSTA}</a></p>`;
+  return `<section class="kunye">${duzeltme}${icerik}${bildir}</section>`;
+}
+
+/// Künyenin kaynak kısmı (bölüm sarmalı olmadan).
+function kaynakKunyesi(kunye, article, isEn) {
   const satir = (k) => {
     const url = kunyeAdresi(k.url);
     const ad = String(k.ad ?? '').trim();
@@ -160,14 +198,12 @@ function kunyeBloku(kunye, article, isEn) {
     : '';
   if (kunye && kunye.tur === 'derleme' && !kunye.kaynak && digerleri.length) {
     return (
-      '<section class="kunye">' +
       guncelleme +
       `<h2>${isEn ? 'Compiled from' : 'Derlenen kaynaklar'}</h2>` +
       `<p>${isEn
         ? `This roundup brings together reports from ${digerleri.length} outlets.`
         : `Bu haber ${digerleri.length} yayının haberlerinden derlendi.`}</p>` +
-      liste() +
-      '</section>'
+      liste()
     );
   }
 
@@ -199,7 +235,7 @@ function kunyeBloku(kunye, article, isEn) {
     parcalar.push(`<h3>${isEn ? 'Also reported by' : 'Aynı haberi verenler'}</h3>`);
     parcalar.push(liste());
   }
-  return `<section class="kunye">${parcalar.join('')}</section>`;
+  return parcalar.join('');
 }
 
 /// Bir öznitelik değeri çalıştırılabilir şema taşıyor mu?
@@ -831,8 +867,8 @@ function jsonLd(article, url, title, description, image, isEn = false, bodyText 
     // "bu haberin metni yok" demek olurdu.
     articleBody: bodyText || undefined,
     datePublished: article.created_at ?? undefined,
-    // Tarihli ek almış haberde ekin anı (Faz 3 · haber türleri; künye
-    // işlevinden gelir, `article.guncellendi` olarak iliştirilir).
+    // Tarihli ek ya da düzeltme notu almış haberde en son anı (Faz 3;
+    // künye işlevinden gelir, `article.guncellendi` olarak iliştirilir).
     dateModified: article.guncellendi ?? article.created_at ?? undefined,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     publisher: {
@@ -928,8 +964,17 @@ export const ogRenderer = onRequest(
         supabaseGet(`rpc/haber_kunyesi?p_id=${id}`).catch(() => null),
       ]);
       const article = Array.isArray(rows) ? rows[0] : null;
-      if (article && kunyeVerisi && kunyeVerisi.guncellendi) {
-        article.guncellendi = kunyeVerisi.guncellendi;
+      // Son değişiklik anı: tarihli ek ya da düzeltme notu, hangisi sonsa.
+      if (article && kunyeVerisi) {
+        const anlar = [
+          kunyeVerisi.guncellendi,
+          ...(Array.isArray(kunyeVerisi.duzeltmeler)
+            ? kunyeVerisi.duzeltmeler.map((d) => d && d.zaman)
+            : []),
+        ].filter((z) => z && !Number.isNaN(Date.parse(z)));
+        if (anlar.length) {
+          article.guncellendi = anlar.reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a));
+        }
       }
 
       // ── Yayında olmayan haber ────────────────────────────────────────

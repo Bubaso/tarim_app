@@ -125,4 +125,32 @@ void main() {
       expect(h.guncellendi, isNull);
     });
   });
+
+  group('düzeltme akışı', () {
+    test('notlar okunur, bozuk olan atlanır, yedekte korunur', () {
+      final k = HaberKunyesi.fromJson({
+        'tur': 'haber',
+        'duzeltmeler': [
+          {'zaman': '2026-12-10T12:00:00Z', 'aciklama': 'İlk sürümde tarih yanlıştı.', 'aciklama_en': 'The date was wrong.'},
+          {'zaman': 'bozuk', 'aciklama': 'x'},
+          {'zaman': '2026-12-10T13:00:00Z', 'aciklama': '  '},
+        ],
+      });
+      expect(k.duzeltmeler, hasLength(1));
+      expect(k.duzeltmeler.single.metin(isEn: false), 'İlk sürümde tarih yanlıştı.');
+      expect(k.duzeltmeler.single.metin(isEn: true), 'The date was wrong.');
+      final y = k.yedekle(kaynakAdi: 'Örnek', kaynakUrl: 'https://ornek.com/a');
+      expect(y.kaynak, isNotNull);
+      expect(y.duzeltmeler, hasLength(1));
+    });
+
+    test('İngilizcesi yoksa Türkçe not gösterilir', () {
+      final k = HaberKunyesi.fromJson({
+        'duzeltmeler': [
+          {'zaman': '2026-12-10T12:00:00Z', 'aciklama': 'İlk sürümde ad yanlıştı.'},
+        ],
+      });
+      expect(k.duzeltmeler.single.metin(isEn: true), 'İlk sürümde ad yanlıştı.');
+    });
+  });
 }
