@@ -186,6 +186,10 @@ class NewsArticle {
 
   bool get isDerleme => haberTuru == 'derleme';
 
+  /// Birincil okur (Faz 3): `ciftci`, `sektor`, `politika`, `arastirmaci`.
+  /// Muhabir seçer, açıyı belirler; onay kuyruğunda görünür.
+  final String? okurKatmani;
+
   NewsArticle({
     required this.id,
     required this.title,
@@ -239,6 +243,7 @@ class NewsArticle {
     this.chartDataEn,
     this.articleFormat,
     this.haberTuru,
+    this.okurKatmani,
   });
 
   factory NewsArticle.fromJson(Map<String, dynamic> json) {
@@ -328,6 +333,7 @@ class NewsArticle {
       chartDataEn: json['chart_data_en'] as Map<String, dynamic>?,
       articleFormat: json['article_format']?.toString(),
       haberTuru: json['haber_turu']?.toString(),
+      okurKatmani: json['okur_katmani']?.toString(),
     );
   }
 
@@ -435,6 +441,7 @@ class NewsArticle {
     Map<String, dynamic>? chartDataEn,
     String? articleFormat,
     String? haberTuru,
+    String? okurKatmani,
   }) {
     return NewsArticle(
       id: id ?? this.id,
@@ -478,6 +485,7 @@ class NewsArticle {
       chartDataEn: chartDataEn ?? this.chartDataEn,
       articleFormat: articleFormat ?? this.articleFormat,
       haberTuru: haberTuru ?? this.haberTuru,
+      okurKatmani: okurKatmani ?? this.okurKatmani,
       sadakat: sadakat ?? this.sadakat,
     );
   }

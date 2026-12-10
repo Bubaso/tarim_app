@@ -375,7 +375,8 @@ class HomeRepository {
       'source_name,source_url,created_at,published_at,topic,region,category_id,'
       'hero_score,status,article_format,rejection_reason,rejected_at,'
       'ozel_bolum,scheduled_at,story_image_url,title_en,is_hero,is_breaking,'
-      'sosyal_instagram,sosyal_facebook,sosyal_reels,sadakat';
+      'sosyal_instagram,sosyal_facebook,sosyal_reels,sadakat,haber_turu,'
+      'okur_katmani';
 
   // `reddedilenleriIzle` kaldırıldı (11 Kas 2026): red artık satırı siliyor,
   // `status = 'rejected'` diye bir kayıt oluşmuyor. Sorgu her zaman boş

@@ -1326,6 +1326,15 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
     final bolge = (a.region ?? '').trim();
     if (bolge.isNotEmpty) yaz(bolge);
     if (a.heroScore != null) yaz('skor ${a.heroScore}');
+    // Faz 3: haber türü ve birincil okur (açıyı belirleyen).
+    if (a.isDerleme) yaz('derleme', kalin: true);
+    final okur = const {
+      'ciftci': 'çiftçi',
+      'sektor': 'sektör',
+      'politika': 'politika',
+      'arastirmaci': 'araştırmacı',
+    }[a.okurKatmani];
+    if (okur != null) yaz('okur: $okur');
 
     // Programlı haber kuyrukta duruyor ama kararı verilmiş: ne zaman
     // çıkacağı kartın üstünde yazmalı, yoksa "neden hâlâ burada?" sorusu
