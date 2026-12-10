@@ -95,6 +95,92 @@ function tarihEtiketi(iso, isEn) {
     : `${gun} ${MONTHS_TR[ay]} ${yil}`;
 }
 
+/// Künyedeki bir yayının adresi: yalnız http(s). Değilse null — bağlantı
+/// hiç yazılmıyor.
+function kunyeAdresi(raw) {
+  try {
+    const u = new URL(String(raw ?? '').trim());
+    return u.protocol === 'http:' || u.protocol === 'https:' ? u.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+/// "8 Aralık 2026, 22.36" — kaynağın saati Türkiye saatiyle. `saat_kesin`
+/// false ise (il müdürlükleri yalnız günü veriyor) yalnız tarih.
+function kunyeZamani(k, isEn) {
+  const gun = tarihEtiketi(k.zaman, isEn);
+  if (!gun || !k.saat_kesin) return gun;
+  const y = new Date(new Date(k.zaman).getTime() + ISO_TZ_MS);
+  const ss = String(y.getUTCHours()).padStart(2, '0');
+  const dd = String(y.getUTCMinutes()).padStart(2, '0');
+  return isEn ? `${gun}, ${ss}:${dd}` : `${gun}, ${ss}.${dd}`;
+}
+
+/// Haber künyesi (Faz 3): kaynak ve aynı haberi veren öteki yayınlar.
+///
+/// Veri `haber_kunyesi(p_id)` işlevinden (supabase/migrations/
+/// 20261210120000_haber_kunyesi.sql). Kaynak kaydı 8 Aralık 2026'da başladı;
+/// daha eski haberde işlev kaynak döndürmüyor ve künye haberin kendi
+/// satırından kuruluyor — uygulamadaki `HaberKunyesi.yedekle` ile aynı kural.
+/// İşleve ulaşılamazsa da aynı yedek: künye eksik çıkar, sayfa düşmez.
+function kunyeBloku(kunye, article, isEn) {
+  const satir = (k) => {
+    const url = kunyeAdresi(k.url);
+    const ad = String(k.ad ?? '').trim();
+    if (!url || !ad) return null;
+    const ek = [kunyeZamani(k, isEn), k.resmi ? (isEn ? 'official source' : 'resmî kaynak') : '']
+      .filter(Boolean)
+      .map(escapeHtml)
+      .join(' · ');
+    const baslik = String(k.baslik ?? '').trim();
+    return { url, ad, ek, baslik };
+  };
+
+  let ana = kunye && kunye.kaynak ? satir(kunye.kaynak) : null;
+  if (!ana) {
+    const url = kunyeAdresi(article.source_url);
+    if (!url) return '';
+    const ad = (article.source_name ?? '').trim() || new URL(url).hostname.replace(/^www\./, '');
+    ana = satir({
+      ad,
+      url,
+      zaman: article.published_at ? `${article.published_at}T09:00:00Z` : null,
+      saat_kesin: false,
+      resmi: /\.gov\.tr$/i.test(new URL(url).hostname),
+    });
+  }
+  if (!ana) return '';
+
+  const parcalar = [`<h2>${isEn ? 'Source' : 'Kaynak'}</h2>`];
+  const anaBaglanti = escapeHtml(
+    ana.baslik || (isEn ? 'Read the original' : 'Haberi kaynağında oku'),
+  );
+  parcalar.push(
+    `<p><strong>${escapeHtml(ana.ad)}</strong>${ana.ek ? ` · ${ana.ek}` : ''}<br>` +
+      `<a href="${escapeHtml(ana.url)}" rel="noopener">${anaBaglanti}</a></p>`,
+  );
+
+  const digerleri = (kunye && Array.isArray(kunye.digerleri) ? kunye.digerleri : [])
+    .map(satir)
+    .filter(Boolean);
+  if (digerleri.length) {
+    parcalar.push(`<h3>${isEn ? 'Also reported by' : 'Aynı haberi verenler'}</h3>`);
+    parcalar.push(
+      '<ul>' +
+        digerleri
+          .map(
+            (d) =>
+              `<li><a href="${escapeHtml(d.url)}" rel="noopener">${escapeHtml(d.ad)}</a>` +
+              `${d.ek ? ` · ${d.ek}` : ''}${d.baslik ? `: ${escapeHtml(d.baslik)}` : ''}</li>`,
+          )
+          .join('') +
+        '</ul>',
+    );
+  }
+  return `<section class="kunye">${parcalar.join('')}</section>`;
+}
+
 /// Bir öznitelik değeri çalıştırılabilir şema taşıyor mu?
 ///
 /// Değer, TARAYICININ gördüğü hâle getiriliyor: sayısal entity'ler çözülüyor
@@ -736,6 +822,9 @@ function jsonLd(article, url, title, description, image, isEn = false, bodyText 
       name: article.source_name?.trim() || SITE_NAME,
     },
   };
+  // Haberin dayandığı yayın (künye). Yalnız http(s) adres; yoksa alan yok.
+  const dayanak = kunyeAdresi(article.source_url);
+  if (dayanak) data.isBasedOn = dayanak;
 
   // Ekmek kırıntısı AYRI bir blok. Tek diziye koymak da geçerli ama ayrı
   // tutmak, birinin bozulmasının ötekini düşürmesini engelliyor.
@@ -797,15 +886,24 @@ export const ogRenderer = onRequest(
         return;
       }
 
-      const rows = await supabaseGet(
-        `articles?id=eq.${id}&select=id,title,title_en,summary,summary_en,spot,spot_en,` +
-          // `status` ŞART. Aşağıdaki denetim buna bakıyor; sütun
-          // çekilmezse denetim her haberi "yayında" sayar.
-          `content,content_en,image_url,created_at,source_name,status,` +
-          // Grafik kolonları §19.8 ile eklendi: bunlar gelmezse `grafikBloku`
-          // her haberde boş döner ve tablo/rakam yine görünmez kalır.
-          `chart_data,chart_data_en,figures&limit=1`,
-      );
+      // Künye haberle EŞZAMANLI soruluyor: sayfaya bekleme eklemiyor. İşlev
+      // yalnız yayımlanmış haberin künyesini veriyor; düşerse `null` ve
+      // künye haberin kendi satırından kuruluyor (`kunyeBloku`).
+      const [rows, kunyeVerisi] = await Promise.all([
+        supabaseGet(
+          `articles?id=eq.${id}&select=id,title,title_en,summary,summary_en,spot,spot_en,` +
+            // `status` ŞART. Aşağıdaki denetim buna bakıyor; sütun
+            // çekilmezse denetim her haberi "yayında" sayar.
+            `content,content_en,image_url,created_at,source_name,status,` +
+            // Künye (Faz 3): kaynak kaydı olmayan eski haberde künye bu
+            // ikisinden kuruluyor.
+            `source_url,published_at,` +
+            // Grafik kolonları §19.8 ile eklendi: bunlar gelmezse `grafikBloku`
+            // her haberde boş döner ve tablo/rakam yine görünmez kalır.
+            `chart_data,chart_data_en,figures&limit=1`,
+        ),
+        supabaseGet(`rpc/haber_kunyesi?p_id=${id}`).catch(() => null),
+      ]);
       const article = Array.isArray(rows) ? rows[0] : null;
 
       // ── Yayında olmayan haber ────────────────────────────────────────
@@ -910,6 +1008,9 @@ export const ogRenderer = onRequest(
           : article.chart_data) ?? null;
       const grafik = grafikBloku(hamGrafik, article.figures, isEn);
       if (grafik.html) parcalar.push(grafik.html);
+
+      const kunyeHtml = kunyeBloku(kunyeVerisi, article, isEn);
+      if (kunyeHtml) parcalar.push(kunyeHtml);
 
       // Öteki dile GÖRÜNÜR bağlantı. `hreflang` etiketleri `<head>`te zaten
       // var ama onlar bir bildirim; tarayıcının izleyebileceği bir bağlantı

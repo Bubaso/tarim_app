@@ -40,6 +40,8 @@ import '../widgets/font_size_control_bar.dart';
 import '../../../dossiers/presentation/widgets/haber_dosya_seridi.dart';
 import '../../../yapay_zeka/presentation/yz_haber_arka_plan.dart';
 import '../widgets/next_article_card.dart';
+// Künye ERTELİ pakette: ilk yükün JS payı dolu (deploy.sh, JS_TAVAN).
+import '../widgets/haber_kunyesi_karti.dart' deferred as kunye_paketi;
 import '../widgets/reading_progress_bar.dart';
 import '../../../../core/utils/string_extensions.dart';
 import '../../../../core/widgets/ana_sayfa_dugmesi.dart';
@@ -632,6 +634,23 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
                           ],
                           
 
+                          // ── Künye: kaynak ve aynı haberi verenler (Faz 3) ──
+                          // Eski "Orijinal Kaynağa Git" düğmesinin yerinde;
+                          // okurun haberi bitirdiği yer.
+                          if (hasSourceUrl) ...[
+                            const SizedBox(height: 40),
+                            _KunyeYeri(
+                              haberId: article.id,
+                              kaynakAdi: article.sourceName,
+                              kaynakUrl: article.sourceUrl,
+                              kaynaktaYayin: article.publishedAt,
+                              isEn: isEn,
+                              accent: accent,
+                              onBg: onBg,
+                              subtle: subtle,
+                            ),
+                          ],
+
                           // ── Etiketler ─────────────────────────────────────
                           if (article.seoKeywords != null &&
                               article.seoKeywords!.isNotEmpty) ...[
@@ -667,16 +686,6 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
                                   : categoryTopicSlug(article.topic!.trim()),
                             ),
                           ),
-
-                          if (hasSourceUrl) ...[
-                            const SizedBox(height: 40),
-                            _SourceButton(
-                              sourceName: article.sourceName ?? (isEn ? 'Source' : 'Kaynak'),
-                              sourceUrl:  article.sourceUrl!,
-                              isEn:       isEn,
-                              accent:     accent,
-                            ),
-                          ],
 
                           const SizedBox(height: 48),
                           _ShareBar(
@@ -1081,59 +1090,60 @@ class _KeywordsRow extends StatelessWidget {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-//  Kaynak butonu
+//  Künye yeri — erteli künye paketini indirip çizer
 // ═══════════════════════════════════════════════════════════════════════════
 
-class _SourceButton extends StatelessWidget {
-  final String sourceName;
-  final String sourceUrl;
+class _KunyeYeri extends StatefulWidget {
+  final String haberId;
+  final String? kaynakAdi;
+  final String? kaynakUrl;
+  final DateTime? kaynaktaYayin;
   final bool isEn;
   final Color accent;
+  final Color onBg;
+  final Color subtle;
 
-  const _SourceButton({
-    required this.sourceName,
-    required this.sourceUrl,
+  const _KunyeYeri({
+    required this.haberId,
+    required this.kaynakAdi,
+    required this.kaynakUrl,
+    required this.kaynaktaYayin,
     required this.isEn,
     required this.accent,
+    required this.onBg,
+    required this.subtle,
   });
 
-  Future<void> _launch(BuildContext context) async {
-    final uri = Uri.tryParse(sourceUrl.trim());
-    if (uri == null) return;
-    try {
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
-      }
-    } catch (_) {}
-  }
+  @override
+  State<_KunyeYeri> createState() => _KunyeYeriState();
+}
+
+class _KunyeYeriState extends State<_KunyeYeri> {
+  /// Paket bir kez iner; düşerse sonraki haberde yeniden denenir.
+  static Future<void>? _paket;
+  late final Future<void> _yuk = _paket ??= kunye_paketi.loadLibrary();
 
   @override
   Widget build(BuildContext context) {
-    final label = isEn
-        ? 'Go to Original Source ↗'
-        : 'Orijinal Kaynağa Git ↗';
-
-    return Center(
-      child: OutlinedButton(
-        onPressed: () => _launch(context),
-        style: OutlinedButton.styleFrom(
-          side: BorderSide(color: accent, width: 1.5),
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(2)),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
-        ),
-        child: Text(
-          label,
-          textAlign: TextAlign.center,
-          style: GoogleFonts.inter(
-            color: accent,
-            fontWeight: FontWeight.w700,
-            fontSize: 13,
-            letterSpacing: 0.5,
-          ),
-        ),
-      ),
+    return FutureBuilder<void>(
+      future: _yuk,
+      builder: (context, durum) {
+        if (durum.hasError) _paket = null;
+        if (durum.connectionState != ConnectionState.done || durum.hasError) {
+          return const SizedBox.shrink();
+        }
+        return kunye_paketi.kunyeKur(
+          haberId: widget.haberId,
+          kaynakAdi: widget.kaynakAdi,
+          kaynakUrl: widget.kaynakUrl,
+          kaynaktaYayin: widget.kaynaktaYayin,
+          isEn: widget.isEn,
+          accent: widget.accent,
+          onBg: widget.onBg,
+          subtle: widget.subtle,
+          cizgi: AppColors.wheat,
+        );
+      },
     );
   }
 }

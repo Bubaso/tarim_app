@@ -1,0 +1,240 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../data/models/haber_kunyesi.dart';
+
+// ══════════════════════════════════════════════════════════════════════════
+//  Haber künyesi — haber sayfasının sonunda kaynak bloğu (Faz 3)
+// ──────────────────────────────────────────────────────────────────────────
+//  ERTELİ PAKET. article_detail_screen.dart bu dosyayı `deferred as` ile
+//  içe aktarıyor: ilk yükün JS payı dolu (deploy.sh, JS_TAVAN), künye ise
+//  okurun haberi bitirdiği yerde duruyor — paket o ana kadar iniyor.
+//
+//  Önce haberin kendi satırındaki kaynakla çiziliyor (adı, adresi, kaynakta
+//  yayımlandığı gün); `haber_kunyesi` cevabı gelince kaynağın kendi başlığı,
+//  saati ve aynı olayı veren öteki yayınlar ekleniyor. İstek düşerse ilk
+//  hâl kalıyor: eski "Orijinal Kaynağa Git" düğmesinin verdiğinden azı yok.
+//
+//  Paragrafın soluna dikey çizgi YOK (tasarım kararı); bloğu üstteki ince
+//  yatay çizgi ayırıyor.
+// ══════════════════════════════════════════════════════════════════════════
+
+/// Erteli paketin girişi. Paketin tipleri ilk yükte anılamadığı için sayfa
+/// sınıfı değil bu işlevi çağırıyor.
+Widget kunyeKur({
+  required String haberId,
+  required String? kaynakAdi,
+  required String? kaynakUrl,
+  required DateTime? kaynaktaYayin,
+  required bool isEn,
+  required Color accent,
+  required Color onBg,
+  required Color subtle,
+  required Color cizgi,
+}) =>
+    HaberKunyesiKarti(
+      haberId: haberId,
+      kaynakAdi: kaynakAdi,
+      kaynakUrl: kaynakUrl,
+      kaynaktaYayin: kaynaktaYayin,
+      isEn: isEn,
+      accent: accent,
+      onBg: onBg,
+      subtle: subtle,
+      cizgi: cizgi,
+    );
+
+class HaberKunyesiKarti extends StatefulWidget {
+  const HaberKunyesiKarti({
+    super.key,
+    required this.haberId,
+    required this.kaynakAdi,
+    required this.kaynakUrl,
+    required this.kaynaktaYayin,
+    required this.isEn,
+    required this.accent,
+    required this.onBg,
+    required this.subtle,
+    required this.cizgi,
+  });
+
+  final String haberId;
+  final String? kaynakAdi;
+  final String? kaynakUrl;
+  final DateTime? kaynaktaYayin;
+  final bool isEn;
+  final Color accent;
+  final Color onBg;
+  final Color subtle;
+  final Color cizgi;
+
+  /// Haber başına bir istek: sayfa yeniden çizildiğinde ya da okur geri
+  /// dönüp aynı habere girdiğinde tekrar sorulmuyor.
+  static final Map<String, HaberKunyesi> _onbellek = {};
+
+  @override
+  State<HaberKunyesiKarti> createState() => _HaberKunyesiKartiState();
+}
+
+class _HaberKunyesiKartiState extends State<HaberKunyesiKarti> {
+  HaberKunyesi? _gelen;
+
+  @override
+  void initState() {
+    super.initState();
+    _gelen = HaberKunyesiKarti._onbellek[widget.haberId];
+    if (_gelen == null) _sor();
+  }
+
+  Future<void> _sor() async {
+    try {
+      final ham = await Supabase.instance.client
+          .rpc('haber_kunyesi', params: {'p_id': widget.haberId})
+          .timeout(const Duration(seconds: 8));
+      final k = HaberKunyesi.fromJson(ham);
+      HaberKunyesiKarti._onbellek[widget.haberId] = k;
+      if (mounted) setState(() => _gelen = k);
+    } catch (_) {
+      // Haberin kendi satırındaki kaynak zaten çizili; okura hata göstermek
+      // bir şey kazandırmıyor.
+    }
+  }
+
+  Future<void> _ac(String url) async {
+    final uri = Uri.tryParse(url);
+    if (uri == null) return;
+    try {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {}
+  }
+
+  TextStyle _etiket() => GoogleFonts.inter(
+        fontSize: 11.5,
+        fontWeight: FontWeight.w800,
+        letterSpacing: 1.2,
+        color: widget.accent,
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final k = (_gelen ?? const HaberKunyesi()).yedekle(
+      kaynakAdi: widget.kaynakAdi,
+      kaynakUrl: widget.kaynakUrl,
+      kaynaktaYayin: widget.kaynaktaYayin,
+    );
+    final ana = k.kaynak;
+    if (ana == null) return const SizedBox.shrink();
+    final isEn = widget.isEn;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Divider(height: 1, thickness: 1, color: widget.cizgi),
+        const SizedBox(height: 22),
+        Text(isEn ? 'SOURCE' : 'KAYNAK', style: _etiket()),
+        const SizedBox(height: 10),
+        _anaSatir(ana),
+        if (k.digerleri.isNotEmpty) ...[
+          const SizedBox(height: 26),
+          Text(isEn ? 'ALSO REPORTED BY' : 'AYNI HABERİ VERENLER',
+              style: _etiket()),
+          const SizedBox(height: 6),
+          for (final d in k.digerleri) _otekiSatir(d),
+        ],
+      ],
+    );
+  }
+
+  /// "İmece Gazetesi · 8 Aralık 2026, 22.36 · resmî kaynak"
+  Widget _ustSatir(KunyeKaynagi k, {required double boy}) {
+    final zaman = kunyeZamani(k, isEn: widget.isEn);
+    final ek = [
+      if (zaman.isNotEmpty) zaman,
+      if (k.resmi) widget.isEn ? 'official source' : 'resmî kaynak',
+    ];
+    return Text.rich(
+      TextSpan(children: [
+        TextSpan(
+          text: k.ad,
+          style: GoogleFonts.inter(
+              fontSize: boy, fontWeight: FontWeight.w700, color: widget.onBg),
+        ),
+        if (ek.isNotEmpty)
+          TextSpan(
+            text: '  ·  ${ek.join('  ·  ')}',
+            style: GoogleFonts.inter(fontSize: 13, color: widget.subtle),
+          ),
+      ]),
+    );
+  }
+
+  Widget _anaSatir(KunyeKaynagi k) {
+    final baglanti = k.baslik ??
+        (widget.isEn ? 'Read the original' : 'Haberi kaynağında oku');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _ustSatir(k, boy: 15),
+        const SizedBox(height: 6),
+        Semantics(
+          link: true,
+          child: InkWell(
+            onTap: () => _ac(k.url),
+            borderRadius: BorderRadius.circular(2),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Text(
+                '$baglanti ↗',
+                style: GoogleFonts.inter(
+                  fontSize: 15,
+                  height: 1.45,
+                  fontWeight:
+                      k.baslik == null ? FontWeight.w700 : FontWeight.w500,
+                  color: k.baslik == null ? widget.accent : widget.onBg,
+                  decoration: TextDecoration.underline,
+                  decorationColor: widget.accent.withValues(alpha: 0.6),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _otekiSatir(KunyeKaynagi k) {
+    return Semantics(
+      link: true,
+      child: InkWell(
+        onTap: () => _ac(k.url),
+        borderRadius: BorderRadius.circular(2),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _ustSatir(k, boy: 14),
+              if (k.baslik != null) ...[
+                const SizedBox(height: 3),
+                Text(
+                  '${k.baslik!} ↗',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.inter(
+                    fontSize: 13.5,
+                    height: 1.4,
+                    color: widget.subtle,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
