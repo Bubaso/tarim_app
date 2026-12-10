@@ -1,5 +1,5 @@
 {
- "_ne": "Sahadan galerisi (/yapay-zeka-dijital-tarim/sahadan): Türkiye'de dijital tarımın sahadan fotoğrafları, sahibin seçtiği sekiz kare (A-H, 25 Kasım 2026) ve 10 Aralık 2026 genişletmesi (I-AC: 18 yeni dosya + başlık içindeki 3 kare). Künye fotoğrafın NE OLDUĞUNU söyler (proje ya da sistem, yer, tarih) ve kaynak sayfadan yazılır; karede görünen tahlil edilmez. Kaynak satırı 'Fotoğraf: <yayımlayan kurum>'. Dosyalar web/yz/gorsel/ altında; başlık içinde de duran karenin (gorseller.json'da aynı kimlik) dosyası ve künyesi ortak, çift dosya yok. `il` atlasın 'Fotoğraf' kaydı (yoksa atlasta yok); `baslik` + `bolum` karttaki başlık bağlantısı (?bolum=); `merkez` merkez sayfadaki kartın küçük resimleri (üç ayrı haber, en hafif dosyalar). Üretim: _raw/sahadan_uret.py → dart_uret.py → lib/features/yapay_zeka/data/yz_sahadan.g.dart. Doğrulama: dogrula_bolumler.py kural 21. Hak sahibi itiraz ederse kayıt silinir (başlık içindeyse gorseller.json kaydı ve yönergesi de). `merkez_aday`: merkez kartına aday ek kareler (doğrulayıcı merkez sayısını 2-3 ile sınırladığı için bayrak verilmedi; üretici bu alanı okumaz).",
+ "_ne": "Sahadan galerisi (/yapay-zeka-dijital-tarim/sahadan): Türkiye'de dijital tarımın sahadan fotoğrafları, sahibin seçtiği sekiz kare (A-H, 25 Kasım 2026) ve 10 Aralık 2026 genişletmesi (I-AC: 18 yeni dosya + başlık içindeki 3 kare). Künye fotoğrafın NE OLDUĞUNU söyler (proje ya da sistem, yer, tarih) ve kaynak sayfadan yazılır; karede görünen tahlil edilmez. Kaynak satırı 'Fotoğraf: <yayımlayan kurum>'. Dosyalar web/yz/gorsel/ altında; başlık içinde de duran karenin (gorseller.json'da aynı kimlik) dosyası ve künyesi ortak, çift dosya yok. `il` atlasın 'Fotoğraf' kaydı (yoksa atlasta yok); `baslik` + `bolum` karttaki başlık bağlantısı (?bolum=); `merkez` merkez sayfadaki kartın küçük resimleri (altı ayrı haber; kullanıcı, 10 Aralık 2026: şerit 6 kare). Üretim: _raw/sahadan_uret.py → dart_uret.py → lib/features/yapay_zeka/data/yz_sahadan.g.dart. Doğrulama: dogrula_bolumler.py kural 21. Hak sahibi itiraz ederse kayıt silinir (başlık içindeyse gorseller.json kaydı ve yönergesi de).",
  "kareler": [
   {
    "harf": "A",
@@ -283,12 +283,10 @@
     "tr": "Türkiye",
     "en": "Türkiye"
    },
-   "merkez": false,
-   "merkez_aday": true,
+   "merkez": true,
    "sahibi": "Konya Büyükşehir Belediyesi",
    "ajans_izi": "hayır – ajans ya da fotoğrafçı künyesi yok",
-   "lisans_notu": "files.konya.bel.tr robots.txt görsel yolunu kapatmıyor (gorsel_al.py indirmede sınadı). Açık lisans yok; indirmeyi açıkça yasaklayan bir koşul görülmedi. Fotoğrafçı adı yok.",
-   "_not": "merkez_aday: çağıranın istediği ek merkez karesi; doğrulayıcı merkez sayısını 2-3 ile sınırladığından merkez bayrağı verilmedi."
+   "lisans_notu": "files.konya.bel.tr robots.txt görsel yolunu kapatmıyor (gorsel_al.py indirmede sınadı). Açık lisans yok; indirmeyi açıkça yasaklayan bir koşul görülmedi. Fotoğrafçı adı yok."
   },
   {
    "harf": "J",
@@ -316,12 +314,11 @@
     "tr": "Türkiye",
     "en": "Türkiye"
    },
-   "merkez": false,
-   "merkez_aday": true,
+   "merkez": true,
    "sahibi": "T.C. Tarım ve Orman Bakanlığı – Batman İl Tarım ve Orman Müdürlüğü",
    "ajans_izi": "hayır – ajans ya da fotoğrafçı künyesi yok",
    "lisans_notu": "batman.tarimorman.gov.tr robots.txt sayfa ve görsel yolunu kapatmıyor (gorsel_al.py indirmede sınadı; il müdürlüğü alt alanı, bakanlığın SharePoint şablonu). Altbilgi: '© Türkiye Cumhuriyeti Tarım ve Orman Bakanlığı. Tüm Hakları Saklıdır.'; açık indirme yasağı görülmedi. Fotoğrafçı adı yok.",
-   "_not": "merkez_aday (bkz. I). Tarih galeri klasörü ve haber listesinden (sayfa 2026 galerisinde)."
+   "_not": "Tarih galeri klasörü ve haber listesinden (sayfa 2026 galerisinde)."
   },
   {
    "harf": "K",
@@ -349,12 +346,11 @@
     "tr": "Türkiye",
     "en": "Türkiye"
    },
-   "merkez": false,
-   "merkez_aday": true,
+   "merkez": true,
    "sahibi": "T.C. Tarım ve Orman Bakanlığı – Bursa İl Tarım ve Orman Müdürlüğü",
    "ajans_izi": "hayır – ajans ya da fotoğrafçı künyesi yok",
    "lisans_notu": "bursa.tarimorman.gov.tr robots.txt sayfa ve görsel yolunu kapatmıyor (gorsel_al.py indirmede sınadı; il müdürlüğü alt alanı, bakanlığın SharePoint şablonu). Altbilgi: '© Türkiye Cumhuriyeti Tarım ve Orman Bakanlığı. Tüm Hakları Saklıdır.'; açık indirme yasağı görülmedi. Fotoğrafçı adı yok.",
-   "_not": "merkez_aday (bkz. I). Galeri klasörünün adı Başköy diyor, haber metni Akçalar Mahallesi; künye haber metnini izler."
+   "_not": "Galeri klasörünün adı Başköy diyor, haber metni Akçalar Mahallesi; künye haber metnini izler."
   },
   {
    "harf": "L",

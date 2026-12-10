@@ -289,10 +289,22 @@ class YzSahadanKarti extends StatelessWidget {
         ]),
       );
     } else {
-      seritler = Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        for (var i = 0; i < kareler.length; i++) ...[
-          if (i > 0) const SizedBox(width: 14),
-          Expanded(child: _SahadanSeritKaresi(kare: kareler[i], en: en, telefon: false)),
+      // Satırda en çok üç kare (kullanıcı, 10 Aralık 2026: şerit 6 kare,
+      // masaüstünde 3 × 2).
+      const sutun = 3;
+      seritler = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        for (var s = 0; s < kareler.length; s += sutun) ...[
+          if (s > 0) const SizedBox(height: 18),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            for (var i = s; i < s + sutun; i++) ...[
+              if (i > s) const SizedBox(width: 14),
+              Expanded(
+                child: i < kareler.length
+                    ? _SahadanSeritKaresi(kare: kareler[i], en: en, telefon: false)
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ]),
         ],
       ]);
     }

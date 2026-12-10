@@ -237,6 +237,7 @@ const List<YzSahadanKare> kYzSahadan = [
     plaka: 42,
     bolumTr: "Türkiye",
     bolumEn: "Türkiye",
+    merkez: true,
   ),
   YzSahadanKare(
     harf: "J",
@@ -255,6 +256,7 @@ const List<YzSahadanKare> kYzSahadan = [
     plaka: 72,
     bolumTr: "Türkiye",
     bolumEn: "Türkiye",
+    merkez: true,
   ),
   YzSahadanKare(
     harf: "K",
@@ -273,6 +275,7 @@ const List<YzSahadanKare> kYzSahadan = [
     plaka: 16,
     bolumTr: "Türkiye",
     bolumEn: "Türkiye",
+    merkez: true,
   ),
   YzSahadanKare(
     harf: "L",

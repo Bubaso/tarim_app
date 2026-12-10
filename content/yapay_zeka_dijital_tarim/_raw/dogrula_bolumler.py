@@ -1290,8 +1290,9 @@ def sina_sahadan(su=None) -> None:
         for x in sorted({d for d in degerler if degerler.count(d) > 1}, key=str):
             hata(f"sahadan: {alan} '{x}' iki kez (kural 21)")
     merkez = sum(1 for r in kareler if r.get("merkez"))
-    if kareler and not 2 <= merkez <= 3:
-        hata(f"sahadan: merkez kartı için {merkez} kare işaretli — 2 ya da 3 olmalı (kural 21)")
+    # Merkez şeridi 6 kare (kullanıcı, 10 Aralık 2026); masaüstünde 3 × 2.
+    if kareler and not 3 <= merkez <= 6:
+        hata(f"sahadan: merkez kartı için {merkez} kare işaretli — 3 ile 6 arası olmalı (kural 21)")
     for r in kareler:
         kimlik = str(r.get("kimlik") or "")
         ad = f"sahadan {r.get('harf')} {kimlik}"

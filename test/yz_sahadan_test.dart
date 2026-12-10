@@ -607,7 +607,7 @@ void main() {
 
     for (final olcu in const [Size(375, 812), Size(1280, 900), Size(1440, 900)]) {
       for (final dil in const ['tr', 'en']) {
-        testWidgets('Sahadan kartı · ${olcu.width.toInt()} px · $dil · taşmıyor, üç küçük resim', (t) async {
+        testWidgets('Sahadan kartı · ${olcu.width.toInt()} px · $dil · taşmıyor, altı küçük resim', (t) async {
           await _boyut(t, olcu);
           await t.pumpWidget(
               _uygulama(const Scaffold(body: SingleChildScrollView(child: YzSahadanKarti())), dil: dil));
@@ -615,9 +615,14 @@ void main() {
           expect(t.takeException(), isNull);
           expect(find.text(dil == 'en' ? kYzSahadanAdEn : kYzSahadanAdTr), findsOneWidget);
           final merkez = [for (final k in kYzSahadan) if (k.merkez) k.harf];
-          expect(merkez.length, inInclusiveRange(2, 3));
+          expect(merkez.length, 6, reason: 'kullanıcı, 10 Aralık 2026: şerit 6 kare');
           for (final h in merkez) {
             expect(find.byKey(ValueKey('yz-sahadan-kucuk-$h')), findsOneWidget);
+          }
+          if (olcu.width >= 640) {
+            // Masaüstünde 3 × 2.
+            final ustler = {for (final h in merkez) t.getRect(find.byKey(ValueKey('yz-sahadan-kucuk-$h'))).top.round()};
+            expect(ustler.length, 2);
           }
           // Estetik turu (9 Aralık 2026): kareler büyük, her birinin altında
           // künyesinin başı ve kaynağı (ipucu değil, görünür satır).
