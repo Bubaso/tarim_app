@@ -10,6 +10,7 @@ import '../data/yz_atlas.g.dart';
 import '../data/yz_deposu.dart';
 import '../data/yz_iskelet.g.dart';
 import '../data/yz_sahadan.g.dart';
+import 'yz_atlas_haritasi.dart';
 import 'yz_atlas_veri.dart';
 import 'yz_baslik_ekrani.dart' show kYzDizinAdresi;
 import 'yz_metin_gorunumu.dart' show yzSatirIci;
@@ -180,17 +181,27 @@ class _YzAtlasGovdesiState extends ConsumerState<YzAtlasGovdesi> {
       children: [
         _Lejant(enCok: enCok),
         const SizedBox(height: 12),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: YzAtlasIzgarasi(
-            kayitlar: kayitlar,
-            enCok: enCok,
-            secili: _secili,
-            telefon: telefon,
-            onSec: sec,
+        // Gerçek il sınırları (kullanıcı, 10 Aralık 2026); sınır varlığı
+        // açılamazsa eski ızgara yedek.
+        YzAtlasHaritasi(
+          sayilar: {for (final e in kayitlar.entries) e.key: e.value.sayi},
+          renk: (n) => yzAtlasRengi(n, enCok),
+          yogunluk: (n) => yzAtlasYogunluk(n, enCok),
+          secili: _secili,
+          telefon: telefon,
+          onSec: sec,
+          yedek: Align(
+            alignment: Alignment.centerLeft,
+            child: YzAtlasIzgarasi(
+              kayitlar: kayitlar,
+              enCok: enCok,
+              secili: _secili,
+              telefon: telefon,
+              onSec: sec,
+            ),
           ),
         ),
-        SizedBox(height: telefon ? 28 : 34),
+        SizedBox(height: telefon ? 20 : 16),
         if (telefon)
           _IlListesi(sirali: sirali, onSec: sec)
         else if (secili != null)

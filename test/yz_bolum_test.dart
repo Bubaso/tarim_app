@@ -447,21 +447,16 @@ Liste bitti, paragraf başladı.
       expect(find.text('${kYzBasliklar.length} başlık'), findsOneWidget);
       expect(find.widgetWithText(YzBaslikKarosu, 'Bugün nerede duruyoruz'), findsOneWidget);
       expect(find.textContaining('Özet.', findRichText: true), findsNothing);
-      // teknoloji süzgeci (karar 57): seçilince kaç başlıkta geçtiği ve
-      // karolarda geçtiği yer sayısı
-      // Isı haritasının sütun başlığında da aynı ad var: çip ayrıca aranıyor.
-      final cip = find.widgetWithText(YzTeknolojiCipi, 'Dil modelleri');
-      await t.ensureVisible(cip);
-      await t.pumpAndSettle();
-      await t.tap(cip);
-      await t.pumpAndSettle();
-      expect(t.takeException(), isNull);
+      // Teknolojiler (kullanıcı, 10 Aralık 2026): çip süzgeci yok;
+      // Eleştirel bakışın altında karo karo, kaç başlıkta geçtiğiyle.
+      expect(find.byType(YzTeknolojiCipi), findsNothing);
       final dilSayisi = kYzBasliklar.where((b) => b.teknoloji.contains('dil')).length;
-      expect(find.textContaining('Dil modelleri $dilSayisi başlıkta geçiyor'), findsOneWidget);
-      expect(find.text('Dil modelleri: alanlar arası durum'), findsOneWidget,
-          reason: 'teknoloji sayfasına bağlantı');
-      // Karoda geçtiği yer sayısı yok: seçimde karo değişmiyor (karar 63).
-      expect(find.textContaining('yerde geçiyor'), findsNothing);
+      final dil = find.byKey(const ValueKey('yz-teknoloji-karo-dil'));
+      await t.ensureVisible(dil);
+      await t.pumpAndSettle();
+      expect(find.descendant(of: dil, matching: find.text('$dilSayisi başlıkta geçiyor')), findsOneWidget);
+      expect(find.descendant(of: dil, matching: find.text('Dil modelleri')), findsOneWidget);
+      expect(t.takeException(), isNull);
     });
 
     // Yazılmış her başlık (tablo, uzun satır, § göndermesi ne varsa) ve

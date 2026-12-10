@@ -54,20 +54,17 @@ void main() {
   GoogleFonts.config.allowRuntimeFetching = false;
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  testWidgets('1 · teknoloji sayfası kartı koyu dolgulu değil, yazısı beyaz değil', (t) async {
+  testWidgets('1 · teknoloji karosu koyu dolgulu değil, yazısı beyaz değil', (t) async {
     _boyut(t, const Size(1280, 900));
     await t.pumpWidget(_uygulama(const YzMerkezEkrani()));
     await t.pumpAndSettle();
-    final ad = kYzTeknoloji['goruntu']!['tr']!;
-    final cip = find.text(ad).first;
-    await t.ensureVisible(cip);
-    await t.tap(cip);
+    final karo = find.byKey(const ValueKey('yz-teknoloji-karo-goruntu'));
+    await t.ensureVisible(karo);
     await t.pumpAndSettle();
-    final kart = find.text('$ad: alanlar arası durum');
-    expect(kart, findsOneWidget);
-    final malzeme = t.widget<Material>(find.ancestor(of: kart, matching: find.byType(Material)).first);
+    final malzeme = t.widget<Material>(karo);
     expect(malzeme.color, isNot(YzRenk.makine), reason: 'koyu çelik mavisi dolgu "çok kaba" bulundu');
-    expect(t.widget<Text>(kart).style?.color, isNot(Colors.white));
+    final ad = find.descendant(of: karo, matching: find.text(kYzTeknoloji['goruntu']!['tr']!));
+    expect(t.widget<Text>(ad).style?.color, isNot(Colors.white));
   });
 
   group('2 · uzun görsel altyazısı', () {

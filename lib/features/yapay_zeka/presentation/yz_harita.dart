@@ -173,15 +173,16 @@ class YzCipIzgarasi extends StatelessWidget {
 
 /// ETKİLEŞİMLİ HARİTA (karar 11) — veri-tarla ızgarasının kendisi.
 ///
-/// Her satır bir katman, her karo bir başlık. Teknoloji etiketi seçilince
-/// (karar 13, çapraz eksen) o teknolojiyi taşımayan başlıklar sönükleşiyor.
+/// Her satır bir grup, her karo bir başlık. Teknoloji çip bandı ve "seç,
+/// taşımayanlar sönsün" mantığı kaldırıldı (kullanıcı, 10 Aralık 2026):
+/// başlıklar doğrudan Çerçeve'yle başlıyor; teknolojiler Eleştirel bakış'ın
+/// altında kendi grubu, karo karo — her karo teknolojinin sayfasını açıyor.
+/// Teknolojinin geçtiği yerler, teknoloji sayfasındaki başlık bağlantısıyla
+/// (`?teknoloji=`) başlığın içinde işaretli.
 ///
-/// Mizansen turu (kullanıcı, 28 Kasım 2026):
-///   · Teknoloji çipleri kendi bandında, ne işe yaradıklarını söyleyen
-///     cümleyle; masaüstünde çipin üstüne gelmek seçimi önizliyor.
 ///   · Her grubun düzeni kendi doğasını gösteriyor: Çerçeve büyük karolar,
-///     Tarlanın takvimi oklarla bağlı bir sıra, Eleştirel bakış ayrı tonda,
-///     Anlatı ve başvuru kısa satırlar.
+///     Tarlanın takvimi oklarla bağlı bir sıra, Anlatı ve başvuru kısa
+///     satırlar.
 ///   · Telefonda her grup yana kaydırılan bir sıra.
 ///   · Masaüstünde karoda başlığın iskeletteki özeti ([kYzKaroOzeti]).
 class YzHarita extends StatefulWidget {
@@ -195,20 +196,22 @@ class YzHarita extends StatefulWidget {
 /// turu, 28 Kasım 2026; kullanıcı önizlemede karar verecek). Telefonda yok.
 const bool kYzKaroOzeti = true;
 
+/// Teknolojiler grubunun anahtarı (iskelette bir katman değil, merkez
+/// sayfanın kendi grubu).
+const String kYzTeknolojiGrubu = 'teknoloji';
+
+/// Karoların bir gruptaki ortak kurucusu: görsel şeridin boyu verilir.
+typedef _KaroKurucu = Widget Function({bool ozet, double? gorselBoyu});
+
 class _YzHaritaState extends State<YzHarita> with SingleTickerProviderStateMixin {
-  String? _teknoloji;
-
-  /// Masaüstünde fareyle üstüne gelinen çip: seçimin önizlemesi.
-  String? _uzerinde;
-
   /// Sayfa açılırken karolar sırayla beliriyor (estetik turu, 9 Aralık 2026);
   /// hareket azaltmada hepsi baştan yerinde.
   late final AnimationController _belirme =
       AnimationController(vsync: this, duration: const Duration(milliseconds: 1100));
   bool _belirmeBasladi = false;
 
-  /// Başlığın bütün karolar içindeki sırası (belirme sırası).
-  static final Map<int, int> _sira = {for (final (i, b) in kYzBasliklar.indexed) b.no: i};
+  /// Bütün karoların sayısı (başlıklar + teknolojiler): belirme sırası.
+  static final int _toplam = kYzBasliklar.length + kYzTeknoloji.length;
 
   @override
   void didChangeDependencies() {
@@ -228,10 +231,9 @@ class _YzHaritaState extends State<YzHarita> with SingleTickerProviderStateMixin
     super.dispose();
   }
 
-  /// Karonun belirişi: hafifçe yukarı kayarak görünür olur; sırası
-  /// başlığın numarasından.
-  Widget _beliris(YzBaslik b, Widget child) {
-    final bas = (_sira[b.no] ?? 0) / kYzBasliklar.length * 0.55;
+  /// Karonun belirişi: hafifçe yukarı kayarak görünür olur.
+  Widget _beliris(int sira, Widget child) {
+    final bas = sira / _toplam * 0.55;
     final egri = Interval(bas, math.min(1.0, bas + 0.45), curve: Curves.easeOutCubic);
     return FadeTransition(
       opacity: _belirme.drive(CurveTween(curve: egri)),
@@ -243,11 +245,6 @@ class _YzHaritaState extends State<YzHarita> with SingleTickerProviderStateMixin
     );
   }
 
-  void _sec(String kod) => setState(() {
-        _teknoloji = _teknoloji == kod ? null : kod;
-        _uzerinde = null;
-      });
-
   @override
   Widget build(BuildContext context) {
     final en = yzIsEn(context);
@@ -256,132 +253,117 @@ class _YzHaritaState extends State<YzHarita> with SingleTickerProviderStateMixin
       katmanlar.putIfAbsent(b.katman, () => []).add(b);
     }
     final telefon = yzTelefon(context);
-    final etkin = _teknoloji ?? _uzerinde;
+    final hareketli = !telefon && !(MediaQuery.maybeOf(context)?.disableAnimations ?? false);
+    final sira = {for (final (i, b) in kYzBasliklar.indexed) b.no: i};
+
+    Widget baslikGrubu(String katman, List<YzBaslik> basliklar, double genislik) {
+      final bicim = switch (katman) {
+        'cerceve' => YzKaroBicimi.buyuk,
+        'elestiri' => YzKaroBicimi.elestiri,
+        'basvuru' => YzKaroBicimi.kompakt,
+        _ => YzKaroBicimi.olagan,
+      };
+      return _grupSatiri(
+        ad: kYzKatmanlar[katman]?[en ? 'en' : 'tr'] ?? katman,
+        sayi: basliklar.length,
+        ton: yzGrupTonu(katman),
+        bicim: bicim,
+        sirali: katman == 'surec',
+        genislik: genislik,
+        telefon: telefon,
+        en: en,
+        karolar: [
+          for (final b in basliklar)
+            ({bool ozet = false, double? gorselBoyu}) => _beliris(
+                  sira[b.no] ?? 0,
+                  _YzKaroKalkisi(
+                    etkin: hareketli,
+                    child: YzBaslikKarosu(baslik: b, bicim: bicim, ozet: ozet, gorselBoyu: gorselBoyu),
+                  ),
+                ),
+        ],
+      );
+    }
+
+    Widget teknolojiGrubu(double genislik) => _grupSatiri(
+          ad: en ? 'Technologies' : 'Teknolojiler',
+          sayi: kYzTeknoloji.length,
+          ton: yzGrupTonu(kYzTeknolojiGrubu),
+          bicim: YzKaroBicimi.olagan,
+          sirali: false,
+          genislik: genislik,
+          telefon: telefon,
+          en: en,
+          enCokSatir: 3,
+          birim: en ? ('technology', 'technologies') : ('teknoloji', 'teknoloji'),
+          anahtar: const ValueKey('yz-teknoloji-grubu'),
+          karolar: [
+            for (final (i, kod) in kYzTeknoloji.keys.indexed)
+              ({bool ozet = false, double? gorselBoyu}) => _beliris(
+                    kYzBasliklar.length + i,
+                    _YzKaroKalkisi(
+                      etkin: hareketli,
+                      child: YzTeknolojiKarosu(kod: kod, ozet: ozet, gorselBoyu: gorselBoyu),
+                    ),
+                  ),
+          ],
+        );
+
     return LayoutBuilder(builder: (context, kis) {
+      final satirlar = <Widget>[];
+      for (final k in katmanlar.entries) {
+        satirlar.add(baslikGrubu(k.key, k.value, kis.maxWidth));
+        // Teknolojiler Eleştirel bakış'ın hemen altında (kullanıcı, 10 Aralık 2026).
+        if (k.key == 'elestiri') satirlar.add(teknolojiGrubu(kis.maxWidth));
+      }
+      if (!katmanlar.containsKey('elestiri')) satirlar.add(teknolojiGrubu(kis.maxWidth));
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _bant(context, kis.maxWidth, telefon, en),
-          const SizedBox(height: 20),
-          for (final k in katmanlar.entries)
-            Padding(
-              padding: EdgeInsets.only(bottom: telefon ? 18 : 16),
-              child: _katmanSatiri(k.key, k.value, kis.maxWidth, telefon, en, etkin),
-            ),
+          for (final r in satirlar) Padding(padding: EdgeInsets.only(bottom: telefon ? 18 : 16), child: r),
         ],
       );
     });
   }
 
-  /// Teknoloji bandı: çiplerin ne işe yaradığını söyleyen cümle (önceden
-  /// "Başlıklar"ın açıklamasındaydı; metin aynı), çipler ve seçimin özeti.
-  Widget _bant(BuildContext context, double genislik, bool telefon, bool en) {
-    final cumle = telefon
-        ? (en
-            ? 'Pick a technology: each heading shows what it says about it, and the technology has a page of its own across agriculture.'
-            : 'Bir teknoloji seçin: her başlık o teknolojinin oradaki durumunu gösterir; teknolojinin alanlar arası durumu da ayrı bir sayfada.')
-        : (en
-            ? 'Pick a technology: the tiles show what each heading says about it, and the technology has a page of its own across agriculture.'
-            : 'Bir teknoloji seçin: karolar o teknolojinin her başlıktaki durumunu gösterir; teknolojinin alanlar arası durumu da ayrı bir sayfada.');
-    YzTeknolojiCipi cip(String kod) => YzTeknolojiCipi(
-          kod: kod,
-          secili: _teknoloji == kod,
-          onTap: () => _sec(kod),
-          uzerinde: telefon
-              ? null
-              : (v) => setState(() => _uzerinde = v ? kod : (_uzerinde == kod ? null : _uzerinde)),
-        );
-    final Widget cipler;
-    if (telefon) {
-      cipler = YzCipIzgarasi(cipler: [for (final kod in kYzTeknoloji.keys) cip(kod)]);
-    } else if (genislik < 640) {
-      cipler = SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(children: [
-          for (final kod in kYzTeknoloji.keys)
-            Padding(padding: const EdgeInsets.only(right: 6), child: cip(kod)),
-        ]),
-      );
-    } else {
-      cipler = Wrap(spacing: 6, runSpacing: 6, children: [for (final kod in kYzTeknoloji.keys) cip(kod)]);
-    }
-    return Container(
-      key: const ValueKey('yz-teknoloji-bandi'),
-      padding: EdgeInsets.fromLTRB(telefon ? 12 : 16, 12, telefon ? 12 : 16, 14),
-      decoration: BoxDecoration(
-        color: YzRenk.makineAcik.withValues(alpha: 0.6),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Padding(
-              padding: EdgeInsets.only(top: 2),
-              child: Icon(Icons.tune_rounded, size: 18, color: YzRenk.makine),
-            ),
-            const SizedBox(width: 8),
-            Expanded(child: Text(cumle, style: YzYazi.govde(boy: 15, renk: YzRenk.murekkep).copyWith(height: 1.45))),
-          ]),
-          const SizedBox(height: 10),
-          cipler,
-          if (_teknoloji != null) ...[
-            const SizedBox(height: 12),
-            _TeknolojiOzeti(kod: _teknoloji!, en: en),
-          ],
-        ],
-      ),
-    );
-  }
-
-  /// Katman satırı. Geniş ekranda (≥ 760) katman adı solda, karolar sağda;
+  /// Grup satırı. Geniş ekranda (≥ 760) grubun adı solda, karolar sağda;
   /// dar ekranda alt alta; telefonda grup yana kaydırılan bir sıra. Dikey
   /// bir Flex içinde Flexible KULLANILMAZ: kaydırılabilir alanın yüksekliği
   /// sınırsız, 360 pikselde test yakaladı.
   ///
   /// Estetik turu (kullanıcı, 9 Aralık 2026): karolar sırayı boydan boya
-  /// dolduruyor (aynı satırdakiler eşit boyda), her karonun üstünde kendi
-  /// başlığından bir görsel şerit, grubun adı grubun tonunda.
-  Widget _katmanSatiri(String katman, List<YzBaslik> basliklar, double genislik, bool telefon,
-      bool en, String? etkin) {
-    final ton = yzGrupTonu(katman);
+  /// dolduruyor (aynı satırdakiler eşit boyda), her karonun üstünde bir
+  /// görsel şerit, grubun adı grubun tonunda.
+  Widget _grupSatiri({
+    required String ad,
+    required int sayi,
+    required YzGrupTonu ton,
+    required YzKaroBicimi bicim,
+    required bool sirali,
+    required double genislik,
+    required bool telefon,
+    required bool en,
+    required List<_KaroKurucu> karolar,
+    int? enCokSatir,
+    (String, String)? birim,
+    Key? anahtar,
+  }) {
     final etiket = _YzGrupEtiketi(
-      ad: buyukHarf(kYzKatmanlar[katman]?[en ? 'en' : 'tr'] ?? katman, en),
-      sayi: basliklar.length,
+      ad: buyukHarf(ad, en),
+      sayi: sayi,
       ton: ton,
       en: en,
       yanYana: telefon || genislik < 760,
+      birim: birim,
     );
-    final bicim = switch (katman) {
-      'cerceve' => YzKaroBicimi.buyuk,
-      'elestiri' => YzKaroBicimi.elestiri,
-      'basvuru' => YzKaroBicimi.kompakt,
-      _ => YzKaroBicimi.olagan,
-    };
-    final sirali = katman == 'surec';
-    final hareketli = !telefon && !(MediaQuery.maybeOf(context)?.disableAnimations ?? false);
-    Widget karo(YzBaslik b, {bool ozet = false, double? gorselBoyu}) => _beliris(
-          b,
-          _YzKaroKalkisi(
-            etkin: hareketli && etkin == null,
-            child: YzBaslikKarosu(
-              baslik: b,
-              sonuk: etkin != null && !b.teknoloji.contains(etkin),
-              teknoloji: etkin,
-              ana: etkin != null && (kYzTeknolojiAna[etkin]?.contains(b.no) ?? false),
-              bicim: bicim,
-              ozet: ozet,
-              gorselBoyu: gorselBoyu,
-            ),
-          ),
-        );
+
+    Widget sonuc(Widget w) => anahtar == null ? w : KeyedSubtree(key: anahtar, child: w);
 
     if (telefon) {
       final Widget icerik;
       if (bicim == YzKaroBicimi.kompakt) {
         icerik = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          for (final (i, b) in basliklar.indexed)
-            Padding(padding: EdgeInsets.only(top: i == 0 ? 0 : 6), child: karo(b)),
+          for (final (i, k) in karolar.indexed) Padding(padding: EdgeInsets.only(top: i == 0 ? 0 : 6), child: k()),
         ]);
       } else {
         // Yana kaydırılan sıra: kartlar sayfanın kenarına kadar görünüyor
@@ -394,28 +376,28 @@ class _YzHaritaState extends State<YzHarita> with SingleTickerProviderStateMixin
           clipBehavior: Clip.none,
           child: IntrinsicHeight(
             child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              for (final (i, b) in basliklar.indexed) ...[
+              for (final (i, k) in karolar.indexed) ...[
                 if (i > 0) sirali ? const _SiraOku() : const SizedBox(width: 8),
-                SizedBox(width: w, child: karo(b, gorselBoyu: buyuk ? 80 : 64)),
+                SizedBox(width: w, child: k(gorselBoyu: buyuk ? 80 : 64)),
               ],
             ]),
           ),
         );
       }
-      return Column(
+      return sonuc(Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [etiket, const SizedBox(height: 8), icerik],
-      );
+      ));
     }
 
     final genis = genislik >= 760;
     final alan = genis ? genislik - 180 : genislik;
     final ozet = kYzKaroOzeti && bicim != YzKaroBicimi.kompakt;
-    final Widget karolar;
+    final Widget izgara;
     if (bicim == YzKaroBicimi.kompakt) {
       final w = genis ? ((alan - 16) / 3).floorToDouble() : alan;
-      karolar = Wrap(spacing: 8, runSpacing: 6, children: [
-        for (final b in basliklar) SizedBox(width: w, child: karo(b)),
+      izgara = Wrap(spacing: 8, runSpacing: 6, children: [
+        for (final k in karolar) SizedBox(width: w, child: k()),
       ]);
     } else {
       // Satırlar elle: aynı satırdaki karolar eşit boyda (özetle boyları
@@ -424,10 +406,10 @@ class _YzHaritaState extends State<YzHarita> with SingleTickerProviderStateMixin
       // sonra da var (sıra alt satırda sürüyor), karolar bütün satırlarda
       // aynı genişlikte.
       final ara = sirali ? _SiraOku.genislik : 10.0;
-      final enCok = bicim == YzKaroBicimi.buyuk ? (genis ? 3 : 2) : (genis ? 4 : 2);
+      final enCok = genis ? (enCokSatir ?? (bicim == YzKaroBicimi.buyuk ? 3 : 4)) : 2;
       final satirlar = <Widget>[];
-      for (var i = 0; i < basliklar.length; i += enCok) {
-        final parca = basliklar.sublist(i, math.min(i + enCok, basliklar.length));
+      for (var i = 0; i < karolar.length; i += enCok) {
+        final parca = karolar.sublist(i, math.min(i + enCok, karolar.length));
         final w = sirali
             ? ((alan - enCok * ara) / enCok).floorToDouble()
             : ((alan - (parca.length - 1) * ara) / parca.length).floorToDouble();
@@ -436,31 +418,31 @@ class _YzHaritaState extends State<YzHarita> with SingleTickerProviderStateMixin
           padding: EdgeInsets.only(top: i == 0 ? 0 : 10),
           child: IntrinsicHeight(
             child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              for (final (j, b) in parca.indexed) ...[
+              for (final (j, k) in parca.indexed) ...[
                 if (j > 0) sirali ? const _SiraOku() : SizedBox(width: ara),
-                SizedBox(width: w, child: karo(b, ozet: ozet, gorselBoyu: gorselBoyu)),
+                SizedBox(width: w, child: k(ozet: ozet, gorselBoyu: gorselBoyu)),
               ],
-              if (sirali && i + parca.length < basliklar.length) const _SiraOku(),
+              if (sirali && i + parca.length < karolar.length) const _SiraOku(),
             ]),
           ),
         ));
       }
-      karolar = Column(crossAxisAlignment: CrossAxisAlignment.start, children: satirlar);
+      izgara = Column(crossAxisAlignment: CrossAxisAlignment.start, children: satirlar);
     }
     if (!genis) {
-      return Column(
+      return sonuc(Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [etiket, const SizedBox(height: 8), karolar],
-      );
+        children: [etiket, const SizedBox(height: 8), izgara],
+      ));
     }
-    return Row(
+    return sonuc(Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(width: 170, child: Padding(padding: const EdgeInsets.only(top: 4), child: etiket)),
         const SizedBox(width: 10),
-        Expanded(child: karolar),
+        Expanded(child: izgara),
       ],
-    );
+    ));
   }
 }
 
@@ -468,8 +450,11 @@ class _YzHaritaState extends State<YzHarita> with SingleTickerProviderStateMixin
 /// ekranda sol sütunda alt alta, dar ekranda tek satır.
 class _YzGrupEtiketi extends StatelessWidget {
   const _YzGrupEtiketi(
-      {required this.ad, required this.sayi, required this.ton, required this.en, required this.yanYana});
+      {required this.ad, required this.sayi, required this.ton, required this.en, required this.yanYana, this.birim});
   final String ad;
+
+  /// Sayının birimi (tekil, çoğul); verilmezse "başlık".
+  final (String, String)? birim;
   final int sayi;
   final YzGrupTonu ton;
   final bool en;
@@ -483,7 +468,8 @@ class _YzGrupEtiketi extends StatelessWidget {
       decoration: BoxDecoration(color: ton.kenar, borderRadius: BorderRadius.circular(2)),
     );
     final adYazisi = Text(ad, style: YzYazi.ustEtiket(renk: ton.yazi));
-    final sayiYazisi = Text(en ? '$sayi ${sayi == 1 ? 'heading' : 'headings'}' : '$sayi başlık',
+    final (tekil, cogul) = birim ?? (en ? ('heading', 'headings') : ('başlık', 'başlık'));
+    final sayiYazisi = Text('$sayi ${sayi == 1 ? tekil : cogul}',
         style: YzYazi.veri(boy: 11, renk: YzRenk.soluk));
     if (yanYana) {
       return Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
@@ -507,8 +493,7 @@ class _YzGrupEtiketi extends StatelessWidget {
 }
 
 /// Masaüstünde fare üstüne gelince karo hafifçe kalkıyor ve gölgesi
-/// beliriyor (estetik turu); telefonda, hareket azaltmada ve bir teknoloji
-/// seçiliyken yok.
+/// beliriyor (estetik turu); telefonda ve hareket azaltmada yok.
 class _YzKaroKalkisi extends StatefulWidget {
   const _YzKaroKalkisi({required this.child, required this.etkin});
   final Widget child;
@@ -560,106 +545,6 @@ class _SiraOku extends StatelessWidget {
       );
 }
 
-/// Seçili teknolojinin haritadaki özeti (karar 57): kaç başlıkta geçtiği ve
-/// asıl konu olduğu başlık. Sayılar iskeletten; etiketler metinden çıkıyor.
-class _TeknolojiOzeti extends StatelessWidget {
-  const _TeknolojiOzeti({required this.kod, required this.en});
-  final String kod;
-  final bool en;
-
-  @override
-  Widget build(BuildContext context) {
-    final ad = kYzTeknoloji[kod]?[en ? 'en' : 'tr'] ?? kod;
-    final sayi = kYzBasliklar.where((b) => b.teknoloji.contains(kod)).length;
-    final ana = [
-      for (final no in kYzTeknolojiAna[kod] ?? const <int>[])
-        yzBaslik(no)?.ad(en),
-    ].whereType<String>().toList();
-    final anaMetni = ana.isEmpty
-        ? ''
-        : (en
-            ? ' Main heading${ana.length > 1 ? 's' : ''}: ${ana.join('; ')}.'
-            : ' Asıl konu olduğu başlık${ana.length > 1 ? 'lar' : ''}: ${ana.join('; ')}.');
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          en
-              ? '$ad comes up in $sayi headings; tap one to open it with the passages marked.$anaMetni'
-              : '$ad $sayi başlıkta geçiyor; açtığınız başlıkta geçtiği yerler işaretli gelir.$anaMetni',
-          style: YzYazi.govde(boy: 15, renk: YzRenk.makine),
-        ),
-        // Teknolojinin kendi sayfası (karar 57): küçük bir yazı bağlantısı
-        // gözden kaçıyordu (kullanıcı, 18 Kas 2026); kart oldu. Koyu dolgulu,
-        // beyaz yazılı hâli "çok kaba" bulundu (kullanıcı, aynı gün): açık
-        // çelik mavisi zemin, çelik mavisi yazı, ince kenar — fark ediliyor
-        // ama bağırmıyor.
-        if (kYzTeknolojiMetinleri.containsKey(kod)) ...[
-          const SizedBox(height: 12),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: Semantics(
-              button: true,
-              label: en ? '$ad across agriculture' : '$ad: alanlar arası durum',
-              child: Material(
-                color: YzRenk.makineAcik.withValues(alpha: 0.7),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  side:
-                      BorderSide(color: YzRenk.makine.withValues(alpha: 0.22)),
-                ),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(10),
-                  onTap: () => context.push(yzTeknolojiPath(kod)),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 12, 14, 12),
-                    child: Row(children: [
-                      Icon(Icons.travel_explore_rounded,
-                          color: YzRenk.makine.withValues(alpha: 0.8),
-                          size: 21),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                                buyukHarf(
-                                    en
-                                        ? 'Technology page'
-                                        : 'Teknoloji sayfası',
-                                    en),
-                                style: YzYazi.ustEtiket(
-                                    renk:
-                                        YzRenk.makine.withValues(alpha: 0.7))),
-                            const SizedBox(height: 3),
-                            Text(
-                              en
-                                  ? '$ad across agriculture'
-                                  : '$ad: alanlar arası durum',
-                              style: YzYazi.baslik(16, renk: YzRenk.makine)
-                                  .copyWith(
-                                      height: 1.25,
-                                      fontWeight: FontWeight.w600),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Icon(Icons.arrow_forward_rounded,
-                          color: YzRenk.makine.withValues(alpha: 0.8),
-                          size: 20),
-                    ]),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-}
-
 /// Grubun tonu (estetik turu, kullanıcı 9 Aralık 2026): konunun kendisinden
 /// ve tek aileden — topraktan, yapraktan, buğdaydan, gökten, denizden,
 /// kiremitten. [zemin] karonun yüzeyi, [kenar] karo kenarı ve grubun küçük
@@ -686,8 +571,11 @@ const Map<String, YzGrupTonu> kYzGrupTonlari = {
   'cografya': YzGrupTonu(Color(0xFFE5F1EF), Color(0xFF3F8580), Color(0xFF235E59)),
   // Eleştirel bakış: kiremit (karşı görüş).
   'elestiri': YzGrupTonu(Color(0xFFF7EAE4), Color(0xFFB45A47), Color(0xFF8E3324)),
-  // Anlatı ve başvuru: kısa beyaz satırlar.
-  'basvuru': YzGrupTonu(Color(0xFFFFFFFF), Color(0xFFB9C2BB), Color(0xFF5C6662)),
+  // Teknolojiler: mürdüm — yöntemin kendisi, grupların hepsini kesiyor.
+  'teknoloji': YzGrupTonu(Color(0xFFF0EDF7), Color(0xFF6E5FA6), Color(0xFF4B3E85)),
+  // Anlatı ve başvuru: soluk beyaz satırlardı (kullanıcı, 10 Aralık 2026:
+  // "çok soluk, renk gelsin"); erik.
+  'basvuru': YzGrupTonu(Color(0xFFF6EBF1), Color(0xFFA0567E), Color(0xFF7A3560)),
 };
 
 YzGrupTonu yzGrupTonu(String katman) => kYzGrupTonlari[katman] ?? kYzGrupTonlari['alan']!;
@@ -775,30 +663,28 @@ class YzBaslikKarosu extends ConsumerWidget {
     final kompakt = bicim == YzKaroBicimi.kompakt;
     final buyuk = bicim == YzKaroBicimi.buyuk;
     final ton = yzGrupTonu(baslik.katman);
-    final zemin = secili && ana ? YzRenk.makineAcik : (kompakt ? YzRenk.yuzey : ton.zemin);
-    final kenar = secili
-        ? YzRenk.makine
-        : kompakt
-            ? YzRenk.cizgi
-            : ton.kenar.withValues(alpha: 0.55);
+    final zemin = secili && ana ? YzRenk.makineAcik : ton.zemin;
+    final kenar = secili ? YzRenk.makine : ton.kenar.withValues(alpha: kompakt ? 0.7 : 0.55);
     final gorsel = kompakt || gorselBoyu == null ? null : kYzKaroGorselleri[baslik.slug];
     final Widget icerik;
     if (kompakt) {
       icerik = Padding(
         padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
         child: Row(children: [
-          Icon(_kompaktSimge(baslik.slug), size: 20, color: YzRenk.bitki),
+          Icon(_kompaktSimge(baslik.slug), size: 20, color: ton.kenar),
           const SizedBox(width: 10),
           Expanded(
             child: Text(baslik.ad(en),
-                style: YzYazi.baslik(15).copyWith(height: 1.25), maxLines: 2, overflow: TextOverflow.ellipsis),
+                style: YzYazi.baslik(15, renk: ton.yazi).copyWith(height: 1.25),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis),
           ),
           if (durum != null) ...[
             const SizedBox(width: 8),
             Text(durum, style: YzYazi.veri(boy: 10.5, renk: YzRenk.soluk)),
           ],
           const SizedBox(width: 4),
-          const Icon(Icons.chevron_right_rounded, size: 18, color: YzRenk.soluk),
+          Icon(Icons.chevron_right_rounded, size: 18, color: ton.kenar),
         ]),
       );
     } else {
@@ -858,6 +744,104 @@ class YzBaslikKarosu extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Teknolojinin merkezdeki karosu (kullanıcı, 10 Aralık 2026: teknolojiler
+/// başlıklar gibi kart kart). Dokununca teknolojinin sayfası; teknoloji
+/// sayfasındaki başlık bağlantıları başlığı o teknolojinin geçtiği yerler
+/// işaretli açıyor. Görsel: teknolojinin asıl konu olduğu başlığın karo
+/// görseli (yoksa en çok geçtiği başlığınki); özet: sayfanın giriş
+/// paragrafının ilk cümlesi, harfi harfine.
+class YzTeknolojiKarosu extends StatelessWidget {
+  const YzTeknolojiKarosu({super.key, required this.kod, this.ozet = false, this.gorselBoyu});
+  final String kod;
+  final bool ozet;
+  final double? gorselBoyu;
+
+  @override
+  Widget build(BuildContext context) {
+    final en = yzIsEn(context);
+    final ad = kYzTeknoloji[kod]?[en ? 'en' : 'tr'] ?? kod;
+    final sayi = kYzBasliklar.where((b) => b.teknoloji.contains(kod)).length;
+    final ton = yzGrupTonu(kYzTeknolojiGrubu);
+    final slug = yzTeknolojiGorselBasligi(kod);
+    final gorsel = gorselBoyu == null || slug == null ? null : kYzKaroGorselleri[slug];
+    final giris = ozet ? yzTeknolojiGirisCumlesi(kod, en) : null;
+    final kose = BorderRadius.circular(6);
+    return Semantics(
+      button: true,
+      label: ad,
+      excludeSemantics: false,
+      child: Material(
+        key: ValueKey('yz-teknoloji-karo-$kod'),
+        color: ton.zemin,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(borderRadius: kose, side: BorderSide(color: ton.kenar.withValues(alpha: 0.55))),
+        child: InkWell(
+          onTap: () {
+            YzGiris.isaretle('merkez');
+            context.push(yzTeknolojiPath(kod));
+          },
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 76),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              if (gorsel != null) _YzKaroGorseli(gorsel: gorsel, boy: gorselBoyu!, en: en, ton: ton),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(en ? 'in $sayi headings' : '$sayi başlıkta geçiyor',
+                      maxLines: 1, overflow: TextOverflow.ellipsis, style: YzYazi.veri(boy: 10.5, renk: YzRenk.soluk)),
+                  const SizedBox(height: 5),
+                  Text(ad,
+                      style: YzYazi.baslik(15).copyWith(height: 1.25),
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis),
+                  if (giris != null && giris.isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    Text(giris,
+                        maxLines: 4,
+                        overflow: TextOverflow.ellipsis,
+                        style: YzYazi.govde(boy: 13.5, renk: YzRenk.soluk).copyWith(height: 1.4)),
+                  ],
+                ]),
+              ),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Teknoloji karosunun görselini veren başlık: asıl konu olduğu ilk başlık,
+/// yoksa geçtiği yer sayısı en çok olan başlık.
+String? yzTeknolojiGorselBasligi(String kod) {
+  final ana = kYzTeknolojiAna[kod] ?? const <int>[];
+  for (final no in ana) {
+    final b = yzBaslik(no);
+    if (b != null && kYzKaroGorselleri.containsKey(b.slug)) return b.slug;
+  }
+  YzBaslik? enCok;
+  var n = 0;
+  for (final b in kYzBasliklar) {
+    final m = kYzTeknolojiIzi[b.no]?[kod]?[0] ?? 0;
+    if (m > n && kYzKaroGorselleri.containsKey(b.slug)) {
+      n = m;
+      enCok = b;
+    }
+  }
+  return enCok?.slug;
+}
+
+/// Teknoloji sayfasının giriş paragrafının ilk cümlesi (kalın işaretleri
+/// atılmış). Sayfanın metni değişmiyor; karo yalnız alıntılıyor.
+String yzTeknolojiGirisCumlesi(String kod, bool en) {
+  final metin = kYzTeknolojiMetinleri[kod]?.metin(en) ?? '';
+  final paragraflar = metin.split(RegExp(r'\n\s*\n')).map((p) => p.trim()).where((p) => p.isNotEmpty && !p.startsWith('#'));
+  if (paragraflar.isEmpty) return '';
+  final p = paragraflar.first.replaceAll('**', '');
+  final m = RegExp(r'^.*?[.!?](?=\s|$)', dotAll: true).firstMatch(p);
+  return (m?.group(0) ?? p).trim();
 }
 
 /// Karonun görsel şeridi: başlığın kendi görselinden kırpılmış kare;

@@ -10,9 +10,11 @@ import '../../../core/constants/api_constants.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/utils/turkce_metin.dart';
 import '../data/yz_deposu.dart';
+import '../data/yz_iskelet.g.dart';
 import '../yz_providers.dart';
 import 'yz_olcum_gonderici.dart';
 import 'yz_tasarim.dart';
+import 'yz_teknoloji_izi.dart' show yzTeknolojiGeciyor;
 import 'yz_yollar.dart';
 
 /// Bölümün haberleri, görselleriyle bir vitrin olarak (karar 59: liste değil).
@@ -713,13 +715,156 @@ class _YzHaberBloguState extends ConsumerState<YzHaberBlogu> {
     return RepaintBoundary(
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         ...widget.ust,
-        YzHaberVitrini(
-          haberler: liste,
-          merkez: widget.baslikNo == null,
-          kur: _yakin,
-          olcumSayfasi: widget.olcumSayfasi,
-        ),
+        if (widget.baslikNo == null)
+          YzGrupluHaberler(haberler: liste, kur: _yakin)
+        else
+          YzHaberVitrini(
+            haberler: liste,
+            merkez: false,
+            kur: _yakin,
+            olcumSayfasi: widget.olcumSayfasi,
+          ),
       ]),
     );
+  }
+}
+
+
+// ── Merkez: başlık başlık haberler (kullanıcı, 10 Aralık 2026) ──────────
+
+/// Genel başlıklar: haberi buralara bağlıysa özel bir konusu yok sayılıyor;
+/// teknolojisi varsa o teknolojinin altına, yoksa "Dijital tarım"a giriyor.
+/// (Çerçeve, Dünya/Türkiye'de durum, Türkiye dizini, Anlatı ve başvuru.)
+const Set<int> kYzGenelBasliklar = {1, 2, 3, 22, 23, 25, 28, 29, 30};
+
+/// Haberin merkezde durduğu grup: başlık, teknoloji ya da "Dijital tarım".
+class YzHaberGrubu {
+  const YzHaberGrubu._(this.anahtar, {this.baslik, this.teknoloji});
+  final String anahtar;
+  final YzBaslik? baslik;
+  final String? teknoloji;
+
+  static const dijital = YzHaberGrubu._('dijital');
+
+  String ad(bool en) {
+    if (baslik != null) return baslik!.ad(en);
+    if (teknoloji != null) return kYzTeknoloji[teknoloji]?[en ? 'en' : 'tr'] ?? teknoloji!;
+    return en ? 'Digital agriculture' : 'Dijital tarım';
+  }
+
+  /// Grubun açtığı sayfa (yoksa null).
+  String? get adres => baslik != null
+      ? yzBaslikPath(baslik!.slug)
+      : (teknoloji != null ? yzTeknolojiPath(teknoloji!) : null);
+}
+
+/// Haberin grubu: özel bir başlığa bağlıysa o başlık; genel bir başlığa
+/// bağlıysa başlığında ya da özetinde geçen ilk teknoloji; o da yoksa
+/// "Dijital tarım".
+YzHaberGrubu yzHaberGrubu(YzHaber h) {
+  final b = h.baslik;
+  if (b != null && !kYzGenelBasliklar.contains(b.no)) {
+    return YzHaberGrubu._('b${b.no}', baslik: b);
+  }
+  final metin = '${h.haber.title}\n${h.haber.summary ?? ''}';
+  for (final kod in kYzTeknoloji.keys) {
+    if (yzTeknolojiGeciyor(metin, kod, false)) return YzHaberGrubu._('t$kod', teknoloji: kod);
+  }
+  return YzHaberGrubu.dijital;
+}
+
+/// Merkezdeki haberler, ilgili başlık ya da teknoloji başlığıyla ayrı ayrı
+/// gruplarda; grup sırası en yeni haberinden. Her grupta bir sıra kart
+/// (geniş ekranda 4, dar ekranda 2); fazlası "N haber daha" ile yerinde.
+class YzGrupluHaberler extends StatelessWidget {
+  const YzGrupluHaberler({super.key, required this.haberler, required this.kur});
+  final List<YzHaber> haberler;
+  final bool kur;
+
+  @override
+  Widget build(BuildContext context) {
+    final gruplar = <String, (YzHaberGrubu, List<YzHaber>)>{};
+    for (final h in haberler) {
+      final g = yzHaberGrubu(h);
+      gruplar.putIfAbsent(g.anahtar, () => (g, <YzHaber>[])).$2.add(h);
+    }
+    // Liste en yeniden eskiye geliyor: ekleme sırası = en yeni haberin sırası.
+    return LayoutBuilder(builder: (context, kis) {
+      final w = kis.maxWidth;
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        for (final (i, g) in gruplar.values.indexed) ...[
+          if (i > 0) SizedBox(height: w < 480 ? 26 : 34),
+          _HaberGrubu(
+            key: ValueKey('yz-haber-grubu-${g.$1.anahtar}'),
+            grup: g.$1,
+            haberler: g.$2,
+            genislik: w,
+            kur: kur,
+          ),
+        ],
+      ]);
+    });
+  }
+}
+
+class _HaberGrubu extends StatefulWidget {
+  const _HaberGrubu(
+      {super.key, required this.grup, required this.haberler, required this.genislik, required this.kur});
+  final YzHaberGrubu grup;
+  final List<YzHaber> haberler;
+  final double genislik;
+  final bool kur;
+
+  @override
+  State<_HaberGrubu> createState() => _HaberGrubuState();
+}
+
+class _HaberGrubuState extends State<_HaberGrubu> {
+  bool _acik = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final en = yzIsEn(context);
+    final w = widget.genislik;
+    final sutun = w >= 900 ? 4 : (w >= 600 ? 3 : 2);
+    final gorunen = _acik ? widget.haberler : widget.haberler.take(sutun).toList();
+    final kalan = widget.haberler.length - gorunen.length;
+    final adres = widget.grup.adres;
+    final n = widget.haberler.length;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Wrap(
+        crossAxisAlignment: WrapCrossAlignment.end,
+        spacing: 12,
+        runSpacing: 4,
+        children: [
+          Text(widget.grup.ad(en), style: YzYazi.baslik(w < 480 ? 18 : 20).copyWith(height: 1.2)),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 2),
+            child: Text(en ? (n == 1 ? '1 story' : '$n stories') : '$n haber',
+                style: YzYazi.veri(boy: 12, renk: YzRenk.soluk)),
+          ),
+          if (adres != null && GoRouter.maybeOf(context) != null)
+            InkWell(
+              onTap: () => context.push(adres),
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 2),
+                child: Text(
+                    widget.grup.teknoloji != null
+                        ? (en ? 'Technology page →' : 'Teknoloji sayfası →')
+                        : (en ? 'Open the heading →' : 'Başlığa git →'),
+                    style: YzYazi.veri(boy: 12.5, renk: YzRenk.makine, kalinlik: FontWeight.w600)),
+              ),
+            ),
+        ],
+      ),
+      const SizedBox(height: 12),
+      _KartIzgarasi(haberler: gorunen, sutun: sutun, genislik: w, kur: widget.kur, baslikAdi: false),
+      if (kalan > 0)
+        _AcmaBaglantisi(
+          anahtar: ValueKey('yz-haber-daha-${widget.grup.anahtar}'),
+          metin: en ? '$kalan more' : '$kalan haber daha',
+          onTap: () => setState(() => _acik = true),
+        ),
+    ]);
   }
 }

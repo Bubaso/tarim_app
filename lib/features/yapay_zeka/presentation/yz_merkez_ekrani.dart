@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-
-import '../../../core/utils/turkce_metin.dart';
 import '../data/yz_iskelet.g.dart';
 import '../data/yz_metinler.g.dart';
 import 'yz_atlas_ekrani.dart' show YzAtlasGovdesi, yzAtlasAciklama;
@@ -13,7 +10,6 @@ import 'yz_parcalar.dart';
 import 'yz_paylas_satiri.dart';
 import 'yz_sahadan_ekrani.dart' show YzSahadanKarti;
 import 'yz_tasarim.dart';
-import 'yz_uzaydan_bugun.dart' show YzUzaydanBugun;
 
 /// Yapay Zeka ve Dijital Tarım — merkez sayfa (karar 8: merkez + alt sayfalar).
 ///
@@ -35,13 +31,6 @@ const bool kYzIsiHaritasiGorunur = false;
 /// bir ton koyu, yeşile eğilen; bant sayfayı tek düze bir uzunluktan
 /// bölümlere ayırıyor.
 const Color kYzBantZemini = Color(0xFFE7EDE3);
-
-/// Kapaktaki uydu haritasının açtığı yer: §19'da canlı pencerenin durduğu
-/// alt başlık.
-String yzKapakHaritaAdresi(bool en) => Uri(
-      path: yzBaslikPath('uydu-ve-uzaktan-algilama'),
-      queryParameters: {'bolum': etiketSlug(en ? 'What it does' : 'Ne yapıyor')},
-    ).toString();
 
 class YzMerkezEkrani extends StatelessWidget {
   const YzMerkezEkrani({super.key});
@@ -65,16 +54,8 @@ class YzMerkezEkrani extends StatelessWidget {
             // (yzTelefon); alt yazı ile düzen hiç ayrışmasın.
             final telefon = yzTelefon(context);
             final yan = dar ? 16.0 : 32.0;
-            // Kapak: geniş ekranda uydu haritası yazının sağında, daha
-            // dar ekranda altında (estetik turu, 9 Aralık 2026).
-            final kapakYaninda = kis.maxWidth >= 1000;
-            final yonlendirici = GoRouter.maybeOf(context);
-            final kapak = YzUzaydanBugun(
-              key: const ValueKey('yz-merkez-kapak'),
-              en: en,
-              kapak: true,
-              kapakDokunus: yonlendirici == null ? null : () => context.push(yzKapakHaritaAdresi(en)),
-            );
+            // Kapaktaki uydu haritası kaldırıldı (kullanıcı, 10 Aralık 2026:
+            // "dikkat dağıtıyor"); canlı pencere §19'da duruyor.
             // Bölüm: ortalanmış, en çok 1120 piksel, yan payıyla.
             Widget kesim(Widget cocuk, {double ust = 0, double alt = 0}) => Center(
                   child: ConstrainedBox(
@@ -148,7 +129,7 @@ class YzMerkezEkrani extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // ── GİRİŞ: tarlanın üstünde ızgara, yanında uydudan bugün ──
+                  // ── GİRİŞ: tarlanın üstünde ızgara ──
                   Stack(children: [
                     const Positioned.fill(
                       child: CustomPaint(painter: TarlaIzgarasi()),
@@ -162,17 +143,7 @@ class YzMerkezEkrani extends StatelessWidget {
                         child: Container(
                           width: double.infinity,
                           padding: EdgeInsets.fromLTRB(yan, dar ? 28 : 56, yan, dar ? 28 : 48),
-                          child: kapakYaninda
-                              ? Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-                                  Expanded(child: yazilar),
-                                  const SizedBox(width: 40),
-                                  SizedBox(width: 460, child: kapak),
-                                ])
-                              : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                  yazilar,
-                                  SizedBox(height: dar ? 22 : 28),
-                                  ConstrainedBox(constraints: const BoxConstraints(maxWidth: 620), child: kapak),
-                                ]),
+                          child: yazilar,
                         ),
                       ),
                     ),
@@ -191,9 +162,9 @@ class YzMerkezEkrani extends StatelessWidget {
                             alignment: Alignment.centerLeft,
                             child: YzPaylasSatiri(en: en, key: const ValueKey('yz-paylas-basliklar'))),
                         const SizedBox(height: 12),
-                        // Açıklamanın ilk cümlesi başlıkların; "Bir
-                        // teknoloji seçin…" cümlesi çiplerin bandında
-                        // (mizansen turu, 28 Kasım 2026; metin aynı).
+                        // Teknoloji çip bandı kaldırıldı (kullanıcı, 10 Aralık
+                        // 2026): başlıklar doğrudan Çerçeve'yle başlıyor,
+                        // teknolojiler Eleştirel bakış'ın altında kendi grubu.
                         YzBolumBasligi(
                           en ? 'The headings' : 'Başlıklar',
                           boy: bolumBoyu,
@@ -264,8 +235,8 @@ class YzMerkezEkrani extends StatelessWidget {
                               en ? 'Latest news' : 'Son haberler',
                               boy: bolumBoyu,
                               alt: en
-                                  ? 'News from the portal that carries a concrete statement about these technologies, each under its heading.'
-                                  : 'Portaldaki haberlerden bu teknolojilere dair somut bir bilgi taşıyanlar, her biri kendi başlığının altında.',
+                                  ? 'News from the portal that carries a concrete statement about these technologies, under the heading or technology it belongs to.'
+                                  : 'Portaldaki haberlerden bu teknolojilere dair somut bir bilgi taşıyanlar, ilgili başlığın ya da teknolojinin altında.',
                             ),
                           ],
                         ),

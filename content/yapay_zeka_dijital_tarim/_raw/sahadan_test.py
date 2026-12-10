@@ -174,7 +174,7 @@ class Kural21(unittest.TestCase):
 
     def test_merkez_sayisi(self):
         self.kare_degistir(lambda ks: [r.update(merkez=True) for r in ks])
-        self.assertTrue(any("merkez kartı için 8 kare" in h for h in self.hatalar()))
+        self.assertTrue(any("merkez kartı için 29 kare" in h for h in self.hatalar()))
 
     def test_dart_eski(self):
         self.kare_degistir(lambda ks: self.kare(ks, "H")["kunye"].update(tr="Yeni künye."), dart=False)

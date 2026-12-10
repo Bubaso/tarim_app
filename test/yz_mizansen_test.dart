@@ -15,7 +15,7 @@ import 'package:tarim_app/features/yapay_zeka/presentation/yz_kaynak_balonu.dart
 import 'package:tarim_app/features/yapay_zeka/presentation/yz_kesit.dart';
 import 'package:tarim_app/features/yapay_zeka/presentation/yz_merkez_ekrani.dart';
 import 'package:tarim_app/features/yapay_zeka/presentation/yz_parcalar.dart'
-    show YzBaslikKarosu, YzHarita, YzKaroBicimi, YzTeknolojiCipi;
+    show YzBaslikKarosu, YzHarita, YzKaroBicimi, YzTeknolojiCipi, YzTeknolojiKarosu;
 import 'package:tarim_app/features/yapay_zeka/presentation/yz_metin_gorunumu.dart' show YzMetinGorunumu, yzSatirIci;
 import 'package:tarim_app/features/yapay_zeka/presentation/yz_sozluk_esle.dart' show YzEtkilesim;
 import 'package:tarim_app/features/yapay_zeka/yz_providers.dart';
@@ -118,15 +118,16 @@ void main() {
   });
 
   group('merkez · masaüstü 1280', () {
-    testWidgets('teknoloji bandı, grup biçimleri, takvimde oklar', (t) async {
+    testWidgets('çip bandı yok, teknolojiler kendi grubu; grup biçimleri, takvimde oklar', (t) async {
       _boyut(t, 1280, 900);
       await t.pumpWidget(_uygulama(const YzMerkezEkrani()));
       await t.pumpAndSettle();
       expect(t.takeException(), isNull);
-      final bant = find.byKey(const ValueKey('yz-teknoloji-bandi'));
-      expect(bant, findsOneWidget);
-      expect(find.descendant(of: bant, matching: find.byType(YzTeknolojiCipi)), findsNWidgets(9));
-      expect(find.descendant(of: bant, matching: find.textContaining('Bir teknoloji seçin')), findsOneWidget);
+      // Kullanıcı, 10 Aralık 2026: çip bandı kalktı, teknolojiler karo karo.
+      expect(find.byKey(const ValueKey('yz-teknoloji-bandi')), findsNothing);
+      expect(find.byType(YzTeknolojiCipi), findsNothing);
+      expect(find.textContaining('Bir teknoloji seçin'), findsNothing);
+      expect(find.byType(YzTeknolojiKarosu), findsNWidgets(9));
       expect(find.text('Topraktan pazara, tarım yılının sırasıyla.'), findsOneWidget);
 
       expect(_bicim(t, 'Bugün nerede duruyoruz'), YzKaroBicimi.buyuk);
@@ -148,22 +149,19 @@ void main() {
       expect(toprak.height, sulama.height);
     });
 
-    testWidgets('çipin üstüne gelmek seçimi önizliyor, seçmiyor', (t) async {
+    testWidgets('teknoloji karosunun üstüne gelmek başlıkları söndürmüyor', (t) async {
       _boyut(t, 1280, 900);
       await t.pumpWidget(_uygulama(const YzMerkezEkrani()));
       await t.pumpAndSettle();
-      final cip = find.widgetWithText(YzTeknolojiCipi, 'Dil modelleri');
+      final karo = find.byKey(const ValueKey('yz-teknoloji-karo-dil'));
+      await t.ensureVisible(karo);
+      await t.pumpAndSettle();
       final fare = await t.createGesture(kind: PointerDeviceKind.mouse);
       addTearDown(fare.removePointer);
       await fare.addPointer(location: Offset.zero);
-      await fare.moveTo(t.getCenter(cip));
+      await fare.moveTo(t.getCenter(karo));
       await t.pumpAndSettle();
-      final sonuk = find.byWidgetPredicate((w) => w is YzBaslikKarosu && w.sonuk);
-      expect(sonuk, findsWidgets, reason: 'önizleme');
-      expect(t.widget<YzTeknolojiCipi>(cip).secili, isFalse);
-      await fare.moveTo(Offset.zero);
-      await t.pumpAndSettle();
-      expect(sonuk, findsNothing, reason: 'fare çıkınca önizleme kalkıyor');
+      expect(find.byWidgetPredicate((w) => w is YzBaslikKarosu && w.sonuk), findsNothing);
     });
   });
 

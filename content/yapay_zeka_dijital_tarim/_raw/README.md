@@ -1473,6 +1473,45 @@ Bilinen sınırlar: büyük yazı boyunda (s > 1) 0,6 ekran sınırı tek cümle
 paragraflarda tutmuyor (s=1,4'te en büyük blok 0,92). GA panel ayarları
 sahibe: GA_AYARLARI.md. Çerezli GA için açık rıza sorusu hukukçuya.
 
+## Tur 18 — MERKEZ SAYFANIN YENİ DÜZENİ · 10 Aralık 2026
+
+Kullanıcının istekleri (10 Aralık 2026), hepsi merkez sayfada:
+
+1. **Kapaktaki "Uzaydan bugün" kaldırıldı** ("dikkat dağıtıyor"). Canlı
+   pencere §19'da duruyor; `YzUzaydanBugun.kapak` kodu yerinde, kullanılmıyor.
+2. **Teknoloji çip bandı ve "seç, taşımayanlar sönsün" mantığı kalktı.**
+   "Başlıklar" doğrudan Çerçeve'yle başlıyor. Teknolojiler Eleştirel
+   bakış'ın altında kendi grubu (`kYzTeknolojiGrubu`, mürdüm tonu), başlık
+   karosu gibi kart kart (`YzTeknolojiKarosu`):
+   - "N başlıkta geçiyor", ad ve sayfanın giriş paragrafının ilk cümlesi
+     (harfi harfine).
+   - Görsel: asıl konu olduğu başlığın karo görseli, yoksa en çok geçtiği
+     başlığınki.
+   - Karo teknoloji sayfasını açıyor. Teknoloji sayfasındaki başlık
+     bağlantısı (`?teknoloji=`) başlığı geçtiği yerler işaretli açıyor;
+     bu zaten vardı.
+   - Teknoloji sayfalarının içeriği değişmedi.
+3. **Anlatı ve başvuru satırları renkli** (erik tonu; zemin, kenar, simge,
+   yazı grubun tonunda).
+4. **Atlas gerçek il sınırlarıyla** (`yz_atlas_haritasi.dart`).
+   - Sınırlar /mazot'un varlığından: `assets/harita/iller.json`,
+     `mazotSinirlariProvider`.
+   - Renk ölçeği aynı (yeşil). Yazı yerleşimi ve dokunma kuralı mazotla
+     aynı.
+   - Masaüstünde üzerine gelinen il çerçeveleniyor, adı ve kayıt sayısı
+     haritanın altında.
+   - Varlık açılamazsa eski ızgara yedek.
+5. **Son haberler gruplu** (`YzGrupluHaberler`, `yzHaberGrubu`).
+   - Özel bir başlığa bağlı haber o başlığın altında.
+   - Genel başlıklara (`kYzGenelBasliklar`: Çerçeve, Dünyada/Türkiye'de
+     durum, Türkiye dizini, Anlatı ve başvuru) bağlı haber, başlığında ya
+     da özetinde geçen ilk teknolojinin altına giriyor; o da yoksa
+     "Dijital tarım".
+   - Grup sırası en yeni haberden. Grupta bir sıra kart, fazlası "N haber
+     daha". Merkez sorgusu 24'ten 80 habere çıktı.
+6. **Sahadan galerisi 8 → 29 kare** (ayrı tarama; ayrıntı Sahadan
+   bölümünün notunda).
+
 ## Tur 17 — MERKEZ SAYFANIN ESTETİĞİ · 9 Aralık 2026 — DAĞITIM BEKLİYOR
 
 Kullanıcı: "yapay zeka ve tarım sayfasının anasayfasını daha çekici hale
@@ -2064,7 +2103,7 @@ gelince kaynak satırı.
 
 | parça | yer |
 |---|---|
-| kayıt (8 kare; başlık içindekiler gorseller.json'la alan alan aynı) | `_raw/sahadan.json` |
+| kayıt (29 kare; başlık içindekiler gorseller.json'la alan alan aynı) | `_raw/sahadan.json` |
 | üretim → `kYzSahadan` (`YzSahadanKare`) | `_raw/sahadan_uret.py` ← `dart_uret.py` → `lib/features/yapay_zeka/data/yz_sahadan.g.dart` |
 | kural 21: dosya, sha256, piksel boyu, künye/kaynak iki dilde ve "Fotoğraf:", adresler, ajans izi "hayır", il, başlık ve alt başlık metinde, gorseller.json'la ortak alanlar ve yönergenin alt başlığı, çift dosya yok (aynı görsel adresi başka dosyada; aynı dosyanın başka kimlikle yeniden kullanımı serbest), artık `sahadan-*.webp` yok, Dart güncel | `_raw/dogrula_bolumler.py` (`sina_sahadan`) |
 | kural 21'in bozulmuş kopyaları (18 durum) ve serbest yeniden kullanım | `_raw/sahadan_test.py` |
@@ -2072,6 +2111,19 @@ gelince kaynak satırı.
 | tam ekran görüntüleyici | `presentation/yz_sahadan_tam_ekran.dart` |
 | atlasın "Fotoğraf" kaydı, `?il=` | `yz_atlas_veri.dart`, `yz_atlas_ekrani.dart` |
 | testler | `test/yz_sahadan_test.dart`; `yz_erteli_test.dart` listesine üç dosya ve altıncı `loadLibrary`; `yz_atlas_test.dart` (Antalya) |
+
+**Genişletme (10 Aralık 2026, I-AC).** Sekiz kare az bulundu; 21 kare
+eklendi: 18 yeni dosya (Konya, Batman, Bursa, Ağrı, Nevşehir, Gaziantep,
+Malatya, Iğdır, Ankara, Mersin, Erzincan, Antalya, Tokat, Isparta, Çanakkale,
+Manisa, Aydın, Adana; il müdürlükleri, büyükşehirler, OGM, kalkınma ajansları,
+ziraat fakülteleri) ve başlık içinde zaten duran üç kare (AA §1 Kayseri, AB §28
+Muğla, AC §12 Kars; yeniden indirilmedi). Haber başına bir kare; ajans, stok
+ve yapay zekâ görseli yok. AB'nin çekildiği yer haberde yazmadığından il boş.
+`merkez_aday` (I, J, K) merkez kartına önerilen ek karelerdir; kural 21 merkez
+sayısını 2-3 ile sınırladığı için bayrak verilmedi, üretici bu alanı okumaz.
+Elenenler: toplantı/imza/salon kareleri, sivrisinek (vektör) ilaçlaması,
+robots.txt'nin kapattığı siteler (www.tarimorman.gov.tr, DSİ, Mardin BB),
+erişilemeyen siteler, henüz kurulmamış projeler, fotoğrafçı adı taşıyan kareler.
 
 Hak sahibi itiraz ederse: `sahadan.json`daki kayıt ve dosya silinir; kare
 başlık içindeyse `gorseller.json` kaydı ve `[[gorsel:…]]` yönergesi de

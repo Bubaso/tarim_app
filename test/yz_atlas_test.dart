@@ -16,6 +16,10 @@ import 'package:tarim_app/features/yapay_zeka/data/yz_deposu.dart';
 import 'package:tarim_app/features/yapay_zeka/data/yz_iskelet.g.dart';
 import 'package:tarim_app/features/yapay_zeka/data/yz_metinler.g.dart';
 import 'package:tarim_app/features/yapay_zeka/presentation/yz_atlas_ekrani.dart';
+import 'package:tarim_app/features/yakit/data/mazot_sinirlar.dart';
+import 'package:tarim_app/features/yakit/providers/mazot_providers.dart' show mazotSinirlariProvider;
+import 'package:tarim_app/features/yapay_zeka/presentation/yz_atlas_haritasi.dart';
+
 import 'package:tarim_app/features/yapay_zeka/presentation/yz_atlas_veri.dart';
 import 'package:tarim_app/features/yapay_zeka/presentation/yz_matris.dart';
 import 'package:tarim_app/features/yapay_zeka/presentation/yz_merkez_ekrani.dart';
@@ -24,6 +28,9 @@ import 'package:tarim_app/features/yapay_zeka/presentation/yz_sekme_basligi.dart
 import 'package:tarim_app/features/yapay_zeka/presentation/yz_telefon_bolme.dart';
 import 'package:tarim_app/features/yapay_zeka/presentation/yz_yollar.dart';
 import 'package:tarim_app/features/yapay_zeka/yz_providers.dart';
+
+/// İl sınırları diskten, eşzamanlı: varlık testte zaman uyumsuz yükleniyor.
+final MazotSinirlar _sinirlar = MazotSinirlar.coz(File('assets/harita/iller.json').readAsStringSync());
 
 // ══════════════════════════════════════════════════════════════════════════
 //  Türkiye Dijital Tarım Atlası (atlas turu, 25 Kasım 2026)
@@ -74,6 +81,7 @@ final _haberler = [
 Widget _uygulama(Widget cocuk, {String dil = 'tr', Future<List<YzHaber>> Function()? haber}) =>
     ProviderScope(
       overrides: [
+        mazotSinirlariProvider.overrideWith((ref) async => _sinirlar),
         yzAtlasHaberleriProvider.overrideWith((ref) => (haber ?? () async => _haberler)()),
         yzBolumHaberleriProvider.overrideWith((ref, no) async => const <YzHaber>[]),
         yzDizinEklenenlerProvider.overrideWith((ref) async => const <YzDizinKaydi>[]),
@@ -373,7 +381,10 @@ void main() {
                 Scaffold(body: Text('BAŞLIK ${s.pathParameters['slug']} ${s.uri.queryParameters['bolum']}'))),
       ]);
       await t.pumpWidget(ProviderScope(
-        overrides: [yzAtlasHaberleriProvider.overrideWith((ref) async => _haberler)],
+        overrides: [
+          mazotSinirlariProvider.overrideWith((ref) async => _sinirlar),
+          yzAtlasHaberleriProvider.overrideWith((ref) async => _haberler),
+        ],
         child: MaterialApp.router(
           routerConfig: r,
           locale: const Locale('tr'),
@@ -425,22 +436,19 @@ void main() {
           await t.pumpAndSettle();
           expect(t.takeException(), isNull);
           expect(find.text(dil == 'en' ? kYzAtlasAdEn : kYzAtlasAdTr), findsOneWidget);
-          expect(find.byType(YzAtlasIzgarasi), findsOneWidget);
-          final izgara = t.getRect(find.byType(YzAtlasIzgarasi));
+          expect(find.byType(YzAtlasHaritasi), findsOneWidget);
+          final izgara = t.getRect(find.byType(YzAtlasHaritasi));
           expect(izgara.right, lessThanOrEqualTo(olcu.width - 16 + 0.01), reason: 'yatay kaydırma yok');
           expect(
               find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.right),
               findsNothing);
-          final hucre = t.getSize(find.byKey(const ValueKey('yz-atlas-hucre-6')));
+          // Gerçek il sınırları (10 Aralık 2026): her ilin içinde bir düğüm.
+          expect(find.byKey(const ValueKey('yz-atlas-hucre-6')), findsOneWidget);
+          expect(izgara.contains(t.getCenter(find.byKey(const ValueKey('yz-atlas-hucre-6')))), isTrue);
           if (olcu.width < 640) {
-            expect(hucre.width, inInclusiveRange(17, 20), reason: 'telefonda ~19 px');
             expect(find.byKey(const ValueKey('yz-atlas-satir-6')), findsOneWidget);
             expect(t.getSize(find.byKey(const ValueKey('yz-atlas-satir-6'))).height, greaterThanOrEqualTo(44));
-            expect(find.descendant(of: find.byType(YzAtlasIzgarasi), matching: find.text('06')), findsNothing,
-                reason: 'telefonda yazısız kareler');
           } else {
-            expect(hucre.width, inInclusiveRange(40, 64));
-            expect(find.descendant(of: find.byType(YzAtlasIzgarasi), matching: find.text('06')), findsOneWidget);
             expect(find.text(dil == 'en' ? 'Provinces with the most entries' : 'En çok kaydı olan iller'),
                 findsOneWidget);
           }
@@ -466,7 +474,7 @@ void main() {
         await t.pumpAndSettle();
         expect(t.takeException(), isNull, reason: '${olcu.width}');
         final s = t.widget<MediaQuery>(find
-                .ancestor(of: find.byType(YzAtlasIzgarasi), matching: find.byType(MediaQuery))
+                .ancestor(of: find.byType(YzAtlasHaritasi), matching: find.byType(MediaQuery))
                 .first)
             .data
             .textScaler
@@ -605,7 +613,7 @@ void main() {
       expect(antalya.haber, isEmpty);
       expect(antalya.dosya, isEmpty);
       expect(antalya.dizin, isEmpty);
-      expect(antalya.foto.map((f) => f.harf), ['H']);
+      expect(antalya.foto.map((f) => f.harf), ['H', 'T']);
     });
 
     test('İngilizcede İngilizce cümlesi olmayan dosya kaydı yok', () {
@@ -627,6 +635,7 @@ void main() {
       ]);
       await t.pumpWidget(ProviderScope(
         overrides: [
+          mazotSinirlariProvider.overrideWith((ref) async => _sinirlar),
           yzAtlasHaberleriProvider.overrideWith((ref) async => _haberler),
           yzBolumHaberleriProvider.overrideWith((ref, no) async =>
               no == null ? [_haber('m1', 'Merkez haberi', gun: DateTime(2026, 11, 21))] : const <YzHaber>[]),
@@ -653,7 +662,7 @@ void main() {
       final atlas = find.byKey(const ValueKey('yz-merkez-atlas'));
       expect(atlas, findsOneWidget);
       expect(find.text(kYzAtlasAdTr), findsOneWidget);
-      expect(find.descendant(of: atlas, matching: find.byType(YzAtlasIzgarasi)), findsOneWidget);
+      expect(find.descendant(of: atlas, matching: find.byType(YzAtlasHaritasi)), findsOneWidget);
       final haberler = t.getRect(find.byKey(const ValueKey('yz-merkez-haberleri')));
       expect(t.getRect(atlas).bottom, lessThanOrEqualTo(haberler.top));
       // Masaüstünde ile dokununca kayıtlar haritanın altında açılıyor.

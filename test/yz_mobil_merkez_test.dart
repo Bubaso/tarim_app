@@ -87,8 +87,6 @@ void _masaustu(WidgetTester t) {
 
 String _ailesi(WidgetTester t, Finder f) => t.widget<Text>(f).style?.fontFamily ?? '';
 
-Finder _cip(String ad) => find.widgetWithText(YzTeknolojiCipi, ad);
-
 void main() {
   GoogleFonts.config.allowRuntimeFetching = false;
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -110,67 +108,38 @@ void main() {
     });
   });
 
-  // Karar 63 (kullanıcı, 18 Kas 2026): teknoloji seçilince karo büyümez,
-  // altına metin gelmez; telefonda çipler satırda üç kart.
-  group('karar 63 · teknoloji seçimi ve çip ızgarası', () {
+  // Teknoloji çip bandı kalktı (kullanıcı, 10 Aralık 2026): teknolojiler
+  // Eleştirel bakışın altında karo karo; telefonda yana kaydırılan sıra.
+  group('teknolojiler grubu', () {
     for (final telefon in [true, false]) {
-      testWidgets('seçimde karolar aynı boyda, kesişim cümlesi yok · ${telefon ? 'telefon' : 'masaüstü'}',
-          (t) async {
+      testWidgets('dokuz teknoloji karosu, çip yok · ${telefon ? 'telefon' : 'masaüstü'}', (t) async {
         telefon ? _telefon(t) : _masaustu(t);
         await t.pumpWidget(_harita());
         await t.pumpAndSettle();
-        final karo = find.byType(YzBaslikKarosu);
-        final once = [for (final e in karo.evaluate()) t.getSize(find.byWidget(e.widget))];
-        final cip = find.widgetWithText(YzTeknolojiCipi, kYzTeknoloji['goruntu']!['tr']!);
-        await t.ensureVisible(cip);
-        await t.tap(cip);
-        await t.pumpAndSettle();
         expect(t.takeException(), isNull);
-        final sonra = [for (final e in karo.evaluate()) t.getSize(find.byWidget(e.widget))];
-        expect(sonra, once, reason: 'karo büyümüyor');
+        expect(find.byType(YzTeknolojiCipi), findsNothing);
+        expect(find.byType(YzCipIzgarasi), findsNothing);
+        expect(find.byType(YzTeknolojiKarosu), findsNWidgets(9));
         for (final k in kYzKesisim['goruntu']!.values) {
           expect(find.text(k[0]), findsNothing, reason: 'karoda kesişim cümlesi yok');
         }
-        expect(find.textContaining('yerde geçiyor'), findsNothing, reason: 'karoda sayı yok');
       });
     }
-
-    testWidgets('telefonda dokuz çip üç satırda, ekranın içinde, kayma yok', (t) async {
-      _telefon(t);
-      await t.pumpWidget(_harita());
-      await t.pumpAndSettle();
-      expect(find.byType(YzCipIzgarasi), findsOneWidget);
-      final ustler = <double>{};
-      for (final e in find.byType(YzTeknolojiCipi).evaluate()) {
-        final r = t.getRect(find.byWidget(e.widget));
-        expect(r.right, lessThanOrEqualTo(375 - 16 + 0.5));
-        ustler.add(r.top.roundToDouble());
-      }
-      expect(ustler.length, 3);
-      expect(find.ancestor(of: find.byType(YzTeknolojiCipi).first, matching: find.byType(Scrollable)),
-          findsOneWidget, reason: 'yalnız sayfanın dikey kaydırması');
-    });
   });
 
   group('masaüstü 1280×900 · değişmedi', () {
-    testWidgets('karo ızgarası, sarılan çipler, mono süre', (t) async {
+    testWidgets('karo ızgarası, mono süre', (t) async {
       _masaustu(t);
       await t.pumpWidget(_uygulama(const YzMerkezEkrani()));
       await t.pumpAndSettle();
       expect(t.takeException(), isNull);
       expect(find.byType(YzBaslikKarosu), findsNWidgets(kYzBasliklar.length));
-      expect(find.byType(YzCipIzgarasi), findsNothing);
-      expect(find.ancestor(of: find.byType(YzTeknolojiCipi).first, matching: find.byType(Wrap)),
-          findsWidgets);
-      // Çip eski boyunda (geniş dokunma alanı yalnız telefonda).
-      expect(t.getSize(find.byType(YzTeknolojiCipi).first).height, lessThan(44));
       // Karo: aynı etiket, mono.
       final etiket = find.text('$dakika dk okuma').first;
       expect(_ailesi(t, etiket), contains('IBMPlexMono'));
       expect(_ailesi(t, find.text('${kYzBasliklar.length} başlık')), contains('IBMPlexMono'));
       expect(t.widget<Text>(find.text('${kYzBasliklar.length} başlık')).style!.color,
           YzRenk.murekkep);
-      expect(find.textContaining('karolar o teknolojinin'), findsOneWidget);
       // Çerçeve'nin üç karosu takvimin karolarından büyük (mizansen turu,
       // 28 Kasım 2026). Estetik turu (9 Aralık 2026): karolar satırı
       // dolduruyor — takvimin dördüncü karosu ve oku, Çerçeve'nin üçüncü
@@ -182,13 +151,6 @@ void main() {
       final tarihce = t.getRect(find.widgetWithText(YzBaslikKarosu, 'Kısa tarihçe'));
       expect(sulama.top, toprak.top, reason: 'takvimin ilk satırı dört karo');
       expect((sulama.right + 22 - tarihce.right).abs(), lessThan(5), reason: 'satır dolu');
-
-      await t.ensureVisible(_cip('Dil modelleri'));
-      await t.pumpAndSettle();
-      await t.tap(_cip('Dil modelleri'));
-      await t.pumpAndSettle();
-      // Seçimde karo değişmiyor, sayı yazmıyor (karar 63).
-      expect(find.textContaining('yerde geçiyor'), findsNothing);
     });
   });
 

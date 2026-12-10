@@ -44,7 +44,7 @@ final yzBolumHaberleriProvider =
     FutureProvider.family<List<YzHaber>, int?>((ref, baslikNo) {
   return ref
       .read(yzDeposuProvider)
-      .bolumHaberleri(baslikNo: baslikNo, limit: baslikNo == null ? 24 : 12);
+      .bolumHaberleri(baslikNo: baslikNo, limit: baslikNo == null ? 80 : 12);
 });
 
 /// OKUR TARAFI — haberin bölümde bağlandığı başlık (haber sayfasındaki

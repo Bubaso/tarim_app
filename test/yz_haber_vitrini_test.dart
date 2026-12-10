@@ -45,6 +45,12 @@ List<YzHaber> _haberler(int baslikNo, int n) => [
         ),
     ];
 
+/// Genel bir başlığa (§23 Türkiye'de durum) bağlı, eski tarihli haber.
+YzHaber _genel(String id, String baslik) => YzHaber(
+      NewsArticle(id: id, title: baslik, content: '', createdAt: DateTime(2026, 11, 1), sourceName: 'Tarım Portalı'),
+      23,
+    );
+
 Widget _uygulama(Widget cocuk, {required Future<List<YzHaber>> Function(int? no) haber}) => ProviderScope(
       overrides: [
         // Merkezdeki atlas (27 Kas 2026): haber sorgusu ağa çıkmasın.
@@ -190,38 +196,35 @@ void main() {
       expect(find.byKey(const ValueKey('yz-haber-etiketi')), findsNothing);
     });
 
-    testWidgets('merkez: manşet düzeni, ızgara yok, "Tüm haberler" yerinde açıyor · $ad', (t) async {
+    testWidgets('merkez: haberler başlık başlık; grupta bir sıra, fazlası yerinde açılıyor · $ad', (t) async {
       await _boyut(t, olcu);
-      final hepsi = _haberler(15, 10);
+      // On haber §15'te, üçü genel başlıkta (§23): ikisinde teknoloji geçiyor
+      // (uydu → uzaktan algılama), biri hiçbirine girmiyor → "Dijital tarım".
+      final hepsi = [
+        ..._haberler(15, 10),
+        _genel('g1', 'Uydu verisiyle rekolte ölçümü yayımlandı'),
+        _genel('g2', 'Yeni uydu görüntüleri paylaşıldı'),
+        _genel('g3', 'Kooperatif yeni üyelerini tanıttı'),
+      ];
       await t.pumpWidget(_uygulama(const YzMerkezEkrani(), haber: (no) async => no == null ? hepsi : const []));
       await _sonaGit(t, const ValueKey('yz-merkez-haberleri'));
       expect(t.takeException(), isNull);
       expect(find.text('Son haberler'), findsOneWidget);
-      // Masaüstü: manşet + 3 yan haber. Telefon: manşet + 4 küçük kart.
-      final gorunen = telefon ? 5 : 4;
-      for (var i = 0; i < gorunen; i++) {
-        expect(_haberBasligi(i), findsOneWidget, reason: 'haber $i');
+      final orman = find.byKey(const ValueKey('yz-haber-grubu-b15'));
+      expect(orman, findsOneWidget);
+      expect(find.descendant(of: orman, matching: find.text(yzBaslik(15)!.tr)), findsOneWidget);
+      expect(find.descendant(of: orman, matching: find.text('10 haber')), findsOneWidget);
+      expect(yzHaberGrubu(hepsi[10]).anahtar, 'tuzaktan');
+      expect(find.byKey(const ValueKey('yz-haber-grubu-tuzaktan')), findsOneWidget);
+      expect(find.byKey(const ValueKey('yz-haber-grubu-dijital')), findsOneWidget);
+      expect(find.text('Dijital tarım'), findsOneWidget);
+      final sutun = olcu.width >= 900 ? 4 : 2;
+      for (var i = 0; i < 10; i++) {
+        expect(_haberBasligi(i), i < sutun ? findsOneWidget : findsNothing, reason: 'haber $i');
       }
-      expect(_haberBasligi(gorunen), findsNothing, reason: 'altında ızgara yok');
-      final manset = t.getRect(_haberBasligi(0));
-      if (telefon) {
-        // Manşetin altında iki sütunlu küçük kartlar.
-        expect(t.getRect(_haberBasligi(1)).top, greaterThan(manset.bottom));
-        expect(t.getRect(_haberBasligi(1)).top, closeTo(t.getRect(_haberBasligi(2)).top, 0.5));
-        expect(t.getRect(_haberBasligi(3)).top, closeTo(t.getRect(_haberBasligi(4)).top, 0.5));
-      } else {
-        // Yan haberler manşetin sağında, alt alta.
-        for (var i = 1; i < 4; i++) {
-          expect(t.getRect(_haberBasligi(i)).left, greaterThan(manset.right));
-        }
-      }
-      // Kart içinde başlığın adı düz yazı: ikinci bir dokunma hedefi yok.
-      // (Vitrindeki tek InkWell "Tüm haberler" düğmesinin kendisi.)
-      expect(find.descendant(of: find.byType(YzHaberVitrini), matching: find.byType(InkWell)), findsOneWidget);
-      final tum = find.text('Tüm haberler (10) →');
-      expect(tum, findsOneWidget);
-      await t.ensureVisible(tum);
-      await t.tap(tum);
+      final daha = find.text('${10 - sutun} haber daha →');
+      await t.ensureVisible(daha);
+      await t.tap(daha);
       await t.pumpAndSettle();
       expect(t.takeException(), isNull);
       for (var i = 0; i < 10; i++) {

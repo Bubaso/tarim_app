@@ -28,11 +28,13 @@ import 'package:tarim_app/features/yapay_zeka/presentation/yz_sahadan_tam_ekran.
 import 'package:tarim_app/features/yapay_zeka/presentation/yz_sekme_basligi.dart';
 import 'package:tarim_app/features/yapay_zeka/presentation/yz_yollar.dart';
 import 'package:tarim_app/features/yapay_zeka/yz_providers.dart';
+import 'package:tarim_app/features/yakit/data/mazot_sinirlar.dart';
+import 'package:tarim_app/features/yakit/providers/mazot_providers.dart' show mazotSinirlariProvider;
 
 // ══════════════════════════════════════════════════════════════════════════
 //  Sahadan galerisi (25 Kasım 2026)
 // ──────────────────────────────────────────────────────────────────────────
-//  · Kayıt: sekiz kare (A-H), künye ve kaynak iki dilde, dosya diskte;
+//  · Kayıt: 29 kare (A-Z, AA-AC), künye ve kaynak iki dilde, dosya diskte;
 //    başlık içindeki kare (D §3, E §7, F §15) gorseller.json'la aynı dosya
 //    ve künye; D ve E yer paragrafının hemen ardında, iki dilde.
 //  · Rota: "sahadan" bir başlık sanılmıyor; sekme "Sahadan | Tarım Portalı".
@@ -55,7 +57,11 @@ YzHaber _haber(String id, String baslik, {DateTime? gun}) => YzHaber(
       20,
     );
 
+/// İl sınırları diskten, eşzamanlı: varlık testte zaman uyumsuz yükleniyor.
+final MazotSinirlar _sinirlar = MazotSinirlar.coz(File('assets/harita/iller.json').readAsStringSync());
+
 List<Override> get _saglayicilar => [
+      mazotSinirlariProvider.overrideWith((ref) async => _sinirlar),
       yzAtlasHaberleriProvider.overrideWith((ref) async => const <YzHaber>[]),
       yzBolumHaberleriProvider.overrideWith((ref, no) async => const <YzHaber>[]),
       yzDizinEklenenlerProvider.overrideWith((ref) async => const <YzDizinKaydi>[]),
@@ -112,10 +118,11 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('kayıt', () {
-    test('sekiz kare A-H sırasıyla; künye ve kaynak iki dilde; dosya diskte', () {
-      expect(kYzSahadan.map((k) => k.harf).join(), 'ABCDEFGH');
-      expect(kYzSahadan.map((k) => k.kimlik).toSet().length, 8);
-      expect(kYzSahadan.map((k) => k.adres).toSet().length, 8, reason: 'çift dosya yok');
+    test('29 kare A-Z, AA-AC sırasıyla; künye ve kaynak iki dilde; dosya diskte', () {
+      expect(kYzSahadan.map((k) => k.harf).join(','),
+          'A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,AA,AB,AC');
+      expect(kYzSahadan.map((k) => k.kimlik).toSet().length, 29);
+      expect(kYzSahadan.map((k) => k.adres).toSet().length, 29, reason: 'çift dosya yok');
       for (final k in kYzSahadan) {
         expect(File('web${k.adres}').existsSync(), isTrue, reason: k.adres);
         expect(k.kunyeTr.trim(), isNotEmpty);
@@ -145,9 +152,9 @@ void main() {
       }
     });
 
-    test('başlık içinde de duran kareler (D, E, F) gorseller kaydıyla aynı dosya ve künye', () {
+    test('başlık içinde de duran kareler (D, E, F, AA, AB, AC) gorseller kaydıyla aynı dosya ve künye', () {
       final metinde = [for (final k in kYzSahadan) if (k.metinde) k.harf];
-      expect(metinde, ['D', 'E', 'F']);
+      expect(metinde, ['D', 'E', 'F', 'AA', 'AB', 'AC']);
       for (final k in kYzSahadan.where((k) => k.metinde)) {
         final g = kYzGorseller[k.kimlik]!;
         expect(k.adres, g.adres);
@@ -161,14 +168,18 @@ void main() {
       }
     });
 
-    test('il ve plaka: E ilsiz; plakalar ızgarayla aynı', () {
+    test('il ve plaka: E ve AB ilsiz; plakalar ızgarayla aynı', () {
       expect(_kare('E').il, isNull);
       expect(_kare('E').plaka, isNull);
+      expect(_kare('AB').il, isNull);
       for (final k in kYzSahadan.where((k) => k.il != null)) {
         expect(kYzAtlasAdlarTr[k.il!], k.plaka, reason: k.harf);
       }
       expect({for (final k in kYzSahadan) k.harf: k.plaka},
-          {'A': 41, 'B': 41, 'C': 23, 'D': 40, 'E': null, 'F': 1, 'G': 18, 'H': 7});
+          {'A': 41, 'B': 41, 'C': 23, 'D': 40, 'E': null, 'F': 1, 'G': 18, 'H': 7,
+           'I': 42, 'J': 72, 'K': 16, 'L': 4, 'M': 50, 'N': 27, 'O': 44, 'P': 76, 'Q': 6,
+           'R': 33, 'S': 24, 'T': 7, 'U': 60, 'V': 32, 'W': 17, 'X': 45, 'Y': 9, 'Z': 1,
+           'AA': 38, 'AB': null, 'AC': 36});
     });
   });
 
@@ -272,7 +283,7 @@ void main() {
           expect(
               yzSahadanAciklamasi(false),
               "Türkiye'de dijital tarımın sahadan fotoğrafları; her biri yayımlayan kurumun künyesi ve kaynağıyla.");
-          expect(find.text(en ? 'Open the source ↗' : 'Kaynağı aç ↗'), findsNWidgets(8));
+          expect(find.text(en ? 'Open the source ↗' : 'Kaynağı aç ↗'), findsNWidgets(kYzSahadan.length));
           for (final k in kYzSahadan) {
             final kart = find.byKey(ValueKey('yz-sahadan-kare-${k.harf}'));
             expect(kart, findsOneWidget);
@@ -329,28 +340,28 @@ void main() {
         await t.pumpAndSettle();
         expect(t.takeException(), isNull);
         expect(find.byType(YzSahadanTamEkran), findsOneWidget);
-        expect(find.text('2 / 8'), findsOneWidget);
+        expect(find.text('2 / 29'), findsOneWidget);
         final kunye = find.byKey(const ValueKey('yz-sahadan-tam-kunye'));
         expect(find.descendant(of: kunye, matching: find.text(_kare('B').kunyeTr)), findsOneWidget);
         expect(find.descendant(of: kunye, matching: find.text(_kare('B').kaynakTr)), findsOneWidget);
         expect(find.byKey(const ValueKey('yz-sahadan-tam-kaynak')), findsOneWidget);
         await t.tap(find.byTooltip('Sonraki'));
         await t.pumpAndSettle();
-        expect(find.text('3 / 8'), findsOneWidget);
+        expect(find.text('3 / 29'), findsOneWidget);
         expect(find.descendant(of: kunye, matching: find.text(_kare('C').kaynakTr)), findsOneWidget);
         await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
         await t.pumpAndSettle();
-        expect(find.text('4 / 8'), findsOneWidget);
+        expect(find.text('4 / 29'), findsOneWidget);
         await t.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
         await t.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
         await t.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
         await t.pumpAndSettle();
-        expect(find.text('1 / 8'), findsOneWidget);
+        expect(find.text('1 / 29'), findsOneWidget);
         expect(find.byTooltip('Önceki'), findsNothing, reason: 'ilk karede geri oku yok');
         // Yana kaydırma da geziyor (sola çekmek ileri).
         await t.drag(find.byType(InteractiveViewer), const Offset(-200, 0));
         await t.pumpAndSettle();
-        expect(find.text('2 / 8'), findsOneWidget);
+        expect(find.text('2 / 29'), findsOneWidget);
         await t.sendKeyEvent(LogicalKeyboardKey.escape);
         await t.pumpAndSettle();
         expect(find.byType(YzSahadanTamEkran), findsNothing);
@@ -362,12 +373,12 @@ void main() {
       await _boyut(t, const Size(1280, 900));
       await t.pumpWidget(_uygulama(const YzSahadanEkrani(), dil: 'en'));
       await t.pumpAndSettle();
-      final foto = find.byKey(const ValueKey('yz-sahadan-foto-H'));
+      final foto = find.byKey(const ValueKey('yz-sahadan-foto-AC'));
       await t.ensureVisible(foto);
       await t.pumpAndSettle();
       await t.tap(foto);
       await t.pumpAndSettle();
-      expect(find.text('8 / 8'), findsOneWidget);
+      expect(find.text('29 / 29'), findsOneWidget);
       expect(find.text('Open the source ↗'), findsWidgets);
       expect(find.byTooltip('Next'), findsNothing);
       expect(find.byTooltip('Previous'), findsOneWidget);
@@ -446,18 +457,19 @@ void main() {
   });
 
   group('atlas', () {
-    test('ili olan her kare o ilin "Fotoğraf" kaydı; E atlasta yok', () {
+    test('ili olan her kare o ilin "Fotoğraf" kaydı; E ve AB atlasta yok', () {
       for (final en in [false, true]) {
         final k = yzAtlasKayitlari(en: en);
         expect(k[41]!.foto.map((f) => f.harf), ['A', 'B']);
         expect(k[23]!.foto.map((f) => f.harf), ['C']);
         expect(k[40]!.foto.map((f) => f.harf), ['D']);
-        expect(k[1]!.foto.map((f) => f.harf), ['F']);
+        expect(k[1]!.foto.map((f) => f.harf), ['F', 'Z']);
         expect(k[18]!.foto.map((f) => f.harf), ['G']);
-        expect(k[7]!.foto.map((f) => f.harf), ['H']);
+        expect(k[7]!.foto.map((f) => f.harf), ['H', 'T']);
         final hepsi = [for (final x in k.values) ...x.foto];
-        expect(hepsi.length, 7);
+        expect(hepsi.length, 27);
         expect(hepsi.map((f) => f.harf), isNot(contains('E')));
+        expect(hepsi.map((f) => f.harf), isNot(contains('AB')));
         // Kayıt sayısına giriyor (hücrenin rengi).
         expect(k[23]!.sayi, k[23]!.dosya.length + k[23]!.dizin.length + 1);
       }
@@ -563,6 +575,7 @@ void main() {
         GoRoute(path: yzSahadanPath, builder: (c, s) => const YzSahadanEkrani()),
       ]);
       await t.pumpWidget(_yonlendirici(r, saglayicilar: [
+        mazotSinirlariProvider.overrideWith((ref) async => _sinirlar),
         yzAtlasHaberleriProvider.overrideWith((ref) async => const <YzHaber>[]),
         yzBolumHaberleriProvider.overrideWith((ref, no) async =>
             no == null ? [_haber('m1', 'Merkez haberi', gun: DateTime(2026, 11, 21))] : const <YzHaber>[]),

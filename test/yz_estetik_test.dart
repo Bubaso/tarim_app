@@ -13,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tarim_app/features/yapay_zeka/data/yz_deposu.dart';
 import 'package:tarim_app/features/yapay_zeka/data/yz_iskelet.g.dart';
 import 'package:tarim_app/features/yapay_zeka/data/yz_karo_gorselleri.g.dart';
+import 'package:tarim_app/features/yapay_zeka/data/yz_teknoloji.g.dart';
 import 'package:tarim_app/features/yapay_zeka/presentation/yz_atlas_ekrani.dart' show yzAtlasRengi, kYzAtlasAcik;
 import 'package:tarim_app/features/yapay_zeka/presentation/yz_atlas_veri.dart' show yzAtlasHaberleriProvider;
 import 'package:tarim_app/features/yapay_zeka/presentation/yz_harita.dart';
@@ -53,7 +54,10 @@ GoRouter _yonlendirici() => GoRouter(initialLocation: yzPath, routes: [
       GoRoute(
         path: yzPath,
         builder: (c, s) => const YzMerkezEkrani(),
-        routes: [GoRoute(path: ':slug', builder: (c, s) => Scaffold(body: Text('hedef ${s.uri}')))],
+        routes: [
+          GoRoute(path: 'teknoloji/:kod', builder: (c, s) => Scaffold(body: Text('hedef ${s.uri}'))),
+          GoRoute(path: ':slug', builder: (c, s) => Scaffold(body: Text('hedef ${s.uri}'))),
+        ],
       ),
     ]);
 
@@ -162,7 +166,7 @@ void main() {
         expect(_karoZemini(t, 'Toprak ve arazi'), kYzGrupTonlari['surec']!.zemin);
         expect(_karoZemini(t, 'Hayvancılık'), kYzGrupTonlari['alan']!.zemin);
         expect(_karoZemini(t, 'Riskler ve sınırlar'), kYzGrupTonlari['elestiri']!.zemin);
-        expect(_karoZemini(t, 'Sözlük'), YzRenk.yuzey);
+        expect(_karoZemini(t, 'Sözlük'), kYzGrupTonlari['basvuru']!.zemin);
         // Grubun adı ve kaç başlık olduğu.
         final takvim = kYzBasliklar.where((b) => b.katman == 'surec').length;
         expect(find.text('$takvim başlık'), findsOneWidget);
@@ -206,50 +210,48 @@ void main() {
       await t.pumpAndSettle();
     });
 
-    testWidgets('kapak yüklenemezse (testte gerçek ağ 400) hiçbir şey çizmiyor', (t) async {
+    testWidgets('kapakta uydu haritası yok (kullanıcı, 10 Aralık 2026), GIBS yanıt verse de', (t) async {
       _boyut(t, 1440, 900);
+      _sahteGibs();
       await t.pumpWidget(_uygulama());
       await t.pumpAndSettle();
       expect(find.byKey(const ValueKey('yz-uzaydan-kapak')), findsNothing);
+      expect(find.byKey(const ValueKey('yz-teknoloji-bandi')), findsNothing, reason: 'çip bandı da yok');
       expect(t.takeException(), isNull);
     });
 
     for (final dil in const ['tr', 'en']) {
-      testWidgets('kapak · $dil · masaüstünde başlığın sağında, künye ve kaynak; dokununca §19 Ne yapıyor', (t) async {
+      testWidgets('teknolojiler · $dil · Eleştirel bakışın altında dokuz karo; dokununca teknoloji sayfası', (t) async {
         _boyut(t, 1440, 900);
-        _sahteGibs();
         final r = _yonlendirici();
         await t.pumpWidget(_uygulama(dil: dil, yonlendirici: r));
         await t.pumpAndSettle();
-        final kapak = find.byKey(const ValueKey('yz-uzaydan-kapak'));
-        expect(kapak, findsOneWidget);
         final en = dil == 'en';
-        expect(find.text(yzUzaydanKaynagi(en)), findsOneWidget);
-        expect(find.textContaining(en ? 'MODIS (Terra) vegetation index' : 'MODIS (Terra) bitki örtüsü endeksi'),
-            findsOneWidget);
-        final baslik = t.getRect(find.text(en ? kYzAdEn : kYzAdTr));
-        final k = t.getRect(kapak);
-        expect(k.left, greaterThan(baslik.left + 500), reason: 'yazının sağında');
-        expect(k.top, lessThan(baslik.bottom + 200));
-        await t.tap(find.text(en ? 'Slide through the last 12 months' : 'Son 12 ayı kaydırarak inceleyin'));
+        final grup = find.byKey(const ValueKey('yz-teknoloji-grubu'));
+        expect(grup, findsOneWidget);
+        expect(find.descendant(of: grup, matching: find.byType(YzTeknolojiKarosu)), findsNWidgets(9));
+        final elestiri = t.getRect(find.widgetWithText(YzBaslikKarosu, en ? 'Risks and limits' : 'Riskler ve sınırlar'));
+        final sozluk = t.getRect(find.widgetWithText(YzBaslikKarosu, en ? 'Glossary' : 'Sözlük'));
+        final g = t.getRect(grup);
+        expect(g.top, greaterThan(elestiri.bottom));
+        expect(g.bottom, lessThan(sozluk.top));
+        // Özet: sayfanın giriş paragrafının ilk cümlesi, harfi harfine.
+        final giris = yzTeknolojiGirisCumlesi('goruntu', en);
+        expect(giris, isNotEmpty);
+        expect(kYzTeknolojiMetinleri['goruntu']!.metin(en).replaceAll('**', ''), contains(giris));
+        final karo = find.byKey(const ValueKey('yz-teknoloji-karo-goruntu'));
+        await t.ensureVisible(karo);
         await t.pumpAndSettle();
-        expect(find.text('hedef ${yzKapakHaritaAdresi(en)}'), findsOneWidget);
-        expect(yzKapakHaritaAdresi(en),
-            '/yapay-zeka-dijital-tarim/uydu-ve-uzaktan-algilama?bolum=${en ? 'what-it-does' : 'ne-yapiyor'}');
+        await t.tap(karo);
+        await t.pumpAndSettle();
+        expect(find.text('hedef ${yzTeknolojiPath('goruntu')}'), findsOneWidget);
       });
     }
 
-    testWidgets('kapak · telefonda giriş yazısının altında, taşmadan', (t) async {
-      _boyut(t, 375, 812);
-      _sahteGibs();
-      await t.pumpWidget(_uygulama());
-      await t.pumpAndSettle();
-      expect(t.takeException(), isNull);
-      final kapak = t.getRect(find.byKey(const ValueKey('yz-uzaydan-kapak')));
-      final baslik = t.getRect(find.text(kYzAdTr));
-      expect(kapak.top, greaterThan(baslik.bottom));
-      expect(kapak.left, 16);
-      expect(kapak.right, lessThanOrEqualTo(375 - 16 + 0.01));
+    test('teknoloji karolarının hepsinin görseli var', () {
+      for (final kod in kYzTeknoloji.keys) {
+        expect(yzTeknolojiGorselBasligi(kod), isNotNull, reason: kod);
+      }
     });
   });
 }
