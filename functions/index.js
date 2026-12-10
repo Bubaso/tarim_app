@@ -137,6 +137,40 @@ function kunyeBloku(kunye, article, isEn) {
     return { url, ad, ek, baslik };
   };
 
+  const digerleri = (kunye && Array.isArray(kunye.digerleri) ? kunye.digerleri : [])
+    .map(satir)
+    .filter(Boolean);
+  const liste = () =>
+    '<ul>' +
+    digerleri
+      .map(
+        (d) =>
+          `<li><a href="${escapeHtml(d.url)}" rel="noopener">${escapeHtml(d.ad)}</a>` +
+          `${d.ek ? ` · ${d.ek}` : ''}${d.baslik ? `: ${escapeHtml(d.baslik)}` : ''}</li>`,
+      )
+      .join('') +
+    '</ul>';
+
+  // Haber türleri (Faz 3, 20261210160000_haber_turleri.sql): tarihli ek
+  // almış haberde güncelleme anı; derlemede tek kaynak yok, derlenen
+  // kaynakların hepsi listelenir.
+  const guncelleme = kunye && kunye.guncellendi
+    ? `<p>${isEn ? 'Updated' : 'Güncellendi'}: <time datetime="${escapeHtml(kunye.guncellendi)}">` +
+      `${escapeHtml(kunyeZamani({ zaman: kunye.guncellendi, saat_kesin: true }, isEn))}</time></p>`
+    : '';
+  if (kunye && kunye.tur === 'derleme' && !kunye.kaynak && digerleri.length) {
+    return (
+      '<section class="kunye">' +
+      guncelleme +
+      `<h2>${isEn ? 'Compiled from' : 'Derlenen kaynaklar'}</h2>` +
+      `<p>${isEn
+        ? `This roundup brings together reports from ${digerleri.length} outlets.`
+        : `Bu haber ${digerleri.length} yayının haberlerinden derlendi.`}</p>` +
+      liste() +
+      '</section>'
+    );
+  }
+
   let ana = kunye && kunye.kaynak ? satir(kunye.kaynak) : null;
   if (!ana) {
     const url = kunyeAdresi(article.source_url);
@@ -152,7 +186,7 @@ function kunyeBloku(kunye, article, isEn) {
   }
   if (!ana) return '';
 
-  const parcalar = [`<h2>${isEn ? 'Source' : 'Kaynak'}</h2>`];
+  const parcalar = [guncelleme, `<h2>${isEn ? 'Source' : 'Kaynak'}</h2>`];
   const anaBaglanti = escapeHtml(
     ana.baslik || (isEn ? 'Read the original' : 'Haberi kaynağında oku'),
   );
@@ -161,22 +195,9 @@ function kunyeBloku(kunye, article, isEn) {
       `<a href="${escapeHtml(ana.url)}" rel="noopener">${anaBaglanti}</a></p>`,
   );
 
-  const digerleri = (kunye && Array.isArray(kunye.digerleri) ? kunye.digerleri : [])
-    .map(satir)
-    .filter(Boolean);
   if (digerleri.length) {
     parcalar.push(`<h3>${isEn ? 'Also reported by' : 'Aynı haberi verenler'}</h3>`);
-    parcalar.push(
-      '<ul>' +
-        digerleri
-          .map(
-            (d) =>
-              `<li><a href="${escapeHtml(d.url)}" rel="noopener">${escapeHtml(d.ad)}</a>` +
-              `${d.ek ? ` · ${d.ek}` : ''}${d.baslik ? `: ${escapeHtml(d.baslik)}` : ''}</li>`,
-          )
-          .join('') +
-        '</ul>',
-    );
+    parcalar.push(liste());
   }
   return `<section class="kunye">${parcalar.join('')}</section>`;
 }
@@ -810,7 +831,9 @@ function jsonLd(article, url, title, description, image, isEn = false, bodyText 
     // "bu haberin metni yok" demek olurdu.
     articleBody: bodyText || undefined,
     datePublished: article.created_at ?? undefined,
-    dateModified: article.created_at ?? undefined,
+    // Tarihli ek almış haberde ekin anı (Faz 3 · haber türleri; künye
+    // işlevinden gelir, `article.guncellendi` olarak iliştirilir).
+    dateModified: article.guncellendi ?? article.created_at ?? undefined,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     publisher: {
       '@type': 'Organization',
@@ -905,6 +928,9 @@ export const ogRenderer = onRequest(
         supabaseGet(`rpc/haber_kunyesi?p_id=${id}`).catch(() => null),
       ]);
       const article = Array.isArray(rows) ? rows[0] : null;
+      if (article && kunyeVerisi && kunyeVerisi.guncellendi) {
+        article.guncellendi = kunyeVerisi.guncellendi;
+      }
 
       // ── Yayında olmayan haber ────────────────────────────────────────
       //

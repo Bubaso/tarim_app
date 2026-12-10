@@ -178,6 +178,14 @@ class NewsArticle {
   /// o kural, modelin alanı doldurmayı unuttuğu haberi de kısa sayardı.
   bool get isBrief => articleFormat == 'kisa';
 
+  /// Haber türü (Faz 3): `'haber'` ya da `'derleme'`. Derleme birçok
+  /// kaynağın tek habere toplanmışı; meta satırı kaynak adları yerine
+  /// "Derleme" yazar, kaynaklar künyede. Hat yazar, uygulama yazmaz
+  /// (toJson'da yok).
+  final String? haberTuru;
+
+  bool get isDerleme => haberTuru == 'derleme';
+
   NewsArticle({
     required this.id,
     required this.title,
@@ -230,6 +238,7 @@ class NewsArticle {
     this.chartData,
     this.chartDataEn,
     this.articleFormat,
+    this.haberTuru,
   });
 
   factory NewsArticle.fromJson(Map<String, dynamic> json) {
@@ -318,6 +327,7 @@ class NewsArticle {
       chartData: json['chart_data'] as Map<String, dynamic>?,
       chartDataEn: json['chart_data_en'] as Map<String, dynamic>?,
       articleFormat: json['article_format']?.toString(),
+      haberTuru: json['haber_turu']?.toString(),
     );
   }
 
@@ -424,6 +434,7 @@ class NewsArticle {
     Map<String, dynamic>? chartData,
     Map<String, dynamic>? chartDataEn,
     String? articleFormat,
+    String? haberTuru,
   }) {
     return NewsArticle(
       id: id ?? this.id,
@@ -466,6 +477,7 @@ class NewsArticle {
       chartData: chartData ?? this.chartData,
       chartDataEn: chartDataEn ?? this.chartDataEn,
       articleFormat: articleFormat ?? this.articleFormat,
+      haberTuru: haberTuru ?? this.haberTuru,
       sadakat: sadakat ?? this.sadakat,
     );
   }

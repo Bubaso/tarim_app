@@ -92,4 +92,37 @@ void main() {
       expect(k.kaynak!.ad, 'İmece Gazetesi');
     });
   });
+
+  group('haber türleri', () {
+    final derleme = HaberKunyesi.fromJson({
+      'tur': 'derleme',
+      'guncellendi': '2026-12-10T00:40:27.852586+00:00',
+      'kaynak': null,
+      'digerleri': [
+        {'ad': 'Muğla Gazetesi', 'url': 'https://mugla.example/a', 'zaman': '2026-12-08T09:20:58+00:00', 'saat_kesin': true},
+        {'ad': 'Aba Medya', 'url': 'https://aba.example/b'},
+      ],
+    });
+
+    test('derleme: tek kaynak yok, satırdaki ad listesi künyeye girmez', () {
+      expect(derleme.derleme, isTrue);
+      expect(derleme.digerleri.length, 2);
+      final y = derleme.yedekle(
+          kaynakAdi: 'Aba Medya, Muğla Gazetesi', kaynakUrl: 'https://aba.example/b');
+      expect(y.kaynak, isNull);
+      expect(y.derleme, isTrue);
+      expect(y.guncellendi, isNotNull);
+    });
+
+    test('güncelleme damgası TSİ ile yazılır', () {
+      expect(tarihSaat(derleme.guncellendi!, saatKesin: true, isEn: false),
+          '10 Aralık 2026, 03.40');
+    });
+
+    test('tür alanı yoksa düz haber', () {
+      final h = HaberKunyesi.fromJson({'kaynak': null, 'digerleri': []});
+      expect(h.derleme, isFalse);
+      expect(h.guncellendi, isNull);
+    });
+  });
 }

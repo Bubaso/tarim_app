@@ -127,18 +127,45 @@ class _HaberKunyesiKartiState extends State<HaberKunyesiKarti> {
       kaynaktaYayin: widget.kaynaktaYayin,
     );
     final ana = k.kaynak;
-    if (ana == null) return const SizedBox.shrink();
+    final derleme = k.derleme && ana == null && k.digerleri.isNotEmpty;
+    if (ana == null && !derleme) return const SizedBox.shrink();
     final isEn = widget.isEn;
+    final guncellendi = k.guncellendi;
+    final not = GoogleFonts.inter(fontSize: 13, height: 1.45, color: widget.subtle);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Divider(height: 1, thickness: 1, color: widget.cizgi),
         const SizedBox(height: 22),
-        Text(isEn ? 'SOURCE' : 'KAYNAK', style: _etiket()),
-        const SizedBox(height: 10),
-        _anaSatir(ana),
-        if (k.digerleri.isNotEmpty) ...[
+        if (guncellendi != null) ...[
+          // Ekin kendisi gövdenin sonunda, tarihli ara başlıkla duruyor.
+          Text(
+            '${isEn ? 'Updated' : 'Güncellendi'}: '
+            '${tarihSaat(guncellendi, saatKesin: true, isEn: isEn)}',
+            style: not,
+          ),
+          const SizedBox(height: 18),
+        ],
+        if (derleme) ...[
+          Text(isEn ? 'COMPILED FROM' : 'DERLENEN KAYNAKLAR', style: _etiket()),
+          const SizedBox(height: 8),
+          Text(
+            isEn
+                ? 'This roundup brings together reports from '
+                    '${k.digerleri.length} outlets.'
+                : 'Bu haber ${k.digerleri.length} yayının haberlerinden '
+                    'derlendi.',
+            style: not,
+          ),
+          const SizedBox(height: 4),
+          for (final d in k.digerleri) _otekiSatir(d),
+        ] else ...[
+          Text(isEn ? 'SOURCE' : 'KAYNAK', style: _etiket()),
+          const SizedBox(height: 10),
+          _anaSatir(ana!),
+        ],
+        if (!derleme && k.digerleri.isNotEmpty) ...[
           const SizedBox(height: 26),
           Text(isEn ? 'ALSO REPORTED BY' : 'AYNI HABERİ VERENLER',
               style: _etiket()),

@@ -559,7 +559,11 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
                               Expanded(
                                 child: _MetaRow(
                                   hasSource:    hasSource,
-                                  sourceName:   article.sourceName ?? '',
+                                  // Derlemede kaynak adları künyede; burada
+                                  // altı yayının adı yan yana dizilmez.
+                                  sourceName:   article.isDerleme
+                                      ? (isEn ? 'Roundup' : 'Derleme')
+                                      : article.sourceName ?? '',
                                   formattedDate: formattedDate,
                                   readLabel:    readLabel,
                                   accent:       accent,

@@ -98,7 +98,7 @@ class HomeRepository {
       'is_hero,hero_order,spot,spot_en,is_breaking,breaking_notified_at,'
       'hero_pinned_at,source_chars,source_depth,extraction_method,'
       'article_format,published_at,story_image_url,thumb_image_url,'
-      'image_lqip,rejection_reason,'
+      'image_lqip,rejection_reason,haber_turu,'
       'rejected_at,source_modified_at,source_drift,scheduled_at,turkiye_pin,'
       // Ses sütunları KALDIRILDI (15 Kasım 2026). Özellik hiçbir ekranda
       // okunmuyordu, `article-audios` kovası boştu ve üreten fonksiyon beş

@@ -13,6 +13,10 @@ import 'package:intl/intl.dart';
 //  ve kaynakta yayımlandığı günle kuruluyor (`yedekle`). Okur iki durumda da
 //  haberin nereden geldiğini görüyor.
 //
+//  Haber türleri (Faz 3, 20261210160000_haber_turleri.sql): cevap türü de
+//  taşıyor. Derlemede tek bir "kaynak" yok; `digerleri` muhabire giden
+//  kaynakların hepsi. Tarihli ek almış haberde `guncellendi` eki anı.
+//
 //  Bu dosyayı yalnız erteli künye paketi içe aktarıyor; ilk yüke girmiyor.
 // ══════════════════════════════════════════════════════════════════════════
 
@@ -62,12 +66,23 @@ class KunyeKaynagi {
 
 /// Bir haberin künyesi.
 class HaberKunyesi {
-  const HaberKunyesi({this.kaynak, this.digerleri = const []});
+  const HaberKunyesi({
+    this.kaynak,
+    this.digerleri = const [],
+    this.derleme = false,
+    this.guncellendi,
+  });
 
   final KunyeKaynagi? kaynak;
 
   /// Aynı olayı veren öteki yayınlar; resmî olanlar başta, sonra saat sırası.
   final List<KunyeKaynagi> digerleri;
+
+  /// Birçok kaynaktan derlenmiş haber: [digerleri] derlenen kaynaklar.
+  final bool derleme;
+
+  /// Habere tarihli ek yazıldığı an (UTC); ek yoksa null.
+  final DateTime? guncellendi;
 
   bool get bos => kaynak == null && digerleri.isEmpty;
 
@@ -79,6 +94,9 @@ class HaberKunyesi {
       digerleri: liste is List
           ? liste.map(KunyeKaynagi.fromJson).whereType<KunyeKaynagi>().toList()
           : const [],
+      derleme: ham['tur'] == 'derleme',
+      guncellendi:
+          DateTime.tryParse((ham['guncellendi'] ?? '').toString())?.toUtc(),
     );
   }
 
@@ -91,7 +109,8 @@ class HaberKunyesi {
     required String? kaynakUrl,
     DateTime? kaynaktaYayin,
   }) {
-    if (kaynak != null) return this;
+    // Derlemenin tek kaynağı yok: satırdaki ad listesi künye yerine geçmez.
+    if (kaynak != null || (derleme && digerleri.isNotEmpty)) return this;
     final ad = (kaynakAdi ?? '').trim();
     final url = (kaynakUrl ?? '').trim();
     if (!_webAdresi(url)) return this;
@@ -107,6 +126,8 @@ class HaberKunyesi {
         resmi: _resmiMi(url),
       ),
       digerleri: digerleri,
+      derleme: derleme,
+      guncellendi: guncellendi,
     );
   }
 }
@@ -133,11 +154,16 @@ DateTime _tsi(DateTime z) => z.toUtc().add(const Duration(hours: 3));
 String kunyeZamani(KunyeKaynagi k, {required bool isEn}) {
   final z = k.zaman;
   if (z == null) return '';
+  return tarihSaat(z, saatKesin: k.saatKesin, isEn: isEn);
+}
+
+/// [kunyeZamani]'nin genel hâli; güncelleme damgası da bununla yazılır.
+String tarihSaat(DateTime z, {required bool saatKesin, required bool isEn}) {
   final t = _tsi(z);
   final gun = isEn
       ? DateFormat('MMMM d, y', 'en_US').format(t)
       : DateFormat('d MMMM y', 'tr_TR').format(t);
-  if (!k.saatKesin) return gun;
+  if (!saatKesin) return gun;
   final saat = isEn
       ? DateFormat('HH:mm', 'en_US').format(t)
       : DateFormat('HH.mm', 'tr_TR').format(t);
