@@ -2132,3 +2132,80 @@ başlık içindeyse `gorseller.json` kaydı ve `[[gorsel:…]]` yönergesi de
 Ağırlık: ilk yüke yalnız adres ve ad sabitleri (`yz_yollar.dart`), sekme adının
 bir dalı ve bir rota girdi; galeri, kareler ve görüntüleyici erteli
 (`yz_erteli_test.dart`).
+
+## Atlas ve Sahadan güncelleme taraması · 11-12 Aralık 2026 (`e729e02`, `d25b6b7` ve sonrası)
+
+Kullanıcının isteği: iki bölüm "oldukça tutarlı, zengin ve güncel durumu azami
+surette yansıtan" bölümler olsun; en üst seviyede güncelleme taraması, bulunan
+her şey gereken yere. 81 il, yedi coğrafi bölge + Güneydoğu olarak sekiz ayrı
+tarama ajanına bölündü; ilk turda boş kalan 20 il için iki ajanlı ikinci tur
+koştu. Ortak yönerge: il tarım müdürlükleri (2025 faaliyet raporları en verimli
+kaynak çıktı), kalkınma ajansları ve bölge kalkınma idareleri (GAP, DAP, DOKAP,
+KOP), büyükşehir ve il belediyeleri, üniversiteler, TAGEM enstitüleri; robots.txt
+ve site koşullarına uyuldu, genel bir istemci adıyla erişildi.
+
+### Yeni kayıt türü: **Uygulamada** (kural 22)
+
+İl panelinde en üstte. Bir ilde sahada çalışan (ya da pilotu yürüyen, bitmiş)
+somut bir dijital tarım uygulaması; her kayıt kaynağın kendi cümlesine
+(`kanit`) dayanır. Duyuru, imza töreni, eğitim, yarışma prototipi, kurulmamış
+proje kayıt olmaz.
+
+- Kayıt dosyası `atlas_uygulamalar.json`; üretici ve sınayıcı
+  `atlas_uygulama_uret.py` → `dart_uret.py` →
+  `lib/features/yapay_zeka/data/yz_atlas_uygulama.g.dart` (erteli paket).
+- Alanlar: `kimlik` (`uyg-<il>-<başlık>`), `il`, `baslik`/`ozet` (tr, en),
+  `kurum` (kartta etiket: kısa, süreç notu yok), `kaynak` (ad, adres,
+  sayfa_basligi, tarih), `kaynak_turu` (`birincil` | `haber`), `teknoloji`
+  (1-3 kod, `kYzTeknoloji`), `durum` (`uygulamada` | `pilot` | `tamamlandi`),
+  `kanit`, `erisim`.
+- Sıra: plaka, ilin içinde en yeni önce. Kart: kurum · ay yıl · durum
+  (yalnız pilot/tamamlandı yazılır), başlık, özet, teknoloji adları, kaynak;
+  dokununca kaynak dış sekmede.
+- `--canli`: her kaydın sayfasını indirir, kanıt cümlesini arar (bütünü ya
+  da 8 kelimelik parçaların %60'ı). PDF pypdf ile, Word belgesi
+  `word/document.xml`'den, Google Drive görüntüleyicisi dosyanın kendisinden
+  okunur. pypdf yüzünden `~/tarim_ai_pipeline/venv/bin/python -I` ile koşar.
+  12 Aralık: 112/112 kanıt sayfada.
+- **Kural 22** (`dogrula_bolumler.py`): alanlar, kimlik biçimi ve tekilliği,
+  81 il, süreç dili yok, tarih ve erişim ISO ve gelecekte değil, (il, adres,
+  başlık) tekil, teknoloji ve durum kodları, üretilmiş dosyanın güncelliği.
+
+Durum: 112 kayıt, 73 il (ilk tur 93 kayıt / 61 il; ikinci tur +19 / +12).
+Kaynak yılı 2026 49, 2025 22, 2024 21, 2023 8, 2022 5, 2021 3, 2020 1, 2018 2,
+2016 1 (eski kayıt yalnız ilin tek örneğiyse). Durum: uygulamada 79, pilot 18,
+tamamlandı 15. Kaynak: birincil 98, haber sitesi 14. Kaydı olmayan 8 il:
+Artvin, Bingöl, Gümüşhane, Hakkari, Uşak, Bayburt, Ardahan, Karabük (iki turda
+da somut uygulama bulunamadı; bulunanlar eğitim, duyuru ya da prototipti).
+
+Ayıklananlar: Nevşehir TARBİL (2014; yerine 2025 raporundaki iki kayıt geldi),
+Çanakkale Lapseki, Bolu zirai İHA (zayıf), Ardahan SkyFarm360 (TEKNOFEST
+prototipi, sahada kullanım kaynakta yok). Tarihsiz sayfalar: Karaman (erişim
+günü), Bitlis (sitenin kendi sitemap tarihi), İyi Pamuk (sayfa "17 Eylül"
+diyor; ziyaretçinin "COP31 Başkanlığı Gençlik İklim Şampiyonu" unvanı Kasım
+2025'ten önce yok, tek olası yıl 2026).
+
+### Sahadan: 29 → 53 kare (AD-BA)
+
+24 yeni kare (AD-BA), 42 ilde: il müdürlükleri, belediyeler, kalkınma idareleri
+ve üniversitelerin kendi sayfalarından. Her kare elle açılıp bakıldı; toplantı,
+salon, poz, afiş, kolaj, okul binası, masa başı kareleri elendi (Burdur,
+Osmaniye, Adıyaman, Siirt adayları dahil). Başlık bağlantısı elle verildi
+(birleştirme betiğinin anahtar sözcük kuralı "Tarım ve Orman"daki "Orman"ı
+§15 sanıyordu). Sayfada yayım tarihi olmayan karenin künyesi tarih yazmaz.
+
+**Künye tekil** (kullanıcı, 12 Aralık 2026): A ve B aynı Kocaeli haberinin iki
+karesiydi ve künyeleri birebir aynıydı. İkisi de kaldı; künyeler haberin iki
+ayrı bilgisinden yazıldı (A: Selimköy'deki ilk saha çalışması, havadan tarama;
+B: proje, MARKA desteği, kullanılan teknolojiler). Eski künyedeki "akıllı
+zararlı tuzakları kuruldu" habere uymuyordu (haber: kurulacak). Kural 21 artık
+iki dilde de aynı künyeyi reddediyor.
+
+### Testler
+
+`yz_sahadan_test.dart` ve `yz_atlas_test.dart` sayıları veriden okuyor (kare
+sayısı, "N / toplam", son kare, kaydı olmayan il); harfler tekil ve artan sırada
+(harf karenin kimliği gibi: kaldırılan karenin harfi boş kalır, sonrakiler
+kaymaz). "Uygulamada" için üç yeni test: kayıt alanları ve sırası, ilin kayıt
+sayısına girişi, il panelinde en üstte iki dilde kartlar. `sahadan_test.py`
+künye tekilliğini sınıyor.

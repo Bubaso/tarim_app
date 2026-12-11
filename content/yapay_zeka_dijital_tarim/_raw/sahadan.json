@@ -1488,6 +1488,156 @@
     "tr": "Türkiye",
     "en": "Türkiye"
    }
+  },
+  {
+   "harf": "AW",
+   "kimlik": "sahadan-istanbul-dikey-tarim",
+   "dosya": "web/yz/gorsel/sahadan-istanbul-dikey-tarim.webp",
+   "genislik": 1600,
+   "yukseklik": 1067,
+   "sha256": "f2ed5301fb75e1abf299e103d71bb7b6b22e9b66bb70cfe8bbd7ab27638c43b0",
+   "indirme_gunu": "2026-12-12",
+   "gorsel_adresi": "https://istanbul.tarimorman.gov.tr/FotografGalerisi/20221001%20Dikey%20Tar%C4%B1m/1.jpg",
+   "sayfa_adresi": "https://istanbul.tarimorman.gov.tr/Haber/2166/Istanbul-Kapali-Dikey-Tarim-Uygulama-Ve-Arge-Merkezi-Projesinde-Ilk-Tohumlar-Ekildi",
+   "sayfa_basligi": "İSTANBUL KAPALI DİKEY TARIM UYGULAMA VE ARGE MERKEZİ PROJESİ’NDE İLK TOHUMLAR EKİLDİ",
+   "sahibi": "İstanbul İl Tarım ve Orman Müdürlüğü",
+   "tarih": "2022-09-30",
+   "kunye": {
+    "tr": "İstanbul İl Tarım ve Orman Müdürlüğü'nün Kağıthane'de bir otoparkın -8. katında, yerin 32 metre altında kurduğu dikey serada ilk tohumların ekimi; kıvırcık marul, lolorosso marul ve İtalyan fesleğeni tohumları ekildi. İstanbul İl Tarım ve Orman Müdürlüğü'nün 30 Eylül 2022 tarihli haberinden.",
+    "en": "Sowing of the first seeds in the vertical farm set up by the İstanbul Provincial Directorate of Agriculture and Forestry on the -8th floor of a car park in Kağıthane, 32 metres underground; curly lettuce, lollo rosso lettuce and Italian basil were sown. From the İstanbul Provincial Directorate of Agriculture and Forestry's news item of 30 September 2022."
+   },
+   "kaynak": {
+    "tr": "Fotoğraf: İstanbul İl Tarım ve Orman Müdürlüğü",
+    "en": "Photo: İstanbul Provincial Directorate of Agriculture and Forestry"
+   },
+   "ajans_izi": "hayır – ajans ya da fotoğrafçı künyesi yok",
+   "lisans_notu": "robots.txt yalnız /_layouts/, /_vti_bin/ ve /_catalogs/ yollarını kapatıyor, FotografGalerisi açık; sayfada indirmeyi yasaklayan koşul görülmedi.",
+   "il": "İstanbul",
+   "baslik": 13,
+   "bolum": {
+    "tr": "Türkiye",
+    "en": "Türkiye"
+   }
+  },
+  {
+   "harf": "AX",
+   "kimlik": "sahadan-eskisehir-mobil-toprak-analizi",
+   "dosya": "web/yz/gorsel/sahadan-eskisehir-mobil-toprak-analizi.webp",
+   "genislik": 1000,
+   "yukseklik": 666,
+   "sha256": "0414d0c636738cd6652130621b245bdf8b2c4c2a137ed49f766cec738282317e",
+   "indirme_gunu": "2026-12-12",
+   "gorsel_adresi": "https://www.eskisehir.bel.tr/img_icerik/2024/big-10296-1-2024-09-30-1727682612.jpeg",
+   "sayfa_adresi": "https://www.eskisehir.bel.tr/icerik-detay.php?icerik_id=10296&cat_icerik=1&menu_id=24",
+   "sayfa_basligi": "BÜYÜKŞEHİR BELEDİYESİ ÜCRETSİZ TOPRAK ANALİZİNE BAŞLADI",
+   "sahibi": "Eskişehir Büyükşehir Belediyesi",
+   "tarih": "2024-09-30",
+   "kunye": {
+    "tr": "Eskişehir Büyükşehir Belediyesi'nin çiftçilere ücretsiz sunduğu Mobil Cihaz ile Toprak Analizi hizmetinin ilk başladığı Mahmudiye'de toprak numunelerinin analizi. Eskişehir Büyükşehir Belediyesi'nin 30 Eylül 2024 tarihli haberinden.",
+    "en": "Analysis of soil samples in Mahmudiye, where Eskişehir Metropolitan Municipality's free Mobile Device Soil Analysis service for farmers was first launched. From Eskişehir Metropolitan Municipality's news item of 30 September 2024."
+   },
+   "kaynak": {
+    "tr": "Fotoğraf: Eskişehir Büyükşehir Belediyesi",
+    "en": "Photo: Eskişehir Metropolitan Municipality"
+   },
+   "ajans_izi": "hayır – ajans ya da fotoğrafçı künyesi yok",
+   "lisans_notu": "eskisehir.bel.tr robots.txt boş, engel yok; sayfada indirmeyi yasaklayan koşul görülmedi.",
+   "il": "Eskişehir",
+   "baslik": 4,
+   "bolum": {
+    "tr": "Türkiye",
+    "en": "Türkiye"
+   }
+  },
+  {
+   "harf": "AY",
+   "kimlik": "sahadan-sinop-topraksiz-otomasyon",
+   "dosya": "web/yz/gorsel/sahadan-sinop-topraksiz-otomasyon.webp",
+   "genislik": 1600,
+   "yukseklik": 2133,
+   "sha256": "d13dec37289db30bff49e171e4c3c90bded5f88fad3ce12fc5c1e0dee54da320",
+   "indirme_gunu": "2026-12-12",
+   "gorsel_adresi": "https://suenar.sinop.edu.tr/wp-content/uploads/sites/127/2021/07/20210319_155614-scaled.jpg",
+   "sayfa_adresi": "https://suenar.sinop.edu.tr/duyurular/topraksiz-tarim-uygulamasi-otonom-sistemi-protokolu/",
+   "sayfa_basligi": "Topraksız Tarım Uygulaması Otonom sistemi Protokolü",
+   "sahibi": "Sinop Üniversitesi Enerji Uygulama ve Araştırma Merkezi (SÜENAR)",
+   "tarih": "2021-07-05",
+   "kunye": {
+    "tr": "Sinop Üniversitesi Enerji Uygulama ve Araştırma Merkezi'nin (SÜENAR) topraksız tarım otonom sistemi çalışması: merkezin geliştirdiği bitki besleme ve sulama otomasyon sistemi, Taşmanlı Köyü'nde 2 bin marul yetiştirilen bir seraya kuruldu. SÜENAR'ın 5 Temmuz 2021 tarihli haberinden.",
+    "en": "The autonomous soilless-farming system work of Sinop University's Energy Application and Research Centre (SÜENAR): the plant feeding and irrigation automation system developed by the centre was installed in a greenhouse growing 2,000 lettuces in Taşmanlı village. From SÜENAR's news item of 5 July 2021."
+   },
+   "kaynak": {
+    "tr": "Fotoğraf: Sinop Üniversitesi Enerji Uygulama ve Araştırma Merkezi",
+    "en": "Photo: Sinop University Energy Application and Research Centre"
+   },
+   "ajans_izi": "hayır – ajans ya da fotoğrafçı künyesi yok",
+   "lisans_notu": "suenar.sinop.edu.tr robots.txt yalnız /wp-admin/ yolunu kapatıyor; sayfada indirmeyi yasaklayan koşul görülmedi. Sayfadaki karenin WordPress'in döndürülmüş -scaled sürümü alındı.",
+   "il": "Sinop",
+   "baslik": 13,
+   "bolum": {
+    "tr": "Türkiye",
+    "en": "Türkiye"
+   }
+  },
+  {
+   "harf": "AZ",
+   "kimlik": "sahadan-bartin-akilli-sera",
+   "dosya": "web/yz/gorsel/sahadan-bartin-akilli-sera.webp",
+   "genislik": 1024,
+   "yukseklik": 682,
+   "sha256": "37ba7176bf9bdcbfd6abb38dad239da77a607dc59555861c4c0a3aa307cd756d",
+   "indirme_gunu": "2026-12-12",
+   "gorsel_adresi": "https://cdn.bartin.edu.tr/w3/aa38f679af160d7832cdf46d989f3d90/whatsappimage20240726at18.38.51.jpeg",
+   "sayfa_adresi": "https://www.bartin.edu.tr/haberler/baru-akilli-seralariyla-tarimsal-uretimin-gelecegine-deger-katiyor.html",
+   "sayfa_basligi": "BARÜ akıllı seralarıyla tarımsal üretimin geleceğine değer katıyor",
+   "sahibi": "Bartın Üniversitesi",
+   "tarih": "2025-08-23",
+   "kunye": {
+    "tr": "Bartın Üniversitesi'nin Avrupa Birliği ve Türkiye eş finansmanlı “Feed the Future” projesiyle Ağdacı Yerleşkesinde kurduğu, otomasyonla uzaktan kontrol edilebilen akıllı seralar. Bartın Üniversitesi'nin 23 Ağustos 2025 tarihli haberinden.",
+    "en": "The smart greenhouses, remotely controllable through automation, set up by Bartın University on its Ağdacı Campus under the “Feed the Future” project co-financed by the European Union and Türkiye. From Bartın University's news item of 23 August 2025."
+   },
+   "kaynak": {
+    "tr": "Fotoğraf: Bartın Üniversitesi",
+    "en": "Photo: Bartın University"
+   },
+   "ajans_izi": "hayır – ajans ya da fotoğrafçı künyesi yok",
+   "lisans_notu": "cdn.bartin.edu.tr'de robots.txt yok (adres HTML sayfası dönüyor), engel yok; haber sayfasında indirmeyi yasaklayan koşul görülmedi.",
+   "il": "Bartın",
+   "baslik": 13,
+   "bolum": {
+    "tr": "Türkiye",
+    "en": "Türkiye"
+   }
+  },
+  {
+   "harf": "BA",
+   "kimlik": "sahadan-bitlis-tatvan-dron",
+   "dosya": "web/yz/gorsel/sahadan-bitlis-tatvan-dron.webp",
+   "genislik": 1440,
+   "yukseklik": 953,
+   "sha256": "294edc46d47823bca3874b773c64e5ba6eb0ce487a35411de019ecf5d2da33ed",
+   "indirme_gunu": "2026-12-12",
+   "gorsel_adresi": "https://www.dap.gov.tr/Haber/Large/www.dap.gov.tr-1053-haber-NA0Y03XYDKEC.jpg",
+   "sayfa_adresi": "https://www.dap.gov.tr/haber/dapla-tarimda-degisim-ve-donusum-1053/",
+   "sayfa_basligi": "DAP’la tarımda değişim ve dönüşüm",
+   "sahibi": "DAP Bölge Kalkınma İdaresi Başkanlığı",
+   "tarih": "2024-11-06",
+   "kunye": {
+    "tr": "Tatvan İlçe Tarım ve Orman Müdürlüğü'nün DAP Bölge Kalkınma İdaresi desteğiyle 2024 Yatırım Programı kapsamında hayata geçirdiği \"DAP ile Tarımın Geleceği Dronelar\" projesinin dronu; Tatvan Kaymakamı projeyi yerinde inceledi (Bitlis). DAP Bölge Kalkınma İdaresi Başkanlığı'nın haberinden.",
+    "en": "The drone of the 'Future of Agriculture: Drones with DAP' project, launched by the Tatvan District Directorate of Agriculture and Forestry under its 2024 investment programme with support from the DAP Regional Development Administration; the Tatvan District Governor inspected the project on site (Bitlis). From a news item of the DAP Regional Development Administration."
+   },
+   "kaynak": {
+    "tr": "Fotoğraf: DAP Bölge Kalkınma İdaresi Başkanlığı",
+    "en": "Photo: DAP Regional Development Administration"
+   },
+   "ajans_izi": "hayır – ajans ya da fotoğrafçı künyesi yok, filigran yok",
+   "lisans_notu": "dap.gov.tr robots.txt yalnız ia_archiver'ı kapatıyor, * için Disallow boş (gorsel_al.py indirmede yeniden sınadı). Altbilgi: 'Tüm Hakları DAP Bölge Kalkınma İdaresi Başkanlığı'na aittir.'; indirmeyi açıkça yasaklayan bir koşul görülmedi (ayrı kullanım koşulları sayfası okunmadı). Fotoğrafçı adı yok.",
+   "il": "Bitlis",
+   "baslik": 8,
+   "bolum": {
+    "tr": "Türkiye",
+    "en": "Türkiye"
+   }
   }
  ]
 }

@@ -243,10 +243,23 @@ def _duz(s: str) -> str:
 
 
 def sayfa_metni(adres: str, zaman: float = 25) -> str:
+    # Kurumun sitesinden bağlanan Google Drive görüntüleyicisi: okur görüntüleyiciyi
+    # açar, sınama aynı dosyanın kendisini indirir.
+    drive = re.match(r"https://drive\.google\.com/file/d/([\w-]+)", adres)
+    if drive:
+        adres = f"https://drive.google.com/uc?export=download&id={drive.group(1)}"
     istek = urllib.request.Request(adres, headers={"User-Agent": UA, "Accept-Language": "tr,en;q=0.8"})
     with urllib.request.urlopen(istek, timeout=zaman) as y:
         ham = y.read(40_000_000)
         kod = y.headers.get_content_charset() or "utf-8"
+    if ham[:2] == b"PK" and adres.lower().endswith(".docx"):
+        # Faaliyet raporu Word belgesi: word/document.xml'in yazısı (paragraf başına boşluk).
+        import io
+        import zipfile
+        with zipfile.ZipFile(io.BytesIO(ham)) as z:
+            x = z.read("word/document.xml").decode("utf-8", errors="replace")
+        x = re.sub(r"</w:p>", " ", x)
+        return _duz(re.sub(r"(?s)<[^>]+>", "", x))
     if ham[:5] == b"%PDF-":
         # Faaliyet raporları PDF: metni pypdf ile (tarim_ai_pipeline venv'inde var).
         import io

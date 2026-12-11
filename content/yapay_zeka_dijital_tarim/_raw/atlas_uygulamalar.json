@@ -2212,6 +2212,512 @@
    "erisim": "2026-12-11"
   },
   {
+   "kimlik": "uyg-istanbul-kagithane-de-yer-altinda-dikey",
+   "il": "İstanbul",
+   "baslik": {
+    "tr": "Kağıthane'de yer altında dikey tarım merkezi",
+    "en": "Underground vertical farming centre in Kağıthane"
+   },
+   "ozet": {
+    "tr": "İstanbul İl Tarım ve Orman Müdürlüğü'nün Kağıthane'de yerin 30 metre altında kurduğu Kapalı Dikey Tarım Uygulama Merkezi'nde bitkilerin kullanmadığı su drenajla toplanıyor, otomasyonla uygun pH ve besin seviyesine getirilerek yeniden bitkilere veriliyor. Merkezde bugüne kadar 103 bitki çeşidi üretildi; Silivri Sayalar biberinin ata tohumundan elde edilen 100 bin fide 2025'te çiftçilere ücretsiz dağıtıldı.",
+    "en": "At the Indoor Vertical Farming Application Centre set up 30 metres underground in Kağıthane by the İstanbul Provincial Directorate of Agriculture and Forestry, water the plants do not use is collected by drainage, brought to the right pH and nutrient level by automation and fed back to the plants. The centre has produced 103 plant varieties so far; in 2025, 100,000 seedlings grown from heirloom seed of the Silivri Sayalar pepper were distributed free to farmers."
+   },
+   "kurum": "İstanbul İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "İstanbul İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://istanbul.tarimorman.gov.tr/Haber/2940/Istanbul-Il-Tarim-Ve-Orman-Muduru-Suat-Parildar-Kapali-Dikey-Tarim-Uygulama-Merkezinde-Yapilan-Calismalari-Anadolu-Ajansina-Anlatti",
+    "sayfa_basligi": "İSTANBUL İL TARIM VE ORMAN MÜDÜRÜ SUAT PARILDAR, KAPALI DİKEY TARIM UYGULAMA MERKEZİ’NDE YAPILAN ÇALIŞMALARI ANADOLU AJANSI’NA ANLATTI",
+    "tarih": "2025-07-07"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Bitkinin faydalanamadığı suyu drenaj sistemiyle yeniden topluyor, otomasyonla uygun pH ve besin seviyesine getirerek tekrar bitkilere sunuyoruz.",
+   "erisim": "2026-12-12"
+  },
+  {
+   "kimlik": "uyg-yalova-kivi-bahcelerinde-sensorle-sulama-zamanlamasi",
+   "il": "Yalova",
+   "baslik": {
+    "tr": "Kivi bahçelerinde sensörle sulama zamanlaması",
+    "en": "Sensor-based irrigation timing in kiwi orchards"
+   },
+   "ozet": {
+    "tr": "Yalova'da kivide kök çürüklüğüyle mücadele için Atatürk Bahçe Kültürleri Merkez Araştırma Enstitüsü'nün yürüttüğü TAGEM güdümlü projesi kapsamında Altınova Subaşı, Altınova Cumhuriyet Mahallesi ve Çınarcık Kocadere'deki kivi bahçelerine toprak nemi ve yağış verisi toplayan sensörler kuruldu. Cihazlarla belirlenen sulama zamanı ve miktarı üreticilere bildiriliyor; uygulama yapılan ve çevresindeki bahçelerde hastalığın azaldığı görüldü.",
+    "en": "Under a TAGEM-directed project run by the Atatürk Central Horticultural Research Institute against kiwi root rot in Yalova, sensors collecting soil-moisture and rainfall data were installed in kiwi orchards in Altınova Subaşı, Altınova Cumhuriyet neighbourhood and Çınarcık Kocadere. The irrigation timing and amount determined by the devices are passed on to growers; the disease was seen to decline in the orchards where it was applied and in those nearby."
+   },
+   "kurum": "Atatürk Bahçe Kültürleri Merkez Araştırma Enstitüsü",
+   "kaynak": {
+    "ad": "Yalova İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://drive.google.com/file/d/1kf4Wu_-KhuYulzZn4hHoFNCUFbCF1jNw/view?usp=sharing",
+    "sayfa_basligi": "2025 Yılı Yalova İl Tarım ve Orman Müdürlüğü Faaliyet Raporu",
+    "tarih": "2026-02-02"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "karar"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Kurulan cihazlar ile toprak nemi ve bitki su ihtiyacı tespit edilerek sulama zamanı ve miktarı üreticilerimize bildirilerek sulama yapılmaya başlanmış",
+   "erisim": "2026-12-12"
+  },
+  {
+   "kimlik": "uyg-yalova-yalova-da-erken-uyari-istasyonlari",
+   "il": "Yalova",
+   "baslik": {
+    "tr": "Yalova'da erken uyarı istasyonları",
+    "en": "Early-warning stations in Yalova"
+   },
+   "ozet": {
+    "tr": "Yalova İl Tarım ve Orman Müdürlüğü'nün ilde 3 aktif erken uyarı istasyonu bulunuyor; istasyonların temizlik ve bakımı aralık ayında yapıldı.",
+    "en": "The Yalova Provincial Directorate of Agriculture and Forestry has 3 active early-warning stations in the province; their cleaning and maintenance were carried out in December."
+   },
+   "kurum": "Yalova İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Yalova İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://drive.google.com/file/d/1kf4Wu_-KhuYulzZn4hHoFNCUFbCF1jNw/view?usp=sharing",
+    "sayfa_basligi": "2025 Yılı Yalova İl Tarım ve Orman Müdürlüğü Faaliyet Raporu",
+    "tarih": "2026-02-02"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "tahmin",
+    "sensor"
+   ],
+   "durum": "uygulamada",
+   "kanit": "İlimizde, aktif 3 adet erken uyarı istasyonu bulunmaktadır.",
+   "erisim": "2026-12-12"
+  },
+  {
+   "kimlik": "uyg-yalova-cbs-birimi-uydu-goruntuleriyle-arazi",
+   "il": "Yalova",
+   "baslik": {
+    "tr": "CBS birimi ve uydu görüntüleriyle arazi tespiti",
+    "en": "GIS unit and satellite-based land checks"
+   },
+   "ozet": {
+    "tr": "Yalova İl Tarım ve Orman Müdürlüğü'nde 2025'te kurulan CBS birimi, 1.500 referans parseli CBS ortamında hazırlayıp Bakanlığa gönderdi ve Sentinel uydu görüntüleri yardımıyla işlenmeyen tarım arazileri listesini oluşturdu. Birim KOBÜKS sistemine 2.300 sera çizimi de yaptı.",
+    "en": "The GIS unit set up in 2025 at the Yalova Provincial Directorate of Agriculture and Forestry prepared 1,500 reference parcels in a GIS environment and sent them to the Ministry, and drew up the list of uncultivated farmland with the help of Sentinel satellite imagery. The unit also drew 2,300 greenhouses into the KOBÜKS system."
+   },
+   "kurum": "Yalova İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Yalova İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://drive.google.com/file/d/1kf4Wu_-KhuYulzZn4hHoFNCUFbCF1jNw/view?usp=sharing",
+    "sayfa_basligi": "2025 Yılı Yalova İl Tarım ve Orman Müdürlüğü Faaliyet Raporu",
+    "tarih": "2026-02-02"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "2025 yılı boyunca CBS Birimi Çalışmaları;13+1 ürün grubundaki ürünlerin üretimi yapılan 1500 referans parsel Cbs ortamında hazırlanarak bakanlığa gönderildi.",
+   "erisim": "2026-12-12"
+  },
+  {
+   "kimlik": "uyg-eskisehir-serada-hiyar-hastaliklarina-yapay-zeka",
+   "il": "Eskişehir",
+   "baslik": {
+    "tr": "Serada hıyar hastalıklarına yapay zekâ ile erken tanı",
+    "en": "AI early diagnosis of greenhouse cucumber diseases"
+   },
+   "ozet": {
+    "tr": "Eskişehir Osmangazi Üniversitesi Akıllı Tarım Laboratuvarı, TÜBİTAK destekli 123O928 numaralı projede sera koşullarında yetiştirilen hıyarda bazı hastalık ve zararlıların erken dönemde tanısı ve izlenmesi üzerinde çalışıyor. Projede IoT cihazları ve sensörlerle toplanan verilerle eğitilen yapay zekâ modelleri geliştiriliyor.",
+    "en": "Eskişehir Osmangazi University's Smart Agriculture Laboratory is working, in TÜBİTAK-supported project 123O928, on early diagnosis and monitoring of certain diseases and pests in greenhouse-grown cucumbers. The project develops AI models trained on data collected by IoT devices and sensors."
+   },
+   "kurum": "Eskişehir Osmangazi Üniversitesi Akıllı Tarım Laboratuvarı",
+   "kaynak": {
+    "ad": "Eskişehir Osmangazi Üniversitesi",
+    "adres": "https://sal.ogu.edu.tr/Sayfa/Index/10/sera",
+    "sayfa_basligi": "Sera - Akıllı Tarım Laboratuvarı | Eskişehir Osmangazi Üniversitesi",
+    "tarih": "2024-11-18"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "pilot",
+   "kanit": "Bu proje ile IoT cihazlar ve sensörler yardımıyla toplanan veriler ile erken teşhis ve hastalık yönetimi konusunda eğitilen yapay zeka modellerinin geliştirilmesi ve uygunlanması üzerine araştırmalar yapılmaktadır.",
+   "erisim": "2026-12-12"
+  },
+  {
+   "kimlik": "uyg-eskisehir-mobil-cihazla-ucretsiz-toprak-analizi",
+   "il": "Eskişehir",
+   "baslik": {
+    "tr": "Mobil cihazla ücretsiz toprak analizi",
+    "en": "Free soil analysis with a mobile device"
+   },
+   "ozet": {
+    "tr": "Eskişehir Büyükşehir Belediyesi'nin Ağustos 2024'te Mahmudiye'de başlattığı ücretsiz Mobil Cihaz ile Toprak Analiz hizmeti 14 ilçede tamamlandı. Dört ayda 316 çiftçiye ait 793 toprak analizi yapıldı; amaç doğru gübre kullanımını teşvik edip çiftçinin gübre maliyetini düşürmek.",
+    "en": "The free Mobile Device Soil Analysis service that Eskişehir Metropolitan Municipality launched in Mahmudiye in August 2024 was completed in 14 districts. Over four months, 793 soil analyses were carried out for 316 farmers, with the aim of encouraging correct fertiliser use and cutting farmers' fertiliser costs."
+   },
+   "kurum": "Eskişehir Büyükşehir Belediyesi",
+   "kaynak": {
+    "ad": "Eskişehir Büyükşehir Belediyesi",
+    "adres": "https://www.eskisehir.bel.tr/icerik-detay.php?icerik_id=10631&cat_icerik=1&menu_id=24",
+    "sayfa_basligi": "ÜCRETSİZ TOPRAK ANALİZİ 14 İLÇEDE TAMAMLANDI",
+    "tarih": "2024-12-30"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "karar"
+   ],
+   "durum": "tamamlandi",
+   "kanit": "Üreticinin tarımsal üretimden önce doğru gübre kullanımına teşvik etmek, yanlış gübrelemenin önüne geçmek ve çiftçilerin gübre maliyetini düşürmek amacıyla gerçekleştirilen analizlerden 316 çiftçiye ait 793 adet toprak analizi yapıldı.",
+   "erisim": "2026-12-12"
+  },
+  {
+   "kimlik": "uyg-kastamonu-cbs-tarim-bloklarinin-saha-kontrolu",
+   "il": "Kastamonu",
+   "baslik": {
+    "tr": "CBS ile tarım bloklarının saha kontrolü",
+    "en": "GIS field checks of farmland blocks"
+   },
+   "ozet": {
+    "tr": "Kastamonu İl Tarım ve Orman Müdürlüğü'nün coğrafi bilgi sistemleri çalışmasında il genelindeki 219 bin bloktan ekilebilir, fındık ve pirinç alanı kapsamındaki 62.335 blok ele alınıyor. Bunların 44 bini sahada çalışıldı ve genel ilerleme yüzde 71'e ulaştı; sisteme haftada ortalama 10-15 bin blok aktarılıyor.",
+    "en": "In the Kastamonu Provincial Directorate of Agriculture and Forestry's geographic information systems work, 62,335 of the province's 219,000 blocks, those covering arable, hazelnut and rice land, are being reviewed. Of these, 44,000 have been worked in the field, bringing overall progress to 71%; on average 10,000-15,000 blocks a week are transferred into the system."
+   },
+   "kurum": "Kastamonu İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Kastamonu İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://kastamonu.tarimorman.gov.tr/Belgeler/Calisma_Raporu/2025%20Y%C4%B1l%C4%B1%20Kastamonu%20%C4%B0l%20Faaliyet%20Raporu.pdf",
+    "sayfa_basligi": "2025 Yılı Kastamonu İl Tarım ve Orman Müdürlüğü Faaliyet Raporu",
+    "tarih": "2026-02-02"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Kastamonu il genelinde toplam 219.000 bloktan 62.335’i ekilebilir, fındık ve pirinç alanı kapsamındadır. Bu alanların 44.000’i sahada çalışılmış olup genel ilerleme oranı %71’dir.",
+   "erisim": "2026-12-12"
+  },
+  {
+   "kimlik": "uyg-sinop-topraksiz-tarim-serasinda-besleme-sulama",
+   "il": "Sinop",
+   "baslik": {
+    "tr": "Topraksız tarım serasında besleme ve sulama otomasyonu",
+    "en": "Feeding and irrigation automation in a soilless greenhouse"
+   },
+   "ozet": {
+    "tr": "Sinop Üniversitesi Enerji Uygulama ve Araştırma Merkezi (SÜENAR), topraksız tarım seraları için bitki besleme ve sulama otomasyon sistemi geliştirerek Taşmanlı Köyü'nde bir çiftçinin serasına kurdu. Besleme suyunun pH ve iletkenlik değerlerini ayarlayan sistem, 2 bin marul yetiştirilen serada 100 marullük üretimle test aşamasını başarıyla tamamladı; 2021'de çiftçiyle iş birliği protokolü imzalandı.",
+    "en": "Sinop University's Energy Application and Research Centre (SÜENAR) developed a plant feeding and irrigation automation system for soilless greenhouses and installed it in a farmer's greenhouse in Taşmanlı village. The system, which sets the pH and conductivity of the feed water, successfully completed its test phase with a 100-lettuce crop in a greenhouse growing 2,000 lettuces; a cooperation protocol with the farmer was signed in 2021."
+   },
+   "kurum": "Sinop Üniversitesi Enerji Uygulama ve Araştırma Merkezi",
+   "kaynak": {
+    "ad": "Sinop Üniversitesi Enerji Uygulama ve Araştırma Merkezi",
+    "adres": "https://suenar.sinop.edu.tr/duyurular/topraksiz-tarim-uygulamasi-otonom-sistemi-protokolu/",
+    "sayfa_basligi": "Topraksız Tarım Uygulaması Otonom sistemi Protokolü",
+    "tarih": "2021-07-05"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor"
+   ],
+   "durum": "pilot",
+   "kanit": "Sistem, 2 bin adet marul yetiştirilen topraksız tarım uygulaması olan bir seraya kurulmuş ve 100 adet marul üretimi ile test aşamasını başarı ile tamamlamıştır.",
+   "erisim": "2026-12-12"
+  },
+  {
+   "kimlik": "uyg-bartin-baru-nun-uzaktan-kontrollu-akilli",
+   "il": "Bartın",
+   "baslik": {
+    "tr": "BARÜ'nün uzaktan kontrollü akıllı seraları",
+    "en": "BARÜ's remotely controlled smart greenhouses"
+   },
+   "ozet": {
+    "tr": "Bartın Üniversitesi, Avrupa Birliği ve Türkiye eş finansmanlı “Feed the Future” projesiyle Ağdacı Yerleşkesinde akıllı seralar kurdu. Organik Tarım ön lisans programı kapsamında kullanılan seralarda ısınma ve rüzgâr gibi etkenler otomasyonla uzaktan kontrol ediliyor.",
+    "en": "Bartın University set up smart greenhouses on its Ağdacı Campus under the “Feed the Future” project, co-financed by the European Union and Türkiye. In the greenhouses, used within the Organic Agriculture associate-degree programme, factors such as heating and wind are controlled remotely through automation."
+   },
+   "kurum": "Bartın Üniversitesi",
+   "kaynak": {
+    "ad": "Bartın Üniversitesi",
+    "adres": "https://www.bartin.edu.tr/haberler/baru-akilli-seralariyla-tarimsal-uretimin-gelecegine-deger-katiyor.html",
+    "sayfa_basligi": "BARÜ akıllı seralarıyla tarımsal üretimin geleceğine değer katıyor",
+    "tarih": "2025-08-23"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Bartın Üniversitesi olarak Organik Tarım ön lisans programımız çerçevesinde çeşitli otomasyonlarla uzaktan kontrol edilebilen, çevresel faktörlere uyum sağlayan akıllı sera sistemleri başarıyla uygulamaktadır.",
+   "erisim": "2026-12-12"
+  },
+  {
+   "kimlik": "uyg-bartin-enaptech-yerli-uretim-zirai-iha",
+   "il": "Bartın",
+   "baslik": {
+    "tr": "ENAPTECH: yerli üretim zirai İHA",
+    "en": "ENAPTECH: locally built agricultural drone"
+   },
+   "ozet": {
+    "tr": "Bartın Üniversitesi'nde iki Makine Mühendisliği yüksek lisans öğrencisinin geliştirdiği Zirai İnsansız Hava Aracı (ZİHA), 2023'te tarımsal ilaçlamada kullanılarak ilk kez havalandı. Öğrenciler KOSGEB desteğiyle Bartın Organize Sanayi Bölgesi İnovasyon Merkezinde ENAPTECH adlı şirketlerini kurdu.",
+    "en": "An agricultural unmanned aerial vehicle (ZİHA) developed by two mechanical engineering master's students at Bartın University first flew in 2023, used for crop spraying. With KOSGEB support, the students set up their company ENAPTECH at the Bartın Organised Industrial Zone Innovation Centre."
+   },
+   "kurum": "Bartın Üniversitesi öğrencilerinin kurduğu ENAPTECH",
+   "kaynak": {
+    "ad": "Bartın Üniversitesi",
+    "adres": "https://www.bartin.edu.tr/haberler/barululer-yerli-uretim-zihalariyla-maliyet-ve-zamandan-tasarruf-sagliyor.html",
+    "sayfa_basligi": "BARÜ’lüler yerli üretim ZİHA’larıyla maliyet ve zamandan tasarruf sağlıyor",
+    "tarih": "2024-05-21"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "pilot",
+   "kanit": "Yolcu ve Uzunca; 2023 yılında tarımda ilaçlama faaliyetlerinde kullanılarak su, maliyet ve zaman tasarrufu sağlayan ilk ZİHA’larını başarılı bir şekilde havalandırdı.",
+   "erisim": "2026-12-12"
+  },
+  {
+   "kimlik": "uyg-yozgat-uzaktan-algilamayla-urun-tespitine-saha",
+   "il": "Yozgat",
+   "baslik": {
+    "tr": "Uzaktan algılamayla ürün tespitine saha verisi",
+    "en": "Field data for remote-sensing crop identification"
+   },
+   "ozet": {
+    "tr": "Bakanlığın 2025'te yürüttüğü uydu görüntüsü ve uzaktan algılamayla ürün tespiti projesi için Yozgat İl Tarım ve Orman Müdürlüğü'nün il merkezinde ve 13 müdürlükte oluşturduğu CBS veri toplama ekipleri, 1 Mayıs-30 Temmuz arasında 18.200 parselde tespit çalışması yaptı. Çalışmalar 2026'da tekrarlanacak.",
+    "en": "For the Ministry's 2025 project on crop identification using satellite imagery and remote sensing, GIS data-collection teams formed by the Yozgat Provincial Directorate of Agriculture and Forestry at the provincial centre and in 13 directorates carried out identification work on 18,200 parcels between 1 May and 30 July. The work will be repeated in 2026."
+   },
+   "kurum": "Yozgat İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Yozgat İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://yozgat.tarimorman.gov.tr/Lists/Duyuru/Attachments/526/2025%20Y%c4%b1l%c4%b1%20Yozgat%20%c4%b0li%20%c4%b0l%20Birim%20Faaliyet%20Raporu%20(1).pdf",
+    "sayfa_basligi": "2025 Yılı Yozgat İl Tarım ve Orman Müdürlüğü İl Birim Faaliyet Raporu",
+    "tarih": "2026-02-18"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "İl merkezi ve 13 il Müdürlüğümüzde oluşturulan CBS veri toplama ekipleri 1 Mayıs – 30 Temmuz arasında 18200 adet parselde CBS birimi koordinesinde tespit çalışmalarını yürütmüştür.",
+   "erisim": "2026-12-12"
+  },
+  {
+   "kimlik": "uyg-nevsehir-uzaktan-algilamayla-urun-belirlemeye-referans",
+   "il": "Nevşehir",
+   "baslik": {
+    "tr": "Uzaktan algılamayla ürün belirlemeye referans parsel",
+    "en": "Reference parcels for remote-sensing crop identification"
+   },
+   "ozet": {
+    "tr": "Nevşehir İl Tarım ve Orman Müdürlüğü'nün CBS birimi, Entegre İdare ve Kontrol Sistemi Daire Başkanlığı'nın uzaktan algılamayla ürün belirleme çalışmasına altlık olmak üzere 2025'te 8 ilçede zemin kontrolleriyle referans parsel bilgisi topladı. Güzlük ve yazlık ekiliş alanlarında toplam 11.356 taşınmazdan referans bilgisi alındı.",
+    "en": "In 2025 the GIS unit of the Nevşehir Provincial Directorate of Agriculture and Forestry collected reference-parcel data through ground checks in 8 districts, as the basis for the remote-sensing crop identification work of the Integrated Administration and Control System Department. Reference data were gathered from a total of 11,356 plots in winter- and summer-sown areas."
+   },
+   "kurum": "Nevşehir İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Nevşehir İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://nevsehir.tarimorman.gov.tr/Belgeler/S%C3%BCre%C3%A7ler%20%C4%B0M%C4%B0/Il%20Faaliyet%20Raporu%20NEV%C5%9EEH%C4%B0R%202025.docx",
+    "sayfa_basligi": "2025 Yılı Nevşehir İl Tarım ve Orman Müdürlüğü Faaliyet Raporu",
+    "tarih": "2026-01-30"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Çalışmalar kapsamında 8 ilçemizde Entegre İdare ve Kontrol Sistemi Daire Başkanlığınca yapılan Uzaktan Algılama ile Ürün Belirleme çalışmalarına altlık nitelikte olan ‘Referans Parsel’ bilgileri zemin kontrolleri ile Ürün-Parsel şeklinde toplanarak sayısal çizim ortamında ilgili daire başkanlığına iletildi.",
+   "erisim": "2026-12-12"
+  },
+  {
+   "kimlik": "uyg-nevsehir-islenmeyen-tarim-arazilerinin-uzaktan-algilamayla",
+   "il": "Nevşehir",
+   "baslik": {
+    "tr": "İşlenmeyen tarım arazilerinin uzaktan algılamayla tespiti",
+    "en": "Detecting idle farmland by remote sensing"
+   },
+   "ozet": {
+    "tr": "Nevşehir İl Tarım ve Orman Müdürlüğü teknik personeli, 2024 üretim sezonunda tarımsal üretim yapılmayan arazileri coğrafi bilgi sistemleri ve uzaktan algılama yöntemiyle tespit ederek 723 taşınmaz ve 8.897,68 dekarlık işlenmeyen arazi listesi hazırladı. 2025 sezonunda 796 taşınmaz ve 10.259,98 dekar alan tespit edildi.",
+    "en": "Technical staff of the Nevşehir Provincial Directorate of Agriculture and Forestry used geographic information systems and remote sensing to identify land left uncultivated in the 2024 production season, drawing up a list of 723 plots covering 8,897.68 decares. In the 2025 season, 796 plots covering 10,259.98 decares were identified."
+   },
+   "kurum": "Nevşehir İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Nevşehir İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://nevsehir.tarimorman.gov.tr/Belgeler/S%C3%BCre%C3%A7ler%20%C4%B0M%C4%B0/Il%20Faaliyet%20Raporu%20NEV%C5%9EEH%C4%B0R%202025.docx",
+    "sayfa_basligi": "2025 Yılı Nevşehir İl Tarım ve Orman Müdürlüğü Faaliyet Raporu",
+    "tarih": "2026-01-30"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Coğrafi Bilgi Sistemleri ve Uzaktan Algılama metodu ile il müdürlüğümüz teknik personellerince tespiti yapılmış olup; il genelinde toplam 723 adet taşınmaz ve 8.897,68 dekar alan ilk yıl işlenmeyen arazi listesi olarak hazırlanmıştır.",
+   "erisim": "2026-12-12"
+  },
+  {
+   "kimlik": "uyg-kilis-musabeyli-de-merada-insansiz-hava",
+   "il": "Kilis",
+   "baslik": {
+    "tr": "Musabeyli'de merada insansız hava aracıyla çekirge ilaçlaması",
+    "en": "UAV spraying against locusts on Musabeyli pasture"
+   },
+   "ozet": {
+    "tr": "Kilis İl Tarım ve Orman Müdürlüğü 2025'te Musabeyli ilçesinde çekirge popülasyonunun arttığı Yedigöz, Dorucak ve Şenlikçe köylerinin 3.000 dekarlık ortak merasında 120 litre ilacı insansız hava aracıyla uyguladı. Sonraki kontrollerde toplu çekirge ölümleri görüldü, doğal düşmanların zarar görmediği tespit edildi.",
+    "en": "In 2025 the Kilis Provincial Directorate of Agriculture and Forestry applied 120 litres of pesticide by unmanned aerial vehicle on 3,000 decares of common pasture shared by the villages of Yedigöz, Dorucak and Şenlikçe in Musabeyli district, where the locust population had grown. Follow-up checks found mass locust deaths and no harm to natural enemies."
+   },
+   "kurum": "Kilis İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Kilis İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://kilis.tarimorman.gov.tr/Belgeler/Faaliyet%20Raporu.pdf",
+    "sayfa_basligi": "2025 Yılı Kilis İl Tarım ve Orman Müdürlüğü Faaliyet Raporu",
+    "tarih": "2026-02-08"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "tamamlandi",
+   "kanit": "Özel sürvey programları kapsamında çekirge popülasyonunun artış gösterdiği Musabeyli ilçesine bağlı Yedigöz (105 ada 87 parsel), Dorucak (107 ada 1 parsel) ve Şenlikçe (114 ada 66 parsel) köylerinin ortak merası olan 3.000 dekar garsiyat alanında 120 lt ilaç ile insansız hava aracı kullanılarak ilaçlama yapılmıştır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-kilis-cbs-referans-parselleri-dronla-veri",
+   "il": "Kilis",
+   "baslik": {
+    "tr": "CBS referans parselleri ve dronla veri toplama",
+    "en": "GIS reference parcels and drone data collection"
+   },
+   "ozet": {
+    "tr": "Kilis İl Tarım ve Orman Müdürlüğü 2025'te Tarım Bilgi Sistemi'nin CBS modülünde ekili-dikili alanları düzenledi, 2.225 parseli inceleyip 726'sını yerinde inceleyerek CBS referans parseli olarak belirledi, TUKAS işleri için 232 harita üretti ve 12 dron uçuşuyla veri aldı.",
+    "en": "In 2025 the Kilis Provincial Directorate of Agriculture and Forestry edited cultivated areas in the GIS module of the Agricultural Information System, reviewed 2,225 parcels and, after on-site inspection, designated 726 of them as GIS reference parcels, produced 232 maps for TUKAS work and collected data in 12 drone flights."
+   },
+   "kurum": "Kilis İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Kilis İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://kilis.tarimorman.gov.tr/Belgeler/Faaliyet%20Raporu.pdf",
+    "sayfa_basligi": "2025 Yılı Kilis İl Tarım ve Orman Müdürlüğü Faaliyet Raporu",
+    "tarih": "2026-02-08"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "TUKAS iş ve işlemleri için 232 adet harita üretildi. 78 adet parsel ile ilgili kroki düzenlendi. 12 adet dron uçuşu ve veri alımı gerçekleştirildi.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-sirnak-uydu-takip-programi-parsel-kontrolu",
+   "il": "Şırnak",
+   "baslik": {
+    "tr": "Uydu Takip Programı ile parsel kontrolü",
+    "en": "Parcel checks with the Satellite Monitoring Programme"
+   },
+   "ozet": {
+    "tr": "Şırnak İl Tarım ve Orman Müdürlüğü 2025'te Bakanlığın Uydu Takip Programı'yla yapılan uzaktan algılama analizleri sonucunda kışlık ürünlerde 15.842, yazlık ürünlerde 5.473 parseli kontrol edip verileri haftalık olarak Bakanlığa gönderdi; aynı yıl 1.928 referans parseli saha çalışmasıyla topladı.",
+    "en": "In 2025 the Şırnak Provincial Directorate of Agriculture and Forestry checked 15,842 winter-crop and 5,473 summer-crop parcels following remote-sensing analyses by the ministry's Satellite Monitoring Programme, sending the data to the ministry weekly; the same year it collected 1,928 reference parcels through fieldwork."
+   },
+   "kurum": "Şırnak İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Şırnak İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://sirnak.tarimorman.gov.tr/Belgeler/2025%20Y%C4%B1l%C4%B1%20Faaliyet%20Raporu/2025%20Y%C4%B1l%C4%B1%20%C4%B0l%20Faaliyet%20Raporu.pdf",
+    "sayfa_basligi": "2025 Yılı Şırnak İl Tarım ve Orman Müdürlüğü Faaliyet Raporu",
+    "tarih": "2026-12-11"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "2025 yılında Bakanlığımız tarafından Uydu Takip Programı aracılığıyla gerçekleştirilen uzaktan algılama analizleri sonucunda kışlık ürünlerde 15.842 adet parsel, yazlık ürünlerde ise 5.473 adet parselin kontrolü yapılarak veriler haftalık olarak Bakanlığımıza gönderilmiştir.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-bitlis-tatvan-da-bes-tahmin-erken",
+   "il": "Bitlis",
+   "baslik": {
+    "tr": "Tatvan'da beş tahmin ve erken uyarı istasyonu",
+    "en": "Five forecasting and early-warning stations in Tatvan"
+   },
+   "ozet": {
+    "tr": "Tatvan İlçe Tarım ve Orman Müdürlüğü, DAP Bölge Kalkınma İdaresi'nin desteklediği \"DAP ile Tarım 4.0 Erken Uyarı Sistemleri\" projesiyle Adabağ, Güntepe ve Yelkenli köylerine ve Yeşilmezra ile Karşıyaka mahallelerine tahmin ve erken uyarı istasyonları kurdu. İstasyonlarla üreticilerin hava durumu, toprak nemi ve diğer iklim verilerine göre erken uyarı alması amaçlanıyor.",
+    "en": "Under the 'Agriculture 4.0 Early Warning Systems with DAP' project supported by the DAP Regional Development Administration, the Tatvan District Directorate of Agriculture and Forestry set up forecasting and early-warning stations at five locations: the villages of Adabağ, Güntepe and Yelkenli and the Yeşilmezra and Karşıyaka neighbourhoods. The stations are meant to give growers early warnings based on weather, soil moisture and other climate data."
+   },
+   "kurum": "Tatvan İlçe Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "DAP Bölge Kalkınma İdaresi Başkanlığı",
+    "adres": "https://www.dap.gov.tr/haber/dapla-tarimda-degisim-ve-donusum-1053/",
+    "sayfa_basligi": "DAP’la tarımda değişim ve dönüşüm",
+    "tarih": "2024-11-06"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "proje kapsamında ilçenin Adabağ, Güntepe ve Yelkenli köyleriyle Yeşilmezra ve Karşıyaka mahalleleri olmak üzere 5 farklı lokasyona kurulan “Tahmin ve Erken Uyarı İstasyonları” sayesinde, tarım üreticilerinin hava durumu, toprağın nem durumu ve diğer iklimsel veriler doğrultusunda erken uyarı alabileceğini ifade etti.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-bitlis-tatvan-da-ilaclama-gubreleme-dronu",
+   "il": "Bitlis",
+   "baslik": {
+    "tr": "Tatvan'da ilaçlama ve gübreleme dronu",
+    "en": "Spraying and fertilising drone in Tatvan"
+   },
+   "ozet": {
+    "tr": "Tatvan İlçe Tarım ve Orman Müdürlüğü'nün 2024 Yatırım Programı kapsamında hayata geçirdiği ve DAP Bölge Kalkınma İdaresi'nin desteklediği \"DAP ile Tarımın Geleceği Dronelar\" projesi, tarım alanlarındaki pestisit ve gübre uygulamalarını dronla daha kontrollü yapmayı hedefliyor; projede kullanılan dron Tatvan Kaymakamı tarafından yerinde incelendi.",
+    "en": "The 'Future of Agriculture: Drones with DAP' project, launched by the Tatvan District Directorate of Agriculture and Forestry under its 2024 investment programme with support from the DAP Regional Development Administration, aims to make pesticide and fertiliser applications on farmland more controlled by using a drone; the Tatvan District Governor inspected the project's drone on site."
+   },
+   "kurum": "Tatvan İlçe Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "DAP Bölge Kalkınma İdaresi Başkanlığı",
+    "adres": "https://www.dap.gov.tr/haber/dapla-tarimda-degisim-ve-donusum-1053/",
+    "sayfa_basligi": "DAP’la tarımda değişim ve dönüşüm",
+    "tarih": "2024-11-06"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Kaymakam Dr. Remzi Demir, daha sonra \"DAP ile Tarımın Geleceği Dronelar\" projesi çerçevesinde kullanılan dronu inceledi.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-tunceli-pertek-te-tarim-4-0",
+   "il": "Tunceli",
+   "baslik": {
+    "tr": "Pertek'te Tarım 4.0 erken uyarı sistemleri",
+    "en": "Agriculture 4.0 early-warning systems in Pertek"
+   },
+   "ozet": {
+    "tr": "DAP Bölge Kalkınma İdaresi'nin 2024 Bitkisel Üretimin Altyapısının Geliştirilmesi Projesi kapsamında Tunceli'nin Pertek ilçesindeki \"DAP ile Tarım 4.0 Erken Uyarı Sistemleri\" projesine 1.114.900 TL ödenek ayrıldı ve yıl içinde 1.113.600 TL harcandı. Program kapsamında 2024'te bölgede 10 erken uyarı sistemi kuruldu.",
+    "en": "Under the DAP Regional Development Administration's 2024 Plant Production Infrastructure Development Project, 1,114,900 TL was allocated to the 'Agriculture 4.0 Early Warning Systems with DAP' project in Pertek district of Tunceli, and 1,113,600 TL was spent during the year. The programme installed 10 early-warning systems across the region in 2024."
+   },
+   "kurum": "DAP Bölge Kalkınma İdaresi Başkanlığı",
+   "kaynak": {
+    "ad": "DAP Bölge Kalkınma İdaresi Başkanlığı",
+    "adres": "https://www.dap.gov.tr/Icerik/Dosya/www.dap.gov.tr_31_SI7H88HR_dap-bki-2024-yili-faaliyet-raporu.pdf",
+    "sayfa_basligi": "DAP Bölge Kalkınma İdaresi Başkanlığı 2024 Yılı Faaliyet Raporu",
+    "tarih": "2025-02-13"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "tamamlandi",
+   "kanit": "Tunceli Pertek DAP ile Tarım 4.0 Erken Uyarı Sistemleri 1.114.900 1.114.900 0,00 1.113.600",
+   "erisim": "2026-12-11"
+  },
+  {
    "kimlik": "uyg-balikesir-bigadic-te-akilli-ova-projesi",
    "il": "Balıkesir",
    "baslik": {
