@@ -252,7 +252,7 @@ class _IlSeciciState extends ConsumerState<_IlSecici> {
 // ─── Anasayfa: il kartı ──────────────────────────────────────────────────
 
 /// Türkiye bölümünün başı. İl seçilmemişse davet kartı; seçilmişse o ilin
-/// son üç haberi. Hiçbir ilde haber yoksa hiçbir şey çizilmez.
+/// son iki haberi (fazlası "Tüm X haberleri"nde). Hiçbir ilde haber yoksa hiçbir şey çizilmez.
 class IlKarti extends ConsumerWidget {
   const IlKarti({super.key});
 
@@ -352,7 +352,7 @@ class _IlKutusuState extends ConsumerState<_IlKutusu> {
 
   void _cek() => _haberler = ref
       .read(homeRepositoryProvider)
-      .fetchIlHaberleri(widget.il.slug, limit: 3);
+      .fetchIlHaberleri(widget.il.slug, limit: 2);
 
   @override
   Widget build(BuildContext context) {
