@@ -190,6 +190,15 @@ class NewsArticle {
   /// Muhabir seçer, açıyı belirler; onay kuyruğunda görünür.
   final String? okurKatmani;
 
+  /// İl sayfaları: haberin ait olduğu il (slug, `mersin`). Hat tavsiye eder,
+  /// editör onaylar. toJson'da yok: yazan tek yer onay kuyruğu.
+  final String? il;
+
+  /// `genel` (yalnız vitrin) · `il` (yalnız il sayfası) · `ikisi`.
+  final String ilGorunum;
+
+  bool get ilSayfasinda => il != null && ilGorunum != 'genel';
+
   NewsArticle({
     required this.id,
     required this.title,
@@ -244,6 +253,8 @@ class NewsArticle {
     this.articleFormat,
     this.haberTuru,
     this.okurKatmani,
+    this.il,
+    this.ilGorunum = 'genel',
   });
 
   factory NewsArticle.fromJson(Map<String, dynamic> json) {
@@ -334,6 +345,8 @@ class NewsArticle {
       articleFormat: json['article_format']?.toString(),
       haberTuru: json['haber_turu']?.toString(),
       okurKatmani: json['okur_katmani']?.toString(),
+      il: json['il']?.toString(),
+      ilGorunum: json['il_gorunum']?.toString() ?? 'genel',
     );
   }
 
@@ -442,6 +455,8 @@ class NewsArticle {
     String? articleFormat,
     String? haberTuru,
     String? okurKatmani,
+    String? il,
+    String? ilGorunum,
   }) {
     return NewsArticle(
       id: id ?? this.id,
@@ -486,6 +501,8 @@ class NewsArticle {
       articleFormat: articleFormat ?? this.articleFormat,
       haberTuru: haberTuru ?? this.haberTuru,
       okurKatmani: okurKatmani ?? this.okurKatmani,
+      il: il ?? this.il,
+      ilGorunum: ilGorunum ?? this.ilGorunum,
       sadakat: sadakat ?? this.sadakat,
     );
   }

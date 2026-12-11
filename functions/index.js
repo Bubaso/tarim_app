@@ -62,6 +62,11 @@ import {
 /// Düzenli ifadeyle `<head>` içinde etiket avlamak yerine açık bir sınır
 /// kullanmak, index.html değiştiğinde sessizce bozulmayı önler.
 const MARKER_START = '<!-- SOCIAL_META_START -->';
+
+/// İL SAYFALARI · vitrin süzgeci. `il_gorunum = 'il'` olan haber yalnız il
+/// sayfasında görünür: kategori, hafta, RSS ve özet bildirimlerine girmez.
+/// Sitemap ve IndexNow süzülmüyor — haber sayfasının kendisi aranabilir.
+const VITRIN = '&il_gorunum=neq.il';
 const MARKER_END = '<!-- SOCIAL_META_END -->';
 
 /// `web/index.html` GÖVDESİNDEKİ ikinci işaret çifti (§19.2). Meta işaretleri
@@ -1221,7 +1226,7 @@ export const categoryRenderer = onRequest(
       let listeDustu = false;
       try {
         const rows = await supabaseGet(
-          `articles?status=eq.published&${kat.filtre}` +
+          `articles?status=eq.published${VITRIN}&${kat.filtre}` +
             `&select=id,title&order=created_at.desc&limit=60`,
         );
         liste = (Array.isArray(rows) ? rows : [])
@@ -1253,6 +1258,93 @@ export const categoryRenderer = onRequest(
       else res.status(200).send(cevap);
     } catch (err) {
       console.error('categoryRenderer', err);
+      kesinti(res, SHELL);
+    }
+  },
+);
+
+// ─── /il ───────────────────────────────────────────────────────────────────
+
+/// İl sayfası: o ili ağırlıklı olarak ilgilendiren haberler ('il' ve 'ikisi').
+///
+/// GOOGLE KAPISI. Yayımlanmış haberi olmayan il sayfası `noindex` taşıyor ve
+/// sitemap'te yok: yüzlerce boş sayfa Google'a "ince içerik" sinyali verirdi.
+/// İlk haber yayımlandığı anda kapı kendiliğinden açılıyor; ayrı bir iş yok.
+///
+/// Ad tablosu mazot listesinden türüyor, tek fark İstanbul (mazot iki yakayı
+/// ayırıyor, il sayfası tek İstanbul). Slug `articles.il` ile aynı.
+/// (`IL_ADLARI` aşağıda, `MAZOT_ILLERI`nin hemen ardında tanımlı.)
+
+export const ilRenderer = onRequest(
+  { region: REGION, memory: '256MiB', maxInstances: 10, invoker: 'public' },
+  async (req, res) => {
+    res.set('Content-Type', 'text/html; charset=utf-8');
+    res.set('Cache-Control', ARTICLE_CACHE);
+
+    try {
+      const slug = req.path.split('/').filter(Boolean).pop() ?? '';
+      const ad = /^[a-z]{3,20}$/.test(slug) ? IL_ADLARI[slug] : null;
+      if (!ad) {
+        res.status(200).send(SHELL);
+        return;
+      }
+
+      const url = `${SITE_ORIGIN}/il/${slug}`;
+      const title = `${ad} tarım haberleri`;
+      const description =
+        `${ad} ilinden tarım, hayvancılık ve gıda haberleri — ${SITE_NAME}.`;
+
+      let rows = [];
+      let listeDustu = false;
+      try {
+        const r = await supabaseGet(
+          `articles?status=eq.published&il=eq.${slug}` +
+            '&il_gorunum=in.(il,ikisi)' +
+            '&select=id,title&order=created_at.desc&limit=60',
+        );
+        rows = (Array.isArray(r) ? r : []).filter((x) => x?.id && x?.title);
+      } catch (err) {
+        console.error('ilRenderer liste', err);
+        listeDustu = true;
+      }
+
+      let block = metaTags({
+        title,
+        documentTitle: `${title} | ${SITE_NAME}`,
+        description,
+        image: FALLBACK_IMAGE,
+        url,
+        type: 'website',
+      });
+      if (!listeDustu && rows.length === 0) {
+        block = block.replace(
+          MARKER_START,
+          `${MARKER_START}\n  <meta name="robots" content="noindex">`,
+        );
+      }
+
+      const liste = rows
+        .map(
+          (r) =>
+            `<li><a href="${escapeHtml(`${SITE_ORIGIN}/haber/${r.id}`)}">` +
+            `${escapeHtml(toPlainText(r.title))}</a></li>`,
+        )
+        .join('');
+      const ssr =
+        `<div id="ssr-content">` +
+        `<h1>${escapeHtml(title)}</h1>` +
+        `<p>${escapeHtml(description)}</p>` +
+        (liste
+          ? `<ul>${liste}</ul>`
+          : `<p>${escapeHtml(`${ad} için henüz yayımlanmış haber yok.`)}</p>`) +
+        navBloku() +
+        `</div>`;
+
+      const cevap = injectSsr(inject(SHELL, block), ssr);
+      if (listeDustu) kesinti(res, cevap);
+      else res.status(200).send(cevap);
+    } catch (err) {
+      console.error('ilRenderer', err);
       kesinti(res, SHELL);
     }
   },
@@ -1375,6 +1467,13 @@ const MAZOT_ILLERI = {
   80: { ad: "Osmaniye", slug: 'osmaniye' },
   81: { ad: "Düzce", slug: 'duzce' },
 };
+
+/// İl sayfalarının ad tablosu: slug → ad. 81 il; İstanbul tek.
+const IL_ADLARI = Object.fromEntries(
+  Object.entries(MAZOT_ILLERI)
+    .filter(([kod]) => Number(kod) <= 81)
+    .map(([kod, il]) => (Number(kod) === 34 ? ['istanbul', 'İstanbul'] : [il.slug, il.ad])),
+);
 
 const MAZOT_KAYNAK = 'opet';
 const MAZOT_KAYNAK_ADI = 'OPET';
@@ -1726,7 +1825,7 @@ export const weekRenderer = onRequest(
       // olan önde. Karttaki "öne çıkan" ile sayfayı açınca görülen ilk haber
       // aynı olmalı.
       const rows = await supabaseGet(
-        'articles?status=eq.published' +
+        `articles?status=eq.published${VITRIN}` +
           `&created_at=gte.${encodeURIComponent(start.toISOString())}` +
           `&created_at=lt.${encodeURIComponent(end.toISOString())}` +
           '&select=id,title,image_url' +
@@ -1984,7 +2083,7 @@ export const rss = onRequest(
     let akisDustu = false;
     try {
       rows = await supabaseGet(
-        'articles?status=eq.published&select=id,title,summary,created_at,topic,image_url' +
+        `articles?status=eq.published${VITRIN}&select=id,title,summary,created_at,topic,image_url` +
           `&order=created_at.desc&limit=${RSS_KANAL_LIMIT}`,
         15000,
       );
@@ -2084,6 +2183,25 @@ export const sitemap = onRequest(
           priority: '0.7',
         }),
       );
+    }
+
+    // İl sayfaları: YALNIZ yayımlanmış il haberi olanlar. Haberi olmayan il
+    // sayfası `noindex` taşıyor; sitemap'e konsaydı Google'a çelişen iki
+    // işaret gitmiş olurdu. İlk haber gelince kendiliğinden buraya girer.
+    try {
+      const ozet = await supabaseRpc('il_ozeti', {}, 10000);
+      for (const r of Array.isArray(ozet) ? ozet : []) {
+        if (!IL_ADLARI[r.il] || !(Number(r.sayi) > 0)) continue;
+        entries.push(
+          urlEntry({
+            loc: `${SITE_ORIGIN}/il/${r.il}`,
+            changefreq: 'daily',
+            priority: '0.6',
+          }),
+        );
+      }
+    } catch (err) {
+      console.error('sitemap il özeti', err);
     }
 
     // Son 12 haftanın özet sayfaları. Daha eskisine gerek yok: haftalık
@@ -2329,7 +2447,11 @@ const FCM_BATCH = 500;
 /// davranış bugünküyle birebir aynı olur.
 async function fetchTokenRows() {
   const byToken = new Map();
-  let columns = 'token,kinds,locale';
+  // Kademeli: önce il takibiyle, sütun yoksa onsuz, o da olmazsa sade.
+  // `iller` okunamazsa il bildirimi kimseye gitmez ama öteki türler
+  // tercihlere göre gitmeye devam eder.
+  const kademeler = ['token,kinds,locale,iller', 'token,kinds,locale', 'token'];
+  let columns = kademeler[0];
 
   const page = (sel, offset) =>
     supabaseGet(
@@ -2344,9 +2466,9 @@ async function fetchTokenRows() {
       rows = await page(columns, offset);
     } catch (err) {
       if (columns !== 'token') {
-        // Neredeyse kesinlikle "sütun yok" hatası. Sade sorguyla bir kez daha.
+        // Neredeyse kesinlikle "sütun yok" hatası. Bir kademe sade sorguyla.
         console.error('Tercih sütunları okunamadı; sade sorguya düşülüyor.', err);
-        columns = 'token';
+        columns = kademeler[kademeler.indexOf(columns) + 1];
         offset -= FCM_BATCH; // Aynı sayfayı tekrar dene.
         continue;
       }
@@ -2385,9 +2507,11 @@ function wantsKind(row, kind) {
 /// Sıra kritik: gönderimden ÖNCE yalnızca token listesi okunur. Defter yazımı
 /// ve ölü token temizliği gönderimden SONRA, kendi hata kalkanları içinde
 /// çalışır. Bu iki yenilikten hiçbiri bir bildirimi engelleyemez.
-async function sendToAll({ kind, title, body, titleEn, bodyEn, path, articleId }) {
+async function sendToAll({ kind, title, body, titleEn, bodyEn, path, articleId, secici }) {
   const all = await fetchTokenRows();
-  const rows = all.filter((r) => wantsKind(r, kind));
+  // `secici` verilmişse tür tercihi yerine o uygulanır (il bildirimi: yalnız
+  // o ili AÇIKÇA takip eden cihazlar).
+  const rows = all.filter((r) => (secici ? secici(r) : wantsKind(r, kind)));
   if (rows.length === 0) {
     console.log(
       `${kind}: gönderilecek cihaz yok (kayıtlı: ${all.length}).`,
@@ -2513,7 +2637,7 @@ export const morningBriefing = onSchedule(
       // haber "Sabah Özeti 🌅" başlığıyla gönderildi. Bir haber uygulamasının
       // güvenilirliğine en çok zarar veren şey budur.
       const rows = await supabaseGet(
-        'articles?status=eq.published' +
+        `articles?status=eq.published${VITRIN}` +
           `&created_at=gte.${encodeURIComponent(hoursAgoIso(24))}` +
           '&select=id,title,title_en,image_url,hero_score,created_at,breaking_notified_at' +
           '&order=created_at.desc&limit=200',
@@ -2643,7 +2767,7 @@ export const weeklyBriefing = onSchedule(
       const { start, end } = isoWeekRange(week);
 
       const rows = await supabaseGet(
-        'articles?status=eq.published' +
+        `articles?status=eq.published${VITRIN}` +
           `&created_at=gte.${encodeURIComponent(start.toISOString())}` +
           `&created_at=lt.${encodeURIComponent(end.toISOString())}` +
           '&select=id,title,title_en,hero_score,created_at' +
@@ -2739,7 +2863,7 @@ export const authorBulletin = onSchedule(
       // 2. Son 24 saatin köşe yazıları. `limit` 10'dan 50'ye çıktı: filtre artık
       //    sorguda olduğu için 50 satır zaten yalnızca köşe yazısı.
       const rows = await supabaseGet(
-        'articles?status=eq.published' +
+        `articles?status=eq.published${VITRIN}` +
           `&created_at=gte.${encodeURIComponent(hoursAgoIso(24))}` +
           `&content_type=eq.${encodeURIComponent('Köşe Yazısı')}` +
           '&select=id,title,title_en,source_name,hero_score,created_at' +
@@ -2802,6 +2926,46 @@ export const authorBulletin = onSchedule(
 );
 
 // ─── Son Dakika / Kırılım Haberleri (Her 30 Dakikada Bir Kontrol) ────────
+// ─── İl bildirimleri ───────────────────────────────────────────────────────
+//
+// Yeni bir il haberi ('il' ya da 'ikisi') yayımlanınca o ili takip eden
+// cihazlara gider. Ayrı bir zamanlayıcı AÇILMADI: son dakika denetimiyle
+// aynı yarım saatlik koşuda çalışıyor. Bir ilde aynı koşuda birden çok
+// haber varsa tek bildirim, il sayfasına.
+async function ilBildirimleri() {
+  const rows = await supabaseRpc('il_bildirimlerini_sahiplen', {}, NOTIFY_TIMEOUT_MS);
+  if (!Array.isArray(rows) || rows.length === 0) return;
+  const gruplar = new Map();
+  for (const r of rows) {
+    if (!r?.il || !IL_ADLARI[r.il]) continue;
+    if (!gruplar.has(r.il)) gruplar.set(r.il, []);
+    gruplar.get(r.il).push(r);
+  }
+  for (const [il, haberler] of gruplar) {
+    const ad = IL_ADLARI[il];
+    const tek = haberler.length === 1 ? haberler[0] : null;
+    const enBaslik = tek ? toPlainText(tek.title_en ?? '') : '';
+    try {
+      await sendToAll({
+        kind: 'il',
+        secici: (t) => Array.isArray(t.iller) && t.iller.includes(il),
+        title: `📍 ${ad}`,
+        body: tek
+          ? truncate(toPlainText(tek.title), 160)
+          : `${ad}: ${haberler.length} yeni haber`,
+        titleEn: `📍 ${ad}`,
+        bodyEn: tek
+          ? truncate(enBaslik, 160)
+          : `${ad}: ${haberler.length} new stories`,
+        path: tek ? `/haber/${tek.id}` : `/il/${il}`,
+        articleId: tek ? tek.id : null,
+      });
+    } catch (err) {
+      console.error(`İl bildirimi (${il}) gönderilemedi:`, err);
+    }
+  }
+}
+
 export const breakingNewsCheck = onSchedule(
   {
     schedule: '*/30 * * * *', // Her 30 dakikada bir
@@ -2809,6 +2973,13 @@ export const breakingNewsCheck = onSchedule(
     region: REGION,
   },
   async (event) => {
+    // İl bildirimleri ÖNCE ve kendi kalkanıyla: aşağıdaki son dakika
+    // akışı aday yoksa erken dönüyor.
+    try {
+      await ilBildirimleri();
+    } catch (err) {
+      console.error('İl bildirimleri:', err);
+    }
     try {
       // Aday haberi veritabanından "sahiplen": seçme ve damgalama tek atomik
       // ifadede yapılıyor (bkz. 20260811120000_breaking_news_claim.sql).

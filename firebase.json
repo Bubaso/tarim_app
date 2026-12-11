@@ -49,6 +49,13 @@
         }
       },
       {
+        "source": "/il/**",
+        "function": {
+          "functionId": "ilRenderer",
+          "region": "europe-west1"
+        }
+      },
+      {
         "source": "/mazot",
         "function": {
           "functionId": "fuelRenderer",

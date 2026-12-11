@@ -8,6 +8,17 @@ import '../models/news_article.dart';
 import '../models/weather_info.dart';
 import '../models/market_data.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+
+/// İL SAYFALARI · vitrin süzgeci.
+///
+/// `il_gorunum = 'il'` olan haber YALNIZ il sayfasında ve anasayfadaki il
+/// kutusunda görünür; manşete, kategoriye, son haberlere, ilgili haberlere
+/// girmez. Okura bakan her yayın listesi bu süzgeçten geçer; atlanan bir
+/// sorguyu `test/vitrin_suzgeci_test.dart` yakalar.
+extension VitrinSuzgeci<T> on PostgrestFilterBuilder<T> {
+  PostgrestFilterBuilder<T> vitrin() => neq('il_gorunum', 'il');
+}
+
 class HomeRepository {
   final SupabaseClient _supabaseClient;
 
@@ -42,6 +53,7 @@ class HomeRepository {
           .from('articles')
           .select(_listeSutunlari)
           .eq('status', 'published')
+          .vitrin()
           .order('created_at', ascending: false)
           .limit(_listeSiniri)
           .asStream()
@@ -151,6 +163,35 @@ class HomeRepository {
   ///
   /// Bilinmeyen slug'da boş liste döner; ÇAĞIRAN TARAFTA "daha fazla yok"
   /// anlamına gelir ve sonsuz döngü oluşmaz.
+  /// İL SAYFALARI · bir ilin haberleri: yalnız ilde ve ikisinde görünenler.
+  /// "Yalnız genel" seçilmiş haber ilin sayfasına girmez.
+  Future<List<NewsArticle>> fetchIlHaberleri(
+    String il, {
+    int offset = 0,
+    int limit = 30,
+  }) async {
+    final veri = await _supabaseClient
+        .from('articles')
+        .select(_listeSutunlari)
+        .eq('status', 'published')
+        .eq('il', il)
+        .inFilter('il_gorunum', const ['il', 'ikisi'])
+        .order('created_at', ascending: false)
+        .range(offset, offset + limit - 1);
+    return (veri as List)
+        .map((m) => NewsArticle.fromJson(m as Map<String, dynamic>))
+        .toList();
+  }
+
+  /// İl başına yayımlanmış il haberi sayısı (seçicideki sayılar).
+  Future<Map<String, int>> ilOzeti() async {
+    final veri = await _supabaseClient.rpc('il_ozeti');
+    return {
+      for (final m in (veri as List))
+        (m as Map)['il'] as String: (m['sayi'] as num).toInt(),
+    };
+  }
+
   Future<List<NewsArticle>> fetchKategoriSayfasi(
     String slug, {
     required int offset,
@@ -163,7 +204,8 @@ class HomeRepository {
     var sorgu = _supabaseClient
         .from('articles')
         .select(_listeSutunlari)
-        .eq('status', 'published');
+        .eq('status', 'published')
+        .vitrin();
     if (bolgeler != null) sorgu = sorgu.inFilter('region', bolgeler);
     if (konular != null) sorgu = sorgu.inFilter('topic', konular);
 
@@ -212,6 +254,7 @@ class HomeRepository {
         .from('articles')
         .select(_listeSutunlari)
         .eq('status', 'published')
+        .vitrin()
         .inFilter('source_name', adlar)
         .order('created_at', ascending: false)
         .limit(300);
@@ -238,7 +281,7 @@ class HomeRepository {
     final veri = await _supabaseClient.rpc(
       'haberler_etikete_gore',
       params: {'p_slug': slug, 'p_limit': limit, 'p_offset': offset},
-    ).select(_listeSutunlari);
+    ).vitrin().select(_listeSutunlari);
 
     return (veri as List)
         .map((m) => NewsArticle.fromJson(m as Map<String, dynamic>))
@@ -290,6 +333,7 @@ class HomeRepository {
             .from('articles')
             .select(_listeSutunlari)
             .eq('status', 'published')
+            .vitrin()
             .overlaps('seo_keywords', anahtarlar)
             .order('created_at', ascending: false)
             .limit(limit));
@@ -301,6 +345,7 @@ class HomeRepository {
             .from('articles')
             .select(_listeSutunlari)
             .eq('status', 'published')
+            .vitrin()
             .eq('topic', konu)
             .order('created_at', ascending: false)
             .limit(24));
@@ -376,7 +421,7 @@ class HomeRepository {
       'hero_score,status,article_format,rejection_reason,rejected_at,'
       'ozel_bolum,scheduled_at,story_image_url,title_en,is_hero,is_breaking,'
       'sosyal_instagram,sosyal_facebook,sosyal_reels,sadakat,haber_turu,'
-      'okur_katmani';
+      'okur_katmani,il,il_gorunum';
 
   // `reddedilenleriIzle` kaldırıldı (11 Kas 2026): red artık satırı siliyor,
   // `status = 'rejected'` diye bir kayıt oluşmuyor. Sorgu her zaman boş
@@ -396,6 +441,7 @@ class HomeRepository {
         .select(_listeSutunlari)
         .eq('ozel_bolum', bolum)
         .eq('status', 'published')
+        .vitrin()
         .order('created_at', ascending: false)
         .limit(limit)
         .asStream()
@@ -968,6 +1014,7 @@ class HomeRepository {
         .from('articles')
         .select()
         .eq('status', 'published')
+        .vitrin()
         .gte('created_at', fromUtc.toUtc().toIso8601String())
         .lt('created_at', toUtc.toUtc().toIso8601String())
         .order('created_at', ascending: false)
@@ -1038,6 +1085,7 @@ class HomeRepository {
           .from('articles')
           .select('*')
           .eq('status', 'published')
+          .vitrin()
           .order('created_at', ascending: false)
           .asStream()
           .timeout(const Duration(seconds: 8))
@@ -1073,6 +1121,7 @@ class HomeRepository {
         .from('articles')
         .select('*')
         .eq('status', 'published')
+        .vitrin()
         .asStream()
         .timeout(const Duration(seconds: 8))
         .map((maps) {

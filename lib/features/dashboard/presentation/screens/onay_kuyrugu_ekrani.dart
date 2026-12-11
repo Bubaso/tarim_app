@@ -684,6 +684,13 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
             );
           }),
           const SizedBox(height: 12),
+          // İl sayfası kararı (yalnız il / yalnız genel / ikisi). ERTELİ
+          // olay paketinde: 81 il listesi ilk yüke girmesin.
+          _masa(() => olay_masasi.IlKarari(
+              key: ValueKey('il-${article.id}'),
+              article: article,
+              degisti: _tazele)),
+          const SizedBox(height: 10),
           _yayinKararlari(article),
           const SizedBox(height: 10),
           _sosyalKararlari(article),

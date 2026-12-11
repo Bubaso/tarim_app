@@ -1,4 +1,5 @@
 // ignore_for_file: deprecated_member_use
+import '../../../il/secili_il.dart';
 import 'package:tarim_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:tarim_app/core/theme/app_dark_mode.dart';
@@ -1022,9 +1023,17 @@ class _TurkeyNewsSection extends ConsumerWidget {
                           slug: 'turkiye', title: title, articles: all));
                 }
               : null,
-          child: TurkeyNewsGrid(
-            articles: preview.take(6).toList(),
-            isDark: isDark,
+          // İL SAYFALARI: seçici bölümün başında; il seçilmişse o ilin son
+          // haberleri burada (haber yoksa yalnız "yeni haber yok" satırı).
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const IlGirisi(),
+              TurkeyNewsGrid(
+                articles: preview.take(6).toList(),
+                isDark: isDark,
+              ),
+            ],
           ),
         ),
       ],

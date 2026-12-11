@@ -354,6 +354,39 @@ class NotificationService {
     await _saveTokenToSupabase(token);
   }
 
+  static const _illerKey = 'takip_iller';
+
+  /// Bildirimini istediği iller (slug). Hiç seçim yoksa boş.
+  static Future<List<String>> takipEdilenIller() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getStringList(_illerKey) ?? const [];
+  }
+
+  /// Bir ili takibe alır ya da bırakır. Açarken izin yoksa ister; izin
+  /// verilmezse takip yazılmaz ve `false` döner.
+  Future<bool> ilTakibi(String il, bool ac) async {
+    final prefs = await SharedPreferences.getInstance();
+    final iller = {...(prefs.getStringList(_illerKey) ?? const <String>[])};
+    if (ac) {
+      if (!await isPermissionGranted() && !await requestPermission()) {
+        return false;
+      }
+      iller.add(il);
+    } else {
+      iller.remove(il);
+    }
+    // Sunucudaki kısıt: en çok on il.
+    await prefs.setStringList(_illerKey, iller.take(10).toList());
+    // Bu nesne main.dart'taki değil (sağlayıcı ayrı örnek kuruyor); son
+    // token elde olmayabilir, izin varsa yeniden alınır.
+    final token = _lastToken ??
+        (await isPermissionGranted()
+            ? await FirebaseMessaging.instance.getToken()
+            : null);
+    if (token != null) await _saveTokenToSupabase(token);
+    return true;
+  }
+
   Future<void> _saveTokenToSupabase(String token) async {
     _lastToken = token;
     try {
@@ -371,6 +404,10 @@ class NotificationService {
         'token': token,
         'platform': kIsWeb ? 'web' : defaultTargetPlatform.name,
         'kinds': kinds?.map((k) => k.wireName).toList(),
+        // İl sayfaları: takip edilen iller. `kinds`tan AYRI — orada NULL
+        // "hepsini al" demek; il türleri oraya girseydi tercih yapmamış her
+        // cihaz 81 ilin bütün haberlerini alırdı.
+        'iller': await takipEdilenIller(),
         'locale': locale,
         'updated_at': DateTime.now().toIso8601String(),
       }, onConflict: 'token');

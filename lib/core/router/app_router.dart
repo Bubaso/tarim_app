@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../features/il/secili_il.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -366,6 +367,15 @@ final GoRouter appRouter = sayfaGorunumunuIzle(
           path: '/mazot',
           pageBuilder: (context, state) =>
               _fadePage(state, const MazotEkrani()),
+        ),
+        // İl sayfası. Sunucu aynı adresi `ilRenderer` ile HTML olarak da
+        // veriyor (Google ve paylaşım); ekran ERTELİ il paketinde.
+        GoRoute(
+          path: '/il/:slug',
+          pageBuilder: (context, state) => _fadePage(
+            state,
+            IlSayfasiKapisi(slug: state.pathParameters['slug']!),
+          ),
         ),
         GoRoute(
           path: '/mazot/:il',
