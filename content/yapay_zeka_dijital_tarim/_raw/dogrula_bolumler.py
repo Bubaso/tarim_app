@@ -125,8 +125,8 @@ KURALLAR
      altında, sha256'sı ve piksel boyu kayıttakiyle aynı; künye ve kaynak
      satırı iki dilde dolu, kaynak "Fotoğraf: …" / "Photo: …"; kaynak sayfası
      ve görsel adresi https; ajans izi "hayır"; il boş ya da ızgaradaki 81
-     ilden biri; başlık ve alt başlığı (`bolum`) metinde iki dilde var; harf
-     ve kimlik tekil. Başlık içinde de duran kare (gorseller.json'da aynı
+     ilden biri; başlık ve alt başlığı (`bolum`) metinde iki dilde var; harf,
+     kimlik ve künye (iki dilde de) tekil. Başlık içinde de duran kare (gorseller.json'da aynı
      kimlik) ortak alanlarda (dosya, boy, sha256, künye, kaynak, adresler,
      indirme günü) gorseller.json'la birebir, sayfası `baslik` ve yönergesi
      iki dilde o alt başlıkta. Aynı görsel adresi gorseller.json'da başka
@@ -1289,6 +1289,13 @@ def sina_sahadan(su=None) -> None:
         degerler = [r.get(alan) for r in kareler]
         for x in sorted({d for d in degerler if degerler.count(d) > 1}, key=str):
             hata(f"sahadan: {alan} '{x}' iki kez (kural 21)")
+    # İki karenin künyesi birebir aynı olamaz (kullanıcı, 12 Aralık 2026: aynı
+    # haberin iki karesi aynı altyazıyla yan yana durdu; biri kaldırıldı).
+    for dil in ("tr", "en"):
+        kunyeler = [str((r.get("kunye") or {}).get(dil) or "").strip() for r in kareler]
+        for x in sorted({k for k in kunyeler if k and kunyeler.count(k) > 1}):
+            harfler = ", ".join(str(r.get("harf")) for r, k in zip(kareler, kunyeler) if k == x)
+            hata(f"sahadan: {harfler} karelerinin künyesi ({dil}) birebir aynı — biri kalkar ya da künyeler ayrışır (kural 21)")
     merkez = sum(1 for r in kareler if r.get("merkez"))
     # Merkez şeridi 6 kare (kullanıcı, 10 Aralık 2026); masaüstünde 3 × 2.
     if kareler and not 3 <= merkez <= 6:

@@ -1,5 +1,5 @@
 {
- "_ne": "Sahadan galerisi (/yapay-zeka-dijital-tarim/sahadan): Türkiye'de dijital tarımın sahadan fotoğrafları, sahibin seçtiği sekiz kare (A-H, 25 Kasım 2026) ve 10 Aralık 2026 genişletmesi (I-AC: 18 yeni dosya + başlık içindeki 3 kare). Künye fotoğrafın NE OLDUĞUNU söyler (proje ya da sistem, yer, tarih) ve kaynak sayfadan yazılır; karede görünen tahlil edilmez. Kaynak satırı 'Fotoğraf: <yayımlayan kurum>'. Dosyalar web/yz/gorsel/ altında; başlık içinde de duran karenin (gorseller.json'da aynı kimlik) dosyası ve künyesi ortak, çift dosya yok. `il` atlasın 'Fotoğraf' kaydı (yoksa atlasta yok); `baslik` + `bolum` karttaki başlık bağlantısı (?bolum=); `merkez` merkez sayfadaki kartın küçük resimleri (altı ayrı haber; kullanıcı, 10 Aralık 2026: şerit 6 kare). Üretim: _raw/sahadan_uret.py → dart_uret.py → lib/features/yapay_zeka/data/yz_sahadan.g.dart. Doğrulama: dogrula_bolumler.py kural 21. Hak sahibi itiraz ederse kayıt silinir (başlık içindeyse gorseller.json kaydı ve yönergesi de).",
+ "_ne": "Sahadan galerisi (/yapay-zeka-dijital-tarim/sahadan): Türkiye'de dijital tarımın sahadan fotoğrafları, sahibin seçtiği sekiz kare (A-H, 25 Kasım 2026) 10 Aralık 2026 genişletmesi (I-AC: 18 yeni dosya + başlık içindeki 3 kare) ve 11-12 Aralık 2026 il il güncelleme taraması (AD ve sonrası: il tarım müdürlükleri, belediyeler, kalkınma idareleri ve üniversitelerin kendi sayfalarından; ajans, stok, filigranlı, toplantı ve kolaj kareleri alınmadı). İki karenin künyesi birebir aynı olamaz. Künye fotoğrafın NE OLDUĞUNU söyler (proje ya da sistem, yer, tarih) ve kaynak sayfadan yazılır; karede görünen tahlil edilmez. Kaynak satırı 'Fotoğraf: <yayımlayan kurum>'. Dosyalar web/yz/gorsel/ altında; başlık içinde de duran karenin (gorseller.json'da aynı kimlik) dosyası ve künyesi ortak, çift dosya yok. `il` atlasın 'Fotoğraf' kaydı (yoksa atlasta yok); `baslik` + `bolum` karttaki başlık bağlantısı (?bolum=); `merkez` merkez sayfadaki kartın küçük resimleri (altı ayrı haber; kullanıcı, 10 Aralık 2026: şerit 6 kare). Üretim: _raw/sahadan_uret.py → dart_uret.py → lib/features/yapay_zeka/data/yz_sahadan.g.dart. Doğrulama: dogrula_bolumler.py kural 21. Hak sahibi itiraz ederse kayıt silinir (başlık içindeyse gorseller.json kaydı ve yönergesi de).",
  "kareler": [
   {
    "harf": "A",
@@ -9,8 +9,8 @@
    "yukseklik": 600,
    "sha256": "8101f4b7d0a2d378916d18ac5b6c0e552a6f584ba528515944800c88fbf08cd7",
    "kunye": {
-    "tr": "Kocaeli Büyükşehir Belediyesi ile Kocaeli İl Tarım ve Orman Müdürlüğü'nün Akıllı Zirai Mücadele Projesi'nin Kandıra'daki pilot uygulaması (Selimköy): tarlalar dron ve İHA ile havadan tarandı, akıllı zararlı tuzakları kuruldu. Kocaeli Büyükşehir Belediyesi'nin 18 Eylül 2026 tarihli haberinden.",
-    "en": "The Kandıra pilot (Selimköy) of the Smart Plant Protection Project run by Kocaeli Metropolitan Municipality and the Kocaeli Provincial Directorate of Agriculture and Forestry: fields were scanned from the air by drone and UAV, and smart pest traps were installed. From Kocaeli Metropolitan Municipality's news item of 18 September 2026."
+    "tr": "Kocaeli Büyükşehir Belediyesi ile Kocaeli İl Tarım ve Orman Müdürlüğü'nün Akıllı Zirai Mücadele Projesi'nde Kandıra Selimköy'deki ilk saha çalışması: tarlalar dron ve İHA'larla havadan tarandı, multispektral görüntülemeyle bitkilerin sağlık durumuna ilişkin görüntüler alındı; ilk etapta 5 bin dekarın taranması planlanıyor. Kocaeli Büyükşehir Belediyesi'nin 18 Eylül 2026 tarihli haberinden.",
+    "en": "The first fieldwork of the Smart Plant Protection Project run by Kocaeli Metropolitan Municipality and the Kocaeli Provincial Directorate of Agriculture and Forestry, at Selimköy in Kandıra: fields were scanned from the air by drone and UAV, and multispectral imaging captured the condition of the crops; the first stage is to cover 5,000 decares. From Kocaeli Metropolitan Municipality's news item of 18 September 2026."
    },
    "kaynak": {
     "tr": "Fotoğraf: Kocaeli Büyükşehir Belediyesi",
@@ -31,7 +31,7 @@
    "sahibi": "Kocaeli Büyükşehir Belediyesi (proje: Kocaeli İl Tarım ve Orman Müdürlüğü ortaklığı, MARKA desteği)",
    "ajans_izi": "hayır – AA/DHA/İHA ajansı ya da fotoğrafçı adı yok",
    "lisans_notu": "kocaeli.bel.tr robots.txt: * için yalnız /cgi-bin/, /api/, /search/, /birim-menu/, /social_share/, /archive.php ve ref= parametreli adresler yasak; /files/uploads/ açık (gorsel_al.py indirmede yeniden sınadı). Altbilgi: 'Tüm Hakları Saklıdır. 2024 - KOCAELİ BÜYÜKŞEHİR BELEDİYESİ'; indirmeyi ya da kaynak göstererek kullanımı açıkça yasaklayan bir koşul görülmedi (ayrı kullanım koşulları sayfası okunmadı). Fotoğrafçı adı yok.",
-   "_not": "Karelerde altyazı yok; hangi karenin tuzağı ya da istasyonu gösterdiği sayfadan anlaşılmıyor. Künye projeyi söylüyor, kareyi tahlil etmiyor (A ve B aynı haberin iki karesi, künyeleri aynı)."
+   "_not": "Karelerde altyazı yok. Haber iki kareyi metnin iki ayrı yerine koymuş: B girişin, A Selimköy uygulamasını anlatan paragrafın ardında. Künyeler bu iki ayrı bilgiden yazıldı (A: ilk saha çalışması, havadan tarama; B: proje, MARKA desteği, kullanılan teknolojiler); karede görünen tahlil edilmedi. 12 Aralık 2026: iki karenin künyesi birebir aynıydı, kullanıcı ayrıştırılmasını istedi (kural 21 artık aynı künyeyi reddediyor). Eski künyedeki 'akıllı zararlı tuzakları kuruldu' habere uymuyordu (haber: tuzaklar kurulacak, yararlanılmaya başlandı)."
   },
   {
    "harf": "B",
@@ -41,8 +41,8 @@
    "yukseklik": 449,
    "sha256": "71f16875839b38b21e4d5a1286b2dcf4636c80e7fdac23ef41572759d66a3730",
    "kunye": {
-    "tr": "Kocaeli Büyükşehir Belediyesi ile Kocaeli İl Tarım ve Orman Müdürlüğü'nün Akıllı Zirai Mücadele Projesi'nin Kandıra'daki pilot uygulaması (Selimköy): tarlalar dron ve İHA ile havadan tarandı, akıllı zararlı tuzakları kuruldu. Kocaeli Büyükşehir Belediyesi'nin 18 Eylül 2026 tarihli haberinden.",
-    "en": "The Kandıra pilot (Selimköy) of the Smart Plant Protection Project run by Kocaeli Metropolitan Municipality and the Kocaeli Provincial Directorate of Agriculture and Forestry: fields were scanned from the air by drone and UAV, and smart pest traps were installed. From Kocaeli Metropolitan Municipality's news item of 18 September 2026."
+    "tr": "Doğu Marmara Kalkınma Ajansı (MARKA) desteğiyle yürütülen Akıllı Zirai Mücadele Projesi'nin Kandıra'daki pilot uygulaması (Kocaeli Büyükşehir Belediyesi ve Kocaeli İl Tarım ve Orman Müdürlüğü): projede yapay zekâ, İHA, multispektral görüntüleme, akıllı zararlı tuzakları ve dijital karar destek sistemlerinden yararlanılmaya başlandı; sahadan gelen veriler erken uyarı için değerlendiriliyor. Kocaeli Büyükşehir Belediyesi'nin 18 Eylül 2026 tarihli haberinden.",
+    "en": "The Kandıra pilot of the Smart Plant Protection Project, run by Kocaeli Metropolitan Municipality and the Kocaeli Provincial Directorate of Agriculture and Forestry with support from the East Marmara Development Agency (MARKA): the project has begun drawing on artificial intelligence, UAVs, multispectral imaging, smart pest traps and digital decision-support systems, and field data are assessed for early warning. From Kocaeli Metropolitan Municipality's news item of 18 September 2026."
    },
    "kaynak": {
     "tr": "Fotoğraf: Kocaeli Büyükşehir Belediyesi",
@@ -63,7 +63,7 @@
    "sahibi": "Kocaeli Büyükşehir Belediyesi (proje: Kocaeli İl Tarım ve Orman Müdürlüğü ortaklığı, MARKA desteği)",
    "ajans_izi": "hayır – AA/DHA/İHA ajansı ya da fotoğrafçı adı yok",
    "lisans_notu": "kocaeli.bel.tr robots.txt: * için yalnız /cgi-bin/, /api/, /search/, /birim-menu/, /social_share/, /archive.php ve ref= parametreli adresler yasak; /files/uploads/ açık (gorsel_al.py indirmede yeniden sınadı). Altbilgi: 'Tüm Hakları Saklıdır. 2024 - KOCAELİ BÜYÜKŞEHİR BELEDİYESİ'; indirmeyi ya da kaynak göstererek kullanımı açıkça yasaklayan bir koşul görülmedi (ayrı kullanım koşulları sayfası okunmadı). Fotoğrafçı adı yok.",
-   "_not": "Karelerde altyazı yok; hangi karenin tuzağı ya da istasyonu gösterdiği sayfadan anlaşılmıyor. Künye projeyi söylüyor, kareyi tahlil etmiyor (A ve B aynı haberin iki karesi, künyeleri aynı)."
+   "_not": "Karelerde altyazı yok. Haber iki kareyi metnin iki ayrı yerine koymuş: B girişin, A Selimköy uygulamasını anlatan paragrafın ardında. Künyeler bu iki ayrı bilgiden yazıldı (A: ilk saha çalışması, havadan tarama; B: proje, MARKA desteği, kullanılan teknolojiler); karede görünen tahlil edilmedi. 12 Aralık 2026: iki karenin künyesi birebir aynıydı, kullanıcı ayrıştırılmasını istedi (kural 21 artık aynı künyeyi reddediyor). Eski künyedeki 'akıllı zararlı tuzakları kuruldu' habere uymuyordu (haber: tuzaklar kurulacak, yararlanılmaya başlandı)."
   },
   {
    "harf": "C",

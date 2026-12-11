@@ -168,13 +168,21 @@ class Kural21(unittest.TestCase):
         (self.gecici / "web/yz/gorsel/sahadan-eski-kare.webp").write_bytes(b"RIFF")
         self.assertTrue(any("artık dosya" in h for h in self.hatalar()))
 
+    def test_kunye_iki_kez(self):
+        def bozan(ks):
+            self.kare(ks, "B")["kunye"] = dict(self.kare(ks, "A")["kunye"])
+        self.kare_degistir(bozan)
+        self.assertTrue(any("A, B karelerinin künyesi (tr) birebir aynı" in h for h in self.hatalar()))
+        self.assertTrue(any("A, B karelerinin künyesi (en) birebir aynı" in h for h in self.hatalar()))
+
     def test_harf_iki_kez(self):
         self.kare_degistir(lambda ks: self.kare(ks, "B").update(harf="A"))
         self.assertTrue(any("harf 'A' iki kez" in h for h in self.hatalar()))
 
     def test_merkez_sayisi(self):
-        self.kare_degistir(lambda ks: [r.update(merkez=True) for r in ks])
-        self.assertTrue(any("merkez kartı için 29 kare" in h for h in self.hatalar()))
+        say = []
+        self.kare_degistir(lambda ks: [say.append(len(ks)), [r.update(merkez=True) for r in ks]])
+        self.assertTrue(any(f"merkez kartı için {say[0]} kare" in h for h in self.hatalar()))
 
     def test_dart_eski(self):
         self.kare_degistir(lambda ks: self.kare(ks, "H")["kunye"].update(tr="Yeni künye."), dart=False)

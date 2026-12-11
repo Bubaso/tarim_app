@@ -134,6 +134,9 @@ void main() {
       // 11 Aralık 2026 güncelleme taraması sonrası en az 45 kare.
       expect(n, greaterThanOrEqualTo(45));
       expect(kYzSahadan.map((k) => k.harf).toList(), [for (var i = 1; i <= n; i++) _harf(i)]);
+      // İki karenin künyesi birebir aynı olamaz (kullanıcı, 12 Aralık 2026: A ve B aynı haberden, aynı altyazıyla duruyordu).
+      expect(kYzSahadan.map((k) => k.kunyeTr).toSet().length, n, reason: 'aynı künye iki karede');
+      expect(kYzSahadan.map((k) => k.kunyeEn).toSet().length, n, reason: 'same caption on two frames');
       expect(kYzSahadan.map((k) => k.kimlik).toSet().length, n);
       expect(kYzSahadan.map((k) => k.adres).toSet().length, n, reason: 'çift dosya yok');
       for (final k in kYzSahadan) {
@@ -506,7 +509,8 @@ void main() {
               findsOneWidget);
           expect(find.byKey(const ValueKey('yz-atlas-foto-A')), findsOneWidget);
           expect(find.byKey(const ValueKey('yz-atlas-foto-B')), findsOneWidget);
-          expect(find.descendant(of: bolum, matching: find.text(_kare('A').kunye(en))), findsNWidgets(2));
+          expect(find.descendant(of: bolum, matching: find.text(_kare('A').kunye(en))), findsOneWidget);
+          expect(find.descendant(of: bolum, matching: find.text(_kare('B').kunye(en))), findsOneWidget);
           expect(find.descendant(of: bolum, matching: find.text(_kare('A').kaynak(en))), findsNWidgets(2));
           final kart = find.byKey(const ValueKey('yz-atlas-foto-B'));
           await t.ensureVisible(kart);
