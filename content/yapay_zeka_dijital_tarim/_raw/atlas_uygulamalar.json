@@ -1,0 +1,2488 @@
+{
+ "_ne": "Türkiye Dijital Tarım Atlası, 'Uygulamada' kayıtları (11 Aralık 2026): illerde sahada çalışan ya da çalışmış somut dijital tarım uygulamaları, her biri bir kaynağa dayanır; kaynakta yazmayan bilgi kayda girmez. 'kanit' kaynaktan harfi harfine destek cümlesidir, okura gitmez (atlas_uygulama_uret.py --canli sayfada arar). Üretim: atlas_uygulama_uret.py → dart_uret.py → lib/features/yapay_zeka/data/yz_atlas_uygulama.g.dart. Doğrulama: dogrula_bolumler.py kural 22.",
+ "kayitlar": [
+  {
+   "kimlik": "uyg-adana-karatas-ta-yapay-zeka-destekli",
+   "il": "Adana",
+   "baslik": {
+    "tr": "Karataş'ta yapay zekâ destekli topraksız çilek serası",
+    "en": "AI-supported soilless strawberry greenhouse in Karataş"
+   },
+   "ozet": {
+    "tr": "Forte Bilgi İletişim Teknolojileri, iştiraki Cetwell ile Karataş'ta 50 dönümlük topraksız sera kurdu. Serada dron, kamera ve sensör verileri yapay zekâ ile analiz edilerek çileğin hastalık, beslenme ve hasat durumu izleniyor.",
+    "en": "Forte Bilgi İletişim Teknolojileri set up a 50-decare soilless greenhouse in Karataş with its affiliate Cetwell. Drone, camera and sensor data are analysed with AI to track the strawberries' disease, nutrition and harvest status."
+   },
+   "kurum": "Forte Bilgi İletişim Teknolojileri ve Cetwell",
+   "kaynak": {
+    "ad": "İnternet Haber",
+    "adres": "https://www.internethaber.com/yapay-zeka-destekli-topraksiz-serada-uretilen-cilek-7-ulkeye-ihrac-edildi-2423766h.htm",
+    "sayfa_basligi": "Yapay zeka destekli topraksız serada üretilen çilek 7 ülkeye ihraç edildi",
+    "tarih": "2025-12-19"
+   },
+   "kaynak_turu": "haber",
+   "teknoloji": [
+    "goruntu",
+    "sensor",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Kurulan topraksız serada, dronlar, yüksek çözünürlüklü kameralar ve sensörler aracılılığıyla sıcaklık, pH değeri ve nem gibi çok sayıda veri analiz edilerek çilek üretimi yapılıyor.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-antalya-kepez-de-yapay-zeka-destekli",
+   "il": "Antalya",
+   "baslik": {
+    "tr": "Kepez'de yapay zekâ destekli akıllı tarım gösterisi",
+    "en": "AI-supported smart farming demonstration in Kepez"
+   },
+   "ozet": {
+    "tr": "Antalya İl Tarım ve Orman Müdürlüğü, Kepez'de bir domates serasında kullanılan toprak nem sensörlerini, iklim ölçüm istasyonlarını ve bitki gelişimini anlık izleyen dijital altyapıyı üreticilere tanıttı.",
+    "en": "The Antalya Provincial Directorate of Agriculture and Forestry showed producers the soil-moisture sensors, climate measurement stations and digital infrastructure that tracks plant growth in real time in a tomato greenhouse in Kepez."
+   },
+   "kurum": "Antalya İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Antalya İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://antalya.tarimorman.gov.tr/Haber/1218/Kepezde-Yapay-Zeka-Destekli-Akilli-Tarim-Demonstrasyonu-Gerceklesti",
+    "sayfa_basligi": "KEPEZ’DE YAPAY ZEKA DESTEKLİ AKILLI TARIM DEMONSTRASYONU GERÇEKLEŞTİ",
+    "tarih": "2026-03-05"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "karar"
+   ],
+   "durum": "pilot",
+   "kanit": "Etkinlikte, domates serasında kullanılan hassas toprak nem sensörleri, iklim ölçüm istasyonları, sıcaklık ve nem takip sistemleri ile bitki gelişimini anlık izlemeye imkân sağlayan dijital altyapı üreticilere tanıtıldı.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-antalya-serik-te-700-seraya-sicaklik",
+   "il": "Antalya",
+   "baslik": {
+    "tr": "Serik'te 700 seraya sıcaklık ve nem sensörü",
+    "en": "Temperature and humidity sensors in 700 greenhouses in Serik"
+   },
+   "ozet": {
+    "tr": "Antalya Büyükşehir Belediyesi, Serik'in Burmahancı Mahallesi'nde 2 bin dekarlık sera alanını başta don olmak üzere iklim kaynaklı kayıplara karşı korumak için 700 çiftçinin serasına sıcaklık ve nem sensörü kurdu.",
+    "en": "Antalya Metropolitan Municipality installed temperature and humidity sensors in the greenhouses of 700 farmers in Burmahancı, Serik, to protect 2,000 decares of greenhouses against climate-related losses, frost above all."
+   },
+   "kurum": "Antalya Büyükşehir Belediyesi",
+   "kaynak": {
+    "ad": "Karar",
+    "adres": "https://www.karar.com/sehir-haberleri/baskan-vekili-ozdemir-sensor-kurulan-seralari-ziyaret-etti-2073625",
+    "sayfa_basligi": "Başkan Vekili Özdemir sensör kurulan seraları ziyaret etti",
+    "tarih": "2026-09-22"
+   },
+   "kaynak_turu": "haber",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Büyükşehir Belediyesi Tarımsal Hizmetler Dairesi Başkanlığı Serik’in Burmahancı Mahallesi’nde toplam 2 bin dekar sera alanını korumak, ürünlerin don başta olmak üzere iklim koşullarından dolayı zayi olmasını önlemek için 700 çiftçinin serasına sıcaklık ve nem sensörleri kurdu.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-antalya-batem-in-yeni-seralarinda-sulama",
+   "il": "Antalya",
+   "baslik": {
+    "tr": "BATEM'in yeni seralarında sulama otomasyonu",
+    "en": "Irrigation automation in BATEM's new greenhouses"
+   },
+   "ozet": {
+    "tr": "Batı Akdeniz Tarımsal Araştırma Enstitüsü, TAGEMSER projesiyle kurulan modern seralarında araştırma ve üretime başladı. Sulama ve gübreleme için 150'şer ton kapasiteli iki su tankı ve bir sulama otomasyon ünitesi devreye alındı.",
+    "en": "The Batı Akdeniz Agricultural Research Institute began research and production in modern greenhouses built under the TAGEMSER project. Two 150-tonne water tanks and an irrigation automation unit were commissioned for irrigation and fertilisation."
+   },
+   "kurum": "Batı Akdeniz Tarımsal Araştırma Enstitüsü Müdürlüğü",
+   "kaynak": {
+    "ad": "Batı Akdeniz Tarımsal Araştırma Enstitüsü Müdürlüğü",
+    "adres": "https://arastirma.tarimorman.gov.tr/batem/Haber/581/Tagemser-Projesi-Kapsaminda-Modern-Seralarimizda-Arastirma-Ve-Uretim-Faaliyetleri-Basladi",
+    "sayfa_basligi": "TAGEMSER Projesi Kapsamında Modern Seralarımızda Araştırma ve Üretim Faaliyetleri Başladı",
+    "tarih": "2026-10-13"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "karar"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Sulama ve gübreleme ihtiyacını modern yöntemlerle karşılamak üzere, her biri 150 ton kapasiteli iki adet su tankı ve sulama otomasyon ünitesi kurularak devreye alınmıştır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-burdur-tefenni-de-tarim-pilotlari-yetistirildi",
+   "il": "Burdur",
+   "baslik": {
+    "tr": "Tefenni'de tarım pilotları yetiştirildi",
+    "en": "Agricultural drone pilots trained in Tefenni"
+   },
+   "ozet": {
+    "tr": "Batı Akdeniz Kalkınma Ajansı ile Tefenni İlçe Milli Eğitim Müdürlüğü iş birliğinde İHA-1 pilotluk sertifikası alan 19 kursiyer, ilaçlama, gübreleme, tohum atma ve serada gölge tozu uygulamalarını zirai insansız hava araçlarıyla yapacak.",
+    "en": "Nineteen trainees who earned UAV-1 pilot certificates in a programme run by the West Mediterranean Development Agency and the Tefenni District Directorate of National Education will carry out spraying, fertilising, seeding and greenhouse shading applications with agricultural drones."
+   },
+   "kurum": "Batı Akdeniz Kalkınma Ajansı – Tefenni İlçe Milli Eğitim Müdürlüğü",
+   "kaynak": {
+    "ad": "Batı Akdeniz Kalkınma Ajansı",
+    "adres": "https://baka.gov.tr/haber/ajansimiz-tefenni-ilce-milli-egitim-mudurlugu-isbirliginde-tarim-pilotlari-yetistirildi/1423",
+    "sayfa_basligi": "Ajansımız Tefenni İlçe Milli Eğitim Müdürlüğü İşbirliğinde ‘Tarım Pilotları’ Yetiştirildi",
+    "tarih": "2023-12-28"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "tamamlandi",
+   "kanit": "İHA-1 pilotluk sertifikasyonu ile pilotaj ehliyeti almaya hak kazanan 19 kursiyer, bitki koruma ürünleri uygulamaları, tarımsal gübrelemelerden granül gübreleme, sıvı gübreleme, tohum atma ve seralarda gölge tozu uygulamalarını Zirai İnsansız Hava Araçları (ZİHA) ile yapacak.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-hatay-yayladagi-nda-yapay-zeka-destekli",
+   "il": "Hatay",
+   "baslik": {
+    "tr": "Yayladağı'nda yapay zekâ destekli topraksız çilek serası",
+    "en": "AI-supported soilless strawberry greenhouse in Yayladağı"
+   },
+   "ozet": {
+    "tr": "Yayladağı'nda 21 yaşındaki bir üretici, 6,5 dönümlük topraksız serasında nemden sıcaklığa kadar bütün verileri yapay zekâ desteğiyle analiz ederek çilek üretiyor. İlk ürünlerini Rusya ve Romanya'ya ihraç etti.",
+    "en": "In Yayladağı, a 21-year-old grower produces strawberries in a 6.5-decare soilless greenhouse, analysing all data from humidity to temperature with AI support. He exported his first harvest to Russia and Romania."
+   },
+   "kurum": "Yayladağı'nda bir üretici",
+   "kaynak": {
+    "ad": "Dünya Gazetesi",
+    "adres": "https://www.dunya.com/foto-galeri/ekonomi/yapay-zekayla-cilek-uretti-ilk-hasatta-ihracata-acildi-galeri-826166",
+    "sayfa_basligi": "Yapay zekayla çilek üretti, ilk hasatta ihracata açıldı",
+    "tarih": "2026-05-23"
+   },
+   "kaynak_turu": "haber",
+   "teknoloji": [
+    "sensor",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Serasında nemden sıcaklığa kadar bütün verileri yapay zeka desteğiyle analiz ederek üretim yapan Sanar, mahalledeki 30 kadına da istihdam sağladı.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-isparta-elma-agacinin-azot-ihtiyaci-iha",
+   "il": "Isparta",
+   "baslik": {
+    "tr": "Elma ağacının azot ihtiyacı İHA verisi ve makine öğrenimiyle belirleniyor",
+    "en": "Apple trees' nitrogen needs assessed with drone data and machine learning"
+   },
+   "ozet": {
+    "tr": "Isparta Uygulamalı Bilimler Üniversitesi, elma ağaçlarının azotlu gübre ihtiyacını İHA tabanlı uzaktan algılama verileri, dijital görüntüler ve laboratuvar analizlerini birleştiren yapay zekâ temelli bir yöntemle ağaç düzeyinde tahmin ediyor.",
+    "en": "Isparta University of Applied Sciences estimates the nitrogen fertiliser needs of individual apple trees with an AI-based method that combines drone remote-sensing data, digital images and laboratory analyses."
+   },
+   "kurum": "Isparta Uygulamalı Bilimler Üniversitesi Ziraat Fakültesi",
+   "kaynak": {
+    "ad": "Isparta Uygulamalı Bilimler Üniversitesi Ziraat Fakültesi",
+    "adres": "https://ziraat.isparta.edu.tr/tr/haber/fakultemiz-yapay-zeka-destekli-projeleriyle-tarim-sektorune-guc-katiyor-57227h.html",
+    "sayfa_basligi": "Fakültemiz Yapay Zekâ Destekli Projeleriyle Tarım Sektörüne Güç Katıyor",
+    "tarih": "2024-09-12"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan",
+    "goruntu",
+    "tahmin"
+   ],
+   "durum": "pilot",
+   "kanit": "“Elma ağacı azotlu gübre ihtiyacının İHA tabanlı uzaktan algılama verileri ve makine öğrenimi entegrasyonu ile tespiti” çalışmasıyla Isparta Uygulamalı Bilimler Üniversitesi, elma ağacının azot durumunu yapay zekâ temelli bir metodolojiyle tahmin etmek için bitki örneklerinin laboratuvar analiz sonuçları ve dijital görüntülerin entegrasyonunu kullanıyor.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-isparta-sera-otomasyonuna-bagli-yapay-zeka",
+   "il": "Isparta",
+   "baslik": {
+    "tr": "Sera otomasyonuna bağlı yapay zekâ destekli kompost çayı ünitesi",
+    "en": "AI-supported compost tea unit linked to greenhouse automation"
+   },
+   "ozet": {
+    "tr": "Isparta Uygulamalı Bilimler Üniversitesi Ziraat Fakültesi'nin geliştirdiği ünite, kompost çayı üretiminin süreç değerlerini yapay zekâ ile denetliyor ve organik sıvı gübreyi sera otomasyonu üzerinden sulama sistemine dozluyor.",
+    "en": "A unit developed by the Faculty of Agriculture of Isparta University of Applied Sciences controls the process parameters of compost tea production with AI and doses the organic liquid fertiliser into the irrigation system through greenhouse automation."
+   },
+   "kurum": "Isparta Uygulamalı Bilimler Üniversitesi Ziraat Fakültesi",
+   "kaynak": {
+    "ad": "Isparta Uygulamalı Bilimler Üniversitesi Ziraat Fakültesi",
+    "adres": "https://ziraat.isparta.edu.tr/tr/haber/fakultemiz-yapay-zeka-destekli-projeleriyle-tarim-sektorune-guc-katiyor-57227h.html",
+    "sayfa_basligi": "Fakültemiz Yapay Zekâ Destekli Projeleriyle Tarım Sektörüne Güç Katıyor",
+    "tarih": "2024-09-12"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "karar",
+    "sensor"
+   ],
+   "durum": "pilot",
+   "kanit": "“Sera Otomasyon Sistemine Entegre Yapay Zekâ Destekli Kompost Çayı Üretim Ünitesi” ürünü, yapay zekâ teknolojilerini kullanarak kompost çayı üretimini optimize etmeyi ve proses parametrelerini yapay zekâ ile kontrol etmeyi sağlıyor.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-kahramanmaras-turkoglu-nda-akdari-tarlalari-kuslara",
+   "il": "Kahramanmaraş",
+   "baslik": {
+    "tr": "Türkoğlu'nda akdarı tarlaları kuşlara karşı dronla korunuyor",
+    "en": "Drones guard millet fields against birds in Türkoğlu"
+   },
+   "ozet": {
+    "tr": "Kahramanmaraş'ın Türkoğlu ilçesindeki Sağlık Ovası'nda çiftçiler, kuşları uzaklaştırmada geleneksel yöntemler yetersiz kalınca akdarı tarlalarını korumak için ilk kez dron kullanmaya başladı.",
+    "en": "In the Sağlık Plain of Kahramanmaraş's Türkoğlu district, farmers began using drones for the first time to protect their millet fields after traditional bird-scaring methods fell short."
+   },
+   "kurum": "Türkoğlu'ndaki akdarı üreticileri",
+   "kaynak": {
+    "ad": "Habertürk",
+    "adres": "https://www.haberturk.com/kahramanmaras-haberleri/39199750-kahramanmarasta-ciftciler-akdariyi-kuslardan-dronla-koruyor",
+    "sayfa_basligi": "Kahramanmaraş'ta çiftçiler \"akdarı\"yı kuşlardan dronla koruyor",
+    "tarih": "2025-09-23"
+   },
+   "kaynak_turu": "haber",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Ancak bu yöntemlerin yetersiz kalması üzerine çiftçiler, bu yıl ilk kez dronu devreye alarak ürünlerini havadan korumaya başladı.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-mersin-tarsus-ta-akdeniz-meyve-sinegine",
+   "il": "Mersin",
+   "baslik": {
+    "tr": "Tarsus'ta Akdeniz meyve sineğine karşı dijital tuzak",
+    "en": "Digital traps against the Mediterranean fruit fly in Tarsus"
+   },
+   "ozet": {
+    "tr": "Mersin İl Tarım ve Orman Müdürlüğü, Tarsus'ta Akdeniz meyve sineğiyle mücadelede zararlı popülasyonunu anlık izleyen dijital tuzak uygulamasını başlattı. Amaç, mücadeleyi doğru zamanda ve doğru noktada yapmak.",
+    "en": "The Mersin Provincial Directorate of Agriculture and Forestry launched digital traps in Tarsus that monitor Mediterranean fruit fly populations in real time. The aim is to time and target control work precisely."
+   },
+   "kurum": "Mersin İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Mersin İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://mersin.tarimorman.gov.tr/Haber/2365/Akdeniz-Meyve-Sinegiyle-Mucadelede-Dijital-Donem",
+    "sayfa_basligi": "Akdeniz Meyve Sineğiyle Mücadelede Dijital Dönem",
+    "tarih": "2026-12-03"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Narenciye üretiminin önemli zararlılarından Akdeniz Meyve Sineği ile mücadelede Tarsus ilçemizde dijital tuzak uygulaması hayata geçirildi.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-mersin-tarsus-ta-yapay-zeka-destekli",
+   "il": "Mersin",
+   "baslik": {
+    "tr": "Tarsus'ta yapay zekâ destekli topraksız çilek serası",
+    "en": "AI-supported soilless strawberry greenhouse in Tarsus"
+   },
+   "ozet": {
+    "tr": "Tarsus'ta biri ziraat, biri yazılım mühendisi iki kardeşin 22 dönümlük topraksız serasında, dron, yüksek çözünürlüklü kamera ve sensörlerden gelen sıcaklık, pH ve nem verileri analiz edilerek çilek üretiliyor.",
+    "en": "In a 22-decare soilless greenhouse in Tarsus run by two brothers, an agricultural engineer and a software engineer, strawberries are grown by analysing temperature, pH and humidity data from drones, high-resolution cameras and sensors."
+   },
+   "kurum": "Tarsus'ta iki kardeşin işletmesi",
+   "kaynak": {
+    "ad": "Ekonomist",
+    "adres": "https://www.ekonomist.com.tr/ekonomi-haberleri/gorenler-cig-saniyor-dunya-siraya-giriyor-yapay-zekali-beyaz-cilek-5-ulkenin-sofrasinda-74123",
+    "sayfa_basligi": "Görenler çiğ sanıyor, dünya sıraya giriyor: Yapay zekalı beyaz çilek 5 ülkenin sofrasında",
+    "tarih": "2026-05-04"
+   },
+   "kaynak_turu": "haber",
+   "teknoloji": [
+    "goruntu",
+    "sensor",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Serada dronlar, yüksek çözünürlüklü kameralar ve sensörler aracılığıyla sıcaklık, pH değeri ve nem gibi çok sayıda veriyi analiz ederek çilek üretimi yapan Çiner kardeşler, hasada kadarki tüm süreçleri yakından takip ediyor.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-mersin-tarsus-ta-pirasa-tarlasina-dronla",
+   "il": "Mersin",
+   "baslik": {
+    "tr": "Tarsus'ta pırasa tarlasına dronla gübreleme",
+    "en": "Drone fertilising of a leek field in Tarsus"
+   },
+   "ozet": {
+    "tr": "Tarsus'taki 200 dönümlük bir pırasa tarlasında 50 kilo taşıma kapasiteli dronlarla gübreleme yapıldı. Üreticiler, dronun gübreyi dengeli attığını ve ürünü ezmediğini söylüyor.",
+    "en": "Fertiliser was applied with drones carrying 50 kilograms to a 200-decare leek field in Tarsus. Growers say the drones spread fertiliser evenly without crushing the crop."
+   },
+   "kurum": "Tarsus'taki üreticiler",
+   "kaynak": {
+    "ad": "Haber7",
+    "adres": "https://www.haber7.com/mersin/3594583-kullandigi-gubreleme-ve-ilaclama-yontemiyle-zayiati-sifira-indirdi",
+    "sayfa_basligi": "Kullandığı gübreleme ve ilaçlama yöntemiyle zayiatı sıfıra indirdi",
+    "tarih": "2026-01-09"
+   },
+   "kaynak_turu": "haber",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Bu çerçevede Mersin'in Tarsus ilçesinde bulunan 200 dönümlük pırasa tarlasında dron ile gübreleme çalışması gerçekleştirildi.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-osmaniye-tuysuz-de-kovanlar-akilli-ari",
+   "il": "Osmaniye",
+   "baslik": {
+    "tr": "Tüysüz'de kovanlar akıllı arı kantarıyla izleniyor",
+    "en": "Hives monitored with smart hive scales in Tüysüz"
+   },
+   "ozet": {
+    "tr": "Osmaniye'nin Tüysüz beldesinde arıcılar, kovanların altına yerleştirilen arı kantarı ve kovan içi sensörlerle kovan ısısını, bal üretimini ve kuluçka faaliyetlerini cep telefonundan anlık takip ediyor.",
+    "en": "Beekeepers in Osmaniye's Tüysüz town track hive temperature, honey production and brood activity in real time on their phones, using scales placed under the hives and in-hive sensors."
+   },
+   "kurum": "Tüysüz beldesindeki arıcılar",
+   "kaynak": {
+    "ad": "DHA (Demirören Haber Ajansı)",
+    "adres": "https://www.dha.com.tr/foto-galeri/osmaniyeli-aricilardan-kuresel-iklim-degisikligine-karsi-teknolojik-onlem-2637392",
+    "sayfa_basligi": "Osmaniyeli arıcılardan küresel iklim değişikliğine karşı teknolojik önlem",
+    "tarih": "2025-05-12"
+   },
+   "kaynak_turu": "haber",
+   "teknoloji": [
+    "sensor",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Daha sonra kovanların altına Türkiye'de çok yaygın olmayan, yüksek teknolojili 'arı kantarı' yerleştiren Akın, kovan ısısı, arıların üretimi, kuluçka faaliyetleri, sağım dönemleri, ilaçlama ihtiyacını cep telefonundan anlık takip ediyor.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-samsun-bafra-da-dronla-celtik-ekimi",
+   "il": "Samsun",
+   "baslik": {
+    "tr": "Bafra'da dronla çeltik ekimi",
+    "en": "Drone rice sowing in Bafra"
+   },
+   "ozet": {
+    "tr": "Samsun'un Bafra ilçesine bağlı Karaburç Mahallesi'nde Mayıs 2025'te düzenlenen çeltik ekim etkinliğinde tohum, geleneksel usulün yanı sıra dronla da ekildi.",
+    "en": "At a rice sowing event held in May 2025 in Karaburç, in Samsun's Bafra district, seed was sown by drone as well as by the traditional method."
+   },
+   "kurum": "Samsun İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Samsun İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://samsun.tarimorman.gov.tr/Haber/1567/Bafrada-Celtik-Ekimi-Solenle-Basladi",
+    "sayfa_basligi": "Bafra’da Çeltik Ekimi Şölenle Başladı!",
+    "tarih": "2025-05-27"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "tamamlandi",
+   "kanit": "Geleneksel usul ve Drone ile çeltik ekimi yapıldı",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-samsun-elma-ic-kurduna-karsi-tahmin",
+   "il": "Samsun",
+   "baslik": {
+    "tr": "Elma iç kurduna karşı tahmin ve erken uyarı istasyonları",
+    "en": "Forecasting and early-warning stations against codling moth"
+   },
+   "ozet": {
+    "tr": "Samsun İl Tarım ve Orman Müdürlüğü, elma üretiminin yoğun olduğu İlkadım, Havza, Vezirköprü, Çarşamba ve Bafra'da 5 tahmin ve erken uyarı istasyonuyla elma iç kurdunu izliyor. İstasyonların anlık sıcaklık verilerinden hesaplanan etkili sıcaklık toplamına göre larva çıkışı tahmin ediliyor ve ilaçlama zamanları belirleniyor.",
+    "en": "The Samsun Provincial Directorate of Agriculture and Forestry monitors codling moth with 5 forecasting and early-warning stations in İlkadım, Havza, Vezirköprü, Çarşamba and Bafra, the districts where apple growing is concentrated. Larval emergence is forecast from the effective temperature sum calculated from the stations' real-time temperature data, and spraying dates are set accordingly."
+   },
+   "kurum": "Samsun İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Samsun İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://samsun.tarimorman.gov.tr/Haber/1557/Il-Mudurumuz-Ibrahim-Saglam-Elma-Ic-Kurdu-Ile-Mucadelede-Tahmin-Ve-Erken-Uyari-Sistemlerinin-Onemine-Dikkat-Cekti",
+    "sayfa_basligi": "İl Müdürümüz İbrahim Sağlam, Elma İç kurdu ile Mücadelede Tahmin ve Erken Uyarı Sistemlerinin Önemine Dikkat Çekti",
+    "tarih": "2025-05-05"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "İlimizde bulunan 5 adet tahmin ve erken uyarı istasyonları ile sıcaklık verileri anlık olarak takip edilmekte, EST (Etkili Sıcaklık Toplamı) hesaplanarak larva çıkışı zamanları tahmin edilebilmektedir.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-tokat-dokap-destegiyle-5-yeni-tahmin",
+   "il": "Tokat",
+   "baslik": {
+    "tr": "DOKAP desteğiyle 5 yeni tahmin ve erken uyarı cihazı",
+    "en": "Five new forecasting and early-warning devices with DOKAP support"
+   },
+   "ozet": {
+    "tr": "Tokat İl Tarım ve Orman Müdürlüğü, 2026'da DOKAP'ın Erken Uyarı Kazandırıyor Projesi kapsamında Erbaa-İverönü, Niksar-Serenli, Hüseyingazi, Pazar-Üzümören ve Turhal-Necip'e 5 yeni tahmin ve erken uyarı cihazı kazandırdı. 2007-2015 yıllarında kurulup hâlâ kullanılan 10 cihazla birlikte ildeki cihaz sayısı 15'e çıktı.",
+    "en": "In 2026 the Tokat Provincial Directorate of Agriculture and Forestry added 5 new forecasting and early-warning devices at Erbaa-İverönü, Niksar-Serenli, Hüseyingazi, Pazar-Üzümören and Turhal-Necip under DOKAP's Early Warning Pays project. With the 10 devices installed in 2007-2015 and still in use, the province now has 15."
+   },
+   "kurum": "Tokat İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Tokat İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://tokat.tarimorman.gov.tr/Haber/1358/Ilimize-5-Adet-Yeni-Tahmin-Ve-Erken-Uyari-Sistemi-Kazandirilmistir",
+    "sayfa_basligi": "İLİMİZE 5 ADET YENİ TAHMİN VE ERKEN UYARI SİSTEMİ KAZANDIRILMIŞTIR.",
+    "tarih": "2026-06-25"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "2026 yılı DOKAP ‘Erken Uyarı Kazandırıyor Projesi’ kapsamında ise Erbaa-İverönü, Niksar-Serenli, Hüseyingazi, Pazar-Üzümören ve Turhal-Necip bölgelerine 5 adet yeni cihaz daha kazandırılmıştır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-tokat-dronla-cevizde-yapay-tozlama",
+   "il": "Tokat",
+   "baslik": {
+    "tr": "Dronla cevizde yapay tozlama",
+    "en": "Drone-based artificial pollination of walnut"
+   },
+   "ozet": {
+    "tr": "Tokat Gaziosmanpaşa Üniversitesi Ziraat Fakültesi öğretim üyesi Prof. Yaşar Akça'nın geliştirdiği Drone Entegreli Yapay Polen Tozlama Makinesi Ocak 2025'te patent aldı; makineyle ceviz bahçelerinde dronla yapay tozlama başarıyla yapıldı.",
+    "en": "The Drone-Integrated Artificial Pollen Pollination Machine developed by Prof. Yaşar Akça of Tokat Gaziosmanpaşa University's Faculty of Agriculture was patented in January 2025; artificial pollination by drone was carried out successfully with it in walnut orchards."
+   },
+   "kurum": "Tokat Gaziosmanpaşa Üniversitesi Ziraat Fakültesi",
+   "kaynak": {
+    "ad": "Tokat Gaziosmanpaşa Üniversitesi Ziraat Fakültesi",
+    "adres": "https://ziraat.gop.edu.tr/duyuruDetay.aspx?d=tr-TR&m=duyuru_detay&id=27354",
+    "sayfa_basligi": "Öğretim Üyemizden Tarım Drone Teknolojisinde Patent Başarısı",
+    "tarih": "2025-01-16"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "pilot",
+   "kanit": "Ceviz yetiştiriciliği alanında uzman olan Akça, Ceviz bahçelerinde drone teknolojisiyle yapay tozlanma yaptığını",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-tokat-uydu-takip-sistemiyle-urun-tespiti",
+   "il": "Tokat",
+   "baslik": {
+    "tr": "Uydu takip sistemiyle ürün tespiti ve saha kontrolleri",
+    "en": "Satellite monitoring for crop identification and field checks"
+   },
+   "ozet": {
+    "tr": "Tokat İl Tarım ve Orman Müdürlüğü, 2025'te uzaktan algılamayla ürün tespiti için referans parselleri uydu takip sistemine yükledi ve NDVI değerlerine göre hatalı referansları ayıkladı. Uydu takip programının tespitleri için yapılan saha kontrollerinde 43.459 parsel incelendi.",
+    "en": "In 2025 the Tokat Provincial Directorate of Agriculture and Forestry loaded reference parcels into the satellite monitoring system for remote-sensing crop identification and screened out faulty references using NDVI values. Field checks of the satellite programme's detections covered 43,459 parcels."
+   },
+   "kurum": "Tokat İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Tokat İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://tokat.tarimorman.gov.tr/Belgeler/FAAL%C4%B0YETLER/TOKAT%202025%20YILLIK%20FAAL%C4%B0YET%20RAPORU.pdf",
+    "sayfa_basligi": "2025 Yılı Tokat İl Tarım ve Orman Müdürlüğü Faaliyet Raporu (PDF)",
+    "tarih": "2026-03-13"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Araziden tespit edilen referans parseller uydu takip sistemine tahmin parsel olarak yüklenmiş olup her bir parselin ürün grafiği ve NDVİ değerlerine göre renk yorumu yapılarak hatalı referanslar ayıklanmıştır",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-amasya-meyvecilikte-11-tahmin-erken-uyari",
+   "il": "Amasya",
+   "baslik": {
+    "tr": "Meyvecilikte 11 tahmin ve erken uyarı istasyonu",
+    "en": "Eleven forecasting and early-warning stations for fruit growing"
+   },
+   "ozet": {
+    "tr": "Amasya İl Tarım ve Orman Müdürlüğü, meyvecilikte tahmin ve uyarı çalışmalarını il genelinde kurulu 11 tahmin ve erken uyarı istasyonuyla 6.300 dekarlık alanda yürütüyor. İstasyon verilerine göre belirlenen ilaçlama zamanları ve meteorolojik uyarılar 2025'te sisteme kayıtlı 4.578 üreticiye kısa mesajla bildirildi.",
+    "en": "The Amasya Provincial Directorate of Agriculture and Forestry runs forecasting and warning work for fruit growing with 11 forecasting and early-warning stations across the province, covering 6,300 decares. In 2025 spraying dates and weather warnings based on station data were sent by text message to 4,578 registered producers."
+   },
+   "kurum": "Amasya İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Amasya İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://amasya.tarimorman.gov.tr/Belgeler/BR%C4%B0F%C4%B0NG/2025%20YILI%20AMASYA%20%C4%B0L%20TARIM%20VE%20ORMAN%20M%C3%9CD%C3%9CRL%C3%9C%C4%9E%C3%9C%20FAAL%C4%B0YET%20RAPORU.pdf",
+    "sayfa_basligi": "2025 Yılı Amasya İl Tarım ve Orman Müdürlüğü Faaliyet Raporu (PDF)",
+    "tarih": "2026-02-05"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Meyvecilikte Tahmin ve Uyarı Çalışmaları ilimizin değişik bölgelerinde kurulu olan 11 adet Tahmin ve Erken Uyarı İstasyonu Cihazı İle yürütülmektedir.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-corum-5g-akilli-tarim-pilotu",
+   "il": "Çorum",
+   "baslik": {
+    "tr": "5G ile akıllı tarım pilotu",
+    "en": "5G smart-farming pilot"
+   },
+   "ozet": {
+    "tr": "Türk Telekom, ZTE ile iş birliğinde Aralık 2024'te Çorum'da 5G akıllı tarım projesini başlattı; bölgede kurulan pilot 5G ağına bağlanan dronlar ve akıllı tarım makineleriyle otomatik ilaçlama, gübreleme ve hassas sulama yapıldı.",
+    "en": "In December 2024 Türk Telekom, in cooperation with ZTE, launched a 5G smart-farming project in Çorum; drones and smart farm machinery connected to a pilot 5G network set up in the area carried out automated spraying, fertilising and precision irrigation."
+   },
+   "kurum": "Türk Telekom",
+   "kaynak": {
+    "ad": "Ekonomi Gazetesi",
+    "adres": "https://www.ekonomigazetesi.com/sirket-haberleri/5g-ile-tarimda-dijital-donusum-projesi-corumdan-start-aldi-47173",
+    "sayfa_basligi": "5G ile tarımda dijital dönüşüm projesi Çorum’dan start aldı",
+    "tarih": "2024-12-28"
+   },
+   "kaynak_turu": "haber",
+   "teknoloji": [
+    "robotik",
+    "karar"
+   ],
+   "durum": "pilot",
+   "kanit": "5G’nin yüksek hızlı ve düşük gecikmeli bağlantı özellikleriyle otomatik ilaçlama, gübreleme ve hassas sulama gibi görevler başarıyla yerine getirildi.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-corum-elmada-tahmin-erken-uyari-istasyonlari",
+   "il": "Çorum",
+   "baslik": {
+    "tr": "Elmada tahmin ve erken uyarı istasyonları",
+    "en": "Forecasting and early-warning stations for apple"
+   },
+   "ozet": {
+    "tr": "Çorum İl Tarım ve Orman Müdürlüğü, 2025'te elmada karaleke ve iç kurduna karşı mücadelede Merkez, İskilip ve Osmancık ilçelerindeki tahmin ve erken uyarı istasyonlarının verilerini kullandı.",
+    "en": "In 2025 the Çorum Provincial Directorate of Agriculture and Forestry used data from forecasting and early-warning stations in the Merkez, İskilip and Osmancık districts to control apple scab and codling moth."
+   },
+   "kurum": "Çorum İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Çorum İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://corum.tarimorman.gov.tr/Belgeler/BR%C4%B0F%C4%B0NG%20RAPORU/%C3%A7orum%20y%C4%B1ll%C4%B1k%20faaliyet%2003,02,206.pdf",
+    "sayfa_basligi": "2025 Yılı Çorum İl Tarım ve Orman Müdürlüğü Faaliyet Raporu (PDF)",
+    "tarih": "2026-02-09"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Elmada Karaleke ve İçkurduna karşı İlimiz Merkez, İskilip ve Osmancık ilçelerinde Erken Uyarı ve Tahmin istasyonlarından bilgi alınmıştır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-duzce-konuralp-te-dronla-celtik-ekimi",
+   "il": "Düzce",
+   "baslik": {
+    "tr": "Konuralp'te dronla çeltik ekimi",
+    "en": "Drone rice sowing in Konuralp"
+   },
+   "ozet": {
+    "tr": "Düzce'nin Konuralp bölgesinde Mayıs 2024'te yeni üretim yılının ilk çeltik ekimi, 40 kg tohum taşıyabilen bir dronla yapıldı. Düzce İl Özel İdaresi, tohum atabilen ve ilaçlama yapabilen 3 dronu çiftçilerin hizmetine sundu.",
+    "en": "In the Konuralp area of Düzce, the first rice sowing of the new season in May 2024 was done with a drone able to carry 40 kg of seed. Düzce Special Provincial Administration made 3 drones that can sow seed and spray available to farmers."
+   },
+   "kurum": "Düzce İl Özel İdaresi ve Düzce İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Düzce İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://duzce.tarimorman.gov.tr/Haber/1155/Konuralpte-Drone-Ve-Elle-Atim-Seklinde-Celtik-Toprakla-Bulustu",
+    "sayfa_basligi": "KONURALP’TE DRONE VE ELLE ATIM ŞEKLİNDE ÇELTİK TOPRAKLA BULUŞTU",
+    "tarih": "2024-05-31"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "uygulamada",
+   "kanit": "40 kg çeltik tohumu taşıma kapasitesine sahip drone havalandırılarak yeni üretim yılında çeltiğin ilk ekimi gerçekleşti.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-duzce-uydu-destekli-arazi-kontrolleri",
+   "il": "Düzce",
+   "baslik": {
+    "tr": "Uydu destekli arazi kontrolleri",
+    "en": "Satellite-supported field checks"
+   },
+   "ozet": {
+    "tr": "Düzce İl ve İlçe Tarım ve Orman Müdürlükleri, Mayıs 2026'da desteklemelere esas üretici beyanlarını il genelinde uydu destekli arazi incelemeleriyle kontrol ediyor; Çiftçi Kayıt Sistemi'ne bildirilen ürün, alan ve parsel bilgileri sahadaki durumla karşılaştırılıyor.",
+    "en": "In May 2026 Düzce's provincial and district directorates of agriculture and forestry were checking producers' declarations for support payments across the province with satellite-supported field inspections, comparing the crop, area and parcel data declared to the Farmer Registration System with conditions on the ground."
+   },
+   "kurum": "Düzce İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Düzce İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://duzce.tarimorman.gov.tr/Haber/1480/Duzcede-Uydu-Destekli-Arazi-Kontrolleri-Devam-Ediyor",
+    "sayfa_basligi": "DÜZCE’DE UYDU DESTEKLİ ARAZİ KONTROLLERİ DEVAM EDİYOR",
+    "tarih": "2026-05-18"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "tarımsal desteklemelere esas üretici beyanlarının kontrolü amacıyla uydu destekli arazi incelemeleri il genelinde sürdürülüyor.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-bolu-mobil-urun-takip-sistemi-uydu",
+   "il": "Bolu",
+   "baslik": {
+    "tr": "Mobil Ürün Takip Sistemi ve uydu takibi",
+    "en": "Mobile Crop Tracking System and satellite monitoring"
+   },
+   "ozet": {
+    "tr": "Bolu İl Tarım ve Orman Müdürlüğü, 13 Mayıs 2026'da il ve ilçe personeline Mobil Ürün Takip Sistemi ile buna entegre uydu takip programlarının kullanımını arazide uygulamalı olarak anlattı ve ildeki tarım arazilerine yönelik kontrol ve denetim işlemlerinin başladığını duyurdu.",
+    "en": "On 13 May 2026 the Bolu Provincial Directorate of Agriculture and Forestry gave provincial and district staff hands-on field training in the Mobile Crop Tracking System and its integrated satellite monitoring programmes, and announced that control and inspection of farmland in the province had begun."
+   },
+   "kurum": "Bolu İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Bolu İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://bolu.tarimorman.gov.tr/Haber/1717/Tarimda-Yeni-Donem-Tarim-Arazileri-Uydudan-Takip-Edilecek",
+    "sayfa_basligi": "Tarımda Yeni Dönem: Tarım Arazileri Uydudan Takip Edilecek",
+    "tarih": "2026-05-13"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "İlimizde tarım arazilerine yönelik kontrol ve denetim işlemlerinin başladığı duyuruldu.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-zonguldak-bitki-sagligi-izleme-hasar-tespiti",
+   "il": "Zonguldak",
+   "baslik": {
+    "tr": "Bitki sağlığı izleme ve hasar tespiti için dron",
+    "en": "Drone for crop-health monitoring and damage assessment"
+   },
+   "ozet": {
+    "tr": "Zonguldak İl Tarım ve Orman Müdürlüğü, 2025'te İl Özel İdaresi kaynaklarıyla aldığı dronu il genelinde bitkisel ürünlerin sağlık durumunu izlemek, engebeli arazide arılı kovanları tespit etmek ve afet sonrası hasar tespitinde kullanıyor.",
+    "en": "The Zonguldak Provincial Directorate of Agriculture and Forestry uses a drone bought in 2025 with Special Provincial Administration funds to monitor crop health across the province, locate beehives in rugged terrain and assess damage after disasters."
+   },
+   "kurum": "Zonguldak İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Zonguldak İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://zonguldak.tarimorman.gov.tr/Lists/KutuMenu/Attachments/27/%C4%B0l%20Faaliyet%20Raporu%202025.pdf",
+    "sayfa_basligi": "2025 Yılı Zonguldak İl Tarım ve Orman Müdürlüğü Faaliyet Raporu (PDF)",
+    "tarih": "2026-01-26"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Kurum altyapısının güçlendirilmesi amacıyla İl Özel İdaresi kaynakları kullanılarak drone alımı gerçekleştirilmiştir.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-zonguldak-mastitis-tespit-cihazlari",
+   "il": "Zonguldak",
+   "baslik": {
+    "tr": "Mastitis tespit cihazları",
+    "en": "Mastitis detection devices"
+   },
+   "ozet": {
+    "tr": "Zonguldak İl Tarım ve Orman Müdürlüğü, 11 Aralık 2026'da Bakanlık Hayvancılık Genel Müdürlüğü desteğiyle, süt sığırcılığında mastitisi erken evrede tespit eden cihazları yetiştiricilere teslim etti.",
+    "en": "On 11 December 2026 the Zonguldak Provincial Directorate of Agriculture and Forestry delivered to farmers devices that detect mastitis in dairy cattle at an early stage, with support from the Ministry's General Directorate of Livestock."
+   },
+   "kurum": "Zonguldak İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Zonguldak İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://zonguldak.tarimorman.gov.tr/Haber/806/Sut-Uretiminde-Verimlilik-Ve-Hayvan-Sagligi-Icin-Onemli-Proje-Hayata-Gerceklestirildi",
+    "sayfa_basligi": "Süt Üretiminde Verimlilik ve Hayvan Sağlığı İçin Önemli Proje Hayata Gerçekleştirildi!",
+    "tarih": "2026-12-11"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor"
+   ],
+   "durum": "uygulamada",
+   "kanit": "mastitis hastalığını erken evrede tespit eden bu teknoloji sayesinde;",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-agri-zirai-drone-ilaclama-projesi",
+   "il": "Ağrı",
+   "baslik": {
+    "tr": "Zirai Drone İlaçlama Projesi",
+    "en": "Agricultural Drone Spraying Project"
+   },
+   "ozet": {
+    "tr": "Ağrı Ziraat Odası'nın hayata geçirdiği Zirai Drone İlaçlama Projesi'nin açılışı, Eylül 2026'da çiftçiler ve Ağrı İl Tarım ve Orman Müdürü'nün katılımıyla yapıldı.",
+    "en": "The opening of the Agricultural Drone Spraying Project launched by the Ağrı Chamber of Agriculture was held in September 2026, attended by farmers and the Ağrı Provincial Director of Agriculture and Forestry."
+   },
+   "kurum": "Ağrı Ziraat Odası",
+   "kaynak": {
+    "ad": "Ağrı İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://agri.tarimorman.gov.tr/Haber/1757/Ilimizde-Zirai-Drone-Ilaclama-Projesi-Hayata-Gecirildi",
+    "sayfa_basligi": "İLİMİZDE ZİRAİ DRONE İLAÇLAMA PROJESİ HAYATA GEÇİRİLDİ",
+    "tarih": "2026-09-03"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Ağrı Ziraat Odası tarafından hayata geçirilen “Zirai Drone İlaçlama Projesi”nin açılışı, STK Temsilcileri, çiftçilerimiz ve İl Müdürümüz Mehmet HÜSEYİNOĞLU’nun katılımıyla gerçekleştirildi.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-elazig-catalharman-tahmin-uyari-istasyonu",
+   "il": "Elazığ",
+   "baslik": {
+    "tr": "Çatalharman tahmin ve uyarı istasyonu",
+    "en": "Çatalharman forecasting and warning station"
+   },
+   "ozet": {
+    "tr": "Elazığ İl Tarım ve Orman Müdürlüğü, ildeki beşinci tahmin ve uyarı istasyonunu (TUS) Mayıs 2023'te Çatalharman köyünde faaliyete geçirdi; istasyon, bitki hastalık ve zararlılarını önceden tahmin edip ilaçlama takvimi oluşturmak için kuruldu.",
+    "en": "In May 2023 the Elazığ Provincial Directorate of Agriculture and Forestry put the province's fifth forecasting and warning station (TUS) into service in the village of Çatalharman; the station was set up to predict plant diseases and pests in advance and to build spraying schedules."
+   },
+   "kurum": "Elazığ İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Elazığ İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://elazig.tarimorman.gov.tr/Haber/1355/Tahmin-Ve-Uyari-Istasyonunun-5-Si-Catalharman-Koyunde-Kuruldu",
+    "sayfa_basligi": "Tahmin ve Uyarı istasyonunun 5.’si Çatalharman Köyünde Kuruldu",
+    "tarih": "2023-05-26"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Elazığ Çatalharman köyünde 2022 yılında projelendirilen tahmin ve uyarı istasyonu (TUS) İl Tarım ve Orman Müdürü Ali KILIÇ'ın katılımıyla faaliyete geçirildi.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-erzincan-sekiz-tahmin-erken-uyari-istasyonu",
+   "il": "Erzincan",
+   "baslik": {
+    "tr": "Sekiz tahmin ve erken uyarı istasyonu",
+    "en": "Eight forecasting and early warning stations"
+   },
+   "ozet": {
+    "tr": "Erzincan İl Gıda, Tarım ve Hayvancılık Müdürlüğü 2018'de, DAP Bölge Kalkınma İdaresi'nin finanse ettiği projeyle 8 erken uyarı istasyonu kurdu; 5'i merkez ilçede, 3'ü Üzümlü'de sebze, meyve ve bağ alanlarında.",
+    "en": "In 2018 the Erzincan Provincial Directorate of Food, Agriculture and Livestock installed eight early warning stations under a project financed by the DAP Regional Development Administration: five in the central district and three in Üzümlü, in vegetable, fruit and vineyard areas."
+   },
+   "kurum": "Erzincan İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Erzincan İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://erzincan.tarimorman.gov.tr/Haber/284/Ciftciler-Erken-Uyari-Sistemleriyle-Uyarilacak",
+    "sayfa_basligi": "Çiftçiler Erken Uyarı Sistemleriyle Uyarılacak",
+    "tarih": "2018-02-06"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "tamamlandi",
+   "kanit": "İl Müdürü Şahin, 8 adet erken uyarı istasyonundan 5 adedinin merkez ilçeye, 3 adedinin ise Üzümlü ilçesine konuşlandırıldığını kaydetti.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-igdir-tahmin-erken-uyari-sistemi",
+   "il": "Iğdır",
+   "baslik": {
+    "tr": "Tahmin ve erken uyarı sistemi",
+    "en": "Forecasting and early warning system"
+   },
+   "ozet": {
+    "tr": "Iğdır İl Tarım ve Orman Müdürlüğü, Mart 2025'te tahmin ve erken uyarı sistemini aktif etti; merkezde 3, Karakoyunlu'da 1 olmak üzere 4 istasyon özellikle elma iç kurduyla mücadelede kullanılıyor.",
+    "en": "In March 2025 the Iğdır Provincial Directorate of Agriculture and Forestry activated its forecasting and early warning system; four stations, three in the central district and one in Karakoyunlu, are used mainly against the codling moth."
+   },
+   "kurum": "Iğdır İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Iğdır İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://igdir.tarimorman.gov.tr/Haber/1318/Tahmin-Ve-Erken-Uyari-Sistemi-Aktif-Edildi",
+    "sayfa_basligi": "TAHMİN VE ERKEN UYARI SİSTEMİ AKTİF EDİLDİ",
+    "tarih": "2025-03-10"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "İlimizde, Karakoyunlu ilçesinde 1 ve merkezde 3 olmak üzere toplamda 4 istasyon bulunmaktadır. Bu sistem, özellikle elma iç kurdu (Cydia pomonella) ile mücadelede kullanılmakta olup",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-kars-guvenli-elektronik-kupe-izleme-sistemi",
+   "il": "Kars",
+   "baslik": {
+    "tr": "Güvenli Elektronik Küpe ve İzleme Sistemi (GEKİS)",
+    "en": "Secure Electronic Ear Tag and Monitoring System (GEKİS)"
+   },
+   "ozet": {
+    "tr": "Tarım ve Orman Bakanlığı'nın Savunma Sanayii Başkanlığı ile geliştirdiği Güvenli Elektronik Küpe ve İzleme Sistemi (GEKİS), Ağustos 2026'da ilk kez Kars'ta uygulamaya alındı; büyükbaş hayvanlar elektronik çipli dijital kimlik alıyor.",
+    "en": "The Secure Electronic Ear Tag and Monitoring System (GEKİS), developed by the Ministry of Agriculture and Forestry with the Presidency of Defence Industries, was first put into use in Kars in August 2026; cattle receive an electronic-chip digital identity."
+   },
+   "kurum": "Tarım ve Orman Bakanlığı",
+   "kaynak": {
+    "ad": "Kars İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://kars.tarimorman.gov.tr/Haber/940/Hayvancilikta-Dijital-Kupe-Donemi-Basladi",
+    "sayfa_basligi": "Hayvancılıkta Dijital Küpe Dönemi Başladı!",
+    "tarih": "2026-08-07"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Savunma Sanayii Başkanlığı iş birliğiyle geliştirilen ve ilk kez ilimizde uygulamaya alınan GEKİS ile büyükbaş hayvanlar elektronik çipli dijital kimliğe kavuşurken; doğumdan kesime kadar tüm yaşam döngüsü güvenli ve dijital ortamda izlenebilecektir.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-malatya-kayisida-iha-hassas-tarim-uygulamasi",
+   "il": "Malatya",
+   "baslik": {
+    "tr": "Kayısıda İHA ile hassas tarım uygulaması",
+    "en": "Drone-based precision farming in apricot"
+   },
+   "ozet": {
+    "tr": "Malatya İl Tarım ve Orman Müdürlüğü ile Fırat Kalkınma Ajansı'nın Ekim 2020'deki programında 30 teknik personele İHA ile gübreleme ve ilaçlama eğitimi verildi; Kayısı Araştırma Enstitüsü'nün bahçesinde ağaçlara yaprak gübresi İHA ile uygulandı.",
+    "en": "In an October 2020 programme of the Malatya Provincial Directorate of Agriculture and Forestry and the Fırat Development Agency, 30 technical staff were trained in drone fertilising and spraying; foliar fertiliser was applied to trees by drone in the Apricot Research Institute's orchard."
+   },
+   "kurum": "Malatya İl Tarım ve Orman Müdürlüğü ve Fırat Kalkınma Ajansı",
+   "kaynak": {
+    "ad": "Malatya İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://malatya.tarimorman.gov.tr/Haber/674/Insansiz-Hava-Araci-_iha_-Ile-Hassas-Tarim-Uygulamasi-Egitimi",
+    "sayfa_basligi": "İnsansız Hava Aracı (İHA) ile Hassas Tarım Uygulaması Eğitimi..",
+    "tarih": "2020-10-30"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "tamamlandi",
+   "kanit": "Bir haftalık teorik eğitim ile İlaçlama, Sulama, Gübreleme ve Dikim otomasyonu verildikten sonra, Kayısı Araştırma Enstitüsü Müdürlüğüne ait kayısı bahçesinde ağaçlara yaprak gübresinin İHA ile atılması uygulamalı olarak gösterildi.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-van-elma-ic-kurduna-karsi-elektronik",
+   "il": "Van",
+   "baslik": {
+    "tr": "Elma iç kurduna karşı elektronik erken uyarı istasyonları",
+    "en": "Electronic early warning stations against codling moth"
+   },
+   "ozet": {
+    "tr": "Van İl Tarım ve Orman Müdürlüğü, elma iç kurduyla mücadelenin zamanlaması için ilçelerde 8 elektronik tahmin ve erken uyarı istasyonu kurdu; istasyon ve arazi verileriyle belirlenen ilaçlama zamanları üreticilere basın, ilan ve SMS ile duyuruluyor.",
+    "en": "The Van Provincial Directorate of Agriculture and Forestry has set up eight electronic forecasting and early warning stations in its districts to time codling moth control; spraying dates derived from station and field data are announced to growers through the press, notices and SMS."
+   },
+   "kurum": "Van İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Van İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://van.tarimorman.gov.tr/Haber/903/Vanda-Elma-Ic-Kurdu-Zararlisi-Icin-1-Dol-3-Ilaclama-Zamani",
+    "sayfa_basligi": "Van'da Elma İç Kurdu Zararlısı İçin 1.Döl 3.İlaçlama Zamanı",
+    "tarih": "2024-07-25"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Elma iç kurduna karşı doğru zamanda mücadele yapılabilmesi amacıyla ilçelerimizde 8 adet Elektronik Tahmin ve Erken Uyarı İstasyonu kurduklarını, arazide eşeysel tuzaklar asıldığını ve fenolojik gözlemler yapıldığını belirtti.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-mus-alparslan-tarim-isletmesi-nde-dronla",
+   "il": "Muş",
+   "baslik": {
+    "tr": "Alparslan Tarım İşletmesi'nde dronla gübreleme",
+    "en": "Drone fertilising at the Alparslan farm"
+   },
+   "ozet": {
+    "tr": "Muş'taki Alparslan Tarım İşletmesi, Nisan 2026'da 65 bin dönümlük arazisinin buğday ekili yaklaşık 42 bin dönümlük kısmında gübrelemeyi dronla yaptı.",
+    "en": "In April 2026 the Alparslan State Farm in Muş carried out fertilising by drone on about 42,000 decares of wheat within its 65,000-decare land."
+   },
+   "kurum": "Alparslan Tarım İşletmesi",
+   "kaynak": {
+    "ad": "Gazete Vatan (İHA haberi)",
+    "adres": "https://www.gazetevatan.com/galeri/musta-ureticiler-modern-tarim-teknikleriyle-42-bin-donumluk-tarim-arazisini-dron-ile-gubreledi-2361927",
+    "sayfa_basligi": "Muş’ta üreticiler modern tarım teknikleriyle 42 bin dönümlük tarım arazisini dron ile gübreledi",
+    "tarih": "2026-04-08"
+   },
+   "kaynak_turu": "haber",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Bu kapsamda Alparslan Tarım İşletmesine ait geniş arazilerde gübreleme çalışmaları dron desteğiyle gerçekleştirildi.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-erzurum-horasan-da-hububatta-dronla-ilaclama",
+   "il": "Erzurum",
+   "baslik": {
+    "tr": "Horasan'da hububatta dronla ilaçlama",
+    "en": "Drone spraying of cereals in Horasan"
+   },
+   "ozet": {
+    "tr": "Erzurum'un Horasan ilçesinde bazı çiftçiler 2023'te hububat ekili arazilerini zirai dronla ilaçlatmaya başladı.",
+    "en": "In 2023 some farmers in Erzurum's Horasan district began having their cereal fields sprayed by agricultural drone."
+   },
+   "kurum": "Horasan ilçesindeki çiftçiler",
+   "kaynak": {
+    "ad": "Haberler.com (AA haberi)",
+    "adres": "https://www.haberler.com/erzurum-da-ciftciler-hububat-ekili-araziyi-dronla-ilacliyor-16016889-haberi/",
+    "sayfa_basligi": "Erzurum'da Çiftçiler Hububat Ekili Araziyi Dronla İlaçlıyor",
+    "tarih": "2023-06-10"
+   },
+   "kaynak_turu": "haber",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Erzurum'un Horasan ilçesinde bazı çiftçiler, hububat ekili arazilerinin ilaçlanmasını dronla yaparak yakıt, su, zaman ve işçi maliyetlerinden tasarruf ediyor.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-ordu-uzaktan-algilama-urun-belirleme-saha",
+   "il": "Ordu",
+   "baslik": {
+    "tr": "Uzaktan algılama ile ürün belirleme saha çalışması",
+    "en": "Crop identification by remote sensing: field work"
+   },
+   "ozet": {
+    "tr": "Ordu İl Tarım ve Orman Müdürlüğü, Tarım ve Orman Bakanlığı'nın 2025'te başlattığı Uzaktan Algılama ile Ürün Belirleme Çalışmaları'nın 2026 üretim yılı saha çalışmalarına Haziran 2026'da başladı. İl ve ilçe müdürlüklerinin teknik personeli “Ürün İzleme Sistemi Mobil Uygulaması” ile sahada ürün belirliyor; ekili ve dikili alanların güncel durumu böylece izleniyor.",
+    "en": "In June 2026 the Ordu Provincial Directorate of Agriculture and Forestry began the 2026 production-year field work of the Crop Identification by Remote Sensing studies that the Ministry of Agriculture and Forestry launched in 2025. Technical staff of the provincial and district directorates identify crops in the field with the “Crop Monitoring System Mobile Application”, so that the current state of sown and planted areas can be tracked."
+   },
+   "kurum": "Ordu İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Ordu İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://ordu.tarimorman.gov.tr/Haber/1588/Ilimizde-Uzaktan-Algilama-Ile-Urun-Belirleme-Calismalari-Basladi",
+    "sayfa_basligi": "İLİMİZDE UZAKTAN ALGILAMA İLE ÜRÜN BELİRLEME ÇALIŞMALARI BAŞLADI",
+    "tarih": "2026-06-19"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Bakanlığımız tarafından 2025 yılında başlatılan Uzaktan Algılama ile Ürün Belirleme Çalışmaları, 2026 üretim yılında “Ürün İzleme Sistemi Mobil Uygulaması” programı yardımıyla, İl/İlçe Müdürlüklerimizde görevli teknik personelleri tarafından yürütülen saha çalışmalarıyla başlamıştır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-trabzon-balikci-gemilerinde-bagis-cihazlarinin-yenilenmesi",
+   "il": "Trabzon",
+   "baslik": {
+    "tr": "Balıkçı gemilerinde BAGİS cihazlarının yenilenmesi",
+    "en": "Renewal of BAGİS devices on fishing vessels"
+   },
+   "ozet": {
+    "tr": "Tarım ve Orman Bakanlığı Balıkçılık ve Su Ürünleri Genel Müdürlüğü'nün projesiyle Trabzon'daki balıkçı gemilerinde Balıkçı Gemilerini İzleme Sistemi (BAGİS) cihazları yenileniyor; Haziran 2026'da ilk etapta 19 metre ve üzeri gemilere montaj başladı. Montajı yüklenici firma, Trabzon İl Tarım ve Orman Müdürlüğü'nün koordinasyonunda yapıyor.",
+    "en": "Under a project of the Ministry of Agriculture and Forestry's General Directorate of Fisheries and Aquaculture, Fishing Vessel Monitoring System (BAGİS) devices are being renewed on fishing vessels in Trabzon; in June 2026 installation began on vessels of 19 metres and over as the first stage. The contractor carries out the installation under the coordination of the Trabzon Provincial Directorate of Agriculture and Forestry."
+   },
+   "kurum": "Balıkçılık ve Su Ürünleri Genel Müdürlüğü",
+   "kaynak": {
+    "ad": "Trabzon İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://trabzon.tarimorman.gov.tr/Haber/1081/Balikci-Gemilerinde-Bagis-Cihazlari-Yenileniyor",
+    "sayfa_basligi": "BALIKÇI GEMİLERİNDE BAGİS CİHAZLARI YENİLENİYOR",
+    "tarih": "2026-06-09"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Trabzon İl Tarım ve Orman Müdürü İsa Kaplan, proje kapsamında 12 metre ve üzeri boy uzunluğuna sahip balıkçı gemilerinde kullanılan BAGİS cihazlarının yenileneceğini, ilk etapta ise 19 metre ve üzeri boy uzunluğuna sahip balıkçı gemilerine yeni BAGİS cihazlarının montajına başlandığını belirtti.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-giresun-findik-bahcesinde-ilaclama-dronu-denemesi",
+   "il": "Giresun",
+   "baslik": {
+    "tr": "Fındık bahçesinde ilaçlama dronu denemesi",
+    "en": "Spraying-drone trial in a hazelnut orchard"
+   },
+   "ozet": {
+    "tr": "Eylül 2021'de Giresun'un Uzgur köyündeki bir fındık bahçesinde DJI Agras MG-1P ilaçlama dronuyla, su püskürtülerek, iki uçuş yüksekliği ve üç püskürtme normunda 6 deneme uçuşu yapıldı; damla dağılımı suya duyarlı kâğıtlarla ölçüldü. Sonuçlar Aralık 2022'de Tekirdağ Ziraat Fakültesi Dergisi'nde yayımlandı.",
+    "en": "In September 2021, six trial flights spraying water with a DJI Agras MG-1P spraying drone were carried out at two flight heights and three spray rates in a hazelnut orchard in Uzgur village, Giresun; droplet distribution was measured with water-sensitive papers. The results were published in the Journal of Tekirdag Agricultural Faculty in December 2022."
+   },
+   "kurum": "Tekirdağ Namık Kemal ve Ondokuz Mayıs üniversiteleri",
+   "kaynak": {
+    "ad": "Tekirdağ Ziraat Fakültesi Dergisi (DergiPark)",
+    "adres": "https://dergipark.org.tr/en/pub/jotaf/article/1105420",
+    "sayfa_basligi": "Determination of the Application Parameters of Spraying Drones for Crop Production in Hazelnut Orchards",
+    "tarih": "2022-12-23"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "tamamlandi",
+   "kanit": "2021 Eylül ayında Giresun iline bağlı Uzgur köyünde seçilen bir fındık bahçesinde DJI Agras MG-1P model ilaçlama için kullanılan insansız hava aracı ile uygulamalar yapılmıştır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-rize-cay-bahcesinde-zirai-dronla-sivi",
+   "il": "Rize",
+   "baslik": {
+    "tr": "Çay bahçesinde zirai dronla sıvı gübreleme",
+    "en": "Liquid fertilising of a tea garden by agricultural drone"
+   },
+   "ozet": {
+    "tr": "Rize Ziraat Odası, Recep Tayyip Erdoğan Üniversitesi Ziraat Fakültesi ve Akdeniz Üniversitesi ile yürüttüğü çalışmada odaya ait 15 dönümlük çay bahçesine zirai dronla sıvı gübre uyguladı. Ağustos 2023'te duyurulan denemenin amacı çay tarımında işçiliği azaltmak.",
+    "en": "In a study run with the Faculty of Agriculture of Recep Tayyip Erdoğan University and Akdeniz University, the Rize Chamber of Agriculture applied liquid fertiliser by agricultural drone to a 15-decare tea garden owned by the chamber. The trial, announced in August 2023, aims to reduce labour in tea farming."
+   },
+   "kurum": "Rize Ziraat Odası",
+   "kaynak": {
+    "ad": "TRT Haber (haber kaynağı: Anadolu Ajansı)",
+    "adres": "https://www.trthaber.com/haber/guncel/rizede-cay-bahcesine-zirai-dronla-sivi-gubre-uygulandi-786260.html",
+    "sayfa_basligi": "Rize'de çay bahçesine zirai dronla sıvı gübre uygulandı",
+    "tarih": "2023-08-04"
+   },
+   "kaynak_turu": "haber",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "pilot",
+   "kanit": "Rize Ziraat Odası Başkanı Bünyamin Aslan, yaptığı yazılı açıklamada, Recep Tayyip Erdoğan Üniversitesi Ziraat Fakültesi Dekanlığı ve Akdeniz Üniversitesi ile yürüttükleri çalışma kapsamında, mülkiyeti odaya ait 15 dönümlük sera ve proje alanına zirai dronla sıvı gübre bırakıldığını belirtti.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-izmir-iyi-tarim-izmir-mobil-uygulamasi",
+   "il": "İzmir",
+   "baslik": {
+    "tr": "İyi Tarım İzmir mobil uygulaması",
+    "en": "İyi Tarım İzmir mobile app"
+   },
+   "ozet": {
+    "tr": "İzmir Büyükşehir Belediyesi'nin geliştirdiği İyi Tarım İzmir uygulaması; hibe başvurusunu, kentteki 13 erken uyarı tahmin istasyonundan gelen don ve sel uyarılarını, fotoğrafla bitki analizini ve yapay zekâ destekli tarım asistanını tek yerde topluyor.",
+    "en": "İzmir Metropolitan Municipality's İyi Tarım İzmir app brings together grant applications, frost and flood alerts from the city's 13 early-warning forecasting stations, photo-based plant analysis and an AI-assisted farming assistant."
+   },
+   "kurum": "İzmir Büyükşehir Belediyesi",
+   "kaynak": {
+    "ad": "İzmir Büyükşehir Belediyesi",
+    "adres": "https://www.izmir.bel.tr/tr/Haberler/izmirli-ciftcinin-dijital-yol-arkadasi-iyi-tarim-izmir/59747/156",
+    "sayfa_basligi": "İzmirli çiftçinin dijital yol arkadaşı: İyi Tarım İzmir",
+    "tarih": "2026-11-06"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "dil",
+    "goruntu",
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Zeytin kasası, zirai donla mücadelede kullanılan agril örtü desteği gibi hibe başvurularından erken hava uyarılarına, fotoğrafla bitki analizinden yapay zekâ destekli tarım danışmanlığına kadar pek çok hizmeti tek noktada buluşturuyor.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-izmir-tarimsal-sulamada-on-odemeli-akilli",
+   "il": "İzmir",
+   "baslik": {
+    "tr": "Tarımsal sulamada ön ödemeli akıllı sayaçlar",
+    "en": "Prepaid smart meters for farm irrigation"
+   },
+   "ozet": {
+    "tr": "İzmir Büyükşehir Belediyesi, 9 ilçedeki 11 sulama tesisinde 947 ön ödemeli ultrasonik su sayacının kurulumuna başladı; sayaçlar suyu hacim bazında ölçüyor ve İzmir genelindeki akıllı sulama sayacı sayısı 1.870'e çıkacak.",
+    "en": "İzmir Metropolitan Municipality began installing 947 prepaid ultrasonic water meters at 11 irrigation schemes in 9 districts; the meters charge farmers by the volume of water used, and the number of smart irrigation meters across İzmir will rise to 1,870."
+   },
+   "kurum": "İzmir Büyükşehir Belediyesi",
+   "kaynak": {
+    "ad": "İzmir Büyükşehir Belediyesi",
+    "adres": "https://www.izmir.bel.tr/tr/Haberler/izmir-tariminda-akilli-sayac-devrimi/59379/156",
+    "sayfa_basligi": "İzmir tarımında akıllı sayaç devrimi",
+    "tarih": "2026-09-14"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "İzmir’in 9 ilçesindeki 11 sulama tesisinde toplam 947 ön ödemeli ultrasonik su sayacının kurulumuna başlandı.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-izmir-uzaktan-algilamayla-degisken-oranli-sulama",
+   "il": "İzmir",
+   "baslik": {
+    "tr": "Uzaktan algılamayla değişken oranlı sulama projesi",
+    "en": "Variable-rate irrigation project using remote sensing"
+   },
+   "ozet": {
+    "tr": "İzmir Uluslararası Tarımsal Araştırma ve Eğitim Merkezi (UTAEM) ile İzmir Ticaret Borsası'nın yürüttüğü, uzaktan algılamayla değişken oranlı sulama yönetimi geliştirme projesinde, Eddy Covariance ölçüm sistemi proje uygulama alanına kuruldu.",
+    "en": "In a project run by the İzmir International Agricultural Research and Training Center (UTAEM) and the İzmir Commodity Exchange to develop variable-rate irrigation management using remote sensing, an eddy covariance measurement system was installed in the project field."
+   },
+   "kurum": "İzmir Uluslararası Tarımsal Araştırma ve Eğitim Merkezi Müdürlüğü",
+   "kaynak": {
+    "ad": "İzmir Uluslararası Tarımsal Araştırma ve Eğitim Merkezi Müdürlüğü (UTAEM)",
+    "adres": "https://arastirma.tarimorman.gov.tr/izmirutaem/Haber/548/Mudurlugumuz-Ve-Izmir-Ticaret-Borsasi-Isbirligi-Ile-Yurutulmekte-Olan-Uzaktan-Algilama-Teknikleri-Kullanilarak-Degisken-Oranli-Sulama-Yonetiminin-Gelistirilmesi-Projesi-Kapsaminda-Eddy-Covariance-Sisteminin-Proje-Uygulama-Alanina-Kurulumu-Yapildi",
+    "sayfa_basligi": "Müdürlüğümüz ve İzmir Ticaret Borsası işbirliği ile yürütülmekte olan “Uzaktan Algılama Teknikleri Kullanılarak Değişken Oranlı Sulama Yönetiminin Geliştirilmesi” projesi kapsamında Eddy Covariance sisteminin proje uygulama alanına kurulumu yapıldı",
+    "tarih": "2024-09-15"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan",
+    "sensor",
+    "karar"
+   ],
+   "durum": "pilot",
+   "kanit": "Müdürlüğümüz ve İzmir Ticaret Borsası işbirliği ile yürütülmekte olan “Uzaktan Algılama Teknikleri Kullanılarak Değişken Oranlı Sulama Yönetiminin Geliştirilmesi” projesi kapsamında Eddy Covariance sisteminin proje uygulama alanına kurulumu yapıldı",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-izmir-dijital-feromon-tuzakla-aninda-goruntu",
+   "il": "İzmir",
+   "baslik": {
+    "tr": "Dijital feromon tuzakla anında görüntü",
+    "en": "Instant images from digital pheromone traps"
+   },
+   "ozet": {
+    "tr": "İzmir İl Tarım ve Orman Müdürlüğü'nün Dijital Feromon Tuzak ile Anında Görüntü Projesi, Menderes Gümüldür'deki mandalina üreticilerinin bahçelerinde uygulanıyor; İl Müdürü Temmuz 2024'te proje faydalanıcılarının bahçelerini ziyaret etti.",
+    "en": "The İzmir Provincial Directorate of Agriculture and Forestry's Digital Pheromone Trap Instant Image Project is in use in mandarin orchards in Gümüldür, Menderes; the provincial director visited the orchards of project beneficiaries in July 2024."
+   },
+   "kurum": "İzmir İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "İzmir İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://izmir.tarimorman.gov.tr/Haber/1038/Dijital-Feromon-Tuzak-Ile-Aninda-Goruntu-Projesi",
+    "sayfa_basligi": "Dijital Feromon Tuzak ile Anında Görüntü Projesi",
+    "tarih": "2024-07-29"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "goruntu",
+    "sensor"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Menderes Gümüldür’de; “Dijital Feromon Tuzak ile Anında Görüntü Projesi” faydalanıcılarından mandalina üreticisi",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-mugla-koycegiz-de-zeytinlikte-akilli-damla",
+   "il": "Muğla",
+   "baslik": {
+    "tr": "Köyceğiz'de zeytinlikte akıllı damla sulama",
+    "en": "Smart drip irrigation in Köyceğiz olive groves"
+   },
+   "ozet": {
+    "tr": "UTAEM'e bağlı Köyceğiz Toprak Su Muhafaza Deneme ve Demonstrasyon İstasyonunda, TAGEM projesi kapsamında akıllı damla sulama sistemi kuruldu; daha önce salma sulamayla sulanan, çoğu zeytinlik yaklaşık 140 hektarlık alanda sistem 2026 itibarıyla çalışıyor.",
+    "en": "A smart drip irrigation system was installed under a TAGEM project at UTAEM's Köyceğiz Soil and Water Conservation Experimental and Demonstration Station; as of 2026 it waters about 140 hectares, mostly olive groves, that were previously flood-irrigated."
+   },
+   "kurum": "İzmir Uluslararası Tarımsal Araştırma ve Eğitim Merkezi Müdürlüğü",
+   "kaynak": {
+    "ad": "İzmir Uluslararası Tarımsal Araştırma ve Eğitim Merkezi Müdürlüğü (UTAEM)",
+    "adres": "https://arastirma.tarimorman.gov.tr/izmirutaem/Haber/706/Tagem-Projesi-Kapsaminda-Koycegiz-Istasyonunda-Modern-Sulama-Altyapisi-Kuruldu",
+    "sayfa_basligi": "TAGEM Projesi Kapsamında Köyceğiz İstasyonunda Modern Sulama Altyapısı Kuruldu",
+    "tarih": "2026-02-12"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "karar",
+    "sensor"
+   ],
+   "durum": "uygulamada",
+   "kanit": "\"TAGEM Araştırma Enstitülerinin Sulama Alt Yapılarının İyileştirilmesi ve Modernizasyonu\" projesi kapsamında UTAEM’e bağlı Köyceğiz Toprak Su Muhafaza Deneme ve Demonstrasyon İstasyonunda akıllı damla sulama sistemi kurulumu tamamlandı.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-mugla-mugla-cam-balinda-dijital-izlenebilirlik",
+   "il": "Muğla",
+   "baslik": {
+    "tr": "Muğla çam balında dijital izlenebilirlik",
+    "en": "Digital traceability for Muğla pine honey"
+   },
+   "ozet": {
+    "tr": "Muğla İl Tarım ve Orman Müdürlüğü, YİKOB, Muğla Sıtkı Koçman Üniversitesi ve yerel üretici kuruluşlarıyla geliştirilen Çam Balı Takip Sistemi'nin pilot uygulaması 50 arıcıyla başladı; analizi tamamlanan ballar QR kodlu mühürlerle kovandan tüketiciye izlenecek.",
+    "en": "A pilot of the Pine Honey Tracking System, developed by the Muğla Provincial Directorate of Agriculture and Forestry with the provincial investment coordination office (YİKOB), Muğla Sıtkı Koçman University and local producer bodies, began with 50 beekeepers; tested honey will be tracked from hive to consumer with QR-coded seals."
+   },
+   "kurum": "Muğla İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Muğla İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://mugla.tarimorman.gov.tr/Haber/1296/Mugla-Cam-Bali-Icin-Kovandan-Sofraya-Dijital-Izlenebilirlik-Donemi",
+    "sayfa_basligi": "Muğla Çam Balı İçin Kovandan Sofraya Dijital İzlenebilirlik Dönemi",
+    "tarih": "2026-09-26"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "veri"
+   ],
+   "durum": "pilot",
+   "kanit": "Pilot uygulama 50 arıcı ile başladı. Geliştirilen Çam Balı Takip Sistemi sayesinde balın üretiminden tüketiciye ulaşmasına kadar geçen süreç kayıt altına alınacak.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-manisa-erken-uyari-istasyonlari-kamerali-zararli",
+   "il": "Manisa",
+   "baslik": {
+    "tr": "Erken uyarı istasyonları ve kameralı zararlı tuzakları",
+    "en": "Early-warning stations and camera pest traps"
+   },
+   "ozet": {
+    "tr": "Manisa İl Tarım ve Orman Müdürlüğü, 49 erken uyarı ve tahmin istasyonundan gelen verilerle çiftçileri yılda yaklaşık 10 milyon SMS ile uyarıyor; Temmuz 2021'de ilçelere teslim edilen 22 fotoselli kameralı tuzakla zararlılar yapay zekâ ile tanımlanıp sayılıyor.",
+    "en": "The Manisa Provincial Directorate of Agriculture and Forestry uses data from 49 early-warning and forecasting stations to alert farmers by about 10 million text messages a year; 22 photocell camera traps handed to district offices in July 2021 let staff identify and count pests with AI."
+   },
+   "kurum": "Manisa İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Manisa İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://manisa.tarimorman.gov.tr/Haber/755/Il-Muduru-Ozturk-Tarimda-Dijitallesmeye-Dijital-Donusume-Onculuk-Ediyoruz",
+    "sayfa_basligi": "İL MÜDÜRÜ ÖZTÜRK; “TARIMDA DİJİTALLEŞMEYE, DİJİTAL DÖNÜŞÜME ÖNCÜLÜK EDİYORUZ”",
+    "tarih": "2021-07-06"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "tahmin",
+    "goruntu",
+    "sensor"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Gelişen teknolojilerin tarımsal üretimle bütünleştirilerek kullanılmasına öncülük eden, 49 adet erken uyarı ve tahmin istasyonu, yıllık 10 milyon sms ile dijital tarımın öncü kurumlarından biri olan Manisa İl Tarım ve Orman Müdürlüğü, 22 adet fotoselli kameralı tuzağı Manisa tarımının hizmetine sunarak, dijital tarımda önemli bir adım daha attı.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-aydin-organik-pamukta-dijital-kamerali-feromon",
+   "il": "Aydın",
+   "baslik": {
+    "tr": "Organik pamukta dijital kameralı feromon tuzakları",
+    "en": "Digital camera pheromone traps in organic cotton"
+   },
+   "ozet": {
+    "tr": "Aydın İl Tarım ve Orman Müdürlüğü, Doğadan Modaya Organik Pamuk projesi kapsamında Söke ve Didim'deki pamuk alanlarına 7 dijital kameralı feromon tuzak kurdu; tuzaklar yeşil kurt ve yaprak kurtlarını izliyor, veriler web ve mobil uygulamadan görülüyor.",
+    "en": "The Aydın Provincial Directorate of Agriculture and Forestry installed 7 digital camera pheromone traps in cotton fields in Söke and Didim under the From Nature to Fashion Organic Cotton project; the traps monitor bollworms and leafworms, and the data can be viewed on the web and a mobile app."
+   },
+   "kurum": "Aydın İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Aydın İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://aydin.tarimorman.gov.tr/Haber/1150/Dijital-Feromon-Tuzaklarimiz-Proje-Alanlarinda",
+    "sayfa_basligi": "DİJİTAL FEROMON TUZAKLARIMIZ PROJE ALANLARINDA",
+    "tarih": "2023-05-26"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "goruntu",
+    "sensor"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Proje kapsamında Söke İlçemiz Doğanbey, Özbaşı, Güllübahçe, Savuca, Yenicami ve Sazlıköy Mahalleleri ve Didim İlçesi Batnaz Mahallesinde 7 (yedi) adet Dijital Kameralı Feromon Tuzak kurulumu yapılmıştır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-aydin-ziraat-fakultesinde-dronla-hassas-ilaclama",
+   "il": "Aydın",
+   "baslik": {
+    "tr": "Ziraat Fakültesinde dronla hassas ilaçlama uygulaması",
+    "en": "Drone precision-spraying practice at the Faculty of Agriculture"
+   },
+   "ozet": {
+    "tr": "Aydın Adnan Menderes Üniversitesi Ziraat Fakültesi, 27 Ağustos 2026'da staj uygulamaları kapsamında öğrencilere sahada otonom uçuş rotası planlama ve dronla hassas dozajlı ilaçlama uygulaması yaptırdı.",
+    "en": "On 27 August 2026, Aydın Adnan Menderes University's Faculty of Agriculture gave students a field session during their internships on planning autonomous flight routes and precision-dose spraying with drones."
+   },
+   "kurum": "Aydın Adnan Menderes Üniversitesi Ziraat Fakültesi",
+   "kaynak": {
+    "ad": "Aydın Adnan Menderes Üniversitesi Ziraat Fakültesi",
+    "adres": "https://fakulte.adu.edu.tr/ziraat/tr/haberler/fakultemizde-gelecegin-tarim-teknolojileri-insansiz-hava-araci-iha-ve-dronla-ilaclama-uygulamasi-31553",
+    "sayfa_basligi": "FAKÜLTEMİZDE GELECEĞİN TARIM TEKNOLOJİLERİ: İNSANSIZ HAVA ARACI (İHA) VE DRONLA İLAÇLAMA UYGULAMASI",
+    "tarih": "2026-08-27"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "tamamlandi",
+   "kanit": "Sahada gerçekleştirilen gösterimde, otonom uçuş rotalarının planlanması ve insansız hava araçlarıyla hassas dozajlı ilaçlama uygulaması başarıyla icra edildi.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-denizli-elma-bagda-tahmin-erken-uyari",
+   "il": "Denizli",
+   "baslik": {
+    "tr": "Elma ve bağda tahmin ve erken uyarı istasyonları",
+    "en": "Forecasting and early-warning stations in apple orchards and vineyards"
+   },
+   "ozet": {
+    "tr": "Denizli İl Tarım ve Orman Müdürlüğü, 11 ilçede 14'ü elma, 13'ü bağ alanlarında olmak üzere 27 tahmin ve erken uyarı istasyonu işletiyor; istasyon verileri değerlendirilerek çiftçiler SMS ile bilgilendiriliyor.",
+    "en": "The Denizli Provincial Directorate of Agriculture and Forestry runs 27 forecasting and early-warning stations in 11 districts, 14 in apple orchards and 13 in vineyards; station data are assessed and farmers are informed by text message."
+   },
+   "kurum": "Denizli İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Denizli İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://denizli.tarimorman.gov.tr/Belgeler/Download/Denizli%20%C4%B0l%20Faaliyet%20Raporu%202025.pdf",
+    "sayfa_basligi": "2025 Yılı Denizli İl Tarım ve Orman Müdürlüğü Faaliyet Raporu",
+    "tarih": "2026-01-30"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "tahmin",
+    "sensor"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Hitap edilen alan bağda 23.037 ha, elmada 4.538 ha alan olup istasyon verileri tarafımızdan değerlendirilmekte ve çiftçilerimiz Kısa Mesaj Bilgilendirme Sistemi (SMS) ile bilgilendirilmektedir.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-denizli-tavas-ta-dronla-zirai-ilaclama",
+   "il": "Denizli",
+   "baslik": {
+    "tr": "Tavas'ta dronla zirai ilaçlama",
+    "en": "Drone crop spraying in Tavas"
+   },
+   "ozet": {
+    "tr": "Denizli'nin Tavas ilçesinde Tavas Belediyesi, üreticilerin başvurusuyla tarlalarda zirai dronla ilaçlama yapmaya başladı; amaç ilacın alana eşit dağılması ve ilaç masraflarının düşmesi.",
+    "en": "In Denizli's Tavas district, Tavas Municipality began spraying fields with an agricultural drone at farmers' request, aiming for even pesticide coverage and lower spraying costs."
+   },
+   "kurum": "Tavas Belediyesi",
+   "kaynak": {
+    "ad": "Yeni Asır",
+    "adres": "https://www.yeniasir.com.tr/ekonomi/2025/04/29/ureticilere-dronlu-destek",
+    "sayfa_basligi": "Üreticilere dronlu destek",
+    "tarih": "2025-04-29"
+   },
+   "kaynak_turu": "haber",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "uygulamada",
+   "kanit": "DENİZLİ'NİN Tavas ilçesinde çiftçilerin ürettikleri ürünlerde verimliliği artırmak için dron ile zirai ilaçlama yapılmaya başlandı.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-kutahya-simav-da-tam-otomasyonlu-modern",
+   "il": "Kütahya",
+   "baslik": {
+    "tr": "Simav'da tam otomasyonlu modern sera",
+    "en": "Fully automated modern greenhouse in Simav"
+   },
+   "ozet": {
+    "tr": "Zafer Kalkınma Ajansı'nın SOGEP kapsamında desteklediği Kadın Eliyle Yetişen Kırmızı Altın Lezzet projesiyle Simav Eynal Kaplıcaları bölgesinde kurulan 10 dekarlık tam otomasyonlu serada, Nisan 2026'da 11 bin domates fidesi dikilerek üretim başladı.",
+    "en": "In a 10-decare fully automated greenhouse built in the Eynal hot springs area of Simav under a project backed by the Zafer Development Agency's social development programme (SOGEP), 11,000 tomato seedlings were planted and production began in April 2026."
+   },
+   "kurum": "Zafer Kalkınma Ajansı",
+   "kaynak": {
+    "ad": "Zafer Kalkınma Ajansı",
+    "adres": "https://zafer.gov.tr/haberler/simav-da-modern-serada-i-lk-fideler-toprakla-bulustu",
+    "sayfa_basligi": "Simav’da Modern Serada İlk Fideler Toprakla Buluştu",
+    "tarih": "2026-04-13"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "karar"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Tam otomasyon sistemiyle donatılan serada, 26 bitişik tünel içerisinde üretim gerçekleştirilecek.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-afyonkarahisar-sigirlarda-pedometreyle-kizginlik-takibi",
+   "il": "Afyonkarahisar",
+   "baslik": {
+    "tr": "Sığırlarda pedometreyle kızgınlık takibi",
+    "en": "Pedometer-based heat detection in cattle"
+   },
+   "ozet": {
+    "tr": "Afyonkarahisar İl Tarım ve Orman Müdürlüğü, Damızlık Büyükbaş Hayvancılık Verimliliği Artırma Projesi kapsamındaki Kızgınlık Takip Projesi ile il genelinde 45 yetiştiriciye aktivitemetre/pedometre ve okuyucu dağıttı.",
+    "en": "Under its Estrus Tracking Project, part of a breeding-cattle productivity programme, the Afyonkarahisar Provincial Directorate of Agriculture and Forestry distributed activity meters (pedometers) and readers to 45 cattle farmers across the province."
+   },
+   "kurum": "Afyonkarahisar İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Afyonkarahisar İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://afyonkarahisar.tarimorman.gov.tr/Haber/438/Kizginlik-Takip-Projesi-Kapsaminda-Temin-Edilen-Okuyucu-Ve-Pedometrelerin-Yetistiricilerimize-Teslim-Toreni-Duzenlendi",
+    "sayfa_basligi": "Kızgınlık Takip Projesi Kapsamında Temin Edilen Okuyucu ve Pedometrelerin Yetiştiricilerimize Teslim Töreni Düzenlendi",
+    "tarih": "2024-01-30"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "karar"
+   ],
+   "durum": "uygulamada",
+   "kanit": "İlimiz genelinde 45 yetiştiricimize dağıttığımız aktivitemetre/pedometre ve reader(okuyucu) sayesinde yıllık yaklaşık 19.000.000 TL Milli Ekonomiye katkı sağlayacağını",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-adiyaman-golbasi-nda-kismi-robotik-buzagi",
+   "il": "Adıyaman",
+   "baslik": {
+    "tr": "Gölbaşı'nda kısmi robotik buzağı besleme",
+    "en": "Partly robotic calf feeding in Gölbaşı"
+   },
+   "ozet": {
+    "tr": "Adıyaman'ın Gölbaşı ilçesine bağlı Çatalağaç Köyü'ndeki 1.500 kapasiteli büyükbaş hayvan çiftliğinde kısmi robotik buzağı besleme ve yemleme sistemi kullanılıyor. İşletmeyi Adıyaman İl Tarım ve Orman Müdürlüğü heyeti 19 Haziran 2025'te inceledi.",
+    "en": "A 1,500-head cattle farm in Çatalağaç village, Gölbaşı district, Adıyaman, uses a partly robotic calf-feeding and feeding system. A delegation from the Adıyaman Provincial Directorate of Agriculture and Forestry inspected the farm on 19 June 2025."
+   },
+   "kurum": "Gölbaşı'nda bir büyükbaş çiftliği",
+   "kaynak": {
+    "ad": "Adıyaman İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://adiyaman.tarimorman.gov.tr/Haber/853/Golbasi-Ilcesinde-Civciv-Uretim-Ve-Hayvancilik-Tesisi-Ziyaret-Edildi",
+    "sayfa_basligi": "Gölbaşı İlçesinde Civciv Üretim ve Hayvancılık Tesisi Ziyaret Edildi",
+    "tarih": "2025-06-24"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "uygulamada",
+   "kanit": "İl Müdürü ve beraberindeki heyet kısmi robotik buzağı besleme ve yemleme sisteminin kullanıldığı modern hayvancılık işletmesinde incelemelerde bulundu.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-batman-gercus-te-tahmin-erken-uyari",
+   "il": "Batman",
+   "baslik": {
+    "tr": "Gercüş'te tahmin ve erken uyarı sistemi",
+    "en": "Forecasting and early-warning system in Gercüş"
+   },
+   "ozet": {
+    "tr": "Batman İl Tarım ve Orman Müdürlüğü, Gercüş ilçesine bağlı Babnir ve Koçak köylerinde bağ ve antepfıstığı alanlarına Gıda Kontrol Genel Müdürlüğü'nün yüzde yüz hibesiyle tahmin ve erken uyarı sistemi kurdu. Sistem hastalık, zararlı ve meteorolojik risklere karşı çiftçilerin cep telefonlarına uyarı gönderiyor.",
+    "en": "The Batman Provincial Directorate of Agriculture and Forestry installed a forecasting and early-warning system for vineyards and pistachio orchards in Babnir and Koçak villages, Gercüş district, with a full grant from the General Directorate of Food and Control. The system sends warnings on disease, pest and weather risks to farmers' mobile phones."
+   },
+   "kurum": "Batman İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Batman İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://batman.tarimorman.gov.tr/Haber/732/Gercus-Ilcemizde-Bag-Ve-Antepfistigi-Alanlarinda-Erken-Uyari-Sistemi-Kuruldu",
+    "sayfa_basligi": "Gercüş İlçemizde Bağ ve Antepfıstığı Alanlarında Erken Uyarı Sistemi Kuruldu",
+    "tarih": "2026-07-13"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "tahmin",
+    "sensor"
+   ],
+   "durum": "uygulamada",
+   "kanit": "İl Müdürümüz Necdet Tuncer kurulum çalışmalarında yerinde tespitlerde bulunarak tahmin ve erken uyarı sisteminin önemi hakkında çiftçilerimizi bilgilendirdi.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-batman-batman-universitesi-hassas-tarim-inovasyon",
+   "il": "Batman",
+   "baslik": {
+    "tr": "Batman Üniversitesi hassas tarım İnovasyon Merkezi",
+    "en": "Batman University precision-agriculture Innovation Centre"
+   },
+   "ozet": {
+    "tr": "Batman Üniversitesi Batı Raman Kampüsü'nde, GAP Bölge Kalkınma İdaresi Başkanlığı'nın desteğiyle hassas tarım sistemleri ve tarımda enerji verimliliği amacıyla hazırlanan İnovasyon Merkezi Mayıs 2024'te açıldı.",
+    "en": "An Innovation Centre for precision-agriculture systems and on-farm energy efficiency, prepared with support from the GAP Regional Development Administration, opened at Batman University's Batı Raman Campus in May 2024."
+   },
+   "kurum": "Batman Üniversitesi",
+   "kaynak": {
+    "ad": "Batman İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://batman.tarimorman.gov.tr/Haber/557/Il-Mudurumuz-Mehmet-Aydin-Inovasyon-Merkezi-Nin-Acilisina-Katildi",
+    "sayfa_basligi": "İL MÜDÜRÜMÜZ MEHMET AYDIN, İNOVASYON MERKEZİ'NİN AÇILIŞINA KATILDI",
+    "tarih": "2024-05-31"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "karar"
+   ],
+   "durum": "uygulamada",
+   "kanit": "İl Müdürümüz Mehmet Aydın, GAP Bölge Kalkınma İdaresi’nin destekleriyle Batman Üniversitesi Batı Raman Kampüsünde “Hassas Tarım Sitemleri ve Tarımda Enerji Verimliliğini Artırmak” amacıyla hazırlanan İnovasyon Merkezi’nin açılış törenine katıldı.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-diyarbakir-toprakta-dijital-ayak-izi-traktorlerde",
+   "il": "Diyarbakır",
+   "baslik": {
+    "tr": "Toprakta Dijital Ayak İzi: traktörlerde otomatik dümenleme",
+    "en": "Digital Footprint in Soil: auto-steering for tractors"
+   },
+   "ozet": {
+    "tr": "GAP Bölge Kalkınma İdaresi Başkanlığı'nın finanse ettiği Toprakta Dijital Ayak İzi Projesi Ağustos 2025'te tanıtıldı. Diyarbakır'ın Bismil, Silvan, Yenişehir, Çınar ve Sur ilçelerinde 13 çiftçinin traktörüne GPS ile çalışan otomatik dümenleme sistemi takılması planlandı; uydu bağlantısı kesintilerine karşı 5 ilçede baz istasyonu kuruldu.",
+    "en": "The Digital Footprint in Soil project, financed by the GAP Regional Development Administration, was launched in August 2025. GPS-based auto-steering systems are to be fitted to the tractors of 13 farmers in the Bismil, Silvan, Yenişehir, Çınar and Sur districts of Diyarbakır; base stations have been set up in the 5 districts to cover satellite-signal outages."
+   },
+   "kurum": "GAP Bölge Kalkınma İdaresi Başkanlığı",
+   "kaynak": {
+    "ad": "GAP Uluslararası Tarımsal Araştırma ve Eğitim Merkezi Müdürlüğü (GAPUTAEM)",
+    "adres": "https://arastirma.tarimorman.gov.tr/gaputaem/Haber/368/Toprakta-Dijital-Ayak-Izi-Proje-Lansmani-Duzenlendi",
+    "sayfa_basligi": "Toprakta Dijital Ayak İzi Proje Lansmanı Düzenlendi",
+    "tarih": "2025-08-07"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "pilot",
+   "kanit": "Sistemin uydu bağlantısı kesintilerine karşı sorunsuz çalışması için 5 ilçede baz istasyonu kurulmuştur.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-gaziantep-antepfistigi-arastirma-enstitusu-nde-tam",
+   "il": "Gaziantep",
+   "baslik": {
+    "tr": "Antepfıstığı Araştırma Enstitüsü'nde tam otomasyonlu sulama ve fertigasyon",
+    "en": "Fully automated irrigation and fertigation at the Pistachio Research Institute"
+   },
+   "ozet": {
+    "tr": "GAP Bölge Kalkınma İdaresi Başkanlığı'nın desteklediği \"GAP ile Fıstık Gibi\" projesi kapsamında Antepfıstığı Araştırma Enstitüsü Müdürlüğü'ne tam otomasyonlu sulama ve fertigasyon sistemi kuruldu; seralarda sulama ve gübreleme uzaktan yapılıyor.",
+    "en": "Under the \"Pistachio-Perfect with GAP\" project supported by the GAP Regional Development Administration, a fully automated irrigation and fertigation system was installed at the Pistachio Research Institute; irrigation and fertilisation in its greenhouses are carried out remotely."
+   },
+   "kurum": "Antepfıstığı Araştırma Enstitüsü Müdürlüğü",
+   "kaynak": {
+    "ad": "Antepfıstığı Araştırma Enstitüsü Müdürlüğü",
+    "adres": "https://arastirma.tarimorman.gov.tr/afistik/Haber/234/Gap-Ile-Fistik-Gibi-Egitim-Yayim-Projesi-Devam-Ediyor",
+    "sayfa_basligi": "‘GAP ile Fıstık Gibi’ Eğitim Yayım Projesi Devam Ediyor",
+    "tarih": "2024-06-13"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "karar"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Antepfıstığı Araştırma Enstitüsü Müdürlüğü bünyesine tam otomasyonlu sulama ve fertigasyon sisteminin kurulması ve işleyişinin takibi ile, seralarda sulama ve gübreleme işlemleri uzaktan yapılarak işçilik masrafları azaltılmakta ve zaman daha verimli kullanılmaktadır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-gaziantep-nurdagi-islahiye-de-akilli-sulama",
+   "il": "Gaziantep",
+   "baslik": {
+    "tr": "Nurdağı ve İslahiye'de akıllı sulama anahtarı ve nem sensörü",
+    "en": "Smart irrigation switches and moisture sensors in Nurdağı and İslahiye"
+   },
+   "ozet": {
+    "tr": "Gaziantep Büyükşehir Belediyesi, Ağustos 2025'te Nurdağı ve İslahiye'de 200 çiftçiye yüzde 85 hibeli yağmurlama ve damla sulama desteği verdi; çiftçilere akıllı sulama anahtarı ve nem sensörü de kuruldu, sulama komutu araziye gitmeden uygulama üzerinden gönderilebiliyor.",
+    "en": "In August 2025 Gaziantep Metropolitan Municipality gave 200 farmers in Nurdağı and İslahiye sprinkler and drip-irrigation support with an 85 per cent grant; smart irrigation switches and moisture sensors were also installed, so irrigation commands can be sent through an app without going to the field."
+   },
+   "kurum": "Gaziantep Büyükşehir Belediyesi",
+   "kaynak": {
+    "ad": "Haber7 (kaynak: Gaziantep Büyükşehir Belediyesi)",
+    "adres": "https://www.haber7.com/gaziantep/3553859-gaziantep-buyuksehir-akilli-sulama-sistemlerini-iki-ilcede-hayata-gecirdi",
+    "sayfa_basligi": "Gaziantep Büyükşehir, akıllı sulama sistemlerini iki ilçede hayata geçirdi",
+    "tarih": "2025-08-09"
+   },
+   "kaynak_turu": "haber",
+   "teknoloji": [
+    "sensor",
+    "karar"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Proje kapsamında yüzde 85 hibeli olacak şekilde faydalanan çiftçilere ayrıca akıllı tarım uygulamaları doğrultusunda akıllı sulama anahtarı ve nem sensörü de kuruldu.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-gaziantep-cop-gaziyla-isinan-tam-otomatik",
+   "il": "Gaziantep",
+   "baslik": {
+    "tr": "Çöp gazıyla ısınan tam otomatik topraksız çilek serası",
+    "en": "Fully automated soilless strawberry greenhouse heated by landfill gas"
+   },
+   "ozet": {
+    "tr": "Gaziantep Büyükşehir Belediyesi, Merkez Katı Atık Düzenli Depolama Sahası'ndaki 700 metrekarelik çilek serasını Temmuz 2024'te açtı. Sera çöp gazından üretilen elektrik ve sıcak suyla ısınıyor; tam otomatik topraksız tarım tekniği ve özel LED aydınlatmayla üretim yapıyor.",
+    "en": "Gaziantep Metropolitan Municipality opened a 700-square-metre strawberry greenhouse at its Central Solid Waste Landfill in July 2024. It is heated with electricity and hot water from landfill gas and produces with a fully automated soilless system and special LED lighting."
+   },
+   "kurum": "Gaziantep Büyükşehir Belediyesi",
+   "kaynak": {
+    "ad": "Gaziantep Büyükşehir Belediyesi",
+    "adres": "https://gaziantep.bel.tr/tr/haberler/coplerden-elde-edilen-isidan-yararlanilan-cilek-serasi-ilk-hasadini-verdi",
+    "sayfa_basligi": "ÇÖPLERDEN ELDE EDİLEN ISIDAN YARARLANILAN ÇİLEK SERASI İLK HASADINI VERDİ",
+    "tarih": "2024-07-06"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Katı atıkların düzenli depolaması sonucu oluşan metan gazından gaz motorları vasıtasıyla elektrik enerjisi elde edilirken çıkan 80 santigrat sıcak sudan yararlanılan çilek serası tam otomatik topraksız tarım tekniği ile üretim yapacak.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-mardin-hububatta-dronla-ilaclama-uydu-analiziyle",
+   "il": "Mardin",
+   "baslik": {
+    "tr": "Hububatta dronla ilaçlama ve uydu analiziyle nem takibi",
+    "en": "Drone spraying of cereals and satellite-based soil-moisture monitoring"
+   },
+   "ozet": {
+    "tr": "Mardin'de hububat üreticileri Mayıs 2026'da artan nemin yol açabileceği hastalıklara karşı tarlalarını dronla ilaçlamaya başladı. Mardin İl Tarım ve Orman Müdürlüğü, saha kontrolleri ve uydu analizleriyle toprağın 1 metre derinliğinde yüzde 90'ın üzerinde nem bulunduğunu tespit etti.",
+    "en": "In May 2026 cereal growers in Mardin began spraying their fields by drone against diseases that high moisture could cause. Using field checks and satellite analysis, the Mardin Provincial Directorate of Agriculture and Forestry found soil moisture above 90 per cent at a depth of 1 metre."
+   },
+   "kurum": "Mardin İl Tarım ve Orman Müdürlüğü ve hububat üreticileri",
+   "kaynak": {
+    "ad": "Haberler.com (Anadolu Ajansı haberi)",
+    "adres": "https://www.haberler.com/ekonomi/hububat-ureticisi-nem-artisiyla-olusabilecek-19800820-haberi/",
+    "sayfa_basligi": "Hububat üreticisi nem artışıyla oluşabilecek hastalıklara karşı dronla ilaçlama yapıyor",
+    "tarih": "2026-05-04"
+   },
+   "kaynak_turu": "haber",
+   "teknoloji": [
+    "robotik",
+    "uzaktan"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Mardin'de hububat üreticileri, ürünleri hastalıktan korumak için dronla ilaçlama yapıyor.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-siirt-pervari-de-drone-cekirge-mucadelesi",
+   "il": "Siirt",
+   "baslik": {
+    "tr": "Pervari'de drone ile çekirge mücadelesi",
+    "en": "Drone-based locust control in Pervari"
+   },
+   "ozet": {
+    "tr": "Siirt İl Tarım ve Orman Müdürlüğü, Devlet Yardımlı Çekirge Mücadelesi Projesi kapsamında 2025'te Pervari, Baykan ve Şirvan ilçelerinde yaklaşık 3.000 dekarlık alanda çekirge mücadelesi yaptı; Pervari'de mücadele drone ile yürütüldü.",
+    "en": "Under the State-Supported Locust Control Project, the Siirt Provincial Directorate of Agriculture and Forestry carried out locust control on about 3,000 decares in the Pervari, Baykan and Şirvan districts in 2025; in Pervari the work was done by drone."
+   },
+   "kurum": "Siirt İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Siirt İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://siirt.tarimorman.gov.tr/Haber/953/Cekirge-Mucadelesi-Uygulamalarimiz-Devam-Ediyor",
+    "sayfa_basligi": "Çekirge Mücadelesi Uygulamalarımız Devam Ediyor",
+    "tarih": "2025-06-20"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Arazi şartlarının elverişsiz olduğu bu tür bölgelerde, drone kullanımı sayesinde arazi kaynaklı zorluklar aşılmaktadır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-sanliurfa-iyi-pamuk-iklim-istasyonu-nemolcerle",
+   "il": "Şanlıurfa",
+   "baslik": {
+    "tr": "İyi Pamuk: iklim istasyonu ve nemölçerle sulama-gübreleme kararı",
+    "en": "Better Cotton: irrigation and fertiliser timing from a climate station and moisture meters"
+   },
+   "ozet": {
+    "tr": "GAP Bölge Kalkınma İdaresi Başkanlığı ile UNDP'nin Şanlıurfa'da yürüttüğü İyi Pamuk Projesi'nde lisanslı pamuk üretimi için gübreleme ve sulamanın zamanı ve miktarı, iklim istasyonunun meteorolojik verileri ve arazide kullanılan nemölçerlerin verileriyle belirleniyor. Sahadaki 16 lisanslı ziraat mühendisi GAPHASSAS akıllı tarım yazılımını kullanıyor.",
+    "en": "In the Better Cotton Project run in Şanlıurfa by the GAP Regional Development Administration and UNDP, the timing and amount of fertilisation and irrigation for licensed cotton are set using weather data from a climate station and readings from moisture meters in the fields. Sixteen licensed agricultural engineers in the field use the GAPHASSAS smart-farming software."
+   },
+   "kurum": "GAP Bölge Kalkınma İdaresi Başkanlığı ve UNDP",
+   "kaynak": {
+    "ad": "GAP Bölge Kalkınma İdaresi Başkanlığı",
+    "adres": "https://www.gap.gov.tr/haber/sanliurfa-da-daha-az-su-daha-az-gubre-kullanarak-iklim-dostu-pamuk-uretimi",
+    "sayfa_basligi": "Şanlıurfa'da Daha Az Su, Daha Az Gübre Kullanarak İklim Dostu Pamuk Üretimi",
+    "tarih": "2026-09-17"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "karar"
+   ],
+   "durum": "uygulamada",
+   "kanit": "İklim değişikliğinin olumsuz etkilerini önlemek amacıyla iklim istasyonunda tespit edilen meteorolojik veriler ve arazide kullanılan nemölçer verileri dikkate alınarak lisanslı pamuk üretimi için gereken optimum gübreleme ve sulama zamanına ve miktarına karar veriliyor.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-sanliurfa-gaphassas-tarim-yazilimi",
+   "il": "Şanlıurfa",
+   "baslik": {
+    "tr": "GAPHASSAS tarım yazılımı",
+    "en": "GAPHASSAS farming software"
+   },
+   "ozet": {
+    "tr": "Harran Üniversitesi öncülüğünde TÜBİTAK UZAY ve Ankara Üniversitesi iş birliğiyle geliştirilen, Sanayi ve Teknoloji Bakanlığı ile GAP Bölge Kalkınma İdaresi Başkanlığı'nın desteklediği GAPHASSAS yazılımı uzun yıllardır Güneydoğu Anadolu'da kullanılıyor; kuraklık, sulama ve gübreleme eksikliği ile hastalık kaynaklı gelişim sorunlarının erken teşhisine yardım ediyor. Şubat 2026'da yazılımın KOP Bölgesi'nde de uygulanması Harran Üniversitesi'nde değerlendirildi.",
+    "en": "GAPHASSAS, software developed under the lead of Harran University with TÜBİTAK UZAY and Ankara University and supported by the Ministry of Industry and Technology and the GAP Regional Development Administration, has been used in South-eastern Anatolia for many years; it helps detect drought, irrigation and fertiliser shortfalls and disease-related growth problems early. In February 2026 its use in the Konya Plain Project (KOP) region was assessed at Harran University."
+   },
+   "kurum": "Harran Üniversitesi",
+   "kaynak": {
+    "ad": "Harran Üniversitesi",
+    "adres": "https://www.harran.edu.tr/Haberler/universitemizin-koordinasyonunda-gelistirilen-milli-yazilim-gaphassas-ulke-capinda-yayginlastirilacak",
+    "sayfa_basligi": "Üniversitemizin Koordinasyonunda Geliştirilen Milli Yazılım GAPHASSAS, Ülke Çapında Yaygınlaştırılacak",
+    "tarih": "2026-02-13"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "karar"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Toplantıda, uzun yıllardır Güneydoğu Anadolu Bölgesi’nde başarıyla kullanılan GAPHASSAS tarım yazılımının KOP Bölgesi’nde de uygulanabilirliği kapsamlı bir şekilde değerlendirildi.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-sanliurfa-zeytin-agaclarinin-uzaktan-algilamayla-tespiti",
+   "il": "Şanlıurfa",
+   "baslik": {
+    "tr": "Zeytin ağaçlarının uzaktan algılamayla tespiti",
+    "en": "Remote-sensing count of olive trees"
+   },
+   "ozet": {
+    "tr": "Şanlıurfa İl Tarım ve Orman Müdürlüğü'nün dikili alanları uzaktan algılamayla tespit çalışmasında ilde 15 bin hektarlık alanda, 2,3 milyonu meyve veren toplam 3 milyon zeytin ağacı belirlendi.",
+    "en": "A remote-sensing survey of planted areas by the Şanlıurfa Provincial Directorate of Agriculture and Forestry identified a total of 3 million olive trees, 2.3 million of them bearing fruit, on 15,000 hectares in the province."
+   },
+   "kurum": "Şanlıurfa İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Şanlıurfa İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://sanliurfa.tarimorman.gov.tr/Haber/358/Vali-Hasan-Sildak-Katilimiyla-Karakopru-Ilcesi-Akpinar-Mahallesinde-Bahadir-Goncu-Ye-Ait-Bahcede-Il-Mudurumuz-Mehmet-Aksoy-Ve-Ilimiz-Stk-Temsilcileri-Katilimiyla-Zeytin-Hasadi-Yapildi",
+    "sayfa_basligi": "Vali Hasan ŞILDAK katılımıyla Karaköprü İlçesi Akpınar Mahallesinde Bahadır GÖNCÜ’ye ait bahçede İl Müdürümüz Mehmet AKSOY ve İlimiz STK Temsilcileri katılımıyla Zeytin Hasadı yapıldı.",
+    "tarih": "2024-11-18"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan"
+   ],
+   "durum": "tamamlandi",
+   "kanit": "Dikili alanların uzaktan algılama ile tespit çalışmasında, ilimizde 15bin ha alanda 2,3 milyon adedi meyve veren olmak üzere toplam 3 milyon zeytin ağacının varlığı tespit edilmiştir.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-aksaray-sune-tahmin-uyari-sistemi-stus",
+   "il": "Aksaray",
+   "baslik": {
+    "tr": "Süne Tahmin Uyarı Sistemi (STUS)",
+    "en": "Sunn Pest Forecasting and Warning System (STUS)"
+   },
+   "ozet": {
+    "tr": "Zirai Mücadele Merkez Araştırma Enstitüsü'nün geliştirdiği yapay zekâ tabanlı Süne Tahmin Uyarı Sistemi (STUS), süne salgınını ve şiddetini, sürvey zamanını ve kimyasal mücadele gerekip gerekmediğini tahmin ediyor; sistem Aksaray'da geniş alanda uygulanıyor.",
+    "en": "The AI-based Sunn Pest Forecasting and Warning System (STUS), developed by the Plant Protection Central Research Institute, forecasts the occurrence and severity of sunn pest, survey timing and whether chemical control is needed; it is applied over wide areas in Aksaray."
+   },
+   "kurum": "Zirai Mücadele Merkez Araştırma Enstitüsü Müdürlüğü",
+   "kaynak": {
+    "ad": "Zirai Mücadele Merkez Araştırma Enstitüsü Müdürlüğü",
+    "adres": "https://arastirma.tarimorman.gov.tr/zmmae/Haber/1060/Sune-Tahmin-Uyari-_stus_",
+    "sayfa_basligi": "Süne Tahmin Uyarı (STUS)",
+    "tarih": "2025-12-26"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "STUS; Konya, Aksaray, Ankara, Kırşehir ve Kırıkkale illerinde geniş alanda başarılı bir şekilde uygulanmaktadır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-aksaray-hububatta-pas-hastaligina-karsi-tahmin",
+   "il": "Aksaray",
+   "baslik": {
+    "tr": "Hububatta pas hastalığına karşı tahmin ve erken uyarı sistemleri",
+    "en": "Forecasting and early-warning systems for rust disease in cereals"
+   },
+   "ozet": {
+    "tr": "Aksaray İl Tarım ve Orman Müdürlüğü, ilde kurulu tahmin ve erken uyarı sistemlerinden gelen verilere dayanarak 30 Nisan 2024'te hububat ekili alanlarda pas hastalıklarına karşı koruyucu ilaçlama zamanının geldiğini duyurdu.",
+    "en": "Based on data from the forecasting and early-warning systems installed in the province, the Aksaray Provincial Directorate of Agriculture and Forestry announced on 30 April 2024 that the time had come for preventive spraying against rust diseases in cereal fields."
+   },
+   "kurum": "Aksaray İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Aksaray İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://aksaray.tarimorman.gov.tr/Sayfalar/Detay.aspx?OgeId=511&Liste=Duyuru",
+    "sayfa_basligi": "AKSARAY İL TARIM VE ORMAN MÜDÜRLÜĞÜNDEN BİLDİRİLMİŞTİR.",
+    "tarih": "2024-04-30"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "İlimizde kurulan Tahmin Erken Uyarı Sistemlerinden alınan verilere göre hububat ekili arazilerde pas hastalıklarına karşı koruyucu amaçlı ilaçlı mücadele zamanı gelmiştir.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-ankara-uydu-yapay-zeka-urun-beyani",
+   "il": "Ankara",
+   "baslik": {
+    "tr": "Uydu ve yapay zekâ ile ürün beyanı kontrolü",
+    "en": "Satellite and AI-based checks of crop declarations"
+   },
+   "ozet": {
+    "tr": "Ankara İl Tarım ve Orman Müdürlüğü, 2026'da çiftçilerin beyan ettiği ürünleri uzaktan algılama, coğrafi bilgi sistemleri ve yapay zekâ destekli uydu takip yazılımlarıyla inceleyip sahadaki durumla karşılaştırdı; beyan kontrol raporları Ağustos 2026'da askıya çıkarıldı.",
+    "en": "In 2026 the Ankara Provincial Directorate of Agriculture and Forestry checked the crops declared by farmers against conditions on the ground using remote sensing, GIS and AI-assisted satellite monitoring software; the declaration control reports were posted publicly in August 2026."
+   },
+   "kurum": "Ankara İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Ankara İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://ankara.tarimorman.gov.tr/Duyuru/401/2026-Yili-Uzaktan-Algilama-Ve-Yapay-Zek%C3%A2-Destekli-Urun-Tespiti-Beyan-Kontrol-Raporlari-Askiya-Cikarilmistir",
+    "sayfa_basligi": "2026 Yılı Uzaktan Algılama ve Yapay Zekâ Destekli Ürün Tespiti \"Beyan Kontrol Raporları\" Askıya Çıkarılmıştır",
+    "tarih": "2026-08-27"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan",
+    "goruntu"
+   ],
+   "durum": "uygulamada",
+   "kanit": "çiftçilerimiz tarafından beyan edilen ürünler, uzaktan algılama, coğrafi bilgi sistemleri ve yapay zekâ destekli uydu takip yazılımları kullanılarak incelenmiş ve sahadaki gerçek durumla karşılaştırılmıştır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-ankara-faydali-bocek-atim-dronu",
+   "il": "Ankara",
+   "baslik": {
+    "tr": "Faydalı böcek atım dronu",
+    "en": "Drone for releasing beneficial insects"
+   },
+   "ozet": {
+    "tr": "Ankara Üniversitesi Ziraat Fakültesi'nin Ankara Kalkınma Ajansı desteğiyle yürüttüğü projede faydalı böcekleri uygun aralık ve mesafelerle bırakan bir dron mekanizması geliştirildi; buğday, mısır, bağ ve domates alanlarında hastalık sürveyleri yapıldı. Proje Mart 2024'te tamamlandı.",
+    "en": "In a project run by Ankara University's Faculty of Agriculture with support from the Ankara Development Agency, a drone mechanism was developed to release beneficial insects at suitable intervals and distances, and disease surveys were carried out in wheat, maize, vineyard and tomato fields. The project was completed in March 2024."
+   },
+   "kurum": "Ankara Üniversitesi Ziraat Fakültesi ve Ankara Kalkınma Ajansı",
+   "kaynak": {
+    "ad": "Ankara Kalkınma Ajansı",
+    "adres": "https://ankaraka.org.tr/faydali-bocek-atim-dronu-projesi-tamamlandi",
+    "sayfa_basligi": "Faydalı Böcek Atım Dronu Projesi Tamamlandı",
+    "tarih": "2024-03-11"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "tamamlandi",
+   "kanit": "Proje kapsamında geliştirilen faydalı böcek atım dronuyla uygun aralıklarla, uygun mesafelerde faydalı böcekleri atabilecek bir mekanizasyon geliştirilmiş",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-ankara-sune-tahmin-uyari-sistemi-stus",
+   "il": "Ankara",
+   "baslik": {
+    "tr": "Süne Tahmin Uyarı Sistemi (STUS)",
+    "en": "Sunn Pest Forecasting and Warning System (STUS)"
+   },
+   "ozet": {
+    "tr": "Zirai Mücadele Merkez Araştırma Enstitüsü'nün geliştirdiği yapay zekâ tabanlı Süne Tahmin Uyarı Sistemi (STUS), süne salgınını ve şiddetini, sürvey zamanını ve kimyasal mücadele gerekip gerekmediğini tahmin ediyor; sistem Ankara'da geniş alanda uygulanıyor.",
+    "en": "The AI-based Sunn Pest Forecasting and Warning System (STUS), developed by the Plant Protection Central Research Institute, forecasts the occurrence and severity of sunn pest, survey timing and whether chemical control is needed; it is applied over wide areas in Ankara."
+   },
+   "kurum": "Zirai Mücadele Merkez Araştırma Enstitüsü Müdürlüğü",
+   "kaynak": {
+    "ad": "Zirai Mücadele Merkez Araştırma Enstitüsü Müdürlüğü",
+    "adres": "https://arastirma.tarimorman.gov.tr/zmmae/Haber/1060/Sune-Tahmin-Uyari-_stus_",
+    "sayfa_basligi": "Süne Tahmin Uyarı (STUS)",
+    "tarih": "2025-12-26"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "STUS; Konya, Aksaray, Ankara, Kırşehir ve Kırıkkale illerinde geniş alanda başarılı bir şekilde uygulanmaktadır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-cankiri-celtikte-dronla-tohum-ekimi-gubreleme",
+   "il": "Çankırı",
+   "baslik": {
+    "tr": "Çeltikte dronla tohum ekimi ve gübreleme",
+    "en": "Drone sowing and fertilising in rice paddies"
+   },
+   "ozet": {
+    "tr": "Çankırı'da Kızılırmak boyundaki çeltik alanlarında tohum ekimi son yıllarda giderek zirai dronlarla yapılıyor; gübreleme de demir tekerlekli traktörlerin yanı sıra zirai İHA ile uygulanıyor.",
+    "en": "In Çankırı's rice paddies along the Kızılırmak, seed sowing has increasingly been done with agricultural drones in recent years, and fertiliser is applied by agricultural UAV as well as by iron-wheeled tractors."
+   },
+   "kurum": "Çankırı İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Çankırı İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://cankiri.tarimorman.gov.tr/Sayfalar/Detay.aspx?TermStoreId=368e785b-af33-487d-a98d-c11d5495130b&TermSetId=74fd6fe8-0af5-45b7-a7b6-7836480b06f3&TermId=226376ed-398a-4280-8dd3-fdd2fa7abd05&UrlSuffix=1158/Cankirida-Celtik-Uretiminde-Zirai-Drone_iha_-Kullanimi-Yayginlasiyor",
+    "sayfa_basligi": "Kızılırmakta Sayın Valimiz M.Fırat TAŞOLAR'ın katılımıyla Çeltik Ekimi Başladı.",
+    "tarih": "2024-05-22"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Ancak son yıllarda Zirai Dron ile yapılan tohum ekimi giderek yaygınlaşmaktadır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-cankiri-elmada-karaleke-ic-kurduna-karsi",
+   "il": "Çankırı",
+   "baslik": {
+    "tr": "Elmada karaleke ve iç kurduna karşı elektronik gözlem istasyonu",
+    "en": "Electronic monitoring station for apple scab and codling moth"
+   },
+   "ozet": {
+    "tr": "Çankırı merkezde 2 dekarlık alana kurulu bilgisayarlı elektronik gözlem istasyonu, elmada karaleke ve elma iç kurduna karşı erken uyarı için 250 dekarlık alana hizmet veriyor.",
+    "en": "A computerised electronic monitoring station on a 2-decare plot in central Çankırı provides early warning against apple scab and codling moth for 250 decares of orchards."
+   },
+   "kurum": "Çankırı İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Çankırı İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://cankiri.tarimorman.gov.tr/Belgeler/%C3%87ALI%C5%9EMA%20RAPORU/%C4%B0L%20FAAL%C4%B0YET%20RAPORU%20-%202025.pdf",
+    "sayfa_basligi": "2025 Yılı Çankırı İl Tarım ve Orman Müdürlüğü Faaliyet Raporu",
+    "tarih": "2026-02-03"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Karaleke ve elma iç kurduna karşı erken uyarı sistemi çalışmaları Çankırı merkezde 2.dekarlık alanda 1 adet Bilgisayarlı Elektronik gözleme istasyonu mevcut olup 250 dekarlık alana hitap etmektedir",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-karaman-ciftciye-acik-erken-uyari-istasyonlari",
+   "il": "Karaman",
+   "baslik": {
+    "tr": "Çiftçiye açık erken uyarı istasyonları",
+    "en": "Early-warning stations open to farmers"
+   },
+   "ozet": {
+    "tr": "Karaman İl Tarım ve Orman Müdürlüğü'nün erken uyarı istasyonlarında çiftçiler istasyon seçerek sıcaklık, nem ve yağış bilgilerine ulaşabiliyor.",
+    "en": "Through the Karaman Provincial Directorate of Agriculture and Forestry's early-warning stations, farmers can select a station to view temperature, humidity and rainfall data."
+   },
+   "kurum": "Karaman İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Karaman İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://karaman.tarimorman.gov.tr/menu/23/erken-uyari-istasyonlari",
+    "sayfa_basligi": "Erken Uyarı İstasyonları",
+    "tarih": "2026-12-11"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Çiftçilerimiz ilgili istasyonları seçerek erken uyarı sistemindeki bilgilere ulaşabilirler.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-kayseri-merada-dronla-sivi-gubre-uygulamasi",
+   "il": "Kayseri",
+   "baslik": {
+    "tr": "Merada dronla sıvı gübre uygulaması",
+    "en": "Drone application of liquid fertiliser on pasture"
+   },
+   "ozet": {
+    "tr": "Kayseri İl Tarım ve Orman Müdürlüğü ile özel bir firma, Mayıs 2023'te Kocasinan ilçesi Kızık Mahallesi'ndeki 400 dekarlık mera alanına dronla azot ve çinko içeren sıvı gübre uyguladı.",
+    "en": "In May 2023 the Kayseri Provincial Directorate of Agriculture and Forestry and a private company applied liquid fertiliser containing nitrogen and zinc by drone to 400 decares of pasture in Kızık, Kocasinan district."
+   },
+   "kurum": "Kayseri İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Kayseri İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://kayseri.tarimorman.gov.tr/Haber/2070/Meralarda-Drone-Ile-Gubreleme-Yapildi",
+    "sayfa_basligi": "Meralarda Drone İle Gübreleme Yapıldı",
+    "tarih": "2023-05-27"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "tamamlandi",
+   "kanit": "İl Müdürlüğümüz ve özel bir firma tarafından Kızık Mahallesinde 400 dekarlık mera alanına azot ve çinko ihtiva eden sıvı gübre uygulandı.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-kayseri-buyukbas-hayvanda-elektronik-kizginlik-takibi",
+   "il": "Kayseri",
+   "baslik": {
+    "tr": "Büyükbaş hayvanda elektronik kızgınlık takibi",
+    "en": "Electronic heat detection in cattle"
+   },
+   "ozet": {
+    "tr": "Kayseri'de Hayvancılık Genel Müdürlüğü desteğiyle Ocak 2023'te pilot olarak uygulamaya geçirilen projede, ineklerde kızgınlığı tespit etmek için 136 yetiştiriciye birer okuyucu cihaz ve beşer aktivite ölçer dağıtılması öngörüldü.",
+    "en": "Under a pilot project launched in Kayseri in January 2023 with support from the General Directorate of Livestock, 136 breeders were to receive one reader and five activity meters each to detect heat in cows."
+   },
+   "kurum": "Kayseri İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Kayseri İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://kayseri.tarimorman.gov.tr/Haber/2035/Elektronik-Kizginlik-Takibinde-Pilot-Il-Kayseri",
+    "sayfa_basligi": "Elektronik Kızgınlık Takibinde Pilot İl Kayseri",
+    "tarih": "2023-01-10"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor"
+   ],
+   "durum": "pilot",
+   "kanit": "Tarım ve Orman Bakanlığı Hayvancılık Genel Müdürlüğü tarafından desteklenen; \"Kayseri İli Damızlık Büyükbaş Hayvanlarda Kızgınlığın Tespiti ile Verimliliği Artırma Projesi\" uygulamaya geçirilmiştir.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-kirikkale-sulakyurt-ta-dronla-celtik-ekimi",
+   "il": "Kırıkkale",
+   "baslik": {
+    "tr": "Sulakyurt'ta dronla çeltik ekimi",
+    "en": "Drone sowing of rice in Sulakyurt"
+   },
+   "ozet": {
+    "tr": "Kırıkkale'de çeltiğin büyük kısmının ekildiği Sulakyurt ilçesinde Mayıs 2022'de ilk kez dronla çeltik ekimi yapıldı; ilçede yaklaşık 5.000 dekar alanda çeltik yetiştiriliyor.",
+    "en": "In May 2022 rice was sown by drone for the first time in Sulakyurt, the district where most of Kırıkkale's rice is grown on about 5,000 decares."
+   },
+   "kurum": "Kırıkkale İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Kırıkkale İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://kirikkale.tarimorman.gov.tr/Haber/841/Sulakyurt-Ilcemizde-Drone-Ile-Celtik-Ekimi-Gerceklestirildi",
+    "sayfa_basligi": "SULAKYURT İLÇEMİZDE DRONE İLE ÇELTİK EKİMİ GERÇEKLEŞTİRİLDİ",
+    "tarih": "2022-05-27"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "tamamlandi",
+   "kanit": "Sulakyurt İlçe Kaymakamı Kerem TUNÇER, İl Müdürümüz Sırrı YILMAZ'ın katılımlarıyla İlçe sınırlarında yoğun çeltik üretiminin gerçekleşmesi hasebiyle bu yıl ilk olarak drone ile ekim gerçekleştirildi.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-kirikkale-sune-tahmin-uyari-sistemi-stus",
+   "il": "Kırıkkale",
+   "baslik": {
+    "tr": "Süne Tahmin Uyarı Sistemi (STUS)",
+    "en": "Sunn Pest Forecasting and Warning System (STUS)"
+   },
+   "ozet": {
+    "tr": "Zirai Mücadele Merkez Araştırma Enstitüsü'nün geliştirdiği yapay zekâ tabanlı Süne Tahmin Uyarı Sistemi (STUS), süne salgınını ve şiddetini, sürvey zamanını ve kimyasal mücadele gerekip gerekmediğini tahmin ediyor; sistem Kırıkkale'de geniş alanda uygulanıyor.",
+    "en": "The AI-based Sunn Pest Forecasting and Warning System (STUS), developed by the Plant Protection Central Research Institute, forecasts the occurrence and severity of sunn pest, survey timing and whether chemical control is needed; it is applied over wide areas in Kırıkkale."
+   },
+   "kurum": "Zirai Mücadele Merkez Araştırma Enstitüsü Müdürlüğü",
+   "kaynak": {
+    "ad": "Zirai Mücadele Merkez Araştırma Enstitüsü Müdürlüğü",
+    "adres": "https://arastirma.tarimorman.gov.tr/zmmae/Haber/1060/Sune-Tahmin-Uyari-_stus_",
+    "sayfa_basligi": "Süne Tahmin Uyarı (STUS)",
+    "tarih": "2025-12-26"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "STUS; Konya, Aksaray, Ankara, Kırşehir ve Kırıkkale illerinde geniş alanda başarılı bir şekilde uygulanmaktadır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-kirsehir-sune-tahmin-uyari-sistemi-stus",
+   "il": "Kırşehir",
+   "baslik": {
+    "tr": "Süne Tahmin Uyarı Sistemi (STUS)",
+    "en": "Sunn Pest Forecasting and Warning System (STUS)"
+   },
+   "ozet": {
+    "tr": "Zirai Mücadele Merkez Araştırma Enstitüsü'nün geliştirdiği yapay zekâ tabanlı Süne Tahmin Uyarı Sistemi (STUS), süne salgınını ve şiddetini, sürvey zamanını ve kimyasal mücadele gerekip gerekmediğini tahmin ediyor; sistem Kırşehir'de geniş alanda uygulanıyor.",
+    "en": "The AI-based Sunn Pest Forecasting and Warning System (STUS), developed by the Plant Protection Central Research Institute, forecasts the occurrence and severity of sunn pest, survey timing and whether chemical control is needed; it is applied over wide areas in Kırşehir."
+   },
+   "kurum": "Zirai Mücadele Merkez Araştırma Enstitüsü Müdürlüğü",
+   "kaynak": {
+    "ad": "Zirai Mücadele Merkez Araştırma Enstitüsü Müdürlüğü",
+    "adres": "https://arastirma.tarimorman.gov.tr/zmmae/Haber/1060/Sune-Tahmin-Uyari-_stus_",
+    "sayfa_basligi": "Süne Tahmin Uyarı (STUS)",
+    "tarih": "2025-12-26"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "STUS; Konya, Aksaray, Ankara, Kırşehir ve Kırıkkale illerinde geniş alanda başarılı bir şekilde uygulanmaktadır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-konya-sune-tahmin-uyari-sistemi-stus",
+   "il": "Konya",
+   "baslik": {
+    "tr": "Süne Tahmin Uyarı Sistemi (STUS)",
+    "en": "Sunn Pest Forecasting and Warning System (STUS)"
+   },
+   "ozet": {
+    "tr": "Zirai Mücadele Merkez Araştırma Enstitüsü'nün geliştirdiği yapay zekâ tabanlı Süne Tahmin Uyarı Sistemi (STUS), süne salgınını ve şiddetini, sürvey zamanını ve kimyasal mücadele gerekip gerekmediğini tahmin ediyor; sistem Konya'da geniş alanda uygulanıyor.",
+    "en": "The AI-based Sunn Pest Forecasting and Warning System (STUS), developed by the Plant Protection Central Research Institute, forecasts the occurrence and severity of sunn pest, survey timing and whether chemical control is needed; it is applied over wide areas in Konya."
+   },
+   "kurum": "Zirai Mücadele Merkez Araştırma Enstitüsü Müdürlüğü",
+   "kaynak": {
+    "ad": "Zirai Mücadele Merkez Araştırma Enstitüsü Müdürlüğü",
+    "adres": "https://arastirma.tarimorman.gov.tr/zmmae/Haber/1060/Sune-Tahmin-Uyari-_stus_",
+    "sayfa_basligi": "Süne Tahmin Uyarı (STUS)",
+    "tarih": "2025-12-26"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "STUS; Konya, Aksaray, Ankara, Kırşehir ve Kırıkkale illerinde geniş alanda başarılı bir şekilde uygulanmaktadır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-konya-dijital-zararli-takip-kameralari-iklim",
+   "il": "Konya",
+   "baslik": {
+    "tr": "Dijital zararlı takip kameraları ve iklim tahmin uyarı istasyonları",
+    "en": "Digital pest-monitoring cameras and climate forecasting-warning stations"
+   },
+   "ozet": {
+    "tr": "KOP İdaresi destekli projelerle Konya'nın 11 ilçesine 4 iklim tahmin uyarı istasyonu ve meyve zararlılarını izleyen 29 dijital zararlı takip kamerası kuruldu; ildeki iklim tahmin uyarı istasyonu sayısı 31'e çıktı.",
+    "en": "Projects supported by the KOP Administration installed 4 climate forecasting-warning stations and 29 digital cameras monitoring fruit pests in 11 districts of Konya, bringing the province's climate forecasting-warning stations to 31."
+   },
+   "kurum": "Konya İl Tarım ve Orman Müdürlüğü ve KOP Bölge Kalkınma İdaresi Başkanlığı",
+   "kaynak": {
+    "ad": "Konya İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://konya.tarimorman.gov.tr/Haber/1055/Bitki-Sagliginda-Dijitallesme-_-Tarim-4-0-Ve-Kop-Ile-Tarimda-Teknoloji-Kullanimi-Projesi-Tarla-Gunu-Etkinligi-Gerceklestirildi",
+    "sayfa_basligi": "Bitki Sağlığında Dijitalleşme & Tarım 4.0 ve KOP ile Tarımda Teknoloji Kullanımı Projesi Tarla Günü Etkinliği Gerçekleştirildi.",
+    "tarih": "2023-10-26"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "goruntu",
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Projeler kapsamında 11 ilçemizde 4 adet iklim tahmin uyarı istasyonu ve 29 adet dijital zararlı takip kamerası kurularak üreticilerimizin hizmetine sunulmuştur.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-konya-akilli-tarimsal-sulama-projeleri",
+   "il": "Konya",
+   "baslik": {
+    "tr": "Akıllı tarımsal sulama projeleri",
+    "en": "Smart agricultural irrigation projects"
+   },
+   "ozet": {
+    "tr": "Konya İl Tarım ve Orman Müdürlüğü, KOP İdaresi ile yürüttüğü 16 akıllı sulama projesiyle Meram, Selçuklu, Akören, Altınekin, Çumra, Emirgazi, Ereğli ve Karapınar'da 11.794 hektarı sulamaya açtı; sistemler sulama süresini ve su miktarını tek merkezden denetleyip kayda alıyor.",
+    "en": "With 16 smart irrigation projects run with the KOP Administration, the Konya Provincial Directorate of Agriculture and Forestry opened 11,794 hectares to irrigation in Meram, Selçuklu, Akören, Altınekin, Çumra, Emirgazi, Ereğli and Karapınar; the systems control and record irrigation time and water volume from a central point."
+   },
+   "kurum": "Konya İl Tarım ve Orman Müdürlüğü ve KOP Bölge Kalkınma İdaresi Başkanlığı",
+   "kaynak": {
+    "ad": "Konya İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://konya.tarimorman.gov.tr/Haber/863/Tarimda-Akilli-Sulama-Sistemi-Ile-Sulamada-Buyuk-Tasarruf",
+    "sayfa_basligi": "TARIMDA AKILLI SULAMA SİSTEMİ İLE SULAMADA BÜYÜK TASARRUF",
+    "tarih": "2021-08-06"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "veri",
+    "karar"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Bu kapsamda bu güne kadar Meram, Selçuklu, Akören, Altınekin, Çumra, Emirgazi, Ereğli ve Karapınar ilçelerinde 16 adet akıllı sulama projesiyle Konya genelinde toplamda 11.794 hektarlık alanın sulaması tamamlanmış ve hizmete açılmıştır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-konya-belediyenin-aspir-tarlasinda-tarimsal-dron",
+   "il": "Konya",
+   "baslik": {
+    "tr": "Belediyenin aspir tarlasında tarımsal dron",
+    "en": "Agricultural drone on the municipality's safflower field"
+   },
+   "ozet": {
+    "tr": "Konya Büyükşehir Belediyesi, Meram Çomaklı Mahallesi'ndeki 700 bin metrekarelik aspir tarlasında traktörün tarlaya girerken bitkiye verdiği zararı önlemek için bölgede ilk kez tarımsal dron kullandı.",
+    "en": "Konya Metropolitan Municipality used an agricultural drone for the first time in the region on its 700,000-square-metre safflower field in Çomaklı, Meram, to avoid the crop damage caused when tractors enter the field."
+   },
+   "kurum": "Konya Büyükşehir Belediyesi",
+   "kaynak": {
+    "ad": "Konya Büyükşehir Belediyesi",
+    "adres": "https://www.konya.bel.tr/haber/konya-buyuksehir-tarimsal-drone-teknolojisiyle-verimliligi-artiriyor",
+    "sayfa_basligi": "Konya Büyükşehir Tarımsal Drone Teknolojisiyle Verimliliği Artırıyor",
+    "tarih": "2022-06-21"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik"
+   ],
+   "durum": "tamamlandi",
+   "kanit": "Konya Büyükşehir Belediye Başkanı Uğur İbrahim Altay, bitkinin gelişim dönemlerine göre traktör ile araziye girildiğinde oluşan zararı ortadan kaldırmak adına bölgede ilk defa tarımsal drone teknolojisini kullandıklarını ifade etti.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-nigde-bor-da-akilli-pompa-test",
+   "il": "Niğde",
+   "baslik": {
+    "tr": "Bor'da akıllı pompa test kuyusu",
+    "en": "Smart pump test well in Bor"
+   },
+   "ozet": {
+    "tr": "KOP İdaresi'nin yeraltı suyu sahalarında su ve enerji verimliliği için yürüttüğü akıllı pompa projesinde, Niğde'nin Bor ilçesi Aliyer mevkiindeki test kuyusundan alınan anlık veriler Kasım 2018'de Bor'da yapılan saha çalıştayında çiftçilerle paylaşıldı.",
+    "en": "In the KOP Administration's smart pump project for water and energy efficiency in groundwater irrigation areas, real-time data from the test well at Aliyer in Bor district, Niğde, were shared with farmers at a field workshop held in Bor in November 2018."
+   },
+   "kurum": "KOP Bölge Kalkınma İdaresi Başkanlığı",
+   "kaynak": {
+    "ad": "KOP Bölge Kalkınma İdaresi Başkanlığı",
+    "adres": "https://www.kop.gov.tr/haber/kop-akilli-pompa-projesi-saha-calistayinin-ikincisi-nigdede-yapildi",
+    "sayfa_basligi": "KOP Akıllı Pompa Projesi Saha Çalıştayının İkincisi Niğde’de Yapıldı",
+    "tarih": "2018-11-16"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "veri"
+   ],
+   "durum": "pilot",
+   "kanit": "Aliyer mevkiindeki KOP TEST kuyusundan elde edilen anlık veriler katılımcılarla paylaşılırken, kâr fayda oranları karşılaştırmalı olarak aktarıldı.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-sivas-sune-tahmin-uyari-sistemi-stus",
+   "il": "Sivas",
+   "baslik": {
+    "tr": "Süne Tahmin Uyarı Sistemi (STUS)",
+    "en": "Sunn Pest Forecasting and Warning System (STUS)"
+   },
+   "ozet": {
+    "tr": "Zirai Mücadele Merkez Araştırma Enstitüsü'nün geliştirdiği yapay zekâ tabanlı Süne Tahmin Uyarı Sistemi (STUS), süne salgınını ve şiddetini, sürvey zamanını ve kimyasal mücadele gerekip gerekmediğini tahmin ediyor; sistemin yaygınlaştırılmasıyla Aralık 2025'te Sivas da sisteme dahil edildi.",
+    "en": "The AI-based Sunn Pest Forecasting and Warning System (STUS), developed by the Plant Protection Central Research Institute, forecasts the occurrence and severity of sunn pest, survey timing and whether chemical control is needed; as the system was expanded, Sivas was added in December 2025."
+   },
+   "kurum": "Zirai Mücadele Merkez Araştırma Enstitüsü Müdürlüğü",
+   "kaynak": {
+    "ad": "Zirai Mücadele Merkez Araştırma Enstitüsü Müdürlüğü",
+    "adres": "https://arastirma.tarimorman.gov.tr/zmmae/Haber/1060/Sune-Tahmin-Uyari-_stus_",
+    "sayfa_basligi": "Süne Tahmin Uyarı (STUS)",
+    "tarih": "2025-12-26"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Aralık 2025 tarihi itibari ile sistemin yaygınlaştırılması çerçevesinde Sivas ili de sisteme dahil edilmiştir.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-balikesir-bigadic-te-akilli-ova-projesi",
+   "il": "Balıkesir",
+   "baslik": {
+    "tr": "Bigadiç'te Akıllı Ova Projesi: drone ile toprak haritalama",
+    "en": "Smart Plain Project in Bigadiç: soil mapping by drone"
+   },
+   "ozet": {
+    "tr": "Balıkesir İl Tarım ve Orman Müdürlüğü, Bigadiç ilçesinde hayata geçirdiği Akıllı Ova Projesi'nde kırsal mahallelerde gözlem drone uçuşları ve toprak analizleriyle haritalandırma yaptı (Temmuz 2024). Üreticiler, toprak analizleri ve erken uyarı sistemleri sayesinde hangi ürünü yetiştireceği, ilaçlama zamanı, gübre ve su miktarı konusunda bilgi alıyor.",
+    "en": "The Balıkesir Provincial Directorate of Agriculture and Forestry carried out mapping in rural neighbourhoods of Bigadiç district with observation drone flights and soil analyses under its Smart Plain (Akıllı Ova) Project (July 2024). Through the soil analyses and early-warning systems, farmers get guidance on which crop to grow, when to spray, and how much fertiliser and water to use."
+   },
+   "kurum": "Balıkesir İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Balıkesir İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://balikesir.tarimorman.gov.tr/Haber/1256/Akilli-Ova-Projesi-Surdurulebilir-Tarimda-Onemli-Rol-Oynuyor",
+    "sayfa_basligi": "Akıllı Ova Projesi Sürdürülebilir Tarımda Önemli Rol Oynuyor",
+    "tarih": "2024-07-01"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan",
+    "karar"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Akıllı Ova Projesinde yürütülen çalışmalarda kırsal mahallelerimizde gözlem drone uçuşları ile toprak analizleri yapılarak haritalandırma çalışmaları gerçekleştirildi.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-balikesir-tusmec-iha-tarim-robotlarini-birlikte",
+   "il": "Balıkesir",
+   "baslik": {
+    "tr": "TUSMEC: İHA ve tarım robotlarını birlikte çalıştıran yapay zekâ sistemi",
+    "en": "TUSMEC: an AI system that runs drones and farm robots together"
+   },
+   "ozet": {
+    "tr": "Balıkesir Üniversitesi Teknoloji Transfer Ofisi'nin desteklediği TUSMEC Girişimi, İHA'lar ile tarım robotlarını eş zamanlı çalıştıran, görüntü işleme ve yapay zekâyla tarım arazilerini analiz eden yerli bir sistem geliştirdi. Sistemin pilot çalışmaları İzmir, Balıkesir ve Güneydoğu Anadolu'da sürüyor.",
+    "en": "The TUSMEC start-up, supported by Balıkesir University's Technology Transfer Office, has developed a domestic system that runs drones and farm robots in sync and analyses farmland with image processing and artificial intelligence. Pilot work on the system is under way in İzmir, Balıkesir and South-eastern Anatolia."
+   },
+   "kurum": "TUSMEC",
+   "kaynak": {
+    "ad": "Balıkesir Üniversitesi",
+    "adres": "https://balikesir.edu.tr/haberler/202604021138",
+    "sayfa_basligi": "Yerli Mühendislik Gücüyle Akıllı Tarım: BAÜN TTO Destekli TUSMEC Girişimi'nden Otonom Sistem",
+    "tarih": "2026-04-02"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "robotik",
+    "goruntu",
+    "uzaktan"
+   ],
+   "durum": "pilot",
+   "kanit": "TUSMEC Girişimi proje yürütücülerinden Maksut İnce, pilot çalışmaların İzmir, Balıkesir ve Güneydoğu Anadolu Bölgesi’nde sürdüğünü belirterek, klasik ilaçlama dronlarının tek başına %30-35 oranında tasarruf sağladığını, hava ve kara araçlarının birlikte filo halinde çalıştırılmasıyla bu oranın %50’nin üzerine çıktığını ifade etti.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-bilecik-bilecik-te-cbs-birimi-uzaktan",
+   "il": "Bilecik",
+   "baslik": {
+    "tr": "Bilecik'te CBS birimi: uzaktan algılama ve parsel ürün tespiti",
+    "en": "GIS unit in Bilecik: remote sensing and parcel crop identification"
+   },
+   "ozet": {
+    "tr": "Bilecik İl Tarım ve Orman Müdürlüğü bünyesinde 2025'te kurulan Coğrafi Bilgi Sistemi (CBS) birimi, tarım alanlarının belirlenmesi, ürün deseni ve rekolte tahmini için CBS ve uzaktan algılama çalışmalarını yürütüyor. Birim, her ilçe ve köyde yerinde incelenen referans parsellerde ürün tespiti yaparak 2.979 parselin bilgilerini QGIS sistemine girdi.",
+    "en": "A Geographic Information System (GIS) unit set up in 2025 within the Bilecik Provincial Directorate of Agriculture and Forestry carries out GIS and remote-sensing work to identify farmland and estimate crop patterns and yields. The unit identified crops on reference parcels inspected on site in every district and village, and entered data for 2,979 parcels into QGIS."
+   },
+   "kurum": "Bilecik İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Bilecik İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://bilecik.tarimorman.gov.tr/Lists/SolMenu/Attachments/72/Bilecik%20%c4%b0li%202025%20Y%c4%b1l%c4%b1%20Faaliyet%20Raporu.pdf",
+    "sayfa_basligi": "2025 Yılı Bilecik İl Tarım ve Orman Müdürlüğü Faaliyet Raporu",
+    "tarih": "2025-12-01"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Bu kapsamda, tarımsal üretim planlamasında yer alan fenolojik takvimler dikkate alınarak 1. Etap ürünlerden Bakanlığımızca belirlenen sayıda araziler, her ilçe ve köyde yerinde incelenmiş; referans parsellerin ürün tespiti yapılmış ve QGIS sistemine toplam 2.979 parselin bilgi girişleri gerçekleştirilmiştir.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-bursa-bursa-da-35-tarimsal-tahmin",
+   "il": "Bursa",
+   "baslik": {
+    "tr": "Bursa'da 35 tarımsal tahmin ve erken uyarı istasyonu",
+    "en": "35 agricultural forecasting and early-warning stations in Bursa"
+   },
+   "ozet": {
+    "tr": "Bursa İl Tarım ve Orman Müdürlüğü, 2025'te İznik'in Karatekin ve Gemlik'in Katırlı mahallelerine iki yeni tarımsal tahmin ve erken uyarı istasyonu kurarak ildeki istasyon sayısını 35'e çıkardı. İstasyon verileri izlenip analiz edilerek 230 bin dekar alanda 9 bin 900 üreticiye önemli hastalık ve zararlılar için uygun ilaçlama zamanı bildiriliyor.",
+    "en": "In 2025 the Bursa Provincial Directorate of Agriculture and Forestry installed two new agricultural forecasting and early-warning stations, in Karatekin (İznik) and Katırlı (Gemlik), bringing the number of stations in the province to 35. Station data are monitored and analysed to notify 9,900 farmers on 230,000 decares of the right time to spray against major diseases and pests."
+   },
+   "kurum": "Bursa İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Bursa İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://bursa.tarimorman.gov.tr/Haber/2097/%e2%80%8bbursada-Iki-Yeni-Tarimsal-Tahmin-Ve-Erken-Uyari-Istasyonu-Kuruldu",
+    "sayfa_basligi": "Bursa’da İki Yeni Tarımsal Tahmin ve Erken Uyarı İstasyonu Kuruldu",
+    "tarih": "2026-01-02"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "İlimizde bulunan 33 adet Tarımsal Tahmin ve Erken Uyarı İstasyonuna ek olarak Bakanlığımız imkanları ile 2025 yılında 2 adet istasyon kurulumu yapılarak toplam istasyon sayısı 35’e yükselmiştir.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-canakkale-eceabat-ta-bilgisayarli-tahmin-erken",
+   "il": "Çanakkale",
+   "baslik": {
+    "tr": "Eceabat'ta bilgisayarlı tahmin ve erken uyarı istasyonu",
+    "en": "Computerised forecasting and early-warning station in Eceabat"
+   },
+   "ozet": {
+    "tr": "Çanakkale İl Tarım ve Orman Müdürlüğü, Mayıs 2022'de ilin 27. bilgisayarlı tahmin ve erken uyarı istasyonunu Eceabat ilçesine kurdu; istasyondaki sıcaklık, nem, yaprak ıslaklığı, güneşlenme ve yağış sensörlerinin verileri saatlik olarak aktarılıyor. Uzmanların değerlendirdiği verilere göre kayıtlı üreticilere kısa mesajla ilaçlama tarihleri gönderiliyor.",
+    "en": "In May 2022 the Çanakkale Provincial Directorate of Agriculture and Forestry installed the province's 27th computerised forecasting and early-warning station in Eceabat district; data from its temperature, humidity, leaf-wetness, sunshine and rainfall sensors are transferred every hour. Based on experts' assessment of the data, registered farmers receive spraying dates by text message."
+   },
+   "kurum": "Çanakkale İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Çanakkale İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://canakkale.tarimorman.gov.tr/Haber/539/Eceabat-Ilcemize-Tahmin-Ve-Erken-Uyari-Istasyonu-Kuruldu",
+    "sayfa_basligi": "ECEABAT İLÇEMİZE TAHMİN VE ERKEN UYARI İSTASYONU KURULDU",
+    "tarih": "2022-05-11"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "uygulamada",
+   "kanit": "İstasyon üzerinde sıcaklık, nem, yaprak ıslaklığı, güneşlenme ve yağış sensörleri bulunmakta olup, veriler saatlik olarak bilgisayar ortamına aktarılmaktadır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-edirne-edirne-de-ilk-gekis-elektronik",
+   "il": "Edirne",
+   "baslik": {
+    "tr": "Edirne'de ilk GEKİS elektronik küpeleri",
+    "en": "First GEKİS electronic ear tags in Edirne"
+   },
+   "ozet": {
+    "tr": "Edirne İl Tarım ve Orman Müdürlüğü, Güvenli Elektronik Küpe İzleme Sistemi (GEKİS) kapsamında Aralık 2026'da ildeki ilk elektronik küpeleri büyükbaş hayvanlara taktı. Sistemle hayvanların aşı ve sağlık kayıtlarının, hareketlerinin, satış ve kesim süreçlerinin elektronik ortamda izlenmesi hedefleniyor.",
+    "en": "In December 2026 the Edirne Provincial Directorate of Agriculture and Forestry fitted the province's first electronic ear tags to cattle under the Secure Electronic Ear Tag Monitoring System (GEKİS). The system aims to track the animals' vaccination and health records, movements, and sale and slaughter electronically."
+   },
+   "kurum": "Edirne İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Edirne İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://edirne.tarimorman.gov.tr/Haber/779/Edirnede-Hayvanciligin-Dijital-Kimligi-Ilk-Gekis-Kupeleri-Takildi",
+    "sayfa_basligi": "Edirne’de Hayvancılığın Dijital Kimliği İlk GEKİS Küpeleri Takıldı",
+    "tarih": "2026-12-11"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "veri"
+   ],
+   "durum": "uygulamada",
+   "kanit": "Savunma Sanayii Başkanlığı (SSB), Bakanlığımız Hayvancılık Genel Müdürlüğü ve Bilgi Teknolojileri Genel Müdürlüğü iş birliğiyle hayata geçirilen Güvenli Elektronik Küpe İzleme Sistemi (GEKİS) kapsamında, ilimizde ilk elektronik küpe uygulaması gerçekleştirildi.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-kirklareli-disu-deneme-alanlari-iha-multispektral",
+   "il": "Kırklareli",
+   "baslik": {
+    "tr": "DiSU: deneme alanları İHA, multispektral ve termal kamerayla izlendi",
+    "en": "DiSU: trial plots monitored by UAV with multispectral and thermal cameras"
+   },
+   "ozet": {
+    "tr": "Kırklareli'deki Atatürk Toprak, Su ve Tarımsal Meteoroloji Araştırma Enstitüsü, Dijital Sulama Yönetim Sistemi'ni (DiSU) geliştirmek için kurduğu deneme alanlarını İHA, multispektral ve termal kamerayla izleyerek yer verileriyle test edilecek veri setleri oluşturdu (Mayıs 2022). Sistemin bitki su tüketimine dayalı sulama, kuraklık ve verim tahmini için kullanılması amaçlanıyor.",
+    "en": "The Atatürk Soil, Water and Agricultural Meteorology Research Institute in Kırklareli monitored the trial plots it set up to develop the Digital Irrigation Management System (DiSU) with a UAV carrying multispectral and thermal cameras, building datasets to be tested against ground data (May 2022). The system is intended for irrigation based on crop water use and for drought and yield estimation."
+   },
+   "kurum": "Atatürk Toprak, Su ve Tarımsal Meteoroloji Araştırma Enstitüsü Müdürlüğü",
+   "kaynak": {
+    "ad": "Atatürk Toprak, Su ve Tarımsal Meteoroloji Araştırma Enstitüsü Müdürlüğü",
+    "adres": "https://arastirma.tarimorman.gov.tr/kirklarelitopraksu/Haber/85/Tarimda-Dijital-Sulama-Yonetimi-Siteminin-Gelistirilmesi-Calismalarimiz-Devam-Ediyor",
+    "sayfa_basligi": "Tarımda Dijital Sulama Yönetimi Siteminin Geliştirilmesi Çalışmalarımız Devam Ediyor",
+    "tarih": "2022-05-09"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan",
+    "veri",
+    "tahmin"
+   ],
+   "durum": "pilot",
+   "kanit": "Kurulan deneme alanlarımızı İHA + multispektral kamera + termal kamera sistemi ile izleyerek yer verileriyle testlerini yürütebileceğimiz veri setleri elde ediyoruz.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-kocaeli-kandira-da-akilli-zirai-mucadele",
+   "il": "Kocaeli",
+   "baslik": {
+    "tr": "Kandıra'da Akıllı Zirai Mücadele: tarlalar drone ve İHA ile tarandı",
+    "en": "Smart Plant Protection in Kandıra: fields scanned by drone and UAV"
+   },
+   "ozet": {
+    "tr": "Kocaeli Büyükşehir Belediyesi ile Kocaeli İl Tarım ve Orman Müdürlüğü'nün Akıllı Zirai Mücadele Projesi'nde, pilot bölge Kandıra'da tarlalar drone ve İHA'larla havadan taranarak bitki sağlığı görüntülendi; Selimköy'deki uygulamada akıllı zararlı tuzakları ve dijital karar destek sistemleri de kullanıldı (Eylül 2026). Verilerle üreticiye parsel bazında dijital öneriler sunulması hedefleniyor.",
+    "en": "Under the Smart Plant Protection Project of Kocaeli Metropolitan Municipality and the Kocaeli Provincial Directorate of Agriculture and Forestry, fields in the Kandıra pilot area were scanned from the air by drone and UAV to image plant health, and smart pest traps and digital decision-support systems were also used in the Selimköy application (September 2026). The data are intended to give farmers parcel-level digital recommendations."
+   },
+   "kurum": "Kocaeli Büyükşehir Belediyesi ve Kocaeli İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Kocaeli Büyükşehir Belediyesi",
+    "adres": "https://www.kocaeli.bel.tr/haber/kocaelide-yapay-zeka-tarlaya-indi-52013.html",
+    "sayfa_basligi": "Kocaeli’de yapay zeka tarlaya indi",
+    "tarih": "2026-09-18"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan",
+    "goruntu",
+    "karar"
+   ],
+   "durum": "pilot",
+   "kanit": "Pilot bölge olarak seçilen Kandıra’nın belirlenen mahallelerinde başlayan projeyle tarlalar drone ve İHA’larla havadan tarandı, bitki sağlığına ilişkin görüntüleme çalışmaları gerçekleştirildi.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-sakarya-sakarya-da-mini-iklim-istasyonlariyla",
+   "il": "Sakarya",
+   "baslik": {
+    "tr": "Sakarya'da mini iklim istasyonlarıyla tahmin ve erken uyarı",
+    "en": "Forecasting and early warning with mini weather stations in Sakarya"
+   },
+   "ozet": {
+    "tr": "Sakarya İl Tarım ve Orman Müdürlüğü, 2016'da meyvecilik bölgelerinde 2 elma bahçesi, 6 ayva bahçesi ve 6 bağdan oluşan kontrol alanlarında mini iklim istasyonlarının verileri ve feromon tuzak kontrolleriyle tahmin ve erken uyarı çalışması yürüttü. Bu değerlendirmelerle hazırlanan ilaçlama uyarıları üreticilerin cep telefonlarına SMS ile ulaştırıldı.",
+    "en": "In 2016 the Sakarya Provincial Directorate of Agriculture and Forestry ran forecasting and early-warning work at control sites in fruit-growing areas, made up of 2 apple orchards, 6 quince orchards and 6 vineyards, using data from mini weather stations and pheromone-trap checks. The spraying alerts drawn up from these assessments were sent to farmers' mobile phones by SMS."
+   },
+   "kurum": "Sakarya İl Tarım ve Orman Müdürlüğü",
+   "kaynak": {
+    "ad": "Sakarya İl Tarım ve Orman Müdürlüğü",
+    "adres": "https://sakarya.tarimorman.gov.tr/Haber/58/2016-Yili-Tahmin-Ve-Erken-Uyari-Calismalari-Basladi",
+    "sayfa_basligi": "2016 Yılı \"Tahmin ve Erken Uyarı\" Çalışmaları Başladı...",
+    "tarih": "2016-03-10"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "sensor",
+    "tahmin"
+   ],
+   "durum": "tamamlandi",
+   "kanit": "Mini iklim istasyonlarımızdan gelen veriler ve bitkinin fenolojisine göre bahçeler vejetasyon öncesinden başlanmak üzere haftada bir, feromon tuzakların asıldığı 26 Şubat tarihinden itibaren ise haftada dört gün kontrol edilip, bu kontroller ve meteorolojik verilerin değerlendirilmesi sonucunda şekillenen \"İlaçlama Uyarıları\" üreticilerimizin cep telefonlarına SMS yoluyla ulaştırılmaktadır.",
+   "erisim": "2026-12-11"
+  },
+  {
+   "kimlik": "uyg-tekirdag-ortaca-da-dijital-tarimla-nohut",
+   "il": "Tekirdağ",
+   "baslik": {
+    "tr": "Ortaca'da dijital tarımla nohut: ilk pilot hasat",
+    "en": "Chickpeas grown with digital farming in Ortaca: first pilot harvest"
+   },
+   "ozet": {
+    "tr": "TARIM2030 Programı'nın “Açık Arazi Dijital Tarım Modeli ve Uygulaması – Nohut” projesinde Tekirdağ'ın Ortaca Mahallesi'nde yaklaşık 50 dekarlık alanda ilk pilot üretim ve hasat yapıldı; üretim alanları uydu görüntüleri ve meteorolojik verilerle izlendi. Bilimsel çalışmaları Tekirdağ Namık Kemal Üniversitesi yürüttü; Migros koordinasyonundaki programda 17 kuruluş yer alıyor.",
+    "en": "Under the TARIM2030 Programme's “Open-Field Digital Farming Model and Application – Chickpea” project, the first pilot crop was grown and harvested on about 50 decares in Ortaca, Tekirdağ, with the production fields monitored using satellite images and meteorological data. Tekirdağ Namık Kemal University led the scientific work; 17 organisations take part in the programme, which is coordinated by Migros."
+   },
+   "kurum": "Tekirdağ Namık Kemal Üniversitesi",
+   "kaynak": {
+    "ad": "Tekirdağ Namık Kemal Üniversitesi",
+    "adres": "https://bhi.nku.edu.tr/haberler/acik-arazi-dijital-tarim-modeli-ve-uygulamasi-nohut-projesinde-ilk-pilot-hasat-basariyla-tamamlandi/s/69623",
+    "sayfa_basligi": "“Açık Arazi Dijital Tarım Modeli ve Uygulaması – Nohut” Projesinde İlk Pilot Hasat Başarıyla Tamamlandı",
+    "tarih": "2026-08-24"
+   },
+   "kaynak_turu": "birincil",
+   "teknoloji": [
+    "uzaktan",
+    "veri"
+   ],
+   "durum": "pilot",
+   "kanit": "GEOSYS Bilişim Sistemleri A.Ş.: Üretim alanlarının uydu görüntüleri ve meteorolojik verilerle takip edilmesi",
+   "erisim": "2026-12-11"
+  }
+ ]
+}

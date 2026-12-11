@@ -3,10 +3,12 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/router/app_router.dart';
 import '../../../core/utils/turkce_metin.dart';
 import '../data/yz_atlas.g.dart';
+import '../data/yz_atlas_uygulama.g.dart';
 import '../data/yz_deposu.dart';
 import '../data/yz_iskelet.g.dart';
 import '../data/yz_sahadan.g.dart';
@@ -227,8 +229,8 @@ class _YzAtlasGovdesiState extends ConsumerState<YzAtlasGovdesi> {
 /// Sayfanın ve merkez kartının açıklaması (ekranın kendi yazısı). Sahadan
 /// galerisinin kareleri de ilin kaydı (25 Kasım 2026): "yer alan iller".
 String yzAtlasAciklama(bool en) => en
-    ? 'Provinces that appear in the file, in the Türkiye directory, in the From the Field gallery and in the section’s news. Tap a province to see what comes up there, with its source.'
-    : 'Dosyada, Türkiye dizininde, Sahadan galerisinde ve bölümün haberlerinde yer alan iller. Bir ile dokununca orada ne geçtiği kaynağıyla açılır.';
+    ? 'Digital agriculture in practice across the provinces, together with what the file, the Türkiye directory, the From the Field gallery and the section’s news say about each. Tap a province to see it, with sources.'
+    : 'İllerde sahadaki dijital tarım uygulamaları; dosyada, Türkiye dizininde, Sahadan galerisinde ve bölümün haberlerinde geçenlerle birlikte. Bir ile dokununca hepsi kaynağıyla açılır.';
 
 // ── Renk ─────────────────────────────────────────────────────────────────
 
@@ -627,8 +629,8 @@ class _IlSayfasi extends ConsumerWidget {
   }
 }
 
-/// İlin adı, kayıt sayısı ve üç başlık: Dosyada, Türkiye dizininde,
-/// Haberlerde. Boş başlık çizilmiyor.
+/// İlin adı, kayıt sayısı ve başlıklar: Uygulamada, Dosyada, Türkiye
+/// dizininde, Fotoğraf, Haberlerde. Boş başlık çizilmiyor.
 class _IlKayitlari extends StatelessWidget {
   const _IlKayitlari({required this.k, this.kapat, this.git});
   final YzAtlasIlKayitlari k;
@@ -674,6 +676,10 @@ class _IlKayitlari extends StatelessWidget {
               onPressed: kapat,
             ),
         ]),
+        if (k.uygulama.isNotEmpty)
+          bolum('yz-atlas-uygulamada', en ? 'In practice' : 'Uygulamada', k.uygulama.length, [
+            for (final r in k.uygulama) _UygulamaKarti(r: r),
+          ]),
         if (k.dosya.isNotEmpty)
           bolum('yz-atlas-dosyada', en ? 'In the file' : 'Dosyada', k.dosya.length, [
             for (final r in k.dosya) _DosyaKarti(r: r, plaka: p, git: git),
@@ -772,6 +778,56 @@ class _DosyaKarti extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Uygulamada: yürüten kurum, kaynağın ayı ve (bitmişse ya da pilotsa)
+/// durumu; uygulamanın adı, özeti, teknolojileri ve kaynağı. Dokununca
+/// kaynak sayfa yeni sekmede.
+class _UygulamaKarti extends StatelessWidget {
+  const _UygulamaKarti({required this.r});
+  final YzAtlasUygulama r;
+
+  @override
+  Widget build(BuildContext context) {
+    final en = yzIsEn(context);
+    final t = DateTime.tryParse(r.tarih);
+    final durum = switch (r.durum) {
+      'pilot' => en ? 'pilot' : 'pilot',
+      'tamamlandi' => en ? 'completed' : 'tamamlandı',
+      _ => null,
+    };
+    final etiket = [r.kurum, if (t != null) _ay(t, en), if (durum != null) durum].join(' · ');
+    final teknolojiler = [
+      for (final kod in r.teknoloji)
+        if (kYzTeknoloji[kod] != null) kYzTeknoloji[kod]![en ? 'en' : 'tr']!,
+    ].join(' · ');
+    final soluk = YzYazi.veri(boy: 11.5, renk: YzRenk.soluk).copyWith(height: 1.4);
+    return KeyedSubtree(
+      key: ValueKey('yz-atlas-uygulama-${r.kimlik}'),
+      child: _Kart(
+        etiket: etiket,
+        ikon: Icons.open_in_new_rounded,
+        onTap: () {
+          final uri = Uri.tryParse(r.adres);
+          if (uri != null) launchUrl(uri, mode: LaunchMode.externalApplication);
+        },
+        cocuklar: [
+          Text(r.baslik(en), style: YzYazi.baslik(16.5).copyWith(height: 1.3)),
+          const SizedBox(height: 4),
+          Text(r.ozet(en), style: _govde.copyWith(fontSize: 15.5)),
+          const SizedBox(height: 6),
+          if (teknolojiler.isNotEmpty) Text(teknolojiler, style: soluk.copyWith(color: YzRenk.makine)),
+          Text('${en ? 'Source' : 'Kaynak'}: ${r.kaynakAd}', style: soluk),
+        ],
+      ),
+    );
+  }
+}
+
+String _ay(DateTime t, bool en) {
+  const tr = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  const ing = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return '${(en ? ing : tr)[t.month - 1]} ${t.year}';
 }
 
 /// Türkiye dizininde: tablo hücreleri harfi harfine (ad, ek hücre, açıklama
@@ -899,8 +955,8 @@ class _HaberKarti extends StatelessWidget {
 // ── Merkez sayfadaki giriş kartı ─────────────────────────────────────────
 
 /// Merkez sayfada haberlerin hemen önünde: atlasın adı, açıklaması, ok ve
-/// ızgaranın küçük, etkileşimsiz önizlemesi. Önizleme yalnız dosya ve dizin
-/// kayıtlarıyla (haber sorgusu atlas sayfasında); merkez sayfa ağa gitmiyor.
+/// ızgaranın küçük, etkileşimsiz önizlemesi. Önizleme yalnız gömülü
+/// kayıtlarla (uygulama, dosya, dizin, fotoğraf) (haber sorgusu atlas sayfasında); merkez sayfa ağa gitmiyor.
 class YzAtlasKarti extends StatelessWidget {
   const YzAtlasKarti({super.key});
 

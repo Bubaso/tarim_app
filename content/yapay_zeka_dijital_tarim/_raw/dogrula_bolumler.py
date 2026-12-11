@@ -1381,6 +1381,29 @@ def sina_sahadan(su=None) -> None:
           f"başlık içinde de, {sum(1 for r in kareler if r.get('il'))} ilde, merkez kartında {merkez})")
 
 
+# ── Kural 22: atlasın "Uygulamada" kayıtları (11 Aralık 2026) ────────────
+
+def sina_atlas_uygulama() -> None:
+    """Kural 22: alanlar, il, teknoloji, durum, tarihler, tekillik, süreç dili;
+    üretilmiş Dart dosyası güncel. Kanıtın sayfada olduğunu ağla sınamak
+    `atlas_uygulama_uret.py --canli` (burada yok)."""
+    print("\nAtlas · Uygulamada")
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("atlas_uygulama_uret_22", BURASI / "atlas_uygulama_uret.py")
+    au = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(au)
+    k = au.kayitlar()
+    for x in au.hatalar(k):
+        hata(f"{x} (kural 22)")
+    try:
+        beklenen = au.dart_kaynagi(k)
+    except KeyError:
+        beklenen = None                                 # geçersiz il yukarıda yakalandı
+    if beklenen is not None and (not au.CIKIS.exists() or au.CIKIS.read_text(encoding="utf-8") != beklenen):
+        hata(f"atlas: {au.CIKIS.name} eski — dart_uret.py'yi koştur (kural 22)")
+    print(f"  · {len(k)} kayıt sınandı ({len({r.get('il') for r in k})} il)")
+
+
 # ── Kural 18: kaynak karnesi ──────────────────────────────────────────────
 
 KARNE_DART = BURASI.parents[2] / "lib/features/yapay_zeka/data/yz_kaynak_karnesi.g.dart"
@@ -1634,6 +1657,7 @@ def main() -> int:
     sina_makbuz(agir="--makbuz" in sys.argv[1:])
     sina_canli_pencereler()
     sina_sahadan()
+    sina_atlas_uygulama()
     if uyarilar:
         print(f"\n⚠ {len(uyarilar)} UYARI (durdurmaz)")
     if hatalar:

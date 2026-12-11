@@ -3,13 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/utils/turkce_metin.dart';
 import '../../home/data/models/news_article.dart';
 import '../data/yz_atlas.g.dart';
+import '../data/yz_atlas_uygulama.g.dart';
 import '../data/yz_deposu.dart';
 import '../data/yz_sahadan.g.dart';
 import '../yz_providers.dart';
 
 /// Türkiye Dijital Tarım Atlası — veri (atlas turu, 25 Kasım 2026).
 ///
-/// Dört tür kayıt, hepsi kaynaklı:
+/// Beş tür kayıt, hepsi kaynaklı:
+///   * Uygulamada — ilde sahada çalışan ya da çalışmış dijital tarım
+///     uygulaması (`yz_atlas_uygulama.g.dart`, `_raw/atlas_uygulamalar.json`;
+///     11 Aralık 2026);
 ///   * Dosyada — başlık metinlerinde ilin adı geçen cümle (`yz_atlas.g.dart`,
 ///     `_raw/atlas_uret.py` çıkarıyor);
 ///   * Türkiye dizininde — §25 tablosunun satırı (aynı dosya);
@@ -93,6 +97,9 @@ Set<int> yzAtlasHaberIlleri(NewsArticle haber) => {
 class YzAtlasIlKayitlari {
   YzAtlasIlKayitlari(this.il);
   final YzAtlasIl il;
+
+  /// Sahadaki uygulamalar, en yeni önce.
+  final List<YzAtlasUygulama> uygulama = [];
   final List<YzAtlasDosyaKaydi> dosya = [];
   final List<YzAtlasDizinKaydi> dizin = [];
 
@@ -100,7 +107,7 @@ class YzAtlasIlKayitlari {
   final List<YzSahadanKare> foto = [];
   final List<YzHaber> haber = [];
 
-  int get sayi => dosya.length + dizin.length + foto.length + haber.length;
+  int get sayi => uygulama.length + dosya.length + dizin.length + foto.length + haber.length;
 }
 
 YzAtlasIl? yzAtlasIl(int plaka) =>
@@ -111,6 +118,9 @@ YzAtlasIl? yzAtlasIl(int plaka) =>
 Map<int, YzAtlasIlKayitlari> yzAtlasKayitlari({required bool en, List<YzHaber> haberler = const []}) {
   final m = <int, YzAtlasIlKayitlari>{};
   YzAtlasIlKayitlari al(int p) => m.putIfAbsent(p, () => YzAtlasIlKayitlari(yzAtlasIl(p)!));
+  for (final r in kYzAtlasUygulama) {
+    if (yzAtlasIl(r.il) != null) al(r.il).uygulama.add(r);
+  }
   for (final r in kYzAtlasDosya) {
     if (en && r.en == null) continue;
     al(r.il).dosya.add(r);

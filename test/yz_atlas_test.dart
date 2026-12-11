@@ -12,6 +12,7 @@ import 'package:tarim_app/core/analitik/sayfa_gorunumu.dart' show kSiteAdi;
 import 'package:tarim_app/core/router/app_router.dart';
 import 'package:tarim_app/features/home/data/models/news_article.dart';
 import 'package:tarim_app/features/yapay_zeka/data/yz_atlas.g.dart';
+import 'package:tarim_app/features/yapay_zeka/data/yz_atlas_uygulama.g.dart';
 import 'package:tarim_app/features/yapay_zeka/data/yz_deposu.dart';
 import 'package:tarim_app/features/yapay_zeka/data/yz_iskelet.g.dart';
 import 'package:tarim_app/features/yapay_zeka/data/yz_metinler.g.dart';
@@ -515,13 +516,15 @@ void main() {
       await _boyut(t, const Size(1280, 900));
       await t.pumpWidget(_uygulama(const YzAtlasEkrani()));
       await t.pumpAndSettle();
-      // 22 Edirne: dosyada ve dizinde yok, test haberlerinde de yok.
-      await t.tap(find.byKey(const ValueKey('yz-atlas-hucre-22')));
+      // Hiçbir kaydı olmayan ilk il (dosya, dizin, uygulama, fotoğraf, test haberi).
+      final kayitlar = yzAtlasKayitlari(en: false, haberler: _haberler);
+      final bos = [for (var p = 1; p <= 81; p++) if (!kayitlar.containsKey(p)) p].first;
+      await t.tap(find.byKey(ValueKey('yz-atlas-hucre-$bos')));
       await t.pumpAndSettle();
       expect(find.byKey(const ValueKey('yz-atlas-kayitlar')), findsNothing);
-      final n = yzAtlasKayitlari(en: false, haberler: _haberler)[6]!.sayi;
+      final n = kayitlar[6]!.sayi;
       expect(find.byTooltip('Ankara · $n kayıt'), findsOneWidget);
-      expect(find.byTooltip('Edirne · kayıt yok'), findsOneWidget);
+      expect(find.byTooltip('${yzAtlasIl(bos)!.ad} · kayıt yok'), findsOneWidget);
     });
 
     testWidgets('telefonda ile dokununca kayıtlar alttan açılıyor (listeden ve haritadan)', (t) async {
@@ -585,7 +588,7 @@ void main() {
       expect(find.byKey(const ValueKey('yz-atlas-haberlerde')), findsOneWidget);
       expect(find.text('Akıllı sensörler zeytinde ilaçlamayı azalttı', findRichText: true), findsOneWidget);
       // "ordu" geçen haber Ordu'ya düşmüyor.
-      expect(yzAtlasKayitlari(en: false, haberler: _haberler)[52], isNull);
+      expect(yzAtlasKayitlari(en: false, haberler: _haberler)[52]?.haber ?? const <YzHaber>[], isEmpty);
     });
 
     testWidgets('İngilizcede haber başlığı İngilizce', (t) async {
@@ -624,6 +627,69 @@ void main() {
         }
       }
     });
+  });
+
+  group('Uygulamada (11 Aralık 2026)', () {
+    test('kayıtlar: il, kaynak, teknoloji, durum; plaka sırası, ilin içinde en yeni önce', () {
+      expect(kYzAtlasUygulama.length, greaterThanOrEqualTo(80));
+      expect(kYzAtlasUygulama.map((r) => r.kimlik).toSet().length, kYzAtlasUygulama.length);
+      for (final r in kYzAtlasUygulama) {
+        expect(yzAtlasIl(r.il), isNotNull, reason: r.kimlik);
+        expect(r.adres, startsWith('http'), reason: r.kimlik);
+        expect(DateTime.tryParse(r.tarih), isNotNull, reason: r.kimlik);
+        expect(r.teknoloji, isNotEmpty);
+        for (final t in r.teknoloji) {
+          expect(kYzTeknoloji.containsKey(t), isTrue, reason: '${r.kimlik}: $t');
+        }
+        expect(['uygulamada', 'tamamlandi', 'pilot'], contains(r.durum));
+        for (final m in [r.ozetTr, r.ozetEn, r.baslikTr, r.baslikEn, r.kurum]) {
+          expect(m.trim(), isNotEmpty);
+          expect(m, isNot(contains('tarama')), reason: 'süreç dili okura gitmez');
+        }
+      }
+      for (var i = 1; i < kYzAtlasUygulama.length; i++) {
+        final a = kYzAtlasUygulama[i - 1], b = kYzAtlasUygulama[i];
+        expect(a.il <= b.il, isTrue);
+        if (a.il == b.il) expect(a.tarih.compareTo(b.tarih) >= 0, isTrue, reason: b.kimlik);
+      }
+    });
+
+    test('her kayıt ilinin "Uygulamada" başlığında ve kayıt sayısında', () {
+      for (final en in [false, true]) {
+        final k = yzAtlasKayitlari(en: en);
+        for (final r in kYzAtlasUygulama) {
+          expect(k[r.il]!.uygulama, contains(r));
+        }
+        final konya = k[42]!;
+        expect(konya.sayi,
+            konya.uygulama.length + konya.dosya.length + konya.dizin.length + konya.foto.length + konya.haber.length);
+      }
+    });
+
+    for (final dil in ['tr', 'en']) {
+      testWidgets('ile dokununca "Uygulamada" en üstte, kartlar kurumu ve kaynağıyla · $dil', (t) async {
+        await _boyut(t, const Size(1280, 900));
+        await t.pumpWidget(_uygulama(const YzAtlasEkrani(), dil: dil));
+        await t.pumpAndSettle();
+        await t.tap(find.byKey(const ValueKey('yz-atlas-hucre-42')));
+        await t.pumpAndSettle();
+        final bolum = find.byKey(const ValueKey('yz-atlas-uygulamada'));
+        expect(bolum, findsOneWidget);
+        expect(find.descendant(of: bolum, matching: find.textContaining(dil == 'en' ? 'In practice' : 'Uygulamada', findRichText: true)),
+            findsWidgets);
+        final konya = kYzAtlasUygulama.where((r) => r.il == 42).toList();
+        for (final r in konya) {
+          expect(find.byKey(ValueKey('yz-atlas-uygulama-${r.kimlik}')), findsOneWidget);
+          expect(find.text(r.baslik(dil == 'en')), findsOneWidget);
+        }
+        // En üstte: dosya başlığından önce.
+        final dosya = find.byKey(const ValueKey('yz-atlas-dosyada'));
+        if (dosya.evaluate().isNotEmpty) {
+          expect(t.getTopLeft(bolum).dy, lessThan(t.getTopLeft(dosya).dy));
+        }
+        expect(t.takeException(), isNull);
+      });
+    }
   });
 
   group('merkez sayfa', () {

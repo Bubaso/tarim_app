@@ -113,16 +113,29 @@ void _solCizgiYok(WidgetTester t) {
   }
 }
 
+/// 1 → A, 26 → Z, 27 → AA (galerinin harf sırası).
+String _harf(int n) {
+  var s = '';
+  while (n > 0) {
+    final r = (n - 1) % 26;
+    s = String.fromCharCode(65 + r) + s;
+    n = (n - 1) ~/ 26;
+  }
+  return s;
+}
+
 void main() {
   GoogleFonts.config.allowRuntimeFetching = false;
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('kayıt', () {
-    test('29 kare A-Z, AA-AC sırasıyla; künye ve kaynak iki dilde; dosya diskte', () {
-      expect(kYzSahadan.map((k) => k.harf).join(','),
-          'A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,AA,AB,AC');
-      expect(kYzSahadan.map((k) => k.kimlik).toSet().length, 29);
-      expect(kYzSahadan.map((k) => k.adres).toSet().length, 29, reason: 'çift dosya yok');
+    test('kareler harf sırasıyla (A-Z, AA…); künye ve kaynak iki dilde; dosya diskte', () {
+      final n = kYzSahadan.length;
+      // 11 Aralık 2026 güncelleme taraması sonrası en az 45 kare.
+      expect(n, greaterThanOrEqualTo(45));
+      expect(kYzSahadan.map((k) => k.harf).toList(), [for (var i = 1; i <= n; i++) _harf(i)]);
+      expect(kYzSahadan.map((k) => k.kimlik).toSet().length, n);
+      expect(kYzSahadan.map((k) => k.adres).toSet().length, n, reason: 'çift dosya yok');
       for (final k in kYzSahadan) {
         expect(File('web${k.adres}').existsSync(), isTrue, reason: k.adres);
         expect(k.kunyeTr.trim(), isNotEmpty);
@@ -175,7 +188,7 @@ void main() {
       for (final k in kYzSahadan.where((k) => k.il != null)) {
         expect(kYzAtlasAdlarTr[k.il!], k.plaka, reason: k.harf);
       }
-      expect({for (final k in kYzSahadan) k.harf: k.plaka},
+      expect({for (final k in kYzSahadan.take(29)) k.harf: k.plaka},
           {'A': 41, 'B': 41, 'C': 23, 'D': 40, 'E': null, 'F': 1, 'G': 18, 'H': 7,
            'I': 42, 'J': 72, 'K': 16, 'L': 4, 'M': 50, 'N': 27, 'O': 44, 'P': 76, 'Q': 6,
            'R': 33, 'S': 24, 'T': 7, 'U': 60, 'V': 32, 'W': 17, 'X': 45, 'Y': 9, 'Z': 1,
@@ -340,28 +353,28 @@ void main() {
         await t.pumpAndSettle();
         expect(t.takeException(), isNull);
         expect(find.byType(YzSahadanTamEkran), findsOneWidget);
-        expect(find.text('2 / 29'), findsOneWidget);
+        expect(find.text('2 / ${kYzSahadan.length}'), findsOneWidget);
         final kunye = find.byKey(const ValueKey('yz-sahadan-tam-kunye'));
         expect(find.descendant(of: kunye, matching: find.text(_kare('B').kunyeTr)), findsOneWidget);
         expect(find.descendant(of: kunye, matching: find.text(_kare('B').kaynakTr)), findsOneWidget);
         expect(find.byKey(const ValueKey('yz-sahadan-tam-kaynak')), findsOneWidget);
         await t.tap(find.byTooltip('Sonraki'));
         await t.pumpAndSettle();
-        expect(find.text('3 / 29'), findsOneWidget);
+        expect(find.text('3 / ${kYzSahadan.length}'), findsOneWidget);
         expect(find.descendant(of: kunye, matching: find.text(_kare('C').kaynakTr)), findsOneWidget);
         await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
         await t.pumpAndSettle();
-        expect(find.text('4 / 29'), findsOneWidget);
+        expect(find.text('4 / ${kYzSahadan.length}'), findsOneWidget);
         await t.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
         await t.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
         await t.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
         await t.pumpAndSettle();
-        expect(find.text('1 / 29'), findsOneWidget);
+        expect(find.text('1 / ${kYzSahadan.length}'), findsOneWidget);
         expect(find.byTooltip('Önceki'), findsNothing, reason: 'ilk karede geri oku yok');
         // Yana kaydırma da geziyor (sola çekmek ileri).
         await t.drag(find.byType(InteractiveViewer), const Offset(-200, 0));
         await t.pumpAndSettle();
-        expect(find.text('2 / 29'), findsOneWidget);
+        expect(find.text('2 / ${kYzSahadan.length}'), findsOneWidget);
         await t.sendKeyEvent(LogicalKeyboardKey.escape);
         await t.pumpAndSettle();
         expect(find.byType(YzSahadanTamEkran), findsNothing);
@@ -373,12 +386,12 @@ void main() {
       await _boyut(t, const Size(1280, 900));
       await t.pumpWidget(_uygulama(const YzSahadanEkrani(), dil: 'en'));
       await t.pumpAndSettle();
-      final foto = find.byKey(const ValueKey('yz-sahadan-foto-AC'));
+      final foto = find.byKey(ValueKey('yz-sahadan-foto-${kYzSahadan.last.harf}'));
       await t.ensureVisible(foto);
       await t.pumpAndSettle();
       await t.tap(foto);
       await t.pumpAndSettle();
-      expect(find.text('29 / 29'), findsOneWidget);
+      expect(find.text('${kYzSahadan.length} / ${kYzSahadan.length}'), findsOneWidget);
       expect(find.text('Open the source ↗'), findsWidgets);
       expect(find.byTooltip('Next'), findsNothing);
       expect(find.byTooltip('Previous'), findsOneWidget);
@@ -436,7 +449,7 @@ void main() {
         await t.pumpAndSettle();
       }
 
-      expect(find.text('Dosyada: Sulama ve su yönetimi'), findsOneWidget);
+      expect(find.text('Dosyada: Sulama ve su yönetimi'), findsWidgets);
       await dokun('yz-sahadan-baslik-E');
       expect(find.text('BAŞLIK sulama-ve-su turkiye'), findsOneWidget);
       r.pop();
@@ -467,11 +480,11 @@ void main() {
         expect(k[18]!.foto.map((f) => f.harf), ['G']);
         expect(k[7]!.foto.map((f) => f.harf), ['H', 'T']);
         final hepsi = [for (final x in k.values) ...x.foto];
-        expect(hepsi.length, 27);
+        expect(hepsi.length, kYzSahadan.where((f) => f.plaka != null).length);
         expect(hepsi.map((f) => f.harf), isNot(contains('E')));
         expect(hepsi.map((f) => f.harf), isNot(contains('AB')));
         // Kayıt sayısına giriyor (hücrenin rengi).
-        expect(k[23]!.sayi, k[23]!.dosya.length + k[23]!.dizin.length + 1);
+        expect(k[23]!.sayi, k[23]!.uygulama.length + k[23]!.dosya.length + k[23]!.dizin.length + 1);
       }
     });
 
@@ -554,7 +567,9 @@ void main() {
       }
       // Geçersiz ya da kaydı olmayan plaka yok sayılıyor.
       await _boyut(t, const Size(1280, 900));
-      for (final il in ['99', 'x', '22']) {
+      final kayitli = yzAtlasKayitlari(en: false);
+      final bos = [for (var p = 1; p <= 81; p++) if (!kayitli.containsKey(p)) p].firstOrNull;
+      for (final il in ['99', 'x', if (bos != null) '$bos']) {
         final r = GoRouter(initialLocation: '$yzAtlasPath?il=$il', routes: [
           GoRoute(path: yzAtlasPath, builder: (c, s) => const YzAtlasEkrani()),
         ]);

@@ -698,6 +698,14 @@ def main() -> int:
     _sp.loader.exec_module(_sahadan)
     _sahadan.CIKIS.write_text(_sahadan.dart_kaynagi(), encoding="utf-8")
 
+    # ── Atlas, "Uygulamada" kayıtları (11 Aralık 2026) ───────────────────
+    # _raw/atlas_uygulamalar.json → yz_atlas_uygulama.g.dart (yalnız erteli
+    # paket). Kural 22 aynı içeriği yeniden üretip karşılaştırıyor.
+    _sp = _iu.spec_from_file_location("atlas_uygulama_uret", raw / "atlas_uygulama_uret.py")
+    _uyg = _iu.module_from_spec(_sp)
+    _sp.loader.exec_module(_uyg)
+    _uyg.CIKIS.write_text(_uyg.dart_kaynagi(), encoding="utf-8")
+
     haber = sum(1 for x in b if x["haber_alir"])
     print(f"✓ {CIKIS.relative_to(KOK)} · {len(b)} başlık, {haber} haber alıyor")
     print(f"✓ {RK.relative_to(KOK)} · {sum(e for e, _ in kapsama.values())}/{sum(t for _, t in kapsama.values())} kalın rakam kaynağa bağlı")
@@ -711,6 +719,7 @@ def main() -> int:
     print(f"✓ {_makbuz.CIKIS.relative_to(KOK)} · {_mo['cift']} alıntı · sayfası bulunan {_mo['sayfa']} · "
           f"kesitli {_mo['kesit']}")
     print(f"✓ {_sahadan.CIKIS.relative_to(KOK)} · {len(_sahadan.kareler())} kare")
+    print(f"✓ {_uyg.CIKIS.relative_to(KOK)} · {len(_uyg.kayitlar())} uygulama kaydı")
     print(f"✓ {TEK.relative_to(KOK)} · {sayfa_sayisi} teknoloji sayfası, {not_sayisi} kesişim notu")
     print(f"✓ {METIN.relative_to(KOK)} · {yazilan} yazılmış başlık gömüldü")
     print(f"✓ {SOZLUK.relative_to(KOK)} · {len(terimler)} terim")

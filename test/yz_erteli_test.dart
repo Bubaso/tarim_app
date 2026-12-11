@@ -61,6 +61,7 @@ const _agir = [
   'lib/features/yapay_zeka/presentation/yz_ekranlar.dart',
   // Türkiye Dijital Tarım Atlası (atlas turu): ızgara ve kayıtlar yalnız erteli.
   'lib/features/yapay_zeka/data/yz_atlas.g.dart',
+  'lib/features/yapay_zeka/data/yz_atlas_uygulama.g.dart',
   'lib/features/yapay_zeka/presentation/yz_atlas_veri.dart',
   'lib/features/yapay_zeka/presentation/yz_atlas_ekrani.dart',
   // "Uzaydan bugün" canlı uydu penceresi: yalnız bölüm metninin çizicisinden.
