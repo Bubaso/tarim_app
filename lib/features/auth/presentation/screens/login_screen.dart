@@ -4,7 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../core/network/supabase_client.dart';
 import '../../../../core/utils/fade_page_route.dart';
 import '../../../../core/utils/localization_helper.dart';
-import '../../../dashboard/presentation/screens/dashboard_screen.dart';
+import 'package:go_router/go_router.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -50,7 +50,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               backgroundColor: Colors.green,
             ),
           );
-          pushReplacementScreen(context, const DashboardScreen());
+          // Panel erteli pakette: adresle gidilir (app_router).
+          GoRouter.of(context).pushReplacement('/panel');
         }
       }
     } on AuthException catch (e) {

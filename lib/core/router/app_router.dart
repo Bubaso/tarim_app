@@ -10,7 +10,12 @@ import '../analitik/sayfa_gorunumu.dart';
 
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/commodities/presentation/screens/commodity_detail_screen.dart';
-import '../../features/dashboard/presentation/screens/dashboard_screen.dart';
+// Panel ERTELİ (13 Aralık 2026): okur paneli hiç açmıyor ama 19 dosyalık
+// kodu her ziyaretçinin ilk yüküne giriyordu. Artık yalnız panele giren
+// editör indiriyor. Panele geçiş yalnız ADRESLE (`/panel`); sayfa nesnesi
+// olarak itilmiyor, bu yüzden `_pathOf`ta da yok.
+import '../../features/dashboard/presentation/screens/dashboard_screen.dart'
+    deferred as panel_ekran;
 import '../../features/dossiers/presentation/screens/country_dossier_screen.dart';
 import '../../features/dossiers/presentation/screens/dossier_index_screen.dart';
 import '../../features/home/data/models/news_article.dart';
@@ -187,7 +192,6 @@ class CategoryArgs {
     return (path: legalPath(page.doc.slug), extra: null);
   }
   if (page is LoginScreen) return (path: '/giris', extra: null);
-  if (page is DashboardScreen) return (path: '/panel', extra: null);
   if (page is HomeScreen) return (path: '/', extra: null);
   return null;
 }
@@ -659,8 +663,14 @@ final GoRouter appRouter = sayfaGorunumunuIzle(
               Supabase.instance.client.auth.currentSession == null
                   ? '/giris'
                   : null,
-          pageBuilder: (context, state) =>
-              _fadePage(state, const DashboardScreen()),
+          pageBuilder: (context, state) => _fadePage(
+            state,
+            ErteliSayfa(
+              kimlik: 'panel',
+              yukle: () => panel_ekran.loadLibrary(),
+              kur: () => panel_ekran.DashboardScreen(),
+            ),
+          ),
         ),
       ],
     ),

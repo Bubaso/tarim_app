@@ -13,7 +13,7 @@ import '../../../../core/network/supabase_client.dart';
 import '../../../auth/presentation/screens/login_screen.dart';
 import '../../../commodities/presentation/widgets/commodity_strip.dart';
 import '../../../commodities/providers/commodity_providers.dart';
-import '../../../dashboard/presentation/screens/dashboard_screen.dart';
+import 'package:go_router/go_router.dart';
 import '../../../settings/presentation/screens/settings_screen.dart';
 import '../../data/models/news_article.dart';
 import '../../data/category_catalog.dart';
@@ -331,10 +331,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   const LoginScreen(),
                 );
               } else if (value == 'dashboard') {
-                pushScreen(
-                  context,
-                  const DashboardScreen(),
-                );
+                // Panel erteli pakette: adresle gidilir (app_router).
+                GoRouter.of(context).push('/panel');
               } else if (value == 'logout') {
                 await ref.read(supabaseClientProvider).auth.signOut();
                 if (context.mounted) {

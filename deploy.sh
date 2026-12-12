@@ -277,6 +277,16 @@ fi
 #  25 Kasım 2026 (ikinci) — Finans Terminali kaldırıldı (kullanıcı artık
 #  kullanmıyordu; /piyasalar'a uygulamadan giden tek bir bağlantı yoktu).
 #  1.540 satır gitti, ilk yük 1.804.620 → 1.795.272. Pay 34.728 bayt.
+#
+#  13 Aralık 2026 — PANEL ERTELİ pakete alındı (yukarıda iki kez "sırada"
+#  denen iş). 19 dosya, ~380 KB kaynak; okur hiç açmıyordu. Panele geçiş
+#  artık yalnız adresle (`/panel`): app_router, home_screen ve login_screen
+#  sayfa nesnesi itmiyor. test/panel_erteli_test.dart sızıntıyı yakalıyor.
+#  İlk yük 1.827.658 → 1.671.248 (−156 KB gzip). Pay 158.752 bayt.
+#  Sürüm bekçisi artık parça dosyalarını da tarıyor (27 belirtecin 17'si
+#  paneldeydi). Tavan bir uyarı zilidir, ürün kararı değil: değerli bir
+#  özellik gerektirirse ölçülen büyüme kadar, gerekçesi buraya yazılarak
+#  yükseltilebilir.
 # ══════════════════════════════════════════════════════════════════════════
 JS_TAVAN=1830000      # bayt, gzip — 6 Kas 2026: 1.664.255 · 18 Kas 2026: 1.804.897 (yukarıda)
 FONT_TAVAN=70000      # bayt, ham  — 6 Kas 2026 ölçümü: 49.180
@@ -450,15 +460,23 @@ if [[ -f surum_bekcisi.txt ]]; then
   # "Önizle" belirteci derlemede "\xd6nizle" olarak durduğu için HİÇBİR
   # ZAMAN eşleşmiyordu — yani içinde ö/ü/ç geçen bir belirteç bekçiye
   # konulamıyordu. 5 Kasım 2026'da fark edildi.
+  #
+  # PARÇALAR DA TARANIYOR (13 Aralık 2026). Panel erteli pakete alındı;
+  # belirteçlerin çoğu paneldeydi ve artık main.dart.js'de değil,
+  # main.dart.js_N.part.js'lerde duruyor. Bekçinin sorusu "bu özellik
+  # derlemede var mı" — ilk yükte mi, erteli parçada mı olduğu değil.
+  # Yasak belirteçler de her parçada aranıyor: sızıntı nerede olursa olsun
+  # gerilemedir.
   cozulmus=$(mktemp)
-  python3 - "build/web/main.dart.js" "$cozulmus" <<'PYEOF'
+  python3 - "$cozulmus" build/web/main.dart.js build/web/main.dart.js_*.part.js <<'PYEOF'
 import io, re, sys
-s = io.open(sys.argv[1], encoding='utf-8', errors='replace').read()
+s = '\n'.join(io.open(f, encoding='utf-8', errors='replace').read()
+              for f in sys.argv[2:])
 s = re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m.group(1), 16)), s)
 s = re.sub(r'\\x([0-9a-fA-F]{2})', lambda m: chr(int(m.group(1), 16)), s)
 # yalnız kalan vekil karakterler yazdırılamıyor; aramada işe de yaramıyorlar
 s = ''.join(c for c in s if not (0xD800 <= ord(c) <= 0xDFFF))
-io.open(sys.argv[2], 'w', encoding='utf-8').write(s)
+io.open(sys.argv[1], 'w', encoding='utf-8').write(s)
 PYEOF
 
   eksik=()
