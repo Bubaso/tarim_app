@@ -306,7 +306,7 @@ class _Davet extends ConsumerWidget {
           onTap: () => _sec(ref, il),
         ),
       _Cip(
-        etiket: isEn ? 'All provinces' : 'Tüm iller',
+        etiket: isEn ? 'Choose province' : 'İl seç',
         ikon: Icons.list_rounded,
         dolu: false,
         onTap: () => ilSeciciAc(context),
@@ -352,7 +352,7 @@ class _Davet extends ConsumerWidget {
                     foregroundColor: _yesil,
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                   ),
-                  child: Text(isEn ? 'All provinces' : 'Tüm iller',
+                  child: Text(isEn ? 'Choose province' : 'İl seç',
                       style: GoogleFonts.inter(
                           fontSize: 14, fontWeight: FontWeight.w700)),
                 ),
@@ -586,18 +586,22 @@ class _IlKutusuState extends ConsumerState<_IlKutusu> {
                         ],
                       ),
                     ),
-                    // Telefonda yalnız ikon: yazılı düğme il adını "Me…"ye
-                    // kadar kesiyordu (önizlemede görüldü). Anlamı ipucunda.
+                    // Telefonda küçük, yazılı "İl değiştir" (kullanıcı, 13 Ara 2026).
                     if (_mobil(context))
-                      IconButton.outlined(
+                      OutlinedButton(
                         onPressed: () => ilSeciciAc(context),
-                        tooltip: isEn ? 'Change province' : 'İli değiştir',
-                        style: IconButton.styleFrom(
+                        style: OutlinedButton.styleFrom(
                           foregroundColor: _metin,
+                          backgroundColor: Colors.white,
                           side:
                               BorderSide(color: _metin.withValues(alpha: 0.22)),
+                          shape: const StadiumBorder(),
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          visualDensity: VisualDensity.compact,
                         ),
-                        icon: const Icon(Icons.swap_horiz_rounded, size: 20),
+                        child: Text(isEn ? 'Change' : 'İl değiştir',
+                            style: GoogleFonts.inter(
+                                fontSize: 13, fontWeight: FontWeight.w700)),
                       )
                     else
                       OutlinedButton.icon(
@@ -611,7 +615,7 @@ class _IlKutusuState extends ConsumerState<_IlKutusu> {
                           padding: const EdgeInsets.symmetric(horizontal: 12),
                         ),
                         icon: const Icon(Icons.swap_horiz_rounded, size: 18),
-                        label: Text(isEn ? 'Change' : 'Değiştir',
+                        label: Text(isEn ? 'Change' : 'İl değiştir',
                             style:
                                 GoogleFonts.inter(fontWeight: FontWeight.w700)),
                       ),
