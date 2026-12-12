@@ -166,13 +166,34 @@ function kunyeBloku(kunye, article, isEn) {
   return `<section class="kunye">${duzeltme}${icerik}${bildir}</section>`;
 }
 
+// Birincil kaynak işareti (Faz 3, 13 Ara 2026). Kuralın asıl yeri
+// veritabanı: kaynak_birincil_mi (20261213190000_birincil_kaynak.sql); bu
+// kopya raw_items'ı olmayan eski haberin künyesi için. Uygulamadaki kopya
+// lib/core/utils/birincil_kaynak.dart; üçü test/veri/birincil_vektorleri.json
+// ile sınanıyor.
+const BIRINCIL_ALAN = new RegExp(
+  '((^|\\.)gov(\\.[a-z]{2})?|\\.gob\\.[a-z]{2}|\\.gouv\\.[a-z]{2}|\\.gc\\.ca|\\.go\\.[a-z]{2}' +
+  '|\\.bel\\.tr|\\.edu(\\.[a-z]{2})?|\\.ac\\.[a-z]{2}|\\.int|(^|\\.)europa\\.eu' +
+  '|(^|\\.)(un|fao|wfp|ifad|oecd|worldbank|imf|wto|cgiar|ifpri|unep|undp|wmo|iea|amis-outlook)\\.org' +
+  '|(^|\\.)(tzob|tobb|zmo|tarimkredi)\\.org\\.tr|(^|\\.)[a-z]{1,6}tb\\.org\\.tr|(^|\\.)[a-z]+borsasi\\.org\\.tr' +
+  '|(^|\\.)(turib|pankobirlik)\\.com\\.tr' +
+  '|(^|\\.)(nature\\.com|science\\.org|sciencedirect\\.com|cell\\.com|pnas\\.org|frontiersin\\.org' +
+  '|mdpi\\.com|springer\\.com|wiley\\.com|plos\\.org|tandfonline\\.com|oup\\.com|biorxiv\\.org))$',
+);
+
+function birincilKaynakMi(url) {
+  const m = /^https?:\/\/(?:www\.)?([^/:?#]+)/i.exec(String(url || ''));
+  return m ? BIRINCIL_ALAN.test(m[1].toLowerCase()) : false;
+}
+
 /// Künyenin kaynak kısmı (bölüm sarmalı olmadan).
 function kaynakKunyesi(kunye, article, isEn) {
   const satir = (k) => {
     const url = kunyeAdresi(k.url);
     const ad = String(k.ad ?? '').trim();
     if (!url || !ad) return null;
-    const ek = [kunyeZamani(k, isEn), k.resmi ? (isEn ? 'official source' : 'resmî kaynak') : '']
+    const birincil = k.birincil === true || k.resmi === true;
+    const ek = [kunyeZamani(k, isEn), birincil ? (isEn ? 'primary source' : 'birincil kaynak') : '']
       .filter(Boolean)
       .map(escapeHtml)
       .join(' · ');
@@ -222,7 +243,7 @@ function kaynakKunyesi(kunye, article, isEn) {
       url,
       zaman: article.published_at ? `${article.published_at}T09:00:00Z` : null,
       saat_kesin: false,
-      resmi: /\.gov\.tr$/i.test(new URL(url).hostname),
+      birincil: birincilKaynakMi(url),
     });
   }
   if (!ana) return '';

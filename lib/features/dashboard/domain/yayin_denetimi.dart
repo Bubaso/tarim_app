@@ -73,6 +73,27 @@ final RegExp _pAc = RegExp(r'<p[\s>]', caseSensitive: false);
 final RegExp _pKapa = RegExp(r'</p>', caseSensitive: false);
 final RegExp _img = RegExp(r'<img[^>]*>', caseSensitive: false);
 
+/// Başlıkta herhangi bir sayı: rakam ya da yazıyla çarpan/oran.
+final RegExp _sayiVar =
+    RegExp(r'\d|\b(yüzde|bin|milyon|milyar|yarı|iki katı)\b', caseSensitive: false);
+
+/// Spotta öne çıkan sayı: birimli ya da oranlı. Yıl, çıplak gün ve küçük
+/// sayılar ("2 il", "3 gün") sayılmaz.
+final RegExp _birimliSayi = RegExp(
+    r'(?:yüzde\s*|%\s*)\d+(?:[.,]\d+)?'
+    r'|\d+(?:[.,]\d+)*(?:\s*(?:bin|milyon|milyar))?\s*'
+    // Birim ek alabilir: "tona", "liralık", "dekarlık". "baş" + "kan" birim değil.
+    r'(?:ton|lira|TL|dekar|hektar|kilogram|kg|litre|avro|euro|dolar|baş(?!kan)|adet|derece|metreküp)'
+    r'[a-zçğıöşü]{0,5}(?![a-zçğıöşü])',
+    caseSensitive: false);
+
+String? _anlamliSayi(String metin) => _birimliSayi.firstMatch(metin)?.group(0)?.trim();
+
+final RegExp _icDil = RegExp(
+    r'bu taramada|yazım notu|editör notu|kaynak metinde|kaynakta (?:yer )?almıyor'
+    r'|kaynakta belirtilmemiş|\[(?:not|kaynak|todo|editör)[^\]]*\]',
+    caseSensitive: false);
+
 String duzMetin(String? html) {
   if (html == null) return '';
   return html
@@ -140,6 +161,41 @@ List<DenetimBulgusu> haberiDenetle(
         'Kartta iki satıra sığmıyor, ortadan kesilir.',
         DenetimAgirligi.uyari,
         'ozet');
+  }
+
+  // ── Yazım kuralları (Faz 3, vizyon belgesi) ──────────────────────────
+  // "Başlık bilgi taşır; haberde sayı varsa sayı başlıktadır." Spotta
+  // birimli bir sayı olup başlıkta hiç sayı yoksa sarı uyarı. 13 Aralık
+  // ölçümü: spotunda böyle bir sayı olan 80 haberin 25'inde başlık sayısızdı
+  // ("Malezya'da palm yağı stokları tarihi zirveye çıktı" ↔ 3,6 milyon ton).
+  // Engellemez: bazı haberde sayı ikincil kalır, kararı editör verir.
+  final spotSayisi = _anlamliSayi(duzMetin(a.spot ?? a.summary));
+  if (spotSayisi != null && !_sayiVar.hasMatch(baslik)) {
+    ekle(
+        'baslik_sayisiz',
+        'Başlıkta sayı yok (spotta: $spotSayisi)',
+        'Yazım kuralı: haberde öne çıkan bir sayı varsa başlıkta yer alır.',
+        DenetimAgirligi.uyari,
+        'baslik');
+  }
+
+  // "Yayın metni okur içindir": yazım notu, gerekçe ve "bu taramada
+  // bulunamadı" gibi iç dil metne girmez. Desenler dar tutuldu; 13 Aralık
+  // ölçümünde son 144 haberde hiç rastlanmadı, yani bu bir korkuluk.
+  final okurMetni = [
+    baslik,
+    a.spot ?? '',
+    ozet,
+    if (govdeDenetle) duzMetin(a.content),
+  ].join('\n');
+  final icDil = _icDil.firstMatch(okurMetni);
+  if (icDil != null) {
+    ekle(
+        'ic_dil',
+        'Metne iç not karışmış: "${icDil.group(0)}"',
+        'Yazım notu ve denetim dili okura gösterilmez; cümleyi çıkar.',
+        DenetimAgirligi.agir,
+        'govde');
   }
 
   // ── Gövde ────────────────────────────────────────────────────────────

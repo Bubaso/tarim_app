@@ -48,7 +48,7 @@ void main() {
       expect(k.kaynak!.baslik, startsWith('Ali Bozan'));
       expect(k.digerleri.map((d) => d.ad),
           ['Adıyaman İl Tarım ve Orman Müdürlüğü', 'Habere Güven']);
-      expect(k.digerleri.first.resmi, isTrue);
+      expect(k.digerleri.first.birincil, isTrue);
     });
 
     test('saat Türkiye saatiyle yazılıyor (UTC+3)', () {
@@ -78,7 +78,7 @@ void main() {
       final yedek = const HaberKunyesi().yedekle(
           kaynakAdi: null, kaynakUrl: 'https://www.tarimorman.gov.tr/Haber/1');
       expect(yedek.kaynak!.ad, 'tarimorman.gov.tr');
-      expect(yedek.kaynak!.resmi, isTrue);
+      expect(yedek.kaynak!.birincil, isTrue);
       expect(kunyeZamani(yedek.kaynak!, isEn: false), '');
 
       final yok = const HaberKunyesi()

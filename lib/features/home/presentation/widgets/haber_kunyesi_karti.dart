@@ -242,12 +242,12 @@ class _HaberKunyesiKartiState extends State<HaberKunyesiKarti> {
     );
   }
 
-  /// "İmece Gazetesi · 8 Aralık 2026, 22.36 · resmî kaynak"
+  /// "Aydın İl Tarım ve Orman Müdürlüğü · 8 Aralık 2026 · birincil kaynak"
   Widget _ustSatir(KunyeKaynagi k, {required double boy}) {
     final zaman = kunyeZamani(k, isEn: widget.isEn);
     final ek = [
       if (zaman.isNotEmpty) zaman,
-      if (k.resmi) widget.isEn ? 'official source' : 'resmî kaynak',
+      if (k.birincil) widget.isEn ? 'primary source' : 'birincil kaynak',
     ];
     return Text.rich(
       TextSpan(children: [

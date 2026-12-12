@@ -15,7 +15,7 @@ import 'package:tarim_app/features/home/data/models/news_article.dart';
 // ══════════════════════════════════════════════════════════════════════════
 
 NewsArticle _haber({
-  String baslik = 'TÜRKŞEKER pancar üreticisine ödenen bedeli açıkladı',
+  String baslik = 'TÜRKŞEKER pancar üreticisine 80 milyar lira ödedi',
   String? ozet = 'Pancar üreticilerine aktarılan toplam nakit ödemenin '
       '80 milyar lirayı aştığı bildirildi.',
   String? govde,
@@ -270,6 +270,47 @@ void main() {
 
     test('denetimsiz eski haber uyarı üretmiyor', () {
       expect(haberiDenetle(_haber()), isEmpty);
+    });
+  });
+
+  group('yazım kuralları (Faz 3)', () {
+    test('spotta birimli sayı varken başlık sayısızsa sarı uyarı', () {
+      final b = haberiDenetle(_haber().copyWith(
+          title: "Malezya'da palm yağı stokları tarihi zirveye çıktı",
+          spot: 'Stoklar kasım sonunda 3,6 milyon tona yükseldi.'));
+      final u = b.firstWhere((x) => x.anahtar == 'baslik_sayisiz');
+      expect(u.agir, isFalse);
+      expect(u.baslik, contains('3,6 milyon ton'));
+    });
+
+    test('başlıkta sayı varsa ya da spotta birimli sayı yoksa uyarı yok', () {
+      expect(
+          haberiDenetle(_haber().copyWith(
+                  title: 'Palm yağı stokları 3,6 milyon tonla zirvede',
+                  spot: 'Stoklar kasım sonunda 3,6 milyon tona yükseldi.'))
+              .where((x) => x.anahtar == 'baslik_sayisiz'),
+          isEmpty);
+      expect(
+          haberiDenetle(_haber().copyWith(
+                  title: 'Konya ovasında kuraklık uyarısı yapıldı',
+                  spot: 'Uzmanlar 2026 yılında 3 il için uyarı yaptı.'))
+              .where((x) => x.anahtar == 'baslik_sayisiz'),
+          isEmpty);
+    });
+
+    test('iç not metne karışmışsa ağır', () {
+      final b = haberiDenetle(_haber().copyWith(
+          summary: 'Fiyatlar arttı. Bu taramada kooperatifin açıklaması bulunamadı.'));
+      final u = b.firstWhere((x) => x.anahtar == 'ic_dil');
+      expect(u.agir, isTrue);
+    });
+
+    test('kaynakta sözcüğü tek başına iç dil değil', () {
+      expect(
+          haberiDenetle(_haber().copyWith(
+                  summary: 'Damla sulama suda ve kaynakta tasarruf sağladı.'))
+              .where((x) => x.anahtar == 'ic_dil'),
+          isEmpty);
     });
   });
 

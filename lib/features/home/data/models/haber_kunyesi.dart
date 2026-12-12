@@ -1,3 +1,4 @@
+import '../../../../core/utils/birincil_kaynak.dart';
 import 'package:intl/intl.dart';
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -31,7 +32,7 @@ class KunyeKaynagi {
     this.baslik,
     this.zaman,
     this.saatKesin = false,
-    this.resmi = false,
+    this.birincil = false,
   });
 
   final String ad;
@@ -47,8 +48,10 @@ class KunyeKaynagi {
   /// yazılmaz, çünkü elimizdeki saat kaynağın değil hattın.
   final bool saatKesin;
 
-  /// Alan adı `.gov.tr` — bakanlık, il müdürlüğü, TÜİK.
-  final bool resmi;
+  /// Bilgiyi üreten kurumun kendi sitesi (bakanlık, il müdürlüğü, TÜİK,
+  /// FAO, üniversite, hakemli dergi…): [birincilKaynakMi]. Aktaran yayın
+  /// değil.
+  final bool birincil;
 
   static KunyeKaynagi? fromJson(Object? ham) {
     if (ham is! Map) return null;
@@ -62,7 +65,9 @@ class KunyeKaynagi {
       baslik: baslik.isEmpty ? null : baslik,
       zaman: DateTime.tryParse((ham['zaman'] ?? '').toString())?.toUtc(),
       saatKesin: ham['saat_kesin'] == true,
-      resmi: ham['resmi'] == true,
+      // `birincil` 13 Ara 2026'dan beri; önceki RPC yalnız `resmi` (.gov.tr)
+      // veriyordu, o da birincildir.
+      birincil: ham['birincil'] == true || ham['resmi'] == true,
     );
   }
 }
@@ -157,7 +162,7 @@ class HaberKunyesi {
             : DateTime.utc(
                 kaynaktaYayin.year, kaynaktaYayin.month, kaynaktaYayin.day, 9),
         saatKesin: false,
-        resmi: _resmiMi(url),
+        birincil: birincilKaynakMi(url),
       ),
       digerleri: digerleri,
       derleme: derleme,
@@ -176,9 +181,6 @@ String _alanAdi(String url) {
   final h = Uri.tryParse(url)?.host ?? url;
   return h.startsWith('www.') ? h.substring(4) : h;
 }
-
-bool _resmiMi(String url) =>
-    (Uri.tryParse(url)?.host ?? '').toLowerCase().endsWith('.gov.tr');
 
 /// Türkiye saati: sabit UTC+3 (2016'dan beri yaz saati yok). Künye kaynağın
 /// saatini okurun cihazına göre değil, kaynağın kendi saatiyle yazar.

@@ -1,0 +1,42 @@
+{
+  "birincil": [
+    "https://aydin.tarimorman.gov.tr/Haber/123",
+    "https://www.tarimorman.gov.tr/Haber/6123",
+    "https://data.tuik.gov.tr/Bulten/Index?p=1",
+    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-1.htm",
+    "https://www.usda.gov/media/press-releases",
+    "https://apps.fas.usda.gov/psdonline/",
+    "https://www.gov.uk/government/news/x",
+    "https://agriculture.ec.europa.eu/news/x",
+    "https://www.fao.org/newsroom/detail/x",
+    "https://www.wto.org/english/news_e/x.htm",
+    "https://www.who.int/news/item/x",
+    "https://ankara.bel.tr/haber/x",
+    "https://news.wisc.edu/x",
+    "https://www.ox.ac.uk/news/x",
+    "https://www.nature.com/articles/s41586",
+    "https://www.sciencedirect.com/science/article/pii/x",
+    "https://www.mdpi.com/2077-0472/1/1",
+    "https://www.tzob.org.tr/basin-odasi/haberler/x",
+    "https://www.ptb.org.tr/haber/x",
+    "https://www.polatliborsasi.org.tr/x",
+    "https://www.turib.com.tr/duyuru/x",
+    "https://www.pankobirlik.com.tr/x"
+  ],
+  "aktaran": [
+    "https://www.aa.com.tr/tr/ekonomi/x",
+    "https://www.bloomberght.com/x",
+    "https://gidatarim.com/x",
+    "https://www.sciencedaily.com/releases/2026/12/x.htm",
+    "https://phys.org/news/2026-12-x.html",
+    "https://www.dunya.com/sektorler/tarim/x",
+    "https://www.reuters.com/markets/x",
+    "https://www.trthaber.com/haber/x",
+    "https://govtech.com/x",
+    "https://www.agriculture.com/x",
+    "https://tarimtr.com/x",
+    "https://www.dha.com.tr/x",
+    "kaynak yok",
+    ""
+  ]
+}
