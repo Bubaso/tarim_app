@@ -295,6 +295,82 @@ class _Davet extends ConsumerWidget {
       ...enCok.where((i) => i != oneri).take(oneri != null ? 2 : 3),
     ];
 
+    final cipListesi = [
+      for (final il in cipler)
+        _Cip(
+          etiket: il == oneri
+              ? (isEn ? '${il.ad} · your location' : '${il.ad} · konumun')
+              : '${il.ad} · ${sayilar[il.slug]}',
+          ikon: il == oneri ? Icons.near_me_rounded : null,
+          dolu: true,
+          onTap: () => _sec(ref, il),
+        ),
+      _Cip(
+        etiket: isEn ? 'All provinces' : 'Tüm iller',
+        ikon: Icons.list_rounded,
+        dolu: false,
+        onTap: () => ilSeciciAc(context),
+      ),
+    ];
+
+    // DAR EKRAN: HARİTA YOK (kullanıcı, 13 Ara 2026). Telefonda harita
+    // kartı ekranın yarısına uzatıyordu; 81 ili parmakla seçmek de zaten
+    // olmuyor. Telefonda kart iki satır: başlık ve yana kayan çipler.
+    // "Tüm iller" başlığın sağında: çip satırının sonunda ekran dışına
+    // düşüyordu (önizlemede görüldü).
+    Widget dar() => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                          isEn ? 'News from your province' : 'İlinin haberleri',
+                          style: GoogleFonts.sourceSerif4(
+                              fontSize: 22,
+                              height: 1.15,
+                              letterSpacing: -0.3,
+                              color: _metin)),
+                      const SizedBox(height: 2),
+                      Text(
+                          isEn
+                              ? 'Local news from ${dolu.length} provinces'
+                              : '${dolu.length} ilden yerel haber',
+                          style:
+                              GoogleFonts.inter(fontSize: 14, color: _soluk)),
+                    ],
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => ilSeciciAc(context),
+                  style: TextButton.styleFrom(
+                    foregroundColor: _yesil,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                  ),
+                  child: Text(isEn ? 'All provinces' : 'Tüm iller',
+                      style: GoogleFonts.inter(
+                          fontSize: 14, fontWeight: FontWeight.w700)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(children: [
+                for (final c in cipListesi.take(cipler.length)) ...[
+                  c,
+                  const SizedBox(width: 8),
+                ],
+              ]),
+            ),
+          ],
+        );
+
     final metin = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -311,7 +387,7 @@ class _Davet extends ConsumerWidget {
                 ? 'Your province\'s news, at the top'
                 : 'İlinin haberleri en üstte',
             style: GoogleFonts.sourceSerif4(
-                fontSize: mobil ? 26 : 30,
+                fontSize: 30,
                 height: 1.12,
                 letterSpacing: -0.4,
                 color: _metin)),
@@ -325,43 +401,13 @@ class _Davet extends ConsumerWidget {
             style:
                 GoogleFonts.inter(fontSize: 15, height: 1.45, color: _soluk)),
         const SizedBox(height: 18),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final il in cipler)
-              _Cip(
-                etiket: il == oneri
-                    ? (isEn ? '${il.ad} · your location' : '${il.ad} · konumun')
-                    : '${il.ad} · ${sayilar[il.slug]}',
-                ikon: il == oneri ? Icons.near_me_rounded : null,
-                dolu: true,
-                onTap: () => _sec(ref, il),
-              ),
-            _Cip(
-              etiket: isEn ? 'All provinces' : 'Tüm iller',
-              ikon: Icons.list_rounded,
-              dolu: false,
-              onTap: () => ilSeciciAc(context),
-            ),
-          ],
-        ),
+        Wrap(spacing: 8, runSpacing: 8, children: cipListesi),
       ],
     );
 
-    final harita = Container(
-      padding: EdgeInsets.all(mobil ? 12 : 18),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF3F5EE),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: IlHaritasi(sayilar: sayilar, onSec: (il) => _sec(ref, il)),
-    );
-
     return Padding(
-      padding: EdgeInsets.fromLTRB(mobil ? 16 : 0, 4, mobil ? 16 : 0, 28),
+      padding: EdgeInsets.fromLTRB(mobil ? 16 : 0, 4, mobil ? 16 : 0, 24),
       child: Container(
-        padding: EdgeInsets.all(mobil ? 18 : 22),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
@@ -369,18 +415,29 @@ class _Davet extends ConsumerWidget {
         ),
         child: LayoutBuilder(builder: (context, kisit) {
           if (kisit.maxWidth < 640) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [metin, const SizedBox(height: 18), harita],
-            );
+            return Padding(padding: const EdgeInsets.all(16), child: dar());
           }
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Expanded(flex: 5, child: metin),
-              const SizedBox(width: 28),
-              Expanded(flex: 7, child: harita),
-            ],
+          return Padding(
+            padding: const EdgeInsets.all(22),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(flex: 5, child: metin),
+                const SizedBox(width: 28),
+                Expanded(
+                  flex: 7,
+                  child: Container(
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF3F5EE),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: IlHaritasi(
+                        sayilar: sayilar, onSec: (il) => _sec(ref, il)),
+                  ),
+                ),
+              ],
+            ),
           );
         }),
       ),
@@ -484,16 +541,19 @@ class _IlKutusuState extends ConsumerState<_IlKutusu> {
                     border: Border.all(color: _metin.withValues(alpha: 0.10)),
                   ),
                   child: Row(children: [
-                    SizedBox(
-                      width: _mobil(context) ? 64 : 132,
-                      child: IlHaritasi(
-                        sayilar:
-                            ref.watch(ilOzetiProvider).valueOrNull ?? const {},
-                        secili: widget.il.slug,
-                        etkilesimli: false,
+                    // Telefonda küçük harita da yok (kullanıcı, 13 Ara 2026).
+                    if (!_mobil(context)) ...[
+                      SizedBox(
+                        width: 132,
+                        child: IlHaritasi(
+                          sayilar: ref.watch(ilOzetiProvider).valueOrNull ??
+                              const {},
+                          secili: widget.il.slug,
+                          etkilesimli: false,
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 16),
+                      const SizedBox(width: 16),
+                    ],
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
