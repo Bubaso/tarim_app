@@ -23,6 +23,7 @@ import '../widgets/red_gerekcesi.dart';
 // Düzeltme akışı (Faz 3): erteli — ilk yükün JS payı dolu.
 import '../widgets/duzeltme_notu.dart' deferred as duzeltme_notu;
 import '../../../yapay_zeka/presentation/yz_panel_ekrani.dart';
+import '../../../karsit/presentation/karsit_masasi_ekrani.dart';
 import '../../../tarladan_paylasim/presentation/paylasim_panel_ekrani.dart';
 import '../../../sosyal_yayin/presentation/sosyal_panel_ekrani.dart';
 import '../../../sosyal_yayin/sosyal_providers.dart';
@@ -183,7 +184,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> with SingleTi
     super.initState();
     // 11: Hat, Haberlerim, Onay, YZ, Hikâye, Hero, Video, Tarladan,
     // SOSYAL, İstatistik, Yazarlar.
-    _tabController = TabController(length: 11, vsync: this);
+    _tabController = TabController(length: 12, vsync: this);
   }
 
   @override
@@ -645,6 +646,10 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> with SingleTi
             },
           ),
         ),
+        // Karşıt haber masası (K1, 13 Ara 2026): kara listedeki yayının
+        // taranan haberleri, hakemin şüphe sırasıyla. Onay kuyruğunun
+        // yanında; ikisi de editörün hüküm masası.
+        _sekme(isEn ? 'Counter' : 'Karşıt'),
         // Yapay Zeka ve Dijital Tarım bölümünün bakımı: sınırdaki haberler,
         // bölümdekiler ve taramanın öneri kuyruğu (karar 47). Onay
         // kuyruğunun hemen yanında, çünkü ikisi aynı iş akışı.
@@ -745,6 +750,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> with SingleTi
           const HatEkrani(),
           _buildArticlesAndFormTab(context, theme, user, isDesktop),
           const OnayKuyruguEkrani(),
+          const KarsitMasasiEkrani(),
           const YzPanelEkrani(),
           const HikayeYonetimiEkrani(),
           const AdminHeroScreen(),
