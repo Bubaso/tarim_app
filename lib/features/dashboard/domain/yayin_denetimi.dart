@@ -237,12 +237,24 @@ List<DenetimBulgusu> haberiDenetle(
     final yok = (sd['bulunamayan'] as List?) ?? const [];
     final cumle = (sd['isaretli_cumle'] as List?) ?? const [];
     final duz = (sd['duzeltilen'] as List?) ?? const [];
-    if (yok.isNotEmpty) {
+    // Kısmi: adın bir parçası kaynakta var ("Chicago Ticaret Borsası" ↔
+    // "Chicago"). Uydurma değil, ayrıntı eklenmiş; sarı gösterilir ve toplu
+    // onayı kilitlemez (kullanıcı, 13 Ara 2026). Hat bayrağı sürüm 2'den
+    // beri yazıyor; eski kayıtlarda bayrak yok, hepsi tam sayılır.
+    final tam = yok.where((o) => (o as Map)['kismi'] != true).toList();
+    final kismi = yok.where((o) => (o as Map)['kismi'] == true).toList();
+    String adlar(List l) =>
+        l.map((o) => (o as Map)['ham']).toSet().take(6).join(', ');
+    if (tam.isNotEmpty) {
+      ekle('sadakat_oge', 'Kaynakta bulunamadı: ${adlar(tam)}$not',
+          'Kaynakta karşılığı yoksa metinden çıkar.', w, 'govde');
+    }
+    if (kismi.isNotEmpty) {
       ekle(
-          'sadakat_oge',
-          'Kaynakta bulunamadı: ${yok.map((o) => (o as Map)['ham']).toSet().take(6).join(', ')}$not',
-          'Kaynakta karşılığı yoksa metinden çıkar.',
-          w,
+          'sadakat_kismi',
+          'Kaynakta kısmen var: ${adlar(kismi)}',
+          'Adın bir parçası kaynakta geçiyor; eklenen kısım doğru mu bak.',
+          DenetimAgirligi.uyari,
           'govde');
     }
     if (cumle.isNotEmpty) {

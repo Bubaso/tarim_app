@@ -220,6 +220,30 @@ void main() {
       expect(b.firstWhere((x) => x.anahtar == 'sadakat_cumle').agir, isTrue);
     });
 
+    test('kısmi eşleşen ad sarı, tam bulunamayan kırmızı', () {
+      final b = haberiDenetle(ile({
+        'bulunamayan': [
+          {'tur': 'ad', 'ham': 'Chicago Ticaret Borsası', 'kismi': true},
+          {'tur': 'sayi', 'ham': '4,5 milyar'},
+        ],
+      }));
+      final kismi = b.firstWhere((x) => x.anahtar == 'sadakat_kismi');
+      expect(kismi.agir, isFalse);
+      expect(kismi.baslik, contains('Chicago Ticaret Borsası'));
+      final tam = b.firstWhere((x) => x.anahtar == 'sadakat_oge');
+      expect(tam.agir, isTrue);
+      expect(tam.baslik, isNot(contains('Chicago')));
+    });
+
+    test('yalnız kısmi eşleşme varsa ağır bulgu yok', () {
+      final b = haberiDenetle(ile({
+        'bulunamayan': [
+          {'tur': 'ad', 'ham': 'Avrupa Birliği', 'kismi': true},
+        ],
+      }));
+      expect(b.where((x) => x.agir), isEmpty);
+    });
+
     test('kendiliğinden düzeltme yalnız bilgi', () {
       final b = haberiDenetle(ile({
         'duzeltilen': [
