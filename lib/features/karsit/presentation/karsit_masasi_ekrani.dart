@@ -27,7 +27,38 @@ import '../../home/providers/home_providers.dart';
 
 const _alanlar = 'id,kanal,adres,instagram_adres,baslik,yayin_zamani,kategori,'
     'vitrinde,son_tarama,iddia_ozeti,suphe,onem,turler,gerekce,masada,durum,'
-    'tarim,konu,editor_karari';
+    'tarim,konu,editor_karari,arastirma';
+
+const _hukumAdi = <String, String>{
+  'dogru': 'Doğru',
+  'eksik': 'Eksik',
+  'carpitilmis': 'Çarpıtılmış',
+  'abartili': 'Abartılı',
+  'eski': 'Eski',
+  'dogrulanamadi': 'Doğrulanamadı',
+};
+
+const _genelAdi = <String, String>{
+  'carpitma_var': 'Çarpıtma bulundu',
+  'eksik': 'Eksik aktarım bulundu',
+  'dogru': 'Doğru çıktı',
+  'kismen_dogru': 'Kısmen doğrulandı',
+  'belirsiz': 'Doğrulanamadı',
+};
+
+const _kaynakAdi = <String, String>{
+  'birincil': 'Birincil',
+  'bagimsiz': 'Bağımsız',
+  'bilim': 'Bilim',
+  'saha': 'Saha',
+};
+
+Color _hukumRengi(String? h) => switch (h) {
+      'dogru' => const Color(0xFF2F6B3A),
+      'eksik' || 'eski' => const Color(0xFFB7791F),
+      'carpitilmis' || 'abartili' => const Color(0xFFC0392B),
+      _ => appIsDark ? Colors.grey[500]! : Colors.grey[600]!,
+    };
 
 const _turAdi = <String, String>{
   'rakam': 'Rakam',
@@ -68,8 +99,10 @@ class KarsitMasasiEkrani extends ConsumerStatefulWidget {
 }
 
 class _Veri {
-  _Veri(this.masa, this.disarida, this.tarama, this.uyum);
+  _Veri(this.masa, this.disarida, this.tarama, this.uyum, this.deliller);
   final List<Map<String, dynamic>> masa;
+  /// aday_id → iddia satırları (sıralı).
+  final Map<String, List<Map<String, dynamic>>> deliller;
   final List<Map<String, dynamic>> disarida;
   final Map<String, dynamic>? tarama;
   final Map<String, dynamic>? uyum;
@@ -80,11 +113,15 @@ class _KarsitMasasiEkraniState extends ConsumerState<KarsitMasasiEkrani> {
   String? _isKimligi;
   String? _isDurumu;
   Timer? _yoklama;
+  Timer? _arastirmaYoklama;
   final Set<String> _islemde = <String>{};
+  /// İşi açılmış ama henüz `arastirma` alanı dolmamış adaylar.
+  final Set<String> _arastirmaBekleyen = <String>{};
 
   @override
   void dispose() {
     _yoklama?.cancel();
+    _arastirmaYoklama?.cancel();
     super.dispose();
   }
 
@@ -113,10 +150,49 @@ class _KarsitMasasiEkraniState extends ConsumerState<KarsitMasasiEkrani> {
           .order('suphe', ascending: false, nullsFirst: false));
     }
     final uyum = await db.from('karsit_hakem_uyumu').select().maybeSingle();
-    return _Veri(masa, disarida, tarama, uyum);
+    final deliller = <String, List<Map<String, dynamic>>>{};
+    final arastirilan = [
+      for (final a in masa)
+        if (a['arastirma'] != null) a['id'] as String
+    ];
+    if (arastirilan.isNotEmpty) {
+      final satirlar = List<Map<String, dynamic>>.from(await db
+          .from('karsit_deliller')
+          .select('aday_id,sira,iddia,tur,hukum,gerekce,dogrusu,deliller,tur_sayisi')
+          .inFilter('aday_id', arastirilan)
+          // PostgREST'te order() varsayılanı AZALAN; iddialar 1, 2, 3 diye akmalı.
+          .order('sira', ascending: true));
+      for (final r in satirlar) {
+        (deliller[r['aday_id'] as String] ??= []).add(r);
+      }
+    }
+    // Araştırması süren kart varsa masa 10 saniyede bir kendini tazeler.
+    final suruyor = masa.any((a) =>
+        (a['arastirma'] as Map?)?['durum'] == 'kosuyor' ||
+        _arastirmaBekleyen.contains(a['id']));
+    _arastirmaYoklama?.cancel();
+    if (suruyor) {
+      _arastirmaYoklama = Timer(const Duration(seconds: 10), () {
+        if (mounted) _tazele();
+      });
+    }
+    _arastirmaBekleyen.removeWhere((id) => masa.any((a) =>
+        a['id'] == id && (a['arastirma'] as Map?)?['durum'] != null));
+    return _Veri(masa, disarida, tarama, uyum, deliller);
   }
 
   void _tazele() => setState(() => _veri = _getir());
+
+  /// Editör "Bakılmalı" dediğinde araştırma işi açılır.
+  Future<void> _arastir(String id) async {
+    try {
+      await ref.read(supabaseClientProvider).from('agent_jobs').insert(
+          {'status': 'pending', 'job_type': 'karsit_arastir', 'hedef': id});
+      _arastirmaBekleyen.add(id);
+    } catch (e) {
+      _bildir('Araştırma başlatılamadı: $e');
+    }
+  }
 
   void _bildir(String m) {
     if (!mounted) return;
@@ -173,8 +249,16 @@ class _KarsitMasasiEkraniState extends ConsumerState<KarsitMasasiEkrani> {
         'editor_karari': ayni ? null : karar,
         'editor_karar_zamani':
             ayni ? null : DateTime.now().toUtc().toIso8601String(),
-        'durum': (!ayni && karar == 'gec') ? 'elendi' : 'yeni',
+        'durum': (!ayni && karar == 'gec')
+            ? 'elendi'
+            : a['arastirma'] != null
+                ? 'arastirmada'
+                : 'yeni',
       }).eq('id', id);
+      // Bakılmalı → araştırma kendiliğinden başlar (daha önce yapılmadıysa).
+      if (!ayni && karar == 'bak' && a['arastirma'] == null) {
+        await _arastir(id);
+      }
       _tazele();
     } catch (e) {
       _bildir('Kaydedilemedi: $e');
@@ -224,8 +308,14 @@ class _KarsitMasasiEkraniState extends ConsumerState<KarsitMasasiEkrani> {
                           padding: const EdgeInsets.only(bottom: 12),
                           child: _AdayKarti(
                             aday: a,
+                            deliller: v.deliller[a['id']] ?? const [],
+                            bekliyor: _arastirmaBekleyen.contains(a['id']),
                             islemde: _islemde.contains(a['id']),
                             hukum: (k) => _hukum(a, k),
+                            yenidenArastir: () async {
+                              await _arastir(a['id'] as String);
+                              _tazele();
+                            },
                           ),
                         ),
                       if (v.disarida.isNotEmpty) _disarida(v.disarida),
@@ -370,12 +460,21 @@ class _KarsitMasasiEkraniState extends ConsumerState<KarsitMasasiEkrani> {
 }
 
 class _AdayKarti extends StatefulWidget {
-  const _AdayKarti(
-      {required this.aday, required this.islemde, required this.hukum});
+  const _AdayKarti({
+    required this.aday,
+    required this.deliller,
+    required this.bekliyor,
+    required this.islemde,
+    required this.hukum,
+    required this.yenidenArastir,
+  });
 
   final Map<String, dynamic> aday;
+  final List<Map<String, dynamic>> deliller;
+  final bool bekliyor;
   final bool islemde;
   final ValueChanged<String> hukum;
+  final VoidCallback yenidenArastir;
 
   @override
   State<_AdayKarti> createState() => _AdayKartiState();
@@ -415,6 +514,80 @@ class _AdayKartiState extends State<_AdayKarti> {
             style: TextStyle(
                 fontSize: 11.5, fontWeight: FontWeight.w600, color: _metin)),
       );
+
+  Widget _arastirmaBolumu() {
+    final ar = widget.aday['arastirma'] as Map?;
+    final durum = ar?['durum'] as String?;
+    if (ar == null && !widget.bekliyor) return const SizedBox.shrink();
+    if (ar == null || durum == 'kosuyor') {
+      return Padding(
+        padding: const EdgeInsets.only(top: 12),
+        child: Row(children: [
+          const SizedBox(
+              width: 14,
+              height: 14,
+              child: CircularProgressIndicator(strokeWidth: 2)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+                ar == null
+                    ? 'Araştırma sırada; dinleyici birazdan alacak.'
+                    : 'Araştırılıyor: her iddia için kaynaklar aranıp okunuyor '
+                        '(birkaç dakika sürer).',
+                style: TextStyle(fontSize: 13, color: _soluk)),
+          ),
+        ]),
+      );
+    }
+    if (durum == 'hata') {
+      return Padding(
+        padding: const EdgeInsets.only(top: 12),
+        child: Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 10,
+          children: [
+            Text('Araştırma düştü: ${ar['hata'] ?? ''}',
+                style: const TextStyle(fontSize: 13, color: Color(0xFFC0392B))),
+            TextButton(
+                onPressed: widget.yenidenArastir,
+                child: const Text('Yeniden araştır')),
+          ],
+        ),
+      );
+    }
+    final genel = ar['genel'] as String?;
+    final renk = switch (genel) {
+      'carpitma_var' => const Color(0xFFC0392B),
+      'eksik' => const Color(0xFFB7791F),
+      'dogru' || 'kismen_dogru' => const Color(0xFF2F6B3A),
+      _ => _soluk,
+    };
+    return Padding(
+      padding: const EdgeInsets.only(top: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(children: [
+            Text('ARAŞTIRMA',
+                style: TextStyle(
+                    fontSize: 10.5,
+                    letterSpacing: 0.8,
+                    fontWeight: FontWeight.w700,
+                    color: _soluk)),
+            const SizedBox(width: 10),
+            Text(_genelAdi[genel] ?? 'Bitti',
+                style: TextStyle(
+                    fontSize: 14, fontWeight: FontWeight.w800, color: renk)),
+            const Spacer(),
+            TextButton(
+                onPressed: widget.yenidenArastir,
+                child: const Text('Yeniden araştır')),
+          ]),
+          for (final d in widget.deliller) _IddiaSatiri(satir: d, ac: _ac),
+        ],
+      ),
+    );
+  }
 
   Future<void> _ac(String? url) async {
     final u = Uri.tryParse(url ?? '');
@@ -540,6 +713,7 @@ class _AdayKartiState extends State<_AdayKarti> {
                   ),
                 ),
           ],
+          _arastirmaBolumu(),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
@@ -602,6 +776,117 @@ class _HukumDugmesi extends StatelessWidget {
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(7)),
       ),
       child: Text(ad, style: const TextStyle(fontWeight: FontWeight.w700)),
+    );
+  }
+}
+
+
+/// Araştırmacının tek iddia için hükmü, doğrusu ve delil zinciri.
+class _IddiaSatiri extends StatelessWidget {
+  const _IddiaSatiri({required this.satir, required this.ac});
+
+  final Map<String, dynamic> satir;
+  final Future<void> Function(String?) ac;
+
+  @override
+  Widget build(BuildContext context) {
+    final hukum = satir['hukum'] as String?;
+    final renk = _hukumRengi(hukum);
+    final deliller = List<Map<String, dynamic>>.from(
+        ((satir['deliller'] as List?) ?? const [])
+            .whereType<Map>()
+            .map((m) => Map<String, dynamic>.from(m)));
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+        decoration: BoxDecoration(
+          color: appIsDark ? Colors.white.withValues(alpha: 0.04) : const Color(0xFFF7F8F6),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                decoration: BoxDecoration(
+                  color: renk.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: Text(_hukumAdi[hukum] ?? hukum ?? '',
+                    style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w800,
+                        color: renk)),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(satir['iddia'] as String? ?? '',
+                    style: TextStyle(
+                        fontSize: 13.5, height: 1.4, color: _metin)),
+              ),
+            ]),
+            if ((satir['dogrusu'] as String?)?.isNotEmpty == true) ...[
+              const SizedBox(height: 6),
+              Text.rich(TextSpan(children: [
+                TextSpan(
+                    text: 'Doğrusu: ',
+                    style: TextStyle(fontWeight: FontWeight.w800, color: _metin)),
+                TextSpan(
+                    text: satir['dogrusu'] as String,
+                    style: TextStyle(color: _metin)),
+              ]), style: const TextStyle(fontSize: 13.5, height: 1.4)),
+            ],
+            if ((satir['gerekce'] as String?)?.isNotEmpty == true) ...[
+              const SizedBox(height: 4),
+              Text(satir['gerekce'] as String,
+                  style: TextStyle(fontSize: 12.5, height: 1.4, color: _soluk)),
+            ],
+            for (final d in deliller)
+              Padding(
+                padding: const EdgeInsets.only(top: 7),
+                child: InkWell(
+                  onTap: () => ac(d['url'] as String?),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                          [
+                            d['dogrulandi'] == true
+                                ? '✓ alıntı kaynakta'
+                                : '✗ alıntı bulunamadı',
+                            _kaynakAdi[d['tur']] ?? d['tur'] ?? '',
+                            d['kurum'] ?? '',
+                            if ((d['tarih'] as String?)?.isNotEmpty == true)
+                              d['tarih'],
+                          ].join(' · '),
+                          style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: d['dogrulandi'] == true
+                                  ? const Color(0xFF2F6B3A)
+                                  : const Color(0xFFC0392B))),
+                      Text('“${d['alinti'] ?? ''}”',
+                          style: TextStyle(
+                              fontSize: 12.5,
+                              height: 1.4,
+                              fontStyle: FontStyle.italic,
+                              color: _soluk)),
+                      Text(d['url'] as String? ?? '',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontSize: 11.5,
+                              color: Theme.of(context).colorScheme.primary)),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }
