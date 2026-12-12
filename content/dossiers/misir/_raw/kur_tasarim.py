@@ -50,6 +50,15 @@ T = {
       "bir işlemin kendi kendine tekrarı. Aynı tarla bölünüyor, bölünen parça "
       "yine bölünüyor; hücreler küçülüyor ve hiçbiri ötekine eşit değil. "
       "Dosyanın imzası bu — birimi ülke değil bir tarla, ve o tarla feddan."),
+  "serit_kanca": {
+    # Ana sayfa kartının tek rakamı. METİNDEN BİREBİR: tanıtım cümlesi ve
+    # metin_tr.md 2. paragraf (FAO AQUASTAT bağımlılık oranı). Yeni rakam
+    # üretilmez.
+    "rakam": "%96,9",
+    "rakam_en": "96.9%",
+    "etiket_tr": "tarım arazisini sulayan suyun ülke dışından gelen payı",
+    "etiket_en": "share of the water irrigating its farmland that originates outside the country",
+  },
   "tez_cumlesi": {
     "tr": ("Mısır toprağının %4,25'ini ekiyor ve ektiği yerin tamamı sulanıyor; "
            "suyunun %96,9'u ülke dışından geliyor. Bir tarım çalışanına 0,72 "

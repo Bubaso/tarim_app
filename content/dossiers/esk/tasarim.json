@@ -3,6 +3,12 @@
   "_amac": "Evrak görsel dilinin bu dosyadaki uygulaması. DossierTheme bu dosyadan üretilir.",
   "_kural": "Buradaki hiçbir kontrast sayısı elle yazılmadı. Hepsi _ortak/kontrast.py'nin ölçü fonksiyonuyla ÖLÇÜLDÜ ve bu dosya _raw/kur_tasarim.py'den üretildi; dogrula_tasarim.py her sayıyı yeniden ölçüp karşılaştırıyor.",
   "_uretec": "content/dossiers/esk/_raw/kur_tasarim.py",
+  "serit_kanca": {
+    "rakam": "%85",
+    "rakam_en": "85%",
+    "etiket_tr": "hammadde ve malzeme alımlarının dış alım payı, 2025",
+    "etiket_en": "share of imports in raw material and supply purchases, 2025"
+  },
   "tez_cumlesi": {
     "tr": "Piyasanın iki kapısı: arz fazlasında üreticiden alan, arz açığında ithal eden kurum.",
     "en": "The market's two doors: the institution that buys from producers in a glut and imports in a shortfall.",

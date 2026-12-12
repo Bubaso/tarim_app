@@ -102,6 +102,13 @@ class DossierSummary {
   /// "şimdi" olduğunu okurun ayırt etmesi gerekiyor.
   final bool isActive;
 
+  /// Ana sayfa kartının tek rakamı — dosyanın kendi metninden, kaynaklı.
+  ///
+  /// `theme.serit_kanca`dan okunuyor (tasarim.json ile aynı yerde; görünüm
+  /// değişmeden veritabanından geliyor). Yoksa kart tanıtım cümlesini
+  /// gösteriyor: eski dosyalar rakamsız da doğru çiziliyor.
+  final SeritKanca? kanca;
+
   const DossierSummary({
     required this.slug,
     required this.nameTr,
@@ -121,6 +128,7 @@ class DossierSummary {
     this.daysRemaining,
     this.sectionCount = 0,
     this.isActive = false,
+    this.kanca,
   });
 
   factory DossierSummary.fromJson(Map<String, dynamic> json) {
@@ -143,6 +151,7 @@ class DossierSummary {
       daysRemaining: _toInt(json['days_remaining']),
       sectionCount: _toInt(json['section_count']) ?? 0,
       isActive: json['is_active'] == true,
+      kanca: SeritKanca.fromJson((json['theme'] as Map?)?['serit_kanca']),
     );
   }
 
@@ -157,11 +166,22 @@ class DossierSummary {
   /// Dizi adı KODA GÖMÜLMÜYOR. Sabit yazıldığında kurum dosyası ana sayfada
   /// "ÜLKE DOSYASI" diye çıkıyordu — iki dizi aynı ekranı paylaştığı için
   /// etiketin de veriden gelmesi gerekiyor.
-  String seriEtiketi(bool isEn) {
-    final dizi = kurumDosyasi
-        ? (isEn ? 'INSTITUTION DOSSIER' : 'KURUM DOSYASI')
-        : (isEn ? 'COUNTRY DOSSIER' : 'ÜLKE DOSYASI');
-    return '$dizi · $editionLabel';
+  String seriEtiketi(bool isEn) => '${diziAdi(isEn)} · $editionLabel';
+
+  /// Yalnız dizi adı: "KURUM DOSYASI". Ana sayfa kartı sayı numarasını ayrı,
+  /// büyük çiziyor.
+  String diziAdi(bool isEn) => kurumDosyasi
+      ? (isEn ? 'INSTITUTION DOSSIER' : 'KURUM DOSYASI')
+      : (isEn ? 'COUNTRY DOSSIER' : 'ÜLKE DOSYASI');
+
+  /// Yayın penceresinin geçen kısmı, 0–1. Pencere bilinmiyorsa null.
+  double? get pencereIlerleme {
+    final b = startsAt, s = endsAt;
+    if (b == null || s == null) return null;
+    final toplam = s.difference(b).inSeconds;
+    if (toplam <= 0) return null;
+    final gecen = DateTime.now().toUtc().difference(b.toUtc()).inSeconds;
+    return (gecen / toplam).clamp(0.0, 1.0);
   }
 
   static int? _toInt(dynamic v) {
@@ -574,6 +594,40 @@ class DossierTakvim {
   String ad(bool isEn) => isEn && adEn.isNotEmpty ? adEn : adTr;
 
   /// Boş dönebilir — çağıran yeri boş teaser'ı HİÇ basmamalı.
-  String teaser(bool isEn) =>
-      isEn && teaserEn.isNotEmpty ? teaserEn : teaserTr;
+  String teaser(bool isEn) => isEn && teaserEn.isNotEmpty ? teaserEn : teaserTr;
+}
+
+/// Kartın tek rakamı ve ne olduğu: "%85" · "alımlarının dış alım payı, 2025".
+///
+/// Rakam dosyanın kendi metninden alınıyor; kaynağı metindeki cümlenin
+/// kaynağı. Burada yeni bir rakam üretilmiyor.
+class SeritKanca {
+  const SeritKanca({
+    required this.rakam,
+    this.rakamEn = '',
+    required this.etiketTr,
+    required this.etiketEn,
+  });
+
+  /// Türkçe yazımıyla: "%96,9". İngilizce sayfada [rakamEn] ("96.9%").
+  final String rakam;
+  final String rakamEn;
+  final String etiketTr;
+  final String etiketEn;
+
+  String etiket(bool isEn) => isEn && etiketEn.isNotEmpty ? etiketEn : etiketTr;
+  String rakamFor(bool isEn) => isEn && rakamEn.isNotEmpty ? rakamEn : rakam;
+
+  static SeritKanca? fromJson(dynamic j) {
+    if (j is! Map) return null;
+    final rakam = j['rakam']?.toString().trim() ?? '';
+    final tr = j['etiket_tr']?.toString().trim() ?? '';
+    if (rakam.isEmpty || tr.isEmpty) return null;
+    return SeritKanca(
+      rakam: rakam,
+      rakamEn: j['rakam_en']?.toString().trim() ?? '',
+      etiketTr: tr,
+      etiketEn: j['etiket_en']?.toString().trim() ?? '',
+    );
+  }
 }

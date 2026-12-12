@@ -51,6 +51,16 @@ d = {
                "dogrula_tasarim.py her sayıyı yeniden ölçüp karşılaştırıyor."),
     "_uretec": "content/dossiers/esk/_raw/kur_tasarim.py",
 
+    "serit_kanca": {
+        # Ana sayfa kartının tek rakamı. METİNDEN BİREBİR: metin_tr.md "Bu hacim
+        # kurumun hesaplarında da görülüyor" paragrafı (2025 faaliyet raporu,
+        # hammadde ve malzeme alımları). Yeni rakam üretilmez.
+        "rakam": "%85",
+        "rakam_en": "85%",
+        "etiket_tr": "hammadde ve malzeme alımlarının dış alım payı, 2025",
+        "etiket_en": "share of imports in raw material and supply purchases, 2025",
+    },
+
     "tez_cumlesi": {
         "tr": ("Piyasanın iki kapısı: arz fazlasında üreticiden alan, arz açığında ithal eden kurum."),
         # METNİN TANITIM CÜMLESİYLE BİREBİR (metin_tr.md ve metin_en.md başı). İlk

@@ -3,6 +3,12 @@
   "_amac": "Görsel kararlar. DossierTheme bu dosyadan üretilir; kodda serbest renk yazılmaz.",
   "_kural": "Bu dosyadaki hiçbir kontrast sayısı 'yaklaşık' değildir. Hepsi _raw/kontrast.py'den geliyor ve bu künye o betiğin çıktısından ÜRETİLDİ, elle yazılmadı. Palet değişirse betik yeniden koşar.",
   "_sureklilik": "Altı dosya, altı geometri: Hollanda dikey şeritler (polder), Rusya yatay bantlar (toprak profili), İspanya nokta ızgarası (dikilmiş zeytinlik), Avustralya ortogonal ızgara (kanal ağı), Irak düzensiz poligon ağı (tuz kabuğu), Mısır EŞİT OLMAYAN BÖLÜNME. İlk dördü insan yapımı DÜZEN, beşincisi düzen çekildiğinde kalan biçimdi. Altıncısı ikisi de değil: bir işlemin kendi kendine tekrarı. Aynı tarla bölünüyor, bölünen parça yine bölünüyor; hücreler küçülüyor ve hiçbiri ötekine eşit değil. Dosyanın imzası bu — birimi ülke değil bir tarla, ve o tarla feddan.",
+  "serit_kanca": {
+    "rakam": "%96,9",
+    "rakam_en": "96.9%",
+    "etiket_tr": "tarım arazisini sulayan suyun ülke dışından gelen payı",
+    "etiket_en": "share of the water irrigating its farmland that originates outside the country"
+  },
   "tez_cumlesi": {
     "tr": "Mısır toprağının %4,25'ini ekiyor ve ektiği yerin tamamı sulanıyor; suyunun %96,9'u ülke dışından geliyor. Bir tarım çalışanına 0,72 hektar — 1,71 feddan — düşüyor, Türkiye'de 7,89 hektar. Dünyanın en büyük buğday alıcısı aynı ülke, portakalda bizi 2,61 kat geçmiş durumda.",
     "en": "Egypt sows 4.25% of its land and every sown hectare is irrigated; 96.9% of its water originates outside the country. One agricultural worker has 0.72 hectares — 1.71 feddans — against 7.89 hectares in Türkiye. The world's largest wheat buyer is the same country, and in oranges it stands 2.61 times ahead of us.",

@@ -28,6 +28,7 @@ import '../home/data/models/news_article.dart';
 import '../home/presentation/widgets/portal_footer.dart';
 import '../home/presentation/widgets/portal_sections/turkey_news_grid.dart';
 import '../home/providers/home_providers.dart';
+import 'il_haritasi.dart';
 import 'iller.dart';
 import 'secili_il.dart';
 
@@ -264,63 +265,164 @@ class IlKarti extends ConsumerWidget {
     if (ozet == null || ozet.values.every((n) => n == 0)) {
       return const SizedBox.shrink();
     }
-    return _Davet();
+    return _Davet(sayilar: ozet);
   }
 }
 
-class _Davet extends StatelessWidget {
+/// İl seçilmemişken: harita + en çok haber gelen iller (13 Aralık 2026).
+///
+/// Eski kart bir yer tutucuydu ("İlini seç, oradan gelen haberler burada
+/// görünsün" + düğme). Şimdi seçimin kendisi kartta: haritadan il, ya da
+/// en çok haber gelen üç ilden biri, ya da tam liste.
+class _Davet extends ConsumerWidget {
+  const _Davet({required this.sayilar});
+  final Map<String, int> sayilar;
+
+  Future<void> _sec(WidgetRef ref, Il il) =>
+      ref.read(seciliIlProvider.notifier).sec((slug: il.slug, ad: il.ad));
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isEn = _en(context);
+    final mobil = _mobil(context);
+    final dolu = kIller.where((i) => (sayilar[i.slug] ?? 0) > 0).toList();
+    final enCok = [...dolu]
+      ..sort((a, b) => (sayilar[b.slug] ?? 0).compareTo(sayilar[a.slug] ?? 0));
+    final konum = ref.watch(activeLocationProvider).name;
+    final oneri = dolu.where((i) => i.ad == konum).firstOrNull;
+    final cipler = <Il>[
+      if (oneri != null) oneri,
+      ...enCok.where((i) => i != oneri).take(oneri != null ? 2 : 3),
+    ];
+
+    final metin = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(isEn ? 'LOCAL NEWS' : 'YEREL HABER',
+            style: GoogleFonts.inter(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 1.6,
+                color: _yesil)),
+        const SizedBox(height: 10),
+        Text(
+            isEn
+                ? 'Your province\'s news, at the top'
+                : 'İlinin haberleri en üstte',
+            style: GoogleFonts.sourceSerif4(
+                fontSize: mobil ? 26 : 30,
+                height: 1.12,
+                letterSpacing: -0.4,
+                color: _metin)),
+        const SizedBox(height: 10),
+        Text(
+            isEn
+                ? 'Pick a province on the map. Its latest stories will open '
+                    'this section. Published local news from ${dolu.length} provinces.'
+                : 'Haritadan ilini seç; son haberleri bu bölümün başına gelsin. '
+                    '${dolu.length} ilden yayımlanmış yerel haber var.',
+            style:
+                GoogleFonts.inter(fontSize: 15, height: 1.45, color: _soluk)),
+        const SizedBox(height: 18),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final il in cipler)
+              _Cip(
+                etiket: il == oneri
+                    ? (isEn ? '${il.ad} · your location' : '${il.ad} · konumun')
+                    : '${il.ad} · ${sayilar[il.slug]}',
+                ikon: il == oneri ? Icons.near_me_rounded : null,
+                dolu: true,
+                onTap: () => _sec(ref, il),
+              ),
+            _Cip(
+              etiket: isEn ? 'All provinces' : 'Tüm iller',
+              ikon: Icons.list_rounded,
+              dolu: false,
+              onTap: () => ilSeciciAc(context),
+            ),
+          ],
+        ),
+      ],
+    );
+
+    final harita = Container(
+      padding: EdgeInsets.all(mobil ? 12 : 18),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF3F5EE),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: IlHaritasi(sayilar: sayilar, onSec: (il) => _sec(ref, il)),
+    );
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(mobil ? 16 : 0, 4, mobil ? 16 : 0, 28),
+      child: Container(
+        padding: EdgeInsets.all(mobil ? 18 : 22),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: _metin.withValues(alpha: 0.10)),
+        ),
+        child: LayoutBuilder(builder: (context, kisit) {
+          if (kisit.maxWidth < 640) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [metin, const SizedBox(height: 18), harita],
+            );
+          }
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(flex: 5, child: metin),
+              const SizedBox(width: 28),
+              Expanded(flex: 7, child: harita),
+            ],
+          );
+        }),
+      ),
+    );
+  }
+}
+
+class _Cip extends StatelessWidget {
+  const _Cip({
+    required this.etiket,
+    required this.dolu,
+    required this.onTap,
+    this.ikon,
+  });
+  final String etiket;
+  final bool dolu;
+  final IconData? ikon;
+  final VoidCallback onTap;
+
   @override
   Widget build(BuildContext context) {
-    final isEn = _en(context);
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-          _mobil(context) ? 16 : 0, 4, _mobil(context) ? 16 : 0, 24),
-      child: Material(
-        color: _zemin,
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-            side: BorderSide(color: _cizgi)),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(14),
-          onTap: () => ilSeciciAc(context),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(children: [
-              const _IlRozeti(boy: 44),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(isEn ? 'News from your province' : 'İlinin haberleri',
-                        style: GoogleFonts.outfit(
-                            fontSize: 19,
-                            fontWeight: FontWeight.w800,
-                            color: _metin)),
-                    const SizedBox(height: 2),
-                    Text(
-                        isEn
-                            ? 'Pick a province to see its local news here.'
-                            : 'İlini seç, oradan gelen haberler burada görünsün.',
-                        style: GoogleFonts.inter(
-                            fontSize: 14, height: 1.35, color: _soluk)),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 10),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                decoration: BoxDecoration(
-                    color: _yesil, borderRadius: BorderRadius.circular(24)),
-                child: Text(isEn ? 'Choose' : 'İl seç',
-                    style: GoogleFonts.inter(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white)),
-              ),
-            ]),
-          ),
+    final renk = dolu ? const Color(0xFF2F4B2E) : _metin;
+    return Material(
+      color: dolu ? const Color(0xFFE8EFE3) : Colors.white,
+      shape: StadiumBorder(
+          side: dolu
+              ? BorderSide.none
+              : BorderSide(color: _metin.withValues(alpha: 0.22))),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            if (ikon != null) ...[
+              Icon(ikon, size: 16, color: renk),
+              const SizedBox(width: 6),
+            ],
+            Text(etiket,
+                style: GoogleFonts.inter(
+                    fontSize: 14, fontWeight: FontWeight.w600, color: renk)),
+          ]),
         ),
       ),
     );
@@ -370,51 +472,89 @@ class _IlKutusuState extends ConsumerState<_IlKutusu> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Başlık şeridi: ilin adı ve AÇIKÇA bir düğme olan "Değiştir".
+              // Başlık şeridi: küçük harita (il vurgulu), ilin adı ve AÇIKÇA
+              // bir düğme olan "Değiştir".
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: yan),
                 child: Container(
-                  padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+                  padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
                   decoration: BoxDecoration(
-                    color: _zemin,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: _cizgi),
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: _metin.withValues(alpha: 0.10)),
                   ),
                   child: Row(children: [
-                    const _IlRozeti(boy: 36),
-                    const SizedBox(width: 12),
+                    SizedBox(
+                      width: _mobil(context) ? 64 : 132,
+                      child: IlHaritasi(
+                        sayilar:
+                            ref.watch(ilOzetiProvider).valueOrNull ?? const {},
+                        secili: widget.il.slug,
+                        etkilesimli: false,
+                      ),
+                    ),
+                    const SizedBox(width: 16),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(widget.il.ad,
-                              style: GoogleFonts.outfit(
-                                  fontSize: 21,
-                                  fontWeight: FontWeight.w800,
-                                  color: _metin)),
-                          Text(
-                              bitti && liste.isEmpty
-                                  ? (isEn ? 'No new stories' : 'Yeni haber yok')
-                                  : (isEn ? 'Local news' : 'İl haberleri'),
+                          Text(isEn ? 'LOCAL NEWS' : 'İL HABERLERİ',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: GoogleFonts.inter(
-                                  fontSize: 13, color: _soluk)),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 1.6,
+                                  color: _yesil)),
+                          const SizedBox(height: 4),
+                          Text(widget.il.ad,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: GoogleFonts.sourceSerif4(
+                                  fontSize: _mobil(context) ? 26 : 30,
+                                  height: 1.1,
+                                  letterSpacing: -0.4,
+                                  color: _metin)),
+                          if (bitti && liste.isEmpty)
+                            Text(isEn ? 'No new stories' : 'Yeni haber yok',
+                                style: GoogleFonts.inter(
+                                    fontSize: 13, color: _soluk))
+                          else if (n != null)
+                            Text(isEn ? '$n stories' : '$n haber',
+                                style: GoogleFonts.inter(
+                                    fontSize: 13, color: _soluk)),
                         ],
                       ),
                     ),
-                    OutlinedButton.icon(
-                      onPressed: () => ilSeciciAc(context),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: _yesil,
-                        backgroundColor: Colors.white,
-                        side: const BorderSide(color: _yesil),
-                        shape: const StadiumBorder(),
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                    // Telefonda yalnız ikon: yazılı düğme il adını "Me…"ye
+                    // kadar kesiyordu (önizlemede görüldü). Anlamı ipucunda.
+                    if (_mobil(context))
+                      IconButton.outlined(
+                        onPressed: () => ilSeciciAc(context),
+                        tooltip: isEn ? 'Change province' : 'İli değiştir',
+                        style: IconButton.styleFrom(
+                          foregroundColor: _metin,
+                          side:
+                              BorderSide(color: _metin.withValues(alpha: 0.22)),
+                        ),
+                        icon: const Icon(Icons.swap_horiz_rounded, size: 20),
+                      )
+                    else
+                      OutlinedButton.icon(
+                        onPressed: () => ilSeciciAc(context),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: _metin,
+                          backgroundColor: Colors.white,
+                          side:
+                              BorderSide(color: _metin.withValues(alpha: 0.22)),
+                          shape: const StadiumBorder(),
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                        ),
+                        icon: const Icon(Icons.swap_horiz_rounded, size: 18),
+                        label: Text(isEn ? 'Change' : 'Değiştir',
+                            style:
+                                GoogleFonts.inter(fontWeight: FontWeight.w700)),
                       ),
-                      icon: const Icon(Icons.swap_horiz_rounded, size: 18),
-                      label: Text(isEn ? 'Change' : 'Değiştir',
-                          style:
-                              GoogleFonts.inter(fontWeight: FontWeight.w700)),
-                    ),
                   ]),
                 ),
               ),

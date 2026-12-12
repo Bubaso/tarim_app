@@ -1,29 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/responsive_breakpoints.dart';
 import '../../../../core/utils/fade_page_route.dart';
 import '../../data/models/country_dossier.dart';
-import '../../data/models/dossier_theme.dart';
 import '../../providers/dossier_providers.dart';
 import '../screens/country_dossier_screen.dart';
-import 'polder_motif.dart';
 
-/// Ana sayfanın künyesinin hemen üstündeki ülke dosyası şeridi.
+/// Ana sayfanın künyesinin hemen üstündeki dosya şeridi.
 ///
 /// **Neden [SectionContainer] kullanmıyor.** Ana sayfadaki her bölüm o kabuğu
 /// giyiyor: ince çizgi, ikon, Outfit başlık, "daha fazla". Dosya şeridi de
 /// onu giyseydi on ikinci bir kategori rafı gibi okunurdu — oysa anlatılan şey
-/// bir haber listesi değil, yirmi sekiz gün boyunca yerinde duran tek bir
-/// yapıt. Bu yüzden şerit kendi kartı; sayfadaki tek "nesne" o.
+/// bir haber listesi değil, iki hafta yerinde duran tek bir yapıt.
 ///
-/// **Neden sayfayı izliyor.** Dosya sayfası sistem tercihinden bağımsız,
-/// bilerek koyu. Şerit değil: o ana sayfanın içinde yaşıyor ve krem zeminde
-/// koyu bir palet yamalı durur. Ayrım Faz 0.5'te kontrast hesabıyla birlikte
-/// kuruldu — Hollanda'nın sodyum turuncusu koyu zeminde 9,10:1, beyaz üstünde
-/// 2,04:1 veriyor. Açık moddaki karşılıkları [DossierTheme.vurguFor] ve
-/// kardeşlerinden geliyor; burada hiçbir renk elde koyulaştırılmıyor.
+/// **Kart dosyanın KAPAĞI (13 Aralık 2026).** Önceki kart beyaz kutuda
+/// başlık + yarıda kesilen tanıtım paragrafı + "Dosyayı oku"ydu; kullanıcı
+/// "lise ödevi gibi, banal" dedi. Şimdi her kart dosyanın kendi kapak
+/// paletinde, iki modda da koyu: büyük sayı numarası, serif ad, dosyanın tek
+/// rakamı ([SeritKanca], dosyanın kendi kaynaklı metninden) ve yayın
+/// penceresinin geçen kısmı. Kapak paleti koyu zemin için seçildi
+/// ([DossierTheme.kapakTemasi]); burada hiçbir renk elde türetilmiyor,
+/// yalnız mürekkebin saydamlığı oynuyor.
+///
+/// Serif, ana sayfadaki Uzayda Tarım şeridinin kullandığı Source Serif 4'ün
+/// NORMAL kalınlığı: başka bir kalınlık ikinci bir yazı tipi dosyası indirirdi.
 class DossierStrip extends ConsumerWidget {
   const DossierStrip({
     super.key,
@@ -36,17 +39,15 @@ class DossierStrip extends ConsumerWidget {
   /// Şeritten sonraki boşluk — [KisaKisaSection] ile aynı kural.
   ///
   /// Boşluğu şeridin KENDİSİ yayıyor, yerleştiği liste değil. Yayında dosya
-  /// olmayan bir haftada şerit hiç çizilmiyor ve geriye tek piksel kalmıyor;
-  /// sayfa dosya hiç yokmuş gibi görünüyor.
+  /// olmayan bir haftada şerit hiç çizilmiyor ve geriye tek piksel kalmıyor.
   final double spacing;
 
-  /// İki kartın yan yana durabildiği en dar genişlik.
-  ///
-  /// Değer [ResponsiveBreakpoints.mobileMax] ile aynı: telefonda alt alta,
-  /// tablette ve masaüstünde yan yana. Kırılma noktası uygulamanın geri
-  /// kalanıyla aynı yerde olsun diye cihaz sınıfının eşiğine bağlandı;
-  /// şeride özel bir sayı seçmek, sayfada iki farklı kırılma anlamına gelirdi.
+  /// İki kartın yan yana durabildiği en dar genişlik — cihaz sınıfının eşiği.
   static const double _yanYanaEsigi = ResponsiveBreakpoints.mobileMax;
+
+  /// Tek kart bu genişliği aşınca yatay dizilir; dikey kapak 1160 px'te
+  /// boş bir tabela gibi kalırdı.
+  static const double _yatayEsigi = 820;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -56,50 +57,52 @@ class DossierStrip extends ConsumerWidget {
     final kurum = ref.watch(activeKurumDossierProvider).valueOrNull;
 
     // Yükleniyor, hata ve "yayında dosya yok" AYNI davranışa düşüyor: hiçbir
-    // şey çizme. İskelet kutu koymak burada yanlış olurdu — şerit sayfanın en
-    // altında ve yayında dosya olmadığı haftalarda iskelet, hiç gelmeyecek bir
-    // içeriğin sözünü verip sonra çöküyor. Sessizlik dürüst olan.
+    // şey çizme. İskelet kutu, hiç gelmeyecek bir içeriğin sözünü verirdi.
     if (ozet == null && kurum == null) return const SizedBox.shrink();
 
     final isEn = Localizations.localeOf(context).languageCode == 'en';
-    final kartlar = <Widget>[
-      if (ozet != null) _Kart(ozet: ozet, isDark: isDark, isEn: isEn),
-      if (kurum != null) _Kart(ozet: kurum, isDark: isDark, isEn: isEn),
-    ];
+    final dosyalar = [if (ozet != null) ozet, if (kurum != null) kurum];
 
     return Column(
       children: [
         Padding(
-          // 16, SectionContainer'ın yatay boşluğunun aynısı: şerit kabuğu
-          // kullanmasa da komşularıyla aynı hizada başlamalı.
+          // 16, SectionContainer'ın yatay boşluğunun aynısı.
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: LayoutBuilder(
             builder: (context, kisit) {
-              if (kartlar.length == 1) return kartlar.first;
+              if (dosyalar.length == 1) {
+                return _Kart(
+                  ozet: dosyalar.first,
+                  isEn: isEn,
+                  yatay: kisit.maxWidth >= _yatayEsigi,
+                  esit: false,
+                );
+              }
               if (kisit.maxWidth < _yanYanaEsigi) {
                 return Column(
                   children: [
-                    kartlar[0],
+                    _Kart(ozet: dosyalar[0], isEn: isEn, esit: false),
                     const SizedBox(height: 16),
-                    kartlar[1],
+                    _Kart(ozet: dosyalar[1], isEn: isEn, esit: false),
                   ],
                 );
               }
-              // Kartlar üstten hizalanıyor, eşit yükseklikte DEĞİL.
-              //
-              // IntrinsicHeight ile alt kenarları hizalamak denendi, çalışmıyor:
-              // kartın kendisi içinde bir LayoutBuilder taşıyor (iki sütuna
-              // geçme eşiği kartın kendi genişliğine bakıyor) ve LayoutBuilder
-              // intrinsic ölçü döndüremiyor. Tez cümleleri farklı uzunlukta
-              // olduğu için kartlar farklı boyda kalıyor; üstten hizalı iki
-              // kart, alttan hizalı ama içi boşluklu iki karttan iyi.
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(child: kartlar[0]),
-                  const SizedBox(width: 16),
-                  Expanded(child: kartlar[1]),
-                ],
+              // EŞİT YÜKSEKLİK. Eskiden kartın içinde bir LayoutBuilder vardı
+              // ve IntrinsicHeight onu ölçemiyordu; kartlar farklı boyda
+              // kalıyordu. Kartın içinde artık LayoutBuilder yok.
+              return IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                        child:
+                            _Kart(ozet: dosyalar[0], isEn: isEn, esit: true)),
+                    const SizedBox(width: 16),
+                    Expanded(
+                        child:
+                            _Kart(ozet: dosyalar[1], isEn: isEn, esit: true)),
+                  ],
+                ),
               );
             },
           ),
@@ -110,128 +113,123 @@ class DossierStrip extends ConsumerWidget {
   }
 }
 
-class _Kart extends StatelessWidget {
+/// Kapağın renkleri — yalnız [DossierTheme.kapakTemasi]'ndan.
+class _Renkler {
+  _Renkler(DossierSummary ozet)
+      : zemin = ozet.theme.kapakTemasi.zemin,
+        murekkep = ozet.theme.kapakTemasi.murekkep,
+        sessiz = ozet.theme.kapakTemasi.sessiz,
+        vurgu = ozet.theme.kapakTemasi.vurgu;
+
+  final Color zemin, murekkep, sessiz, vurgu;
+
+  /// Kılçizgi ve iz rengi: mürekkebin saydamı, zeminin üstünde.
+  Color get kil => murekkep.withValues(alpha: 0.14);
+}
+
+TextStyle _serif({required double boy, required Color renk, double? satir}) =>
+    GoogleFonts.sourceSerif4(
+      fontSize: boy,
+      height: satir,
+      fontWeight: FontWeight.w400,
+      letterSpacing: boy >= 40 ? boy * -0.02 : boy * -0.01,
+      color: renk,
+    );
+
+class _Kart extends StatefulWidget {
   const _Kart({
     required this.ozet,
-    required this.isDark,
     required this.isEn,
+    required this.esit,
+    this.yatay = false,
   });
 
   final DossierSummary ozet;
-  final bool isDark;
   final bool isEn;
 
-  /// Kart içinde başlık | tez cümlesi'nin yan yana geçtiği eşik.
-  ///
-  /// Bu bir EKRAN kırılım noktası DEĞİL — `LayoutBuilder`'ın verdiği KARTIN
-  /// KENDİ genişliği ölçülüyor (`ResponsiveBreakpoints.contentWide` ile
-  /// karıştırma). Şerit masaüstünde 1200'lük sütunun içinde tek dosyayla
-  /// ~1160, iki dosyayla ~576; tablette 24+16 boşluğun ardında farklı.
-  /// 820 pratikte "tek dosya, tam genişlik" durumunda iki sütunu açıyor.
-  static const double _ikiSutunEsigi = 820;
+  /// Kart bir eşit-yükseklik satırında mı: öyleyse alt satır kartın dibine
+  /// itiliyor (Spacer); değilse sabit boşluk — sınırsız yükseklikte Spacer
+  /// çizilemez.
+  final bool esit;
+
+  /// Tek dosya, geniş ekran: ad solda, rakam ortada, pencere sağda.
+  final bool yatay;
+
+  @override
+  State<_Kart> createState() => _KartState();
+}
+
+class _KartState extends State<_Kart> {
+  bool _ustte = false;
 
   @override
   Widget build(BuildContext context) {
-    final tema = ozet.theme;
+    final ozet = widget.ozet;
+    final r = _Renkler(ozet);
+    final hareketKapali =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final sure =
+        hareketKapali ? Duration.zero : const Duration(milliseconds: 220);
+    final mobil =
+        MediaQuery.of(context).size.width < ResponsiveBreakpoints.mobileMax;
 
-    // Açık modda karta hafif turuncu tint + turuncu çerçeve.
-    // tema.vurgu gerçek sodyum turuncusu — seritVurgu lacivert tonudur.
-    final zemin = isDark
-        ? tema.zemin
-        : Color.alphaBlend(
-            tema.vurgu.withValues(alpha: 0.06),
-            Colors.white,
+    final icerik = widget.yatay
+        ? _Yatay(ozet: ozet, isEn: widget.isEn, r: r, ustte: _ustte, sure: sure)
+        : _Dikey(
+            ozet: ozet,
+            isEn: widget.isEn,
+            r: r,
+            esit: widget.esit,
+            mobil: mobil,
+            ustte: _ustte,
+            sure: sure,
           );
-    final murekkep = isDark ? tema.murekkep : tema.seritMurekkep;
-    final vurgu = tema.vurguFor(koyuZemin: isDark);
-    // Açık modda ayrı bir "sessiz" rengi yok; şerit mürekkebi seyreltiliyor.
-    // #16222A krem üstünde 14,77:1 veriyor, %70'i ~6,5:1 — AA'nın rahat
-    // üstünde. Koyu modda temanın kendi sessiz'i zaten var.
-    final sessiz =
-        isDark ? tema.sessiz : tema.seritMurekkep.withValues(alpha: 0.70);
-    // Her iki modda da turuncu çerçeve:
-    // Koyu modda: sodyum turuncusu (#FF9E5E) %50 opaklıkta — zemin koyu,
-    //   border belirgin ama yanmıyor.
-    // Açık modda: seritVurgu (#AB4F16 koyu pas) %70 opaklıkta.
-    final kenar = isDark
-        ? tema.vurgu.withValues(alpha: 0.50)
-        : tema.seritVurgu.withValues(alpha: 0.70);
 
-    return _YeniVurgusu(
-      yeni: ozet.yeniMi,
-      vurgu: isDark ? tema.vurgu : tema.seritVurgu,
-      kenar: kenar,
-      child: Material(
-        color: zemin,
-        borderRadius: BorderRadius.circular(14),
-        // Motif bandı kartın kenarına kadar gidiyor; kırpılmazsa köşelerden
-        // taşar. Aynı kırpma mürekkep dalgasını da kartın içinde tutuyor.
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => pushScreen(
-            context,
-            CountryDossierScreen(slug: ozet.slug, tur: ozet.tur),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              PolderMotif(
-                tema: tema,
-                yukseklik: 44,
-                // Temanın motif rengi koyu sayfa için seçildi; beyaz üstünde
-                // %5 opaklıkta yok oluyor. Şeritte motif kendi mürekkebinden
-                // türetiliyor ki iki zeminde de aynı yoğunlukta okunsun.
-                renk: isDark ? tema.cizgiVurgu : tema.seritMurekkep,
-                opaklik: isDark ? tema.motifOpaklik : 0.18,
+    return MouseRegion(
+      onEnter: (_) => setState(() => _ustte = true),
+      onExit: (_) => setState(() => _ustte = false),
+      child: AnimatedSlide(
+        duration: sure,
+        curve: Curves.easeOutCubic,
+        // Üzerine gelince kart 3 px yükseliyor; komşusunu itmeden (boyama).
+        offset: Offset(0, _ustte ? -0.012 : 0),
+        child: _YeniVurgusu(
+          yeni: ozet.yeniMi,
+          vurgu: r.vurgu,
+          kenar: _ustte ? r.murekkep.withValues(alpha: 0.30) : r.kil,
+          child: Material(
+            color: r.zemin,
+            borderRadius: BorderRadius.circular(14),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () => pushScreen(
+                context,
+                CountryDossierScreen(slug: ozet.slug, tur: ozet.tur),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
-                child: LayoutBuilder(
-                  builder: (context, kisit) {
-                    final genis = kisit.maxWidth >= _ikiSutunEsigi;
-                    final baslik = _Baslik(
-                      ozet: ozet,
-                      isEn: isEn,
-                      murekkep: murekkep,
-                      vurgu: vurgu,
-                      sessiz: sessiz,
-                      genis: genis,
-                    );
-                    final govde = _Govde(
-                      ozet: ozet,
-                      isEn: isEn,
-                      murekkep: murekkep,
-                      vurgu: vurgu,
-                      sessiz: sessiz,
-                    );
-
-                    if (!genis) {
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          baslik,
-                          const SizedBox(height: 14),
-                          govde,
-                        ],
-                      );
-                    }
-
-                    return Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Sabit genişlik, Expanded değil: ülke adı kısa
-                        // ("Mısır") ya da uzun ("Yeni Zelanda") olabiliyor ve
-                        // esnek bir sol sütun tez cümlesinin başlangıç
-                        // hizasını ülkeden ülkeye kaydırırdı.
-                        SizedBox(width: 260, child: baslik),
-                        const SizedBox(width: 32),
-                        Expanded(child: govde),
-                      ],
-                    );
-                  },
-                ),
+              splashColor: r.vurgu.withValues(alpha: 0.10),
+              highlightColor: r.murekkep.withValues(alpha: 0.04),
+              child: Stack(
+                children: [
+                  // Sayı numarası: kapaktaki "· 08"in büyütülmüş, gölge hâli.
+                  // Kartın sağ üstünden taşıyor; kırpma Material'de.
+                  Positioned(
+                    top: mobil ? -14 : -22,
+                    right: mobil ? 10 : 14,
+                    child: AnimatedDefaultTextStyle(
+                      duration: sure,
+                      style: _serif(
+                        boy: mobil ? 104 : 132,
+                        satir: 1,
+                        renk:
+                            r.murekkep.withValues(alpha: _ustte ? 0.11 : 0.065),
+                      ),
+                      child: ExcludeSemantics(child: Text(ozet.editionLabel)),
+                    ),
+                  ),
+                  icerik,
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
@@ -239,110 +237,161 @@ class _Kart extends StatelessWidget {
   }
 }
 
-/// Seri etiketi + ülke adı + pencere rozeti.
-class _Baslik extends StatelessWidget {
-  const _Baslik({
-    required this.ozet,
-    required this.isEn,
-    required this.murekkep,
-    required this.vurgu,
-    required this.sessiz,
-    required this.genis,
-  });
-
+/// Dizi adı — kartın üst satırı. Sol çizgi YOK (vurguda sol çizgi kuralı).
+class _Dizi extends StatelessWidget {
+  const _Dizi({required this.ozet, required this.isEn, required this.r});
   final DossierSummary ozet;
   final bool isEn;
-  final Color murekkep;
-  final Color vurgu;
-  final Color sessiz;
-  final bool genis;
+  final _Renkler r;
+
+  @override
+  Widget build(BuildContext context) => Text(
+        ozet.diziAdi(isEn),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: AppTypography.meta(context, color: r.sessiz).copyWith(
+          fontSize: AppTypography.minLabelSize,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 1.6,
+        ),
+      );
+}
+
+/// Kartın tek rakamı ya da — rakamı olmayan eski dosyada — tanıtım cümlesi.
+class _Kanca extends StatelessWidget {
+  const _Kanca({
+    required this.ozet,
+    required this.isEn,
+    required this.r,
+    required this.mobil,
+  });
+  final DossierSummary ozet;
+  final bool isEn;
+  final _Renkler r;
+  final bool mobil;
 
   @override
   Widget build(BuildContext context) {
+    final k = ozet.kanca;
+    if (k == null) {
+      return Text(
+        ozet.thesis(isEn),
+        maxLines: 3,
+        overflow: TextOverflow.ellipsis,
+        style: _serif(boy: mobil ? 17 : 18, satir: 1.4, renk: r.murekkep)
+            .copyWith(fontStyle: FontStyle.italic),
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            // Kapaktaki seri çubuğunun küçültülmüş hâli — şeridi tıklandığında
-            // açılan sayfaya bağlayan görsel kanca.
-            Container(width: 3, height: 13, color: vurgu),
-            const SizedBox(width: 8),
-            // Flexible: etiket iki dilde de kısa ama ülke sayısı arttıkça
-            // sürüm numarası büyüyor ve 360 px'te satır dar.
-            Flexible(
-              child: Text(
-                ozet.seriEtiketi(isEn),
-                style: AppTypography.meta(context, color: sessiz).copyWith(
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.1,
-                  fontSize: AppTypography.minLabelSize,
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ],
+        Text(
+          k.rakamFor(isEn),
+          maxLines: 1,
+          style: _serif(boy: mobil ? 44 : 52, satir: 1, renk: r.vurgu),
         ),
         const SizedBox(height: 8),
         Text(
-          ozet.name(isEn),
-          style: AppTypography.headlineCard(context, color: murekkep)
-              .copyWith(fontSize: genis ? 30 : 26, height: 1.1),
+          k.etiket(isEn),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
+          style: AppTypography.meta(context, color: r.sessiz)
+              .copyWith(height: 1.4),
         ),
-        const SizedBox(height: 10),
-        _Rozet(ozet: ozet, isEn: isEn, vurgu: vurgu, sessiz: sessiz),
       ],
     );
   }
 }
 
-/// Tez cümlesi + okuma çağrısı.
-class _Govde extends StatelessWidget {
-  const _Govde({
+/// Pencere çubuğu + "20 bölüm · 11 gün kaldı" + "Dosyayı aç →".
+class _Alt extends StatelessWidget {
+  const _Alt({
     required this.ozet,
     required this.isEn,
-    required this.murekkep,
-    required this.vurgu,
-    required this.sessiz,
+    required this.r,
+    required this.ustte,
+    required this.sure,
   });
-
   final DossierSummary ozet;
   final bool isEn;
-  final Color murekkep;
-  final Color vurgu;
-  final Color sessiz;
+  final _Renkler r;
+  final bool ustte;
+  final Duration sure;
+
+  String? get _rozet {
+    final parcalar = <String>[
+      if (ozet.sectionCount > 0)
+        isEn ? '${ozet.sectionCount} sections' : '${ozet.sectionCount} bölüm',
+    ];
+    // Süresiz yayında ya da pencere dolmuşken sayaç yazılmıyor: "0 gün
+    // kaldı" hem yanlış hem okuru caydırır; dosya hâlâ orada.
+    final kalan = ozet.daysRemaining;
+    if (kalan != null && kalan > 0) {
+      parcalar.add(isEn
+          ? '$kalan ${kalan == 1 ? 'day' : 'days'} left'
+          : '$kalan gün kaldı');
+    }
+    return parcalar.isEmpty ? null : parcalar.join(' · ');
+  }
 
   @override
   Widget build(BuildContext context) {
+    final ilerleme = ozet.pencereIlerleme;
+    final rozet = _rozet;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          ozet.thesis(isEn),
-          style: AppTypography.deck(context, color: murekkep),
-          // Dört satır: tez cümleleri iki cümlelik ve 360 px'te dördü tam
-          // sığıyor. Kesilirse şeridin tek işi olan "neden okumalıyım"
-          // sorusunun cevabı yarıda kalır.
-          maxLines: 4,
-          overflow: TextOverflow.ellipsis,
-        ),
-        const SizedBox(height: 14),
-        Row(
-          children: [
-            Flexible(
-              child: Text(
-                isEn ? 'Read the dossier' : 'Dosyayı oku',
-                style: AppTypography.meta(context, color: vurgu)
-                    .copyWith(fontWeight: FontWeight.w700),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+        if (ilerleme != null) ...[
+          // Yayın penceresinin geçen kısmı. Anlamı yanındaki "N gün kaldı";
+          // çubuk tek başına bilgi taşımıyor (renk ve şekil tek taşıyıcı
+          // olmaz), o yüzden okuyucu için gizli.
+          ExcludeSemantics(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(2),
+              child: SizedBox(
+                height: 3,
+                child: Stack(
+                  children: [
+                    Positioned.fill(child: ColoredBox(color: r.kil)),
+                    FractionallySizedBox(
+                      widthFactor: ilerleme,
+                      heightFactor: 1,
+                      child: ColoredBox(color: r.vurgu),
+                    ),
+                  ],
+                ),
               ),
             ),
+          ),
+          const SizedBox(height: 12),
+        ],
+        Row(
+          children: [
+            Expanded(
+              child: rozet == null
+                  ? const SizedBox.shrink()
+                  : Text(
+                      rozet,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.meta(context, color: r.sessiz),
+                    ),
+            ),
+            const SizedBox(width: 12),
+            Text(
+              isEn ? 'Open the dossier' : 'Dosyayı aç',
+              style: AppTypography.meta(context, color: r.murekkep)
+                  .copyWith(fontWeight: FontWeight.w700),
+            ),
             const SizedBox(width: 6),
-            Icon(Icons.arrow_forward_rounded, size: 16, color: vurgu),
+            AnimatedSlide(
+              duration: sure,
+              curve: Curves.easeOutCubic,
+              offset: Offset(ustte ? 0.3 : 0, 0),
+              child:
+                  Icon(Icons.arrow_forward_rounded, size: 16, color: r.vurgu),
+            ),
           ],
         ),
       ],
@@ -350,48 +399,109 @@ class _Govde extends StatelessWidget {
   }
 }
 
-/// "13 bölüm · 21 gün kaldı".
-class _Rozet extends StatelessWidget {
-  const _Rozet({
+class _Dikey extends StatelessWidget {
+  const _Dikey({
     required this.ozet,
     required this.isEn,
-    required this.vurgu,
-    required this.sessiz,
+    required this.r,
+    required this.esit,
+    required this.mobil,
+    required this.ustte,
+    required this.sure,
   });
-
   final DossierSummary ozet;
   final bool isEn;
-  final Color vurgu;
-  final Color sessiz;
+  final _Renkler r;
+  final bool esit;
+  final bool mobil;
+  final bool ustte;
+  final Duration sure;
 
   @override
   Widget build(BuildContext context) {
-    final parcalar = <String>[];
+    return Padding(
+      padding: EdgeInsets.fromLTRB(mobil ? 20 : 24, 22, mobil ? 20 : 24, 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _Dizi(ozet: ozet, isEn: isEn, r: r),
+          const SizedBox(height: 10),
+          Padding(
+            // Ad, sağ üstteki sayı numarasının altına girmesin.
+            padding: EdgeInsets.only(right: mobil ? 84 : 110),
+            child: Text(
+              ozet.name(isEn),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style:
+                  _serif(boy: mobil ? 27 : 31, satir: 1.12, renk: r.murekkep),
+            ),
+          ),
+          SizedBox(height: mobil ? 22 : 28),
+          _Kanca(ozet: ozet, isEn: isEn, r: r, mobil: mobil),
+          if (esit) const Spacer() else const SizedBox(height: 4),
+          const SizedBox(height: 24),
+          _Alt(ozet: ozet, isEn: isEn, r: r, ustte: ustte, sure: sure),
+        ],
+      ),
+    );
+  }
+}
 
-    if (ozet.sectionCount > 0) {
-      parcalar.add(
-        isEn ? '${ozet.sectionCount} sections' : '${ozet.sectionCount} bölüm',
-      );
-    }
+class _Yatay extends StatelessWidget {
+  const _Yatay({
+    required this.ozet,
+    required this.isEn,
+    required this.r,
+    required this.ustte,
+    required this.sure,
+  });
+  final DossierSummary ozet;
+  final bool isEn;
+  final _Renkler r;
+  final bool ustte;
+  final Duration sure;
 
-    // Süresiz yayındaki bir dosyada (daysRemaining null) ya da penceresi
-    // dolmuşta sayaç yazılmıyor. "0 gün kaldı" hem yanlış hem de okuyucuyu
-    // açmaktan caydırır; oysa dosya hâlâ orada.
-    final kalan = ozet.daysRemaining;
-    if (kalan != null && kalan > 0) {
-      parcalar.add(
-        isEn
-            ? '$kalan ${kalan == 1 ? 'day' : 'days'} left'
-            : '$kalan gün kaldı',
-      );
-    }
-
-    if (parcalar.isEmpty) return const SizedBox.shrink();
-
-    return Text(
-      parcalar.join(' · '),
-      style: AppTypography.meta(context, color: sessiz),
-      maxLines: 2,
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(28, 26, 28, 22),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(
+                flex: 5,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _Dizi(ozet: ozet, isEn: isEn, r: r),
+                    const SizedBox(height: 10),
+                    Text(
+                      ozet.name(isEn),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: _serif(boy: 38, satir: 1.1, renk: r.murekkep),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 32),
+              Expanded(
+                flex: 4,
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 120),
+                  child: _Kanca(ozet: ozet, isEn: isEn, r: r, mobil: false),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 26),
+          _Alt(ozet: ozet, isEn: isEn, r: r, ustte: ustte, sure: sure),
+        ],
+      ),
     );
   }
 }
@@ -538,10 +648,10 @@ class _YeniVurgusuState extends State<_YeniVurgusu>
   /// Metin rengi zeminin parlaklığından hesaplanıyor; vurgu açık modda koyu
   /// pas, koyu modda sodyum turuncusu ve ikisinde sabit bir renk okunmazdı.
   Widget _koseRozeti(bool isEn) {
-    final yazi = ThemeData.estimateBrightnessForColor(widget.vurgu) ==
-            Brightness.dark
-        ? Colors.white
-        : const Color(0xFF14110D);
+    final yazi =
+        ThemeData.estimateBrightnessForColor(widget.vurgu) == Brightness.dark
+            ? Colors.white
+            : const Color(0xFF14110D);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(

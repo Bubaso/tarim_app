@@ -253,28 +253,31 @@ void main() {
     }
   }
 
-  testWidgets('vurgu rengi zemine göre değişiyor', (tester) async {
-    // Şeridin varlık sebebi olan kural. Hollanda'nın sodyum turuncusu
-    // (#FF9E5E) beyaz üstünde 2,04:1 veriyor — okunmuyor. Açık modda
-    // paletin koyulaştırılmış karşılığı (#AB4F16, 5,44:1) kullanılmalı.
-    // Bu test kırılırsa şerit erişilemez hâle gelmiş demektir.
+  testWidgets('kart iki modda da kapak paletinde', (tester) async {
+    // 13 Aralık 2026: kart dosyanın KAPAĞI — iki modda da koyu kapak
+    // zemini ve kapağın vurgusu. Kapak paleti koyu zemin için seçildi
+    // (sodyum turuncusu koyu zeminde 9,10:1); açık modda bile vurgu açık bir
+    // zemine düşmüyor. Bu test kırılırsa kart, vurgusu için seçilmemiş bir
+    // zemine geçmiş demektir.
     tester.view.physicalSize = const Size(500, 1200);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 
-    Future<Color?> okChizgisiRengi({required bool isDark}) async {
+    final kapak = ozet.theme.kapakTemasi;
+    for (final isDark in [false, true]) {
       await tester.pumpWidget(_sarmala(ozet, isDark: isDark, isEn: false));
       await _coz(tester);
-      return tester
-          .widget<Icon>(find.byIcon(Icons.arrow_forward_rounded))
-          .color;
+      expect(
+        tester.widget<Icon>(find.byIcon(Icons.arrow_forward_rounded)).color,
+        kapak.vurgu,
+      );
+      final zemin = tester
+          .widgetList<Material>(find.descendant(
+              of: find.byType(DossierStrip), matching: find.byType(Material)))
+          .map((m) => m.color)
+          .toList();
+      expect(zemin, contains(kapak.zemin));
     }
-
-    expect(await okChizgisiRengi(isDark: false), ozet.theme.seritVurgu);
-    expect(await okChizgisiRengi(isDark: true), ozet.theme.vurgu);
-    // Ve ikisi gerçekten farklı — tema tek renk döndürseydi test yeşil
-    // kalır ama hiçbir şey kanıtlamazdı.
-    expect(ozet.theme.seritVurgu, isNot(equals(ozet.theme.vurgu)));
   });
 
   testWidgets('geniş ekranda iki sütuna geçiyor', (tester) async {
@@ -331,6 +334,49 @@ void main() {
     }
   });
 
+  testWidgets('kartın rakamı varsa tanıtım cümlesinin yerini alıyor',
+      (tester) async {
+    // Rakam dosyanın kendi metninden (theme.serit_kanca). Türkçe sayfada
+    // Türkçe yazımı, İngilizce sayfada kendi yazımı; tez cümlesi çizilmiyor.
+    tester.view.physicalSize = const Size(500, 1200);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final rakamli = DossierSummary(
+      slug: ozet.slug,
+      nameTr: ozet.nameTr,
+      nameEn: ozet.nameEn,
+      iso3: ozet.iso3,
+      edition: ozet.edition,
+      thesisTr: ozet.thesisTr,
+      thesisEn: ozet.thesisEn,
+      theme: ozet.theme,
+      kanca: SeritKanca.fromJson(const {
+        'rakam': '%96,9',
+        'rakam_en': '96.9%',
+        'etiket_tr': 'suyun dışarıdan gelen payı',
+        'etiket_en': 'share of water from abroad',
+      }),
+    );
+
+    await tester.pumpWidget(_sarmala(rakamli, isDark: false, isEn: false));
+    await _coz(tester);
+    expect(find.text('%96,9'), findsOneWidget);
+    expect(find.text('suyun dışarıdan gelen payı'), findsOneWidget);
+    expect(find.text(ozet.thesisTr), findsNothing);
+
+    await tester.pumpWidget(_sarmala(rakamli, isDark: false, isEn: true));
+    await _coz(tester);
+    expect(find.text('96.9%'), findsOneWidget);
+    expect(find.text('share of water from abroad'), findsOneWidget);
+  });
+
+  test('eksik rakam kaydı karta düşmüyor', () {
+    expect(SeritKanca.fromJson(null), isNull);
+    expect(SeritKanca.fromJson(const {'rakam': '%5'}), isNull);
+    expect(SeritKanca.fromJson(const {'etiket_tr': 'x'}), isNull);
+  });
+
   testWidgets('İngilizce şeritte Türkçe metin kalmıyor', (tester) async {
     tester.view.physicalSize = const Size(500, 1200);
     tester.view.devicePixelRatio = 1.0;
@@ -339,8 +385,8 @@ void main() {
     await tester.pumpWidget(_sarmala(ozet, isDark: false, isEn: true));
     await _coz(tester);
 
-    expect(find.text('COUNTRY DOSSIER · 01'), findsOneWidget);
-    expect(find.text('Read the dossier'), findsOneWidget);
+    expect(find.text('COUNTRY DOSSIER'), findsOneWidget);
+    expect(find.text('Open the dossier'), findsOneWidget);
     expect(find.text('13 sections · 21 days left'), findsOneWidget);
     expect(find.textContaining('bölüm'), findsNothing);
     expect(find.textContaining('Dosyayı'), findsNothing);
