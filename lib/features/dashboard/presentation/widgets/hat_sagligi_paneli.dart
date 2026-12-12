@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/network/supabase_client.dart';
 import '../../../../core/theme/app_colors.dart';
+import 'eleme_denetimi_bolumu.dart';
 import 'red_gerekcesi.dart';
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -284,6 +285,9 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
             '${_tarih(denetim['pencere_sonu'], saat: false)}'
             '${_int(denetim['elle_bakilacak']) > 0 ? ' · ${denetim['elle_bakilacak']} olay elle bakılacak' : ''}'
             '${_int(denetim['kuyruk_toplam']) > 0 ? ' · taban ölçütle 30 günlük kopya ${_yuzde(_int(denetim['kuyruk_kopya']), _int(denetim['kuyruk_toplam']))}' : ''}'),
+      const SizedBox(height: 20),
+      // Faz 4 · 1. basamak: editörün günlük işi, bu yüzden ölçümlerin üstünde.
+      ElemeDenetimiBolumu(ornek: widget.ornek != null ? const [] : null),
       const SizedBox(height: 20),
       _baslik('Son koşu'),
       if (kosu == null)
