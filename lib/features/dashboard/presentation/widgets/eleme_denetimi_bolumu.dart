@@ -26,6 +26,7 @@ class ElemeDenetimiBolumu extends ConsumerStatefulWidget {
 /// Neden elendi: editörün okuyacağı dille.
 const elemeNedeni = <String, String>{
   'anahtar_kelime': 'Anahtar kelime süzgeci',
+  'konu_disi': 'Konu kapısı konu dışı dedi',
   'raf': 'Seçimde rafa kalktı',
   'tarim_disi': 'Hakem tarım dışı dedi',
   'kuru': 'Kuru kaynak',

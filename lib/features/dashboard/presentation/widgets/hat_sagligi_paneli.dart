@@ -26,6 +26,8 @@ const _asamalar = <String, String>{
   // Faz 2: il müdürlükleri gibi kuru kaynaklar kaydedilir, masaya açılmaz.
   'kuru': 'Kuru kaynak (masaya kapalı)',
   'anahtar_kelime': 'Anahtar kelime yok',
+  // Faz 4: anahtar kelime tutmayanı konu kapısı da konu dışı buldu (src/konu_kapisi.py).
+  'konu_disi': 'Konu dışı (konu kapısı)',
   'eski': 'Eski (besleme tarihi)',
   'eksik_alan': 'Eksik alan',
   'kabul': 'Yarıda kaldı',
