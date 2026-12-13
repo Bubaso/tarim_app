@@ -631,8 +631,15 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
                                 accent: accent,
                                 isEn: isEn,
                                 olcek: fontScale,
-                                kunye: grafikKunyesi(
-                                    article.figures, isEn)),
+                                // Grafiğin kendi kaynağı varsa o (karşıt
+                                // haberlerde grafik, haberin rakamlarından
+                                // farklı bir kaynağa dayanabiliyor).
+                                kunye: (displayChart['source'] is String &&
+                                        (displayChart['source'] as String)
+                                            .trim()
+                                            .isNotEmpty)
+                                    ? '${isEn ? 'Source' : 'Kaynak'}: ${displayChart['source']}'
+                                    : grafikKunyesi(article.figures, isEn)),
                             const SizedBox(height: 28),
                             if (govdeParcalari.length > 1)
                               govdeYaz(govdeParcalari[1]),

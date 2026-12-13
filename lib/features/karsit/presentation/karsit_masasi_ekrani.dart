@@ -1249,6 +1249,10 @@ class _AdayKartiState extends State<_AdayKarti> {
     // Taslak yazılırken depoya alınan kapak; yoksa (eski taslak) dış adres.
     final depo = g?['depo'] as Map?;
     final kaynakca = (t['kaynakca'] as List?) ?? const [];
+    // Grafik ve "Öne Çıkanlar": yayın adımı denetim.yayin_eki'den habere
+    // taşıyor (14 Ara 2026); önizleme de aynısını gösterir.
+    final ek = (t['denetim'] as Map?)?['yayin_eki'] as Map?;
+    final rakamlar = (t['rakamlar'] as List?) ?? const [];
     final haber = NewsArticle(
       // Taslağın kimliği: geçerli uuid, ama o kimlikte haber yok; sayfanın
       // kimlikle yaptığı sorgular (bağlı haber, künye) boş döner, 400 vermez.
@@ -1271,6 +1275,20 @@ class _AdayKartiState extends State<_AdayKarti> {
       topic: t['topic'] as String?,
       region: 'Türkiye',
       haberTuru: 'haber',
+      chartData: (ek?['chart_data'] as Map?)?.cast<String, dynamic>(),
+      keyTakeaways:
+          List<String>.from((ek?['key_takeaways'] as List?) ?? const []),
+      figures: [
+        for (final r in rakamlar)
+          if (r is Map && r['deger'] != null)
+            {
+              'label': r['etiket'],
+              'value': r['deger'],
+              'unit': r['birim'] ?? '',
+              'period': r['donem'] ?? '',
+              'source': r['kaynak'] ?? '',
+            },
+      ],
     );
     final kunye = HaberKunyesi.fromJson({
       'tur': 'haber',
