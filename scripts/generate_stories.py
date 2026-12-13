@@ -22,6 +22,7 @@ import os
 import re
 import struct
 import sys
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -118,14 +119,56 @@ FALLBACK_CATEGORY = ("Gündem", "Agenda")
 
 # ── Bağlantılar ──────────────────────────────────────────────────────────────
 
+class _ClaudeYaniti:
+    def __init__(self, text):
+        self.text = text
+
+
+class ClaudeModel:
+    """Gemini `GenerativeModel` ile aynı `generate_content(prompt).text`
+    arayüzü; SDK'sız, düz HTTP. (13 Ara 2026: Gemini ön ödemeli kredisi
+    bitti; haber hattı zaten Claude'da — TARIM_LLM_SAGLAYICI=claude.)"""
+
+    ADRES = "https://api.anthropic.com/v1/messages"
+
+    def __init__(self, anahtar, model):
+        self.anahtar = anahtar
+        self.model = model
+
+    def generate_content(self, prompt):
+        govde = json.dumps({
+            "model": self.model,
+            "max_tokens": 2000,
+            "messages": [{"role": "user", "content": prompt}],
+        }).encode("utf-8")
+        istek = urllib.request.Request(self.ADRES, data=govde, headers={
+            "x-api-key": self.anahtar,
+            "anthropic-version": "2023-06-01",
+            "content-type": "application/json",
+        })
+        try:
+            with urllib.request.urlopen(istek, timeout=120) as yanit:
+                veri = json.loads(yanit.read().decode("utf-8"))
+        except urllib.error.HTTPError as hata:
+            raise RuntimeError(
+                f"{hata.code} {hata.read().decode('utf-8', 'replace')[:300]}"
+            ) from hata
+        return _ClaudeYaniti("".join(
+            parca.get("text", "") for parca in veri.get("content", [])
+            if parca.get("type") == "text"))
+
+
+#: Model seçimi: ANTHROPIC_API_KEY varsa Claude, yoksa Gemini.
+#: `HIKAYE_MODEL_SAGLAYICI=gemini` ile Gemini'ye zorlanabilir.
+CLAUDE_HIKAYE_MODELI = os.environ.get("HIKAYE_CLAUDE_MODELI", "claude-sonnet-5-5")
+
+
 def build_clients():
-    """Supabase istemcisini ve Gemini modelini kurar.
+    """Supabase istemcisini ve modeli kurar.
 
     Önce ortam değişkenlerine bakar (sunucuda/CI'da böyle çalışır), yoksa
     geliştirici makinesindeki `tarim_ai_pipeline` kurulumuna düşer.
     """
-    import google.generativeai as genai
-
     url = os.environ.get("SUPABASE_URL")
     key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_KEY")
     gemini_key = os.environ.get("GEMINI_API_KEY")
@@ -145,10 +188,19 @@ def build_clients():
         supabase = supabase_client
         gemini_key = gemini_key or GEMINI_API_KEY
 
+    claude_key = os.environ.get("ANTHROPIC_API_KEY")
+    saglayici = os.environ.get("HIKAYE_MODEL_SAGLAYICI", "").lower()
+    if claude_key and saglayici != "gemini":
+        print(f"Model: Claude ({CLAUDE_HIKAYE_MODELI})")
+        return supabase, ClaudeModel(claude_key, CLAUDE_HIKAYE_MODELI)
+
     if not gemini_key:
-        raise SystemExit("GEMINI_API_KEY tanımlı değil.")
+        raise SystemExit("Ne ANTHROPIC_API_KEY ne GEMINI_API_KEY tanımlı.")
+
+    import google.generativeai as genai
 
     genai.configure(api_key=gemini_key)
+    print("Model: Gemini (gemini-2.5-flash)")
     return supabase, genai.GenerativeModel("gemini-2.5-flash")
 
 
@@ -348,6 +400,7 @@ class ModelErisilemez(RuntimeError):
 
 KALICI_MODEL_HATASI = (
     "402", "prepayment", "credits are depleted", "billing",
+    "credit balance is too low", "authentication_error", "invalid x-api-key",
     "api key not valid", "api_key_invalid", "permission_denied", "403",
     "401", "unauthenticated",
 )

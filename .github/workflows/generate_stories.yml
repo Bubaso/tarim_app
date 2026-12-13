@@ -7,7 +7,9 @@
 # Gerekli depo sırları (Settings → Secrets and variables → Actions):
 #   SUPABASE_URL                — projenin API adresi
 #   SUPABASE_SERVICE_ROLE_KEY   — portal_stories'e yazabilen anahtar
-#   GEMINI_API_KEY              — hikaye metinlerini üreten model anahtarı
+#   ANTHROPIC_API_KEY           — hikaye metinlerini üreten model (Claude);
+#                                 13 Ara 2026'dan beri birincil
+#   GEMINI_API_KEY              — yedek model; ANTHROPIC_API_KEY yoksa kullanılır
 name: Hikaye üretici
 
 on:
@@ -39,11 +41,15 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           missing=""
           [ -z "$SUPABASE_URL" ] && missing="$missing SUPABASE_URL"
           [ -z "$SUPABASE_SERVICE_ROLE_KEY" ] && missing="$missing SUPABASE_SERVICE_ROLE_KEY"
-          [ -z "$GEMINI_API_KEY" ] && missing="$missing GEMINI_API_KEY"
+          [ -z "$ANTHROPIC_API_KEY" ] && [ -z "$GEMINI_API_KEY" ] && missing="$missing ANTHROPIC_API_KEY"
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::warning::ANTHROPIC_API_KEY sırrı yok — yedek model Gemini kullanılacak."
+          fi
           if [ -n "$missing" ]; then
             echo "Eksik depo sırrı:$missing"
             exit 1
@@ -57,4 +63,5 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scripts/generate_stories.py
