@@ -18,6 +18,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/utils/turkce_metin.dart';
 import '../../../commodities/presentation/widgets/haber_fiyat_kartlari.dart';
 import '../widgets/govde_gorseli.dart';
+import '../widgets/govde_tablosu.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
@@ -402,6 +403,13 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
                               // Kapak görseli gövdede de geçiyorsa
                               // ÇİZİLMİYOR — aynı fotoğraf iki kez.
                               GovdeGorseli(kapakUrl: article.imageUrl),
+                              // `<table>` DEVRALINIYOR: flutter_html 3 tabloyu
+                              // kendisi çizmiyor (govde_tablosu.dart).
+                              GovdeTablosu(
+                                isDark: isDark,
+                                fontSize: AppTypography.bodyBaseFontSize(context) * fontScale,
+                                fontFamily: GoogleFonts.lora().fontFamily,
+                              ),
                             ],
                           );
 
