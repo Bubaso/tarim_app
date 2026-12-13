@@ -43,8 +43,19 @@ class IlgiliIstek {
 final ilgiliHaberlerProvider =
     FutureProvider.family<List<NewsArticle>, IlgiliIstek>((ref, istek) async {
   final depo = ref.watch(homeRepositoryProvider);
-  final adaylar = await depo.ilgiliAdaylar(istek.haber);
-  return ilgiliHaberleriSec(okunan: istek.haber, adaylar: adaylar);
+  final sonuc = await Future.wait([
+    depo.bagliHaberler(istek.haber),
+    depo.ilgiliAdaylar(istek.haber),
+  ]);
+  // Bağlı haberler (karşıt haber K4) puanlanmadan en başta.
+  final bagli = sonuc[0].take(6).toList();
+  final bagliKimlik = {for (final b in bagli) b.id};
+  final secilen = ilgiliHaberleriSec(
+    okunan: istek.haber,
+    adaylar: [for (final a in sonuc[1]) if (!bagliKimlik.contains(a.id)) a],
+    adet: 6 - bagli.length,
+  );
+  return [...bagli, ...secilen];
 });
 
 final initialReadArticlesProvider = FutureProvider<Set<String>>((ref) async {

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -30,7 +31,7 @@ const _alanlar = 'id,kanal,adres,instagram_adres,baslik,yayin_zamani,kategori,'
     'tarim,konu,editor_karari,arastirma,yazim';
 
 const _taslakAlanlari = 'id,aday_id,surum,kurgu,durum,baslik,spot,ozet,govde,'
-    'rakamlar,kaynakca,etiketler,topic,gorsel,bagli_haber,denetim,created_at';
+    'rakamlar,kaynakca,etiketler,topic,gorsel,bagli_haber,denetim,article_id,created_at';
 
 const _kurguAdi = <String, String>{
   'derinlestiren': 'Derinleştiren haber',
@@ -192,7 +193,10 @@ class _KarsitMasasiEkraniState extends ConsumerState<KarsitMasasiEkrani> {
         .from('karsit_adaylar')
         .select(_alanlar)
         .eq('masada', true)
-        .inFilter('durum', ['yeni', 'arastirmada', 'taslakta'])
+        // Yayımlanan kart iki gün masada kalır: editör yayındaki haberi
+        // buradan açabilsin.
+        .or('durum.in.(yeni,arastirmada,taslakta),'
+            'and(durum.eq.yayinlandi,updated_at.gte.${DateTime.now().toUtc().subtract(const Duration(days: 2)).toIso8601String()})')
         .order('suphe', ascending: false, nullsFirst: false)
         .order('onem', ascending: false, nullsFirst: false));
     final taramalar = List<Map<String, dynamic>>.from(await db
@@ -294,6 +298,35 @@ class _KarsitMasasiEkraniState extends ConsumerState<KarsitMasasiEkrani> {
       _tazele();
     } catch (e) {
       _bildir('Yazım başlatılamadı: $e');
+    }
+  }
+
+  /// Denetimden geçen taslağı yayımlar: görsel depoya, haber yayına,
+  /// seçilen mecralar sosyal kuyruğa (işi Python işçisi yapar).
+  Future<void> _yayimla(Map<String, dynamic> t, Set<String> sosyal) async {
+    try {
+      await ref.read(supabaseClientProvider).from('agent_jobs').insert({
+        'status': 'pending',
+        'job_type': 'karsit_yayinla',
+        'hedef': jsonEncode({'taslak': t['id'], 'sosyal': sosyal.toList()}),
+      });
+      _arastirmaBekleyen.add(t['aday_id'] as String);
+      _bildir('Yayımlama başladı.');
+      _tazele();
+    } catch (e) {
+      _bildir('Yayımlama başlatılamadı: $e');
+    }
+  }
+
+  Future<void> _reddet(Map<String, dynamic> t) async {
+    try {
+      await ref
+          .read(supabaseClientProvider)
+          .from('karsit_taslaklar')
+          .update({'durum': 'reddedildi'}).eq('id', t['id'] as String);
+      _tazele();
+    } catch (e) {
+      _bildir('Reddedilemedi: $e');
     }
   }
 
@@ -425,6 +458,9 @@ class _KarsitMasasiEkraniState extends ConsumerState<KarsitMasasiEkrani> {
                             bagliHaber: v.bagliHaberler[
                                 v.taslaklar[a['id']]?['bagli_haber']],
                             yenidenYaz: () => _yaz(a['id'] as String),
+                            yayimla: (sosyal) =>
+                                _yayimla(v.taslaklar[a['id']]!, sosyal),
+                            reddet: () => _reddet(v.taslaklar[a['id']]!),
                           ),
                         ),
                       if (v.disarida.isNotEmpty) _disarida(v.disarida),
@@ -579,6 +615,8 @@ class _AdayKarti extends StatefulWidget {
     required this.taslak,
     required this.bagliHaber,
     required this.yenidenYaz,
+    required this.yayimla,
+    required this.reddet,
   });
 
   final Map<String, dynamic> aday;
@@ -590,6 +628,8 @@ class _AdayKarti extends StatefulWidget {
   final Map<String, dynamic>? taslak;
   final Map<String, dynamic>? bagliHaber;
   final VoidCallback yenidenYaz;
+  final ValueChanged<Set<String>> yayimla;
+  final VoidCallback reddet;
 
   @override
   State<_AdayKarti> createState() => _AdayKartiState();
@@ -597,6 +637,7 @@ class _AdayKarti extends StatefulWidget {
 
 class _AdayKartiState extends State<_AdayKarti> {
   bool _acik = false;
+  Set<String>? _sosyal;
 
   Widget _puan(String ad, int? p, Color renk) => Row(
         mainAxisSize: MainAxisSize.min,
@@ -720,6 +761,7 @@ class _AdayKartiState extends State<_AdayKarti> {
         'konu' => 'konu taranıyor: birincil belge, rakamlar, taraflar, arşivimiz',
         'yazim' => 'haber yazılıyor ve denetleniyor',
         'gorsel' => 'kapak görseli seçiliyor',
+        'yayin' => 'yayımlanıyor: görsel depoya, çeviri, sosyal kuyruk',
         _ => 'hazırlanıyor',
       };
       return Padding(
@@ -743,7 +785,7 @@ class _AdayKartiState extends State<_AdayKarti> {
           crossAxisAlignment: WrapCrossAlignment.center,
           spacing: 10,
           children: [
-            Text('Yazım düştü: ${y['hata'] ?? ''}',
+            Text('${y['asama'] == 'yayin' ? 'Yayımlama' : 'Yazım'} düştü: ${y['hata'] ?? ''}',
                 style: const TextStyle(fontSize: 13, color: Color(0xFFC0392B))),
             TextButton(
                 onPressed: widget.yenidenYaz, child: const Text('Yeniden yaz')),
@@ -754,6 +796,11 @@ class _AdayKartiState extends State<_AdayKarti> {
     final t = widget.taslak;
     if (t == null) return const SizedBox.shrink();
     final gecti = t['durum'] == 'onayda';
+    final yayinda = t['durum'] == 'yayinlandi';
+    final reddedildi = t['durum'] == 'reddedildi';
+    // Veri kartı sosyalde başlıkla üst üste biner; varsayılanı kapalı.
+    final sosyal = _sosyal ??=
+        (t['gorsel'] as Map?)?['tur'] == 'veri_karti' ? <String>{} : {'instagram', 'facebook'};
     final sorunlar = ((t['denetim'] as Map?)?['sorunlar'] as List?) ?? const [];
     final rakamlar = (t['rakamlar'] as List?) ?? const [];
     final kaynakca = (t['kaynakca'] as List?) ?? const [];
@@ -780,16 +827,60 @@ class _AdayKartiState extends State<_AdayKarti> {
               children: [
                 _etiket('Kendi haberimiz · sürüm ${t['surum']}'),
                 _cip(_kurguAdi[t['kurgu']] ?? (t['kurgu'] ?? '').toString()),
-                Text(gecti ? 'Denetimden geçti' : 'Denetçi geri çevirdi (${sorunlar.length})',
+                Text(
+                    yayinda
+                        ? 'Yayında'
+                        : reddedildi
+                            ? 'Reddedildi'
+                            : gecti
+                                ? 'Denetimden geçti'
+                                : 'Denetçi geri çevirdi (${sorunlar.length})',
                     style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w800,
-                        color: gecti ? yesil : kehribar)),
-                TextButton(
-                    onPressed: widget.yenidenYaz,
-                    child: const Text('Yeniden yaz')),
+                        color: yayinda || gecti ? yesil : kehribar)),
+                if (yayinda && t['article_id'] != null)
+                  TextButton(
+                      onPressed: () =>
+                          _ac('https://tarimportali.net/haber/${t['article_id']}'),
+                      child: const Text('Haberi aç')),
+                if (!yayinda)
+                  TextButton(
+                      onPressed: widget.yenidenYaz,
+                      child: const Text('Yeniden yaz')),
               ],
             ),
+            if (gecti) ...[
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  for (final m in const ['instagram', 'facebook'])
+                    FilterChip(
+                      label: Text(m == 'instagram' ? 'Instagram' : 'Facebook',
+                          style: TextStyle(fontSize: 12.5, color: _metin)),
+                      selected: sosyal.contains(m),
+                      selectedColor: yesil.withValues(alpha: 0.14),
+                      backgroundColor: Colors.transparent,
+                      checkmarkColor: yesil,
+                      side: BorderSide(color: _cizgi),
+                      onSelected: (s) => setState(() {
+                        s ? sosyal.add(m) : sosyal.remove(m);
+                      }),
+                    ),
+                  FilledButton(
+                    style: FilledButton.styleFrom(backgroundColor: yesil),
+                    onPressed: widget.bekliyor ? null : () => widget.yayimla({...sosyal}),
+                    child: const Text('Yayımla'),
+                  ),
+                  TextButton(
+                      onPressed: widget.bekliyor ? null : widget.reddet,
+                      child: const Text('Reddet')),
+                ],
+              ),
+            ],
             if (sorunlar.isNotEmpty) ...[
               const SizedBox(height: 6),
               for (final s in sorunlar.take(10))

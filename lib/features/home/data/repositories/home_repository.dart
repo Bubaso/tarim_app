@@ -359,6 +359,38 @@ class HomeRepository {
     return toplanan.values.toList();
   }
 
+  /// Okunan haberin BAĞLI haberleri, iki yönde (karşıt haber K4).
+  ///
+  /// Konu bizde zaten haber olmuşsa yeni haber yazılıyor ve eskisine
+  /// bağlanıyor (`articles.bagli_haber`). Şerit bu haberleri puanlamadan en
+  /// başa koyuyor: yeni haberde eskisi, eski haberde yenisi. Bağı olmayan
+  /// haberde (neredeyse hepsi) yalnız tek bir RPC çağrısı; ikinci sorgu yok.
+  Future<List<NewsArticle>> bagliHaberler(NewsArticle okunan) async {
+    try {
+      final v = await _supabaseClient
+          .rpc('bagli_haberler', params: {'p_id': okunan.id})
+          .timeout(const Duration(seconds: 6));
+      final kimlikler = <String>[
+        for (final k in v as List)
+          if (k is String) k else if (k is Map) '${k.values.first}',
+      ];
+      if (kimlikler.isEmpty) return const [];
+      final veri = await _supabaseClient
+          .from('articles')
+          .select(_listeSutunlari)
+          .inFilter('id', kimlikler)
+          .eq('status', 'published')
+          .order('created_at', ascending: false)
+          .timeout(const Duration(seconds: 6));
+      return [
+        for (final m in veri as List) NewsArticle.fromJson(m as Map<String, dynamic>),
+      ];
+    } catch (e) {
+      if (kDebugMode) print('bagliHaberler hatası: $e');
+      return const [];
+    }
+  }
+
   /// Onay kuyruğu.
   ///
   /// **`handleError` KALDIRILDI.** Eski hâli dönüş değeri kullanılmayan bir
