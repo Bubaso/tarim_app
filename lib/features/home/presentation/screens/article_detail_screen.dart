@@ -42,6 +42,7 @@ import '../../../yapay_zeka/presentation/yz_haber_arka_plan.dart';
 import '../widgets/next_article_card.dart';
 // Künye ERTELİ pakette: ilk yükün JS payı dolu (deploy.sh, JS_TAVAN).
 import '../widgets/haber_kunyesi_karti.dart' deferred as kunye_paketi;
+import '../../data/models/haber_kunyesi.dart';
 import '../widgets/reading_progress_bar.dart';
 import '../../../../core/utils/string_extensions.dart';
 import '../../../../core/widgets/ana_sayfa_dugmesi.dart';
@@ -66,7 +67,17 @@ const Color _kSurfaceDark = Color(0xFF111721);
 class ArticleDetailScreen extends ConsumerStatefulWidget {
   final NewsArticle article;
 
-  const ArticleDetailScreen({super.key, required this.article});
+  /// Önizleme: yayımlanmamış haber (karşıt haber paneli). Okundu işareti,
+  /// okunma sayacı ve ölçüm olayı yazılmaz; künye [onizlemeKunyesi]'nden.
+  final bool onizleme;
+  final HaberKunyesi? onizlemeKunyesi;
+
+  const ArticleDetailScreen({
+    super.key,
+    required this.article,
+    this.onizleme = false,
+    this.onizlemeKunyesi,
+  });
 
   @override
   ConsumerState<ArticleDetailScreen> createState() => _ArticleDetailScreenState();
@@ -128,6 +139,7 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
 
     // Kaydırma gerektirmeyen kısa haberde hiç kaydırma olayı doğmaz; eşik
     // yalnızca bu zamanlayıcı sayesinde yeniden değerlendirilir.
+    if (widget.onizleme) return;
     _dwellTimer = Timer(_readDwell, _maybeCountRead);
 
     // "Gördüm" işareti sayaçtan AYRI ve açılışta konuyor. Okuyucu başlığa
@@ -141,7 +153,7 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
 
   /// Okuma eşiği aşıldıysa sayacı bir kez artırır.
   void _maybeCountRead() {
-    if (_viewCounted) return;
+    if (_viewCounted || widget.onizleme) return;
     if (_progress.value < _readThreshold) return;
     final openedAt = _openedAt;
     if (openedAt == null) return;
@@ -417,8 +429,6 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
 
     final hasSource = article.sourceName != null &&
         article.sourceName!.trim().isNotEmpty;
-    final hasSourceUrl = article.sourceUrl != null &&
-        article.sourceUrl!.trim().isNotEmpty;
 
     final bg     = isDark ? _kBgDark  : _kBgLight;
     final onBg   = isDark ? AppColors.creamBackground : AppColors.earthText;
@@ -641,9 +651,14 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
                           // ── Künye: kaynak ve aynı haberi verenler (Faz 3) ──
                           // Eski "Orijinal Kaynağa Git" düğmesinin yerinde;
                           // okurun haberi bitirdiği yer.
-                          if (hasSourceUrl) ...[
+                          // Kaynağı olmayan haber de künyeye gidiyor: kendi
+                          // araştırma haberimizin kaynakçası oradan geliyor
+                          // (karşıt haber K4). Künyesi boş olan kart kendini
+                          // gizliyor.
+                          ...[
                             const SizedBox(height: 40),
                             _KunyeYeri(
+                              onceden: widget.onizlemeKunyesi,
                               haberId: article.id,
                               kaynakAdi: article.sourceName,
                               kaynakUrl: article.sourceUrl,
@@ -1098,6 +1113,7 @@ class _KeywordsRow extends StatelessWidget {
 // ═══════════════════════════════════════════════════════════════════════════
 
 class _KunyeYeri extends StatefulWidget {
+  final HaberKunyesi? onceden;
   final String haberId;
   final String? kaynakAdi;
   final String? kaynakUrl;
@@ -1108,6 +1124,7 @@ class _KunyeYeri extends StatefulWidget {
   final Color subtle;
 
   const _KunyeYeri({
+    this.onceden,
     required this.haberId,
     required this.kaynakAdi,
     required this.kaynakUrl,
@@ -1146,6 +1163,7 @@ class _KunyeYeriState extends State<_KunyeYeri> {
           onBg: widget.onBg,
           subtle: widget.subtle,
           cizgi: AppColors.wheat,
+          onceden: widget.onceden,
         );
       },
     );

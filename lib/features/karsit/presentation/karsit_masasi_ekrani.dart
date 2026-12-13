@@ -7,6 +7,9 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/network/supabase_client.dart';
 import '../../../core/theme/app_dark_mode.dart';
+import '../../home/data/models/haber_kunyesi.dart';
+import '../../home/data/models/news_article.dart';
+import '../../home/presentation/screens/article_detail_screen.dart';
 import '../../home/providers/home_providers.dart';
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -68,23 +71,15 @@ const _sorunAdi = <String, String>{
   'taraf': 'Taraf seçimi',
 };
 
-/// Gövde HTML'i panel önizlemesi için bloklara: (ara başlık mı, metin).
-List<(bool, String)> _bloklar(String html) {
-  final cikti = <(bool, String)>[];
-  for (final m in RegExp(r'<(h2|h3|p|li)[^>]*>([\s\S]*?)</\1>').allMatches(html)) {
-    final metin = m
-        .group(2)!
-        .replaceAll(RegExp(r'<[^>]+>'), '')
-        .replaceAll('&amp;', '&')
-        .replaceAll('&quot;', '"')
-        .replaceAll('&#39;', "'")
-        .trim();
-    if (metin.isEmpty) continue;
-    final tag = m.group(1)!;
-    cikti.add((tag.startsWith('h'), tag == 'li' ? '• $metin' : metin));
-  }
-  return cikti;
-}
+/// Masa süzgecinin aşamaları, gösterim sırasıyla.
+const _asamaAdi = <String, String>{
+  'hazir': 'Yayıma hazır',
+  'geri': 'Düzeltme gerekli',
+  'calisiyor': 'Çalışıyor',
+  'karar': 'Karar bekliyor',
+  'yayinda': 'Yayında',
+  'diger': 'Diğer',
+};
 
 const _hukumAdi = <String, String>{
   'dogru': 'Doğru',
@@ -179,6 +174,27 @@ class _KarsitMasasiEkraniState extends ConsumerState<KarsitMasasiEkrani> {
   final Set<String> _islemde = <String>{};
   /// İşi açılmış ama henüz `arastirma` alanı dolmamış adaylar.
   final Set<String> _arastirmaBekleyen = <String>{};
+
+  /// Masanın süzgeci: 'hepsi' ya da [_asamaAdi] anahtarlarından biri.
+  String _suzgec = 'hepsi';
+
+  /// Kartın bulunduğu aşama: editörün sıradaki işi ne?
+  String _asama(Map<String, dynamic> a, Map<String, dynamic>? t) {
+    final ar = a['arastirma'] as Map?;
+    final y = a['yazim'] as Map?;
+    if (a['durum'] == 'yayinlandi' || t?['durum'] == 'yayinlandi') return 'yayinda';
+    if (_arastirmaBekleyen.contains(a['id']) ||
+        ar?['durum'] == 'kosuyor' ||
+        y?['durum'] == 'kosuyor') {
+      return 'calisiyor';
+    }
+    if (t?['durum'] == 'onayda') return 'hazir';
+    if (t?['durum'] == 'geri' || y?['durum'] == 'hata' || ar?['durum'] == 'hata') {
+      return 'geri';
+    }
+    if (a['editor_karari'] == null && ar == null) return 'karar';
+    return 'diger';
+  }
 
   @override
   void dispose() {
@@ -433,6 +449,7 @@ class _KarsitMasasiEkraniState extends ConsumerState<KarsitMasasiEkrani> {
                         child: Center(child: CircularProgressIndicator()),
                       )
                     else ...[
+                      if (v.masa.isNotEmpty) _suzgecSeridi(v),
                       if (v.masa.isEmpty)
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 30),
@@ -441,7 +458,7 @@ class _KarsitMasasiEkraniState extends ConsumerState<KarsitMasasiEkrani> {
                               'Instagram\'ın son 48 saatini okur.',
                               style: TextStyle(color: _soluk)),
                         ),
-                      for (final a in v.masa)
+                      for (final a in _sirala(v))
                         Padding(
                           padding: const EdgeInsets.only(bottom: 12),
                           child: _AdayKarti(
@@ -472,6 +489,55 @@ class _KarsitMasasiEkraniState extends ConsumerState<KarsitMasasiEkrani> {
           ],
         );
       },
+    );
+  }
+
+  /// Süzgece uyan kartlar, aşama sırasıyla (yayıma hazır olan en üstte).
+  List<Map<String, dynamic>> _sirala(_Veri v) {
+    final sira = _asamaAdi.keys.toList();
+    final l = [
+      for (final a in v.masa)
+        if (_suzgec == 'hepsi' || _asama(a, v.taslaklar[a['id']]) == _suzgec) a
+    ];
+    final konum = {for (final (i, a) in v.masa.indexed) a['id']: i};
+    l.sort((x, y) {
+      final f = sira.indexOf(_asama(x, v.taslaklar[x['id']])) -
+          sira.indexOf(_asama(y, v.taslaklar[y['id']]));
+      return f != 0 ? f : konum[x['id']]! - konum[y['id']]!;
+    });
+    return l;
+  }
+
+  Widget _suzgecSeridi(_Veri v) {
+    final sayi = <String, int>{};
+    for (final a in v.masa) {
+      final k = _asama(a, v.taslaklar[a['id']]);
+      sayi[k] = (sayi[k] ?? 0) + 1;
+    }
+    Widget cip(String k, String ad, int n) => ChoiceChip(
+          label: Text('$ad  $n',
+              style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: _suzgec == k ? FontWeight.w800 : FontWeight.w500,
+                  color: _metin)),
+          selected: _suzgec == k,
+          showCheckmark: false,
+          selectedColor: const Color(0xFF2F6B3A).withValues(alpha: 0.14),
+          backgroundColor: Colors.transparent,
+          side: BorderSide(color: _suzgec == k ? const Color(0xFF2F6B3A) : _cizgi),
+          onSelected: (_) => setState(() => _suzgec = k),
+        );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          cip('hepsi', 'Hepsi', v.masa.length),
+          for (final e in _asamaAdi.entries)
+            if ((sayi[e.key] ?? 0) > 0) cip(e.key, e.value, sayi[e.key]!),
+        ],
+      ),
     );
   }
 
@@ -637,6 +703,8 @@ class _AdayKarti extends StatefulWidget {
 
 class _AdayKartiState extends State<_AdayKarti> {
   bool _acik = false;
+  bool _sorunAcik = false;
+  bool _arastirmaAcik = false;
   Set<String>? _sosyal;
 
   Widget _puan(String ad, int? p, Color renk) => Row(
@@ -712,6 +780,7 @@ class _AdayKartiState extends State<_AdayKarti> {
       );
     }
     final genel = ar['genel'] as String?;
+    final katli = widget.taslak != null;
     final renk = switch (genel) {
       'carpitma_var' => const Color(0xFFC0392B),
       'eksik' => const Color(0xFFB7791F),
@@ -735,11 +804,21 @@ class _AdayKartiState extends State<_AdayKarti> {
                 style: TextStyle(
                     fontSize: 14, fontWeight: FontWeight.w800, color: renk)),
             const Spacer(),
-            TextButton(
-                onPressed: widget.yenidenArastir,
-                child: const Text('Yeniden araştır')),
+            // Haberimiz yazıldıktan sonra araştırma katlı durur: kart kısa
+            // kalsın, takip taslak şeridinden yapılsın.
+            if (katli)
+              TextButton(
+                  onPressed: () => setState(() => _arastirmaAcik = !_arastirmaAcik),
+                  child: Text(_arastirmaAcik
+                      ? 'İddiaları gizle'
+                      : 'İddialar ve deliller (${widget.deliller.length})')),
+            if (!katli || _arastirmaAcik)
+              TextButton(
+                  onPressed: widget.yenidenArastir,
+                  child: const Text('Yeniden araştır')),
           ]),
-          for (final d in widget.deliller) _IddiaSatiri(satir: d, ac: _ac),
+          if (!katli || _arastirmaAcik)
+            for (final d in widget.deliller) _IddiaSatiri(satir: d, ac: _ac),
         ],
       ),
     );
@@ -798,20 +877,27 @@ class _AdayKartiState extends State<_AdayKarti> {
     final gecti = t['durum'] == 'onayda';
     final yayinda = t['durum'] == 'yayinlandi';
     final reddedildi = t['durum'] == 'reddedildi';
+    final sorunlar = ((t['denetim'] as Map?)?['sorunlar'] as List?) ?? const [];
+    final gorsel = t['gorsel'] as Map?;
+    final depo = gorsel?['depo'] as Map?;
+    final kucukGorsel = (depo?['thumb_image_url'] ?? depo?['image_url'] ?? gorsel?['url']) as String?;
+    final bagli = widget.bagliHaber;
     // Veri kartı sosyalde başlıkla üst üste biner; varsayılanı kapalı.
     final sosyal = _sosyal ??=
-        (t['gorsel'] as Map?)?['tur'] == 'veri_karti' ? <String>{} : {'instagram', 'facebook'};
-    final sorunlar = ((t['denetim'] as Map?)?['sorunlar'] as List?) ?? const [];
-    final rakamlar = (t['rakamlar'] as List?) ?? const [];
-    final kaynakca = (t['kaynakca'] as List?) ?? const [];
-    final gorsel = t['gorsel'] as Map?;
-    final bagli = widget.bagliHaber;
+        gorsel?['tur'] == 'veri_karti' ? <String>{} : {'instagram', 'facebook'};
     const yesil = Color(0xFF2F6B3A);
     const kehribar = Color(0xFFB7791F);
+    final durumYazisi = yayinda
+        ? 'Yayında'
+        : reddedildi
+            ? 'Reddedildi'
+            : gecti
+                ? 'Denetimden geçti'
+                : 'Denetçi geri çevirdi (${sorunlar.length})';
     return Padding(
-      padding: const EdgeInsets.only(top: 16),
+      padding: const EdgeInsets.only(top: 14),
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: appIsDark ? Colors.white.withValues(alpha: 0.03) : const Color(0xFFF7F8F5),
           borderRadius: BorderRadius.circular(10),
@@ -820,43 +906,85 @@ class _AdayKartiState extends State<_AdayKarti> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: SizedBox(
+                    width: 128,
+                    height: 72,
+                    child: kucukGorsel != null
+                        ? Image.network(kucukGorsel,
+                            fit: BoxFit.cover,
+                            // Dış sitenin görseli CORS izni vermeyebilir;
+                            // <img> öğesi olarak çizilince izin gerekmez.
+                            webHtmlElementStrategy: WebHtmlElementStrategy.prefer,
+                            errorBuilder: (_, __, ___) => Container(color: _cizgi))
+                        : Container(
+                            color: const Color(0xFF1F2420),
+                            alignment: Alignment.center,
+                            child: const Text('VERİ\nKARTI',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w800,
+                                    color: Color(0xFF4C8C4A)))),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          _etiket('Kendi haberimiz · sürüm ${t['surum']}'),
+                          _cip(_kurguAdi[t['kurgu']] ?? (t['kurgu'] ?? '').toString()),
+                          Text(durumYazisi,
+                              style: TextStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: yayinda || gecti ? yesil : kehribar)),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      Text(t['baslik'] as String? ?? '',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontSize: 15,
+                              height: 1.3,
+                              fontWeight: FontWeight.w800,
+                              color: _metin)),
+                      if (bagli != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Text('Eski haberimize bağlanacak: ${bagli['title'] ?? ''}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontSize: 12, color: _soluk)),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
             Wrap(
-              spacing: 10,
+              spacing: 8,
               runSpacing: 6,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                _etiket('Kendi haberimiz · sürüm ${t['surum']}'),
-                _cip(_kurguAdi[t['kurgu']] ?? (t['kurgu'] ?? '').toString()),
-                Text(
-                    yayinda
-                        ? 'Yayında'
-                        : reddedildi
-                            ? 'Reddedildi'
-                            : gecti
-                                ? 'Denetimden geçti'
-                                : 'Denetçi geri çevirdi (${sorunlar.length})',
-                    style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                        color: yayinda || gecti ? yesil : kehribar)),
-                if (yayinda && t['article_id'] != null)
-                  TextButton(
-                      onPressed: () =>
-                          _ac('https://tarimportali.net/haber/${t['article_id']}'),
-                      child: const Text('Haberi aç')),
-                if (!yayinda)
-                  TextButton(
-                      onPressed: widget.yenidenYaz,
-                      child: const Text('Yeniden yaz')),
-              ],
-            ),
-            if (gecti) ...[
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                runSpacing: 6,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
+                OutlinedButton.icon(
+                  onPressed: () => _onizle(context, t),
+                  icon: const Icon(Icons.visibility_outlined, size: 16),
+                  label: const Text('Önizle'),
+                ),
+                if (gecti) ...[
                   for (final m in const ['instagram', 'facebook'])
                     FilterChip(
                       label: Text(m == 'instagram' ? 'Instagram' : 'Facebook',
@@ -879,10 +1007,25 @@ class _AdayKartiState extends State<_AdayKarti> {
                       onPressed: widget.bekliyor ? null : widget.reddet,
                       child: const Text('Reddet')),
                 ],
-              ),
-            ],
-            if (sorunlar.isNotEmpty) ...[
-              const SizedBox(height: 6),
+                if (yayinda && t['article_id'] != null)
+                  TextButton(
+                      onPressed: () =>
+                          _ac('https://tarimportali.net/haber/${t['article_id']}'),
+                      child: const Text('Haberi aç')),
+                if (!yayinda)
+                  TextButton(
+                      onPressed: widget.yenidenYaz,
+                      child: const Text('Yeniden yaz')),
+                if (sorunlar.isNotEmpty && !yayinda)
+                  TextButton(
+                      onPressed: () => setState(() => _sorunAcik = !_sorunAcik),
+                      child: Text(_sorunAcik
+                          ? 'Denetçi notlarını gizle'
+                          : 'Denetçi notları (${sorunlar.length})')),
+              ],
+            ),
+            if (_sorunAcik && sorunlar.isNotEmpty && !yayinda) ...[
+              const SizedBox(height: 4),
               for (final s in sorunlar.take(10))
                 Padding(
                   padding: const EdgeInsets.only(bottom: 4),
@@ -900,125 +1043,92 @@ class _AdayKartiState extends State<_AdayKarti> {
                   ]), style: TextStyle(fontSize: 12.5, color: _metin, height: 1.35)),
                 ),
             ],
-            if (t['baslik'] != null) ...[
-              const SizedBox(height: 10),
-              if (gorsel != null && gorsel['url'] != null)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: AspectRatio(
-                          aspectRatio: 16 / 9,
-                          // Dış sitenin görseli CORS izni vermeyebilir;
-                          // <img> öğesi olarak çizilince izin gerekmez.
-                          child: Image.network(gorsel['url'] as String,
-                              fit: BoxFit.cover,
-                              webHtmlElementStrategy: WebHtmlElementStrategy.prefer,
-                              errorBuilder: (_, __, ___) => Container(
-                                  color: _cizgi,
-                                  alignment: Alignment.center,
-                                  child: Text('Görsel açılamadı',
-                                      style: TextStyle(color: _soluk)))),
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                          [
-                            _gorselAdi[gorsel['tur']] ?? gorsel['tur'],
-                            if (gorsel['kredi'] != null) 'Görsel: ${gorsel['kredi']}',
-                            if (gorsel['altyazi'] != null) gorsel['altyazi'],
-                          ].join(' · '),
-                          style: TextStyle(fontSize: 11.5, color: _soluk)),
-                    ],
-                  ),
-                )
-              else if (gorsel != null)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Text(_gorselAdi[gorsel['tur']] ?? '',
-                      style: TextStyle(fontSize: 12, color: _soluk)),
-                ),
-              Text(t['baslik'] as String,
-                  style: TextStyle(
-                      fontSize: 19,
-                      height: 1.25,
-                      fontWeight: FontWeight.w800,
-                      color: _metin)),
-              if (t['spot'] != null) ...[
-                const SizedBox(height: 6),
-                Text(t['spot'] as String,
-                    style: TextStyle(
-                        fontSize: 14.5,
-                        height: 1.4,
-                        fontWeight: FontWeight.w600,
-                        color: _metin)),
-              ],
-              const SizedBox(height: 8),
-              for (final (araBaslik, metin) in _bloklar((t['govde'] ?? '') as String))
-                Padding(
-                  padding: EdgeInsets.only(top: araBaslik ? 8 : 0, bottom: 6),
-                  child: Text(metin,
-                      style: TextStyle(
-                          fontSize: araBaslik ? 15 : 14,
-                          height: 1.45,
-                          fontWeight: araBaslik ? FontWeight.w800 : FontWeight.w400,
-                          color: _metin)),
-                ),
-              if (rakamlar.isNotEmpty) ...[
-                const SizedBox(height: 8),
-                _etiket('Rakamlarla'),
-                const SizedBox(height: 4),
-                for (final r in rakamlar)
-                  Text(
-                      '${r['deger']} ${r['birim'] ?? ''} — ${r['etiket']}'
-                      '${(r['donem'] ?? '').toString().isEmpty ? '' : ' (${r['donem']})'}'
-                      ' · ${r['kaynak']}',
-                      style: TextStyle(fontSize: 13, color: _metin, height: 1.4)),
-              ],
-              if (kaynakca.isNotEmpty) ...[
-                const SizedBox(height: 10),
-                _etiket('Kaynakça'),
-                const SizedBox(height: 4),
-                for (final k in kaynakca)
-                  InkWell(
-                    onTap: () => _ac(k['url'] as String?),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 2),
-                      child: Text(
-                          [
-                            if (k['birincil'] == true) 'Birincil',
-                            k['ad'],
-                            if (k['tarih'] != null) k['tarih'],
-                            if (k['baslik'] != null) k['baslik'],
-                          ].join(' · '),
-                          style: TextStyle(
-                              fontSize: 12.5,
-                              color: _metin,
-                              decoration: TextDecoration.underline,
-                              decorationColor: _cizgi)),
-                    ),
-                  ),
-              ],
-              if (bagli != null) ...[
-                const SizedBox(height: 10),
-                _etiket('Bağlanacak haberimiz'),
-                InkWell(
-                  onTap: () => _ac('https://tarimportali.net/haber/${bagli['slug']}'),
-                  child: Text(bagli['title'] as String? ?? '',
-                      style: TextStyle(
-                          fontSize: 13,
-                          color: _metin,
-                          decoration: TextDecoration.underline)),
-                ),
-              ],
-            ],
           ],
         ),
       ),
     );
+  }
+
+  /// Haberimizi yayındaki haber sayfasının kendisiyle açar: aynı yerleşim,
+  /// aynı yazı, künyede kaynakça. Veritabanına hiçbir şey yazılmaz.
+  void _onizle(BuildContext context, Map<String, dynamic> t) {
+    final g = t['gorsel'] as Map?;
+    // Taslak yazılırken depoya alınan kapak; yoksa (eski taslak) dış adres.
+    final depo = g?['depo'] as Map?;
+    final kaynakca = (t['kaynakca'] as List?) ?? const [];
+    final haber = NewsArticle(
+      // Taslağın kimliği: geçerli uuid, ama o kimlikte haber yok; sayfanın
+      // kimlikle yaptığı sorgular (bağlı haber, künye) boş döner, 400 vermez.
+      id: t['id'] as String,
+      title: t['baslik'] as String? ?? '',
+      content: t['govde'] as String? ?? '',
+      summary: t['ozet'] as String?,
+      spot: t['spot'] as String?,
+      imageUrl: (depo?['image_url'] ?? g?['url']) as String?,
+      imageCredit: (depo?['image_credit'] ?? g?['kredi']) as String?,
+      thumbImageUrl: depo?['thumb_image_url'] as String?,
+      storyImageUrl: depo?['story_image_url'] as String?,
+      imageLqip: depo?['image_lqip'] as String?,
+      seoKeywords: List<String>.from((t['etiketler'] as List?) ?? const []),
+      sourceName: 'Tarım Portalı',
+      createdAt: DateTime.now(),
+      publishedAt: DateTime.now(),
+      status: 'published',
+      contentType: 'Haber',
+      topic: t['topic'] as String?,
+      region: 'Türkiye',
+      haberTuru: 'haber',
+    );
+    final kunye = HaberKunyesi.fromJson({
+      'tur': 'haber',
+      'digerleri': [
+        for (final k in kaynakca)
+          if (k is Map)
+            {
+              'ad': k['ad'],
+              'url': k['url'],
+              'baslik': k['baslik'],
+              'zaman': k['tarih'],
+              'saat_kesin': false,
+              'resmi': Uri.tryParse('${k['url']}')?.host.endsWith('.gov.tr') ?? false,
+              'birincil': k['birincil'] == true,
+            },
+      ],
+    });
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      fullscreenDialog: true,
+      builder: (ctx) => Material(
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              color: const Color(0xFF1F2420),
+              padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+              child: Row(children: [
+                Expanded(
+                  child: Text(
+                    'ÖNİZLEME · yayında değil · ${_kurguAdi[t['kurgu']] ?? ''}, sürüm ${t['surum']}'
+                    ' · kapak: ${_gorselAdi[g?['tur']] ?? '-'}'
+                    '${g?['tur'] == 'veri_karti' && depo == null ? ', yayımlanırken çizilecek' : ''}',
+                    style: const TextStyle(
+                        fontSize: 12.5, fontWeight: FontWeight.w700, color: Colors.white),
+                  ),
+                ),
+                TextButton.icon(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  icon: const Icon(Icons.close, size: 18, color: Colors.white),
+                  label: const Text('Kapat', style: TextStyle(color: Colors.white)),
+                ),
+              ]),
+            ),
+            Expanded(
+              child: ArticleDetailScreen(
+                  article: haber, onizleme: true, onizlemeKunyesi: kunye),
+            ),
+          ],
+        ),
+      ),
+    ));
   }
 
   Future<void> _ac(String? url) async {

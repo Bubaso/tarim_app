@@ -39,8 +39,10 @@ Widget kunyeKur({
   required Color onBg,
   required Color subtle,
   required Color cizgi,
+  HaberKunyesi? onceden,
 }) =>
     HaberKunyesiKarti(
+      onceden: onceden,
       haberId: haberId,
       kaynakAdi: kaynakAdi,
       kaynakUrl: kaynakUrl,
@@ -64,7 +66,11 @@ class HaberKunyesiKarti extends StatefulWidget {
     required this.onBg,
     required this.subtle,
     required this.cizgi,
+    this.onceden,
   });
+
+  /// Önizleme (karşıt haber paneli): künye veritabanına sorulmadan verilir.
+  final HaberKunyesi? onceden;
 
   final String haberId;
   final String? kaynakAdi;
@@ -90,7 +96,7 @@ class _HaberKunyesiKartiState extends State<HaberKunyesiKarti> {
   @override
   void initState() {
     super.initState();
-    _gelen = HaberKunyesiKarti._onbellek[widget.haberId];
+    _gelen = widget.onceden ?? HaberKunyesiKarti._onbellek[widget.haberId];
     if (_gelen == null) _sor();
   }
 
@@ -132,7 +138,11 @@ class _HaberKunyesiKartiState extends State<HaberKunyesiKarti> {
     );
     final ana = k.kaynak;
     final derleme = k.derleme && ana == null && k.digerleri.isNotEmpty;
-    if (ana == null && !derleme && k.duzeltmeler.isEmpty) {
+    // Kendi araştırma haberimiz (karşıt haber K4): ana kaynak yok, liste
+    // haberin kaynakçası (articles.kaynakca). Eskiden kart burada kendini
+    // gizliyordu; kaynakça sayfada hiç görünmezdi.
+    final arastirma = !derleme && ana == null && k.digerleri.isNotEmpty;
+    if (ana == null && !derleme && !arastirma && k.duzeltmeler.isEmpty) {
       return const SizedBox.shrink();
     }
     final isEn = widget.isEn;
@@ -185,12 +195,16 @@ class _HaberKunyesiKartiState extends State<HaberKunyesiKarti> {
           ),
           const SizedBox(height: 4),
           for (final d in k.digerleri) _otekiSatir(d),
+        ] else if (arastirma) ...[
+          Text(isEn ? 'SOURCES' : 'KAYNAKLAR', style: _etiket()),
+          const SizedBox(height: 4),
+          for (final d in k.digerleri) _otekiSatir(d),
         ] else if (ana != null) ...[
           Text(isEn ? 'SOURCE' : 'KAYNAK', style: _etiket()),
           const SizedBox(height: 10),
           _anaSatir(ana),
         ],
-        if (!derleme && k.digerleri.isNotEmpty) ...[
+        if (!derleme && !arastirma && k.digerleri.isNotEmpty) ...[
           const SizedBox(height: 26),
           Text(isEn ? 'ALSO REPORTED BY' : 'AYNI HABERİ VERENLER',
               style: _etiket()),
