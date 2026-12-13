@@ -572,7 +572,8 @@ class _KarsitMasasiEkraniState extends ConsumerState<KarsitMasasiEkrani> {
                           padding: const EdgeInsets.symmetric(vertical: 30),
                           child: Text(
                               'Masada aday yok. "Tara" anasayfayı ve '
-                              'Instagram\'ın son 48 saatini okur.',
+                              'Instagram\'ın son 24 saatini okur; daha önce '
+                              'görülen haber ve konular atlanır.',
                               style: TextStyle(color: _soluk)),
                         ),
                       for (final a in _sirala(v))
