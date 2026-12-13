@@ -34,10 +34,8 @@ import '../home/presentation/screens/category_articles_screen.dart';
 import '../home/presentation/widgets/category_nav_bar.dart';
 import '../home/presentation/widgets/font_size_control_bar.dart';
 import '../home/presentation/widgets/portal_footer.dart';
-import '../home/presentation/widgets/portal_sections/turkey_news_grid.dart';
 import '../home/providers/font_scale_provider.dart';
 import '../home/providers/home_providers.dart';
-import 'il_haritasi.dart';
 import 'iller.dart';
 import 'secili_il.dart';
 
@@ -246,7 +244,8 @@ class _IlSeciciState extends ConsumerState<_IlSecici> {
 // ─── Anasayfa: il kartı ──────────────────────────────────────────────────
 
 /// Türkiye bölümünün başı. İl seçilmemişse davet kartı; seçilmişse o ilin
-/// son iki haberi (fazlası "Tüm X haberleri"nde). Hiçbir ilde haber yoksa hiçbir şey çizilmez.
+/// son haberleri küçük satırlarla (telefonda iki, masaüstünde dört; fazlası
+/// "Tüm X haberleri"nde). Hiçbir ilde haber yoksa hiçbir şey çizilmez.
 class IlKarti extends ConsumerWidget {
   const IlKarti({super.key});
 
@@ -262,10 +261,10 @@ class IlKarti extends ConsumerWidget {
   }
 }
 
-/// İl seçilmemişken: harita + en çok haber gelen iller (13 Aralık 2026).
+/// İl seçilmemişken: başlık + en çok haber gelen iller (13 Aralık 2026).
 ///
 /// Eski kart bir yer tutucuydu ("İlini seç, oradan gelen haberler burada
-/// görünsün" + düğme). Şimdi seçimin kendisi kartta: haritadan il, ya da
+/// görünsün" + düğme). Şimdi seçimin kendisi kartta: konumdaki il, ya da
 /// en çok haber gelen üç ilden biri, ya da tam liste.
 class _Davet extends ConsumerWidget {
   const _Davet({required this.sayilar});
@@ -306,9 +305,8 @@ class _Davet extends ConsumerWidget {
       ),
     ];
 
-    // DAR EKRAN: HARİTA YOK (kullanıcı, 13 Ara 2026). Telefonda harita
-    // kartı ekranın yarısına uzatıyordu; 81 ili parmakla seçmek de zaten
-    // olmuyor. Telefonda kart iki satır: başlık ve yana kayan çipler.
+    // Kart iki satır: başlık ve yana kayan çipler. Harita telefonda kartı
+    // ekranın yarısına uzatıyordu (kullanıcı, 13 Ara 2026).
     // "Tüm iller" başlığın sağında: çip satırının sonunda ekran dışına
     // düşüyordu (önizlemede görüldü).
     Widget dar() => Column(
@@ -364,40 +362,9 @@ class _Davet extends ConsumerWidget {
           ],
         );
 
-    final metin = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(isEn ? 'LOCAL NEWS' : 'YEREL HABER',
-            style: GoogleFonts.inter(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.6,
-                color: _yesil)),
-        const SizedBox(height: 10),
-        Text(
-            isEn
-                ? 'Your province\'s news, at the top'
-                : 'İlinin haberleri en üstte',
-            style: GoogleFonts.sourceSerif4(
-                fontSize: 30,
-                height: 1.12,
-                letterSpacing: -0.4,
-                color: _metin)),
-        const SizedBox(height: 10),
-        Text(
-            isEn
-                ? 'Pick a province on the map. Its latest stories will open '
-                    'this section. Published local news from ${dolu.length} provinces.'
-                : 'Haritadan ilini seç; son haberleri bu bölümün başına gelsin. '
-                    '${dolu.length} ilden yayımlanmış yerel haber var.',
-            style:
-                GoogleFonts.inter(fontSize: 15, height: 1.45, color: _soluk)),
-        const SizedBox(height: 18),
-        Wrap(spacing: 8, runSpacing: 8, children: cipListesi),
-      ],
-    );
-
+    // HARİTA YOK (kullanıcı, 13 Ara 2026): "anasayfada harita işinden
+    // vazgeçelim. çok yer kaplıyor. şerit yeter haritasız." Masaüstünde de
+    // telefondaki iki satırlık şerit: başlık ve il çipleri.
     return Padding(
       padding: EdgeInsets.fromLTRB(mobil ? 16 : 0, 4, mobil ? 16 : 0, 24),
       child: Container(
@@ -406,33 +373,8 @@ class _Davet extends ConsumerWidget {
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: _metin.withValues(alpha: 0.10)),
         ),
-        child: LayoutBuilder(builder: (context, kisit) {
-          if (kisit.maxWidth < 640) {
-            return Padding(padding: const EdgeInsets.all(16), child: dar());
-          }
-          return Padding(
-            padding: const EdgeInsets.all(22),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Expanded(flex: 5, child: metin),
-                const SizedBox(width: 28),
-                Expanded(
-                  flex: 7,
-                  child: Container(
-                    padding: const EdgeInsets.all(18),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF3F5EE),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: IlHaritasi(
-                        sayilar: sayilar, onSec: (il) => _sec(ref, il)),
-                  ),
-                ),
-              ],
-            ),
-          );
-        }),
+        padding: const EdgeInsets.all(16),
+        child: dar(),
       ),
     );
   }
@@ -504,7 +446,7 @@ class _IlKutusuState extends ConsumerState<_IlKutusu> {
 
   void _cek() => _haberler = ref
       .read(homeRepositoryProvider)
-      .fetchIlHaberleri(widget.il.slug, limit: 2);
+      .fetchIlHaberleri(widget.il.slug, limit: 4);
 
   @override
   Widget build(BuildContext context) {
@@ -522,7 +464,7 @@ class _IlKutusuState extends ConsumerState<_IlKutusu> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Başlık şeridi: küçük harita (il vurgulu), ilin adı ve AÇIKÇA
+              // Başlık şeridi: ilin adı ve AÇIKÇA
               // bir düğme olan "Değiştir".
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: yan),
@@ -534,19 +476,7 @@ class _IlKutusuState extends ConsumerState<_IlKutusu> {
                     border: Border.all(color: _metin.withValues(alpha: 0.10)),
                   ),
                   child: Row(children: [
-                    // Telefonda küçük harita da yok (kullanıcı, 13 Ara 2026).
-                    if (!_mobil(context)) ...[
-                      SizedBox(
-                        width: 132,
-                        child: IlHaritasi(
-                          sayilar: ref.watch(ilOzetiProvider).valueOrNull ??
-                              const {},
-                          secili: widget.il.slug,
-                          etkilesimli: false,
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                    ],
+                    // Harita yok (kullanıcı, 13 Ara 2026).
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -622,8 +552,26 @@ class _IlKutusuState extends ConsumerState<_IlKutusu> {
                 )
               else if (liste.isNotEmpty) ...[
                 const SizedBox(height: 20),
-                // Kart DEĞİŞTİRİLMEDİ: Türkiye bölümünün kendi ızgarası.
-                TurkeyNewsGrid(articles: liste, isDark: false),
+                // KÜÇÜK SATIRLAR (kullanıcı, 13 Ara 2026): Türkiye ızgarasının
+                // büyük kartı telefonda ekranın üçte birini, masaüstünde
+                // yarısına yakınını kaplıyordu. İl sayfasındaki ızgara:
+                // telefonda küçük görselli satır, masaüstünde 4'lü küçük kart.
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: yan),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: KategoriIzgarasi(
+                      articles:
+                          _mobil(context) ? liste.take(2).toList() : liste,
+                      isDark: false,
+                      isMobile: _mobil(context),
+                      fontScale: ref.watch(fontScaleProvider),
+                      buyukKartsiz: true,
+                    ).satirlar()
+                      // Son satırın ardındaki boşluk/çizgi düğmeye yapışmasın.
+                      ..removeLast(),
+                  ),
+                ),
                 const SizedBox(height: 8),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: yan),

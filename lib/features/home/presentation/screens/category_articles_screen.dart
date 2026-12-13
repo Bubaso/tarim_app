@@ -460,6 +460,14 @@ class KategoriIzgarasi extends StatelessWidget {
             cards.add(Expanded(
                 child: _StdCard(article: articles[i + k], isDark: isDark, fontScale: fontScale)));
           }
+          // Büyük kartsızda eksik satır boş sütunla tamamlanıyor: iki haber
+          // kalınca kartlar satırın yarısına yayılıp büyümesin.
+          if (buyukKartsiz) {
+            for (int k = articles.length - i; k < 4; k++) {
+              cards.add(const SizedBox(width: 32));
+              cards.add(const Expanded(child: SizedBox.shrink()));
+            }
+          }
           rows.add(Row(
               crossAxisAlignment: CrossAxisAlignment.start, children: cards));
           i += 4;
@@ -491,6 +499,14 @@ class KategoriIzgarasi extends StatelessWidget {
             if (cards.isNotEmpty) cards.add(const SizedBox(width: 32));
             cards.add(Expanded(
                 child: _StdCard(article: articles[i + k], isDark: isDark, fontScale: fontScale)));
+          }
+          // Büyük kartsızda eksik satır boş sütunla tamamlanıyor: iki haber
+          // kalınca kartlar satırın yarısına yayılıp büyümesin.
+          if (buyukKartsiz) {
+            for (int k = articles.length - i; k < 3; k++) {
+              cards.add(const SizedBox(width: 32));
+              cards.add(const Expanded(child: SizedBox.shrink()));
+            }
           }
           rows.add(Row(
               crossAxisAlignment: CrossAxisAlignment.start, children: cards));
