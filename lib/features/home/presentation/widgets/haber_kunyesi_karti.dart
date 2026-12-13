@@ -93,6 +93,10 @@ class HaberKunyesiKarti extends StatefulWidget {
 class _HaberKunyesiKartiState extends State<HaberKunyesiKarti> {
   HaberKunyesi? _gelen;
 
+  /// Araştırma haberinin kaynakları açık mı (kullanıcı kararı, 14 Ara 2026:
+  /// ilk ikisi net, üçüncüsü solarak; "Daha fazla" hepsini açar).
+  bool _tumKaynaklar = false;
+
   @override
   void initState() {
     super.initState();
@@ -198,7 +202,36 @@ class _HaberKunyesiKartiState extends State<HaberKunyesiKarti> {
         ] else if (arastirma) ...[
           Text(isEn ? 'SOURCES' : 'KAYNAKLAR', style: _etiket()),
           const SizedBox(height: 4),
-          for (final d in k.digerleri) _otekiSatir(d),
+          if (_tumKaynaklar || k.digerleri.length <= 3)
+            for (final d in k.digerleri) _otekiSatir(d)
+          else ...[
+            // Üçüncü kaynak aşağı doğru solar: listenin devam ettiğini
+            // gösterir, okuru boğmaz.
+            ShaderMask(
+              blendMode: BlendMode.dstIn,
+              shaderCallback: (r) => const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Colors.black, Colors.black, Colors.transparent],
+                stops: [0, 0.6, 1],
+              ).createShader(r),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [for (final d in k.digerleri.take(3)) _otekiSatir(d)],
+              ),
+            ),
+            TextButton(
+              style: TextButton.styleFrom(padding: EdgeInsets.zero),
+              onPressed: () => setState(() => _tumKaynaklar = true),
+              child: Text(
+                isEn
+                    ? 'Show all sources (+${k.digerleri.length - 2})'
+                    : 'Daha fazla kaynak (+${k.digerleri.length - 2})',
+                style: GoogleFonts.inter(
+                    fontSize: 13, fontWeight: FontWeight.w700, color: widget.accent),
+              ),
+            ),
+          ],
         ] else if (ana != null) ...[
           Text(isEn ? 'SOURCE' : 'KAYNAK', style: _etiket()),
           const SizedBox(height: 10),

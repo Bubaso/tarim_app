@@ -6,6 +6,7 @@ import '../../../../core/network/supabase_client.dart';
 import '../../../../core/theme/app_colors.dart';
 import 'eleme_denetimi_bolumu.dart';
 import 'masa_ayari_bolumu.dart';
+import '../../../karsit/presentation/karsit_pano_satiri.dart';
 import 'red_gerekcesi.dart';
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -295,6 +296,11 @@ class _HatSagligiPaneliState extends ConsumerState<HatSagligiPaneli> {
       // Faz 4 · 4. basamak: masa puanı editörün kararıyla karşılaştırılır.
       MasaAyariBolumu(ornek: widget.ornek != null ? const {} : null),
       const SizedBox(height: 20),
+      // Karşıt haber K4: masanın özeti ve geçiş ölçütü (ayrı dosya).
+      if (widget.ornek == null) ...[
+        const KarsitPanoSatiri(),
+        const SizedBox(height: 20),
+      ],
       _baslik('Son koşu'),
       if (kosu == null)
         _not('Henüz koşu kaydı yok; ilk çekimden sonra dolacak.')

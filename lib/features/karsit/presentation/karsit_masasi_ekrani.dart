@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/network/supabase_client.dart';
 import '../../../core/theme/app_dark_mode.dart';
+import '../../dashboard/presentation/widgets/duzeltme_notu.dart' deferred as duzeltme_notu;
 import '../../home/data/models/haber_kunyesi.dart';
 import '../../home/data/models/news_article.dart';
 import '../../home/presentation/screens/article_detail_screen.dart';
@@ -262,6 +263,24 @@ class _KarsitMasasiEkraniState extends ConsumerState<KarsitMasasiEkrani> {
       for (final t in satirlar) {
         taslaklar.putIfAbsent(t['aday_id'] as String, () => t);
       }
+      // Yayındaki haberlerimize düşülmüş düzeltme notları (K4 ölçütü:
+      // ilk 10 yayın düzeltmesiz).
+      final yayinda = [
+        for (final t in taslaklar.values)
+          if (t['durum'] == 'yayinlandi' && t['article_id'] != null) t['article_id'] as String
+      ];
+      if (yayinda.isNotEmpty) {
+        final sayi = <String, int>{};
+        for (final d in await db
+            .from('haber_duzeltmeleri')
+            .select('article_id')
+            .inFilter('article_id', yayinda)) {
+          sayi[d['article_id'] as String] = (sayi[d['article_id']] ?? 0) + 1;
+        }
+        for (final t in taslaklar.values) {
+          t['_duzeltme'] = sayi[t['article_id']] ?? 0;
+        }
+      }
       final bagli = {
         for (final t in taslaklar.values)
           if (t['bagli_haber'] != null) t['bagli_haber'] as String
@@ -332,6 +351,63 @@ class _KarsitMasasiEkraniState extends ConsumerState<KarsitMasasiEkrani> {
     } catch (e) {
       _bildir('Yayımlama başlatılamadı: $e');
     }
+  }
+
+  /// Yayındaki karşıt haberimize tarihli düzeltme notu (Faz 3 düzeltme
+  /// akışı): künyede "Düzeltme" başlığıyla görünür.
+  Future<void> _duzelt(Map<String, dynamic> t) async {
+    final kutu = TextEditingController();
+    final aciklama = await showDialog<String>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, yenile) => AlertDialog(
+          title: const Text('Düzeltme notu'),
+          content: SizedBox(
+            width: 480,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                    'Not haberin künyesinde tarihle ve "Düzeltme" başlığıyla '
+                    'görünür. Metindeki yanlışın kendisini Gönderilen '
+                    'Makalelerim\'den düzeltin.',
+                    style: TextStyle(fontSize: 13, color: _soluk)),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: kutu,
+                  maxLines: 4,
+                  autofocus: true,
+                  onChanged: (_) => yenile(() {}),
+                  decoration: const InputDecoration(
+                      hintText: 'Örn. Haberde 13 bin ton yazan miktar 1.300 ton olarak düzeltildi.',
+                      border: OutlineInputBorder()),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Vazgeç')),
+            FilledButton(
+              onPressed: kutu.text.trim().length < 10
+                  ? null
+                  : () => Navigator.pop(ctx, kutu.text.trim()),
+              child: const Text('Notu yayımla'),
+            ),
+          ],
+        ),
+      ),
+    );
+    kutu.dispose();
+    if (aciklama == null) return;
+    await duzeltme_notu.loadLibrary();
+    final hata = await duzeltme_notu.duzeltmeKaydet(
+      haberId: t['article_id'] as String,
+      aciklama: aciklama,
+      cevir: ref.read(homeRepositoryProvider).translateTextToEnglish,
+    );
+    _bildir(hata == null ? 'Düzeltme notu yayımlandı.' : 'Not yazılamadı: $hata');
+    _tazele();
   }
 
   Future<void> _reddet(Map<String, dynamic> t) async {
@@ -478,6 +554,7 @@ class _KarsitMasasiEkraniState extends ConsumerState<KarsitMasasiEkrani> {
                             yayimla: (sosyal) =>
                                 _yayimla(v.taslaklar[a['id']]!, sosyal),
                             reddet: () => _reddet(v.taslaklar[a['id']]!),
+                            duzelt: () => _duzelt(v.taslaklar[a['id']]!),
                           ),
                         ),
                       if (v.disarida.isNotEmpty) _disarida(v.disarida),
@@ -683,6 +760,7 @@ class _AdayKarti extends StatefulWidget {
     required this.yenidenYaz,
     required this.yayimla,
     required this.reddet,
+    required this.duzelt,
   });
 
   final Map<String, dynamic> aday;
@@ -696,6 +774,7 @@ class _AdayKarti extends StatefulWidget {
   final VoidCallback yenidenYaz;
   final ValueChanged<Set<String>> yayimla;
   final VoidCallback reddet;
+  final VoidCallback duzelt;
 
   @override
   State<_AdayKarti> createState() => _AdayKartiState();
@@ -1007,11 +1086,17 @@ class _AdayKartiState extends State<_AdayKarti> {
                       onPressed: widget.bekliyor ? null : widget.reddet,
                       child: const Text('Reddet')),
                 ],
-                if (yayinda && t['article_id'] != null)
+                if (yayinda && t['article_id'] != null) ...[
                   TextButton(
                       onPressed: () =>
                           _ac('https://tarimportali.net/haber/${t['article_id']}'),
                       child: const Text('Haberi aç')),
+                  TextButton(
+                      onPressed: widget.duzelt,
+                      child: Text((t['_duzeltme'] as int? ?? 0) > 0
+                          ? 'Düzeltme notu (${t['_duzeltme']} yazıldı)'
+                          : 'Düzeltme notu')),
+                ],
                 if (!yayinda)
                   TextButton(
                       onPressed: widget.yenidenYaz,
