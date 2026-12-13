@@ -10,8 +10,11 @@
 //
 // Düzeltme (11 Ara 2026, önizleme sonrası): seçici bir metin bağlantısıydı,
 // "saklanmış gibi" duruyordu; artık bölümün başında belirgin bir kart. Listede
-// yalnız yayımlanmış haberi olan iller var. İl sayfası kategori ekranının
-// kopyası değil: kendi başlığı, geri düğmesi, küçük görselli sade liste.
+// yalnız yayımlanmış haberi olan iller var.
+//
+// Düzeltme (13 Ara 2026, kullanıcı): il sayfası KATEGORİ SAYFASININ DÜZENİNDE
+// (başlık, şerit, ızgara aynı) ve büyük kart yok: "portalın hiçbir yerinde
+// hiçbir zaman ekranın hepsini kaplayan haber kartı olmayacak."
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -21,12 +24,18 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/services/notification_service.dart';
 import '../../core/theme/app_colors.dart';
-import '../../core/utils/fade_page_route.dart';
 import '../../core/utils/pwa_helper.dart';
 import '../../core/utils/responsive_breakpoints.dart';
+import '../../core/theme/app_dark_mode.dart';
+import '../../core/utils/string_extensions.dart';
+import '../../core/widgets/ana_sayfa_dugmesi.dart';
 import '../home/data/models/news_article.dart';
+import '../home/presentation/screens/category_articles_screen.dart';
+import '../home/presentation/widgets/category_nav_bar.dart';
+import '../home/presentation/widgets/font_size_control_bar.dart';
 import '../home/presentation/widgets/portal_footer.dart';
 import '../home/presentation/widgets/portal_sections/turkey_news_grid.dart';
+import '../home/providers/font_scale_provider.dart';
 import '../home/providers/home_providers.dart';
 import 'il_haritasi.dart';
 import 'iller.dart';
@@ -58,22 +67,6 @@ String _sade(String s) {
 /// okuyor; oturum boyunca bir kez çekiliyor.
 final ilOzetiProvider = FutureProvider<Map<String, int>>(
     (ref) => ref.read(homeRepositoryProvider).ilOzeti());
-
-// ─── Ortak parçalar ──────────────────────────────────────────────────────
-
-class _IlRozeti extends StatelessWidget {
-  const _IlRozeti({this.boy = 40});
-  final double boy;
-
-  @override
-  Widget build(BuildContext context) => Container(
-        width: boy,
-        height: boy,
-        decoration: const BoxDecoration(color: _yesil, shape: BoxShape.circle),
-        child: Icon(Icons.location_on_rounded,
-            color: Colors.white, size: boy * 0.55),
-      );
-}
 
 // ─── Seçici ──────────────────────────────────────────────────────────────
 
@@ -734,77 +727,162 @@ class _IlSayfasiState extends ConsumerState<IlSayfasi> {
     final isEn = _en(context);
     final il = ilBul(widget.slug);
     final n = ref.watch(ilOzetiProvider).valueOrNull?[widget.slug];
+    final fontScale = ref.watch(fontScaleProvider);
+    final isDark = appIsDark;
+
+    // KATEGORİ SAYFASININ DÜZENİ (kullanıcı, 13 Ara 2026): aynı yapışık
+    // başlık, aynı kategori şeridi, aynı zemin, aynı kartlar. Fark yalnız
+    // büyük kartların olmaması: kategori sayfası telefonda ekran genişliğinde
+    // kare bir manşetle açılıyor; il sayfasında "ekranı kaplayan haber kartı"
+    // yasak. Bu yüzden manşet yok, ızgara `buyukKartsiz`.
+    final bgColor = isDark ? AppColors.darkGreen : const Color(0xFFF4F4F4);
+    final textColor = isDark ? AppColors.wheat : AppColors.earthText;
+    final dividerColor = isDark ? Colors.white12 : Colors.black12;
+    final isMobile =
+        MediaQuery.of(context).size.width < ResponsiveBreakpoints.contentWide;
+    final yan = isMobile ? 16.0 : 24.0;
+
+    final satirlar = _liste.isEmpty
+        ? const <Widget>[]
+        : KategoriIzgarasi(
+            articles: _liste,
+            isDark: isDark,
+            isMobile: isMobile,
+            fontScale: fontScale,
+            buyukKartsiz: true,
+          ).satirlar();
 
     return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        elevation: 0,
-        scrolledUnderElevation: 1,
-        leading: IconButton(
-          tooltip: isEn ? 'Back' : 'Geri',
-          icon: const Icon(Icons.arrow_back_rounded, color: _metin),
-          onPressed: () => popScreen(context),
-        ),
-        titleSpacing: 0,
-        title: Text(isEn ? 'Local news' : 'İl haberleri',
-            style: GoogleFonts.inter(
-                fontSize: 16, fontWeight: FontWeight.w700, color: _metin)),
-      ),
-      body: il == null
-          ? Center(
-              child: TextButton(
-                onPressed: () => GoRouter.of(context).go('/'),
-                child: Text(isEn
-                    ? 'Province not found · Home'
-                    : 'İl bulunamadı · Anasayfa'),
+      backgroundColor: bgColor,
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            backgroundColor: isDark ? const Color(0xFF0A0D10) : Colors.white,
+            elevation: 0,
+            pinned: true,
+            centerTitle: false,
+            iconTheme: IconThemeData(color: textColor),
+            leadingWidth: anaSayfaLeadingGenisligi(context),
+            leading: anaSayfaliLeading(context, renk: textColor),
+            title: Text(
+              (il?.ad ?? (isEn ? 'Province' : 'İl')).toTurkishUpperCase(),
+              style: GoogleFonts.inter(
+                color: textColor,
+                fontWeight: FontWeight.w900,
+                fontSize: 18,
+                letterSpacing: 2.0,
+              ),
+            ),
+            actions: [
+              FontSizeControlBar(isDark: isDark),
+              const SizedBox(width: 12),
+            ],
+            bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(41),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CategoryNavBar(isDark: isDark),
+                  Container(color: dividerColor, height: 1),
+                ],
+              ),
+            ),
+          ),
+          if (il == null)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.all(40),
+                child: Center(
+                  child: TextButton(
+                    onPressed: () => GoRouter.of(context).go('/'),
+                    child: Text(isEn
+                        ? 'Province not found · Home'
+                        : 'İl bulunamadı · Anasayfa'),
+                  ),
+                ),
               ),
             )
-          : CustomScrollView(
-              slivers: [
-                SliverToBoxAdapter(child: _ortala(_ust(il, n, isEn))),
-                if (_ilk)
-                  const SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.all(40),
-                      child: Center(child: CircularProgressIndicator()),
-                    ),
-                  )
-                else if (_liste.isEmpty)
-                  SliverToBoxAdapter(child: _ortala(_bos(il, isEn)))
-                else
-                  // Kartlar DEĞİŞTİRİLMEDİ: anasayfadaki Türkiye ızgarası,
-                  // altışar haberlik gruplar hâlinde.
-                  SliverList.builder(
-                    itemCount: (_liste.length + 5) ~/ 6,
-                    itemBuilder: (context, i) => _ortala(Padding(
-                      padding: EdgeInsets.fromLTRB(_mobil(context) ? 0 : 24,
-                          i == 0 ? 8 : 0, _mobil(context) ? 0 : 24, 40),
-                      child: TurkeyNewsGrid(
-                          articles: _liste.skip(i * 6).take(6).toList(),
-                          isDark: false),
-                    )),
-                  ),
-                if (!_ilk && (_dahaVar || _hata) && _liste.isNotEmpty)
-                  SliverToBoxAdapter(
-                    child: Center(
-                      child: Padding(
-                        padding: const EdgeInsets.only(bottom: 24),
-                        child: _yukleniyor
-                            ? const CircularProgressIndicator()
-                            : OutlinedButton(
-                                onPressed: _yukle,
-                                child: Text(_hata
-                                    ? (isEn ? 'Try again' : 'Tekrar dene')
-                                    : (isEn ? 'More' : 'Daha fazla')),
-                              ),
-                      ),
-                    ),
-                  ),
-                const SliverToBoxAdapter(child: PortalFooter(isDark: false)),
-              ],
+          else ...[
+            SliverToBoxAdapter(
+              child:
+                  _ortala(_ust(il, n, isEn, isMobile, textColor, dividerColor)),
             ),
+            // YÜKLENİYOR · HATA · BOŞ ayrı (kategori ekranındaki gibi).
+            if (_ilk)
+              const SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.all(40),
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+              )
+            else if (_liste.isEmpty && _hata)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(children: [
+                    Text(
+                        isEn
+                            ? 'Articles could not be loaded.'
+                            : 'Haberler yüklenemedi.',
+                        textAlign: TextAlign.center,
+                        style:
+                            GoogleFonts.inter(color: textColor, fontSize: 16)),
+                    const SizedBox(height: 12),
+                    TextButton(
+                      onPressed: _yukle,
+                      child: Text(isEn ? 'Try again' : 'Tekrar dene'),
+                    ),
+                  ]),
+                ),
+              )
+            else if (_liste.isEmpty)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.all(40),
+                  child: Text(
+                      isEn
+                          ? 'No stories from ${il.ad} yet.'
+                          : '${il.ad} için henüz yayımlanmış haber yok.',
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.inter(color: textColor, fontSize: 16)),
+                ),
+              )
+            else
+              SliverList.builder(
+                itemCount: satirlar.length,
+                itemBuilder: (context, i) => _ortala(Padding(
+                  padding: EdgeInsets.symmetric(horizontal: yan),
+                  child: satirlar[i],
+                )),
+              ),
+            if (!_ilk && (_dahaVar || _hata) && _liste.isNotEmpty)
+              SliverToBoxAdapter(
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+                    child: _yukleniyor
+                        ? const SizedBox(
+                            width: 24,
+                            height: 24,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : OutlinedButton(
+                            onPressed: _yukle,
+                            child: Text(
+                              _hata
+                                  ? (isEn ? 'Try again' : 'Tekrar dene')
+                                  : (isEn ? 'Load more' : 'Daha fazla yükle'),
+                              style: GoogleFonts.inter(
+                                  fontWeight: FontWeight.w600),
+                            ),
+                          ),
+                  ),
+                ),
+              ),
+          ],
+          SliverToBoxAdapter(child: PortalFooter(isDark: isDark)),
+        ],
+      ),
     );
   }
 
@@ -813,42 +891,45 @@ class _IlSayfasiState extends ConsumerState<IlSayfasi> {
             constraints: const BoxConstraints(maxWidth: 1200), child: c),
       );
 
-  Widget _ust(Il il, int? n, bool isEn) {
-    final yan = _mobil(context) ? 16.0 : 24.0;
+  /// Kategori ekranının "DİĞER HABERLER" çizgisiyle aynı bölüm başı; altında
+  /// haber sayısı, il değiştirme ve bildirim. Tek satırlık, kart değil.
+  Widget _ust(Il il, int? n, bool isEn, bool isMobile, Color textColor,
+      Color dividerColor) {
+    final yan = isMobile ? 16.0 : 24.0;
+    final soluk = textColor.withValues(alpha: 0.62);
     return Padding(
-      padding: EdgeInsets.fromLTRB(yan, 24, yan, 24),
+      padding:
+          EdgeInsets.fromLTRB(yan, isMobile ? 20 : 32, yan, isMobile ? 20 : 32),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(children: [
-            const _IlRozeti(boy: 48),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(il.ad,
-                      style: GoogleFonts.outfit(
-                          fontSize: 30,
-                          fontWeight: FontWeight.w900,
-                          height: 1.1,
-                          color: _metin)),
-                  const SizedBox(height: 2),
-                  Text(
-                      n == null
-                          ? (isEn ? 'Local news' : 'İl haberleri')
-                          : (isEn ? '$n stories' : '$n haber'),
-                      style: GoogleFonts.inter(fontSize: 15, color: _soluk)),
-                ],
+          Row(
+            children: [
+              Container(width: 24, height: 2, color: AppColors.primaryGreen),
+              const SizedBox(width: 16),
+              Text(
+                isEn ? 'LOCAL NEWS' : 'İL HABERLERİ',
+                style: GoogleFonts.inter(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 3,
+                  color: textColor,
+                ),
               ),
-            ),
-          ]),
-          const SizedBox(height: 16),
+              const SizedBox(width: 16),
+              Expanded(child: Container(height: 1, color: dividerColor)),
+            ],
+          ),
+          const SizedBox(height: 12),
           Wrap(
             spacing: 10,
-            runSpacing: 10,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              FilledButton.tonalIcon(
+              if (n != null)
+                Text(isEn ? '$n stories' : '$n haber',
+                    style: GoogleFonts.inter(fontSize: 14, color: soluk)),
+              OutlinedButton.icon(
                 onPressed: () => ilSeciciAc(context,
                     secildi: (yeni) => GoRouter.of(context)
                         .pushReplacement(ilSayfasiYolu(yeni.slug))),
@@ -862,23 +943,6 @@ class _IlSayfasiState extends ConsumerState<IlSayfasi> {
       ),
     );
   }
-
-  Widget _bos(Il il, bool isEn) => Container(
-        margin: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-        padding: const EdgeInsets.all(24),
-        decoration: BoxDecoration(
-            color: Colors.white, borderRadius: BorderRadius.circular(14)),
-        child: Column(children: [
-          Icon(Icons.article_outlined, size: 40, color: _soluk),
-          const SizedBox(height: 12),
-          Text(
-              isEn
-                  ? 'No stories from ${il.ad} yet.'
-                  : '${il.ad} için henüz yayımlanmış haber yok.',
-              textAlign: TextAlign.center,
-              style: GoogleFonts.inter(fontSize: 16, color: _metin)),
-        ]),
-      );
 }
 
 // ─── Bildirim düğmesi ────────────────────────────────────────────────────

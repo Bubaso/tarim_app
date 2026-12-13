@@ -353,12 +353,20 @@ class KategoriIzgarasi extends StatelessWidget {
   final bool isMobile;
   final double fontScale;
 
+  /// Büyük kartsız düzen (il sayfası, 13 Ara 2026). Kullanıcı: "portalın
+  /// hiçbir yerinde ekranın hepsini kaplayan haber kartı olmayacak." Kategori
+  /// ızgarasının KÜÇÜK kartları kalıyor: telefonda yalnız yan kart (küçük
+  /// görsel + başlık), masaüstünde 4'lü ve 3'lü standart kart satırları.
+  /// Varsayılan `false`: kategori sayfasının düzeni değişmiyor.
+  final bool buyukKartsiz;
+
   const KategoriIzgarasi(
       {super.key,
       required this.articles,
       required this.isDark,
       required this.isMobile,
-      this.fontScale = 1.0});
+      this.fontScale = 1.0,
+      this.buyukKartsiz = false});
 
   @override
   Widget build(BuildContext context) => Column(
@@ -387,7 +395,7 @@ class KategoriIzgarasi extends StatelessWidget {
     while (i < articles.length) {
       if (isMobile) {
         // Mobile pattern: alternate Large / SideBySide pair
-        if (blockIndex % 2 == 0) {
+        if (!buyukKartsiz && blockIndex % 2 == 0) {
           rows.add(
               _LargeCard(article: articles[i], isDark: isDark, isMobile: true, fontScale: fontScale));
           rows.add(const SizedBox(height: 32));
@@ -407,7 +415,8 @@ class KategoriIzgarasi extends StatelessWidget {
         }
       } else {
         // Desktop: 4-pattern rotation
-        final pattern = blockIndex % 4;
+        final pattern =
+            buyukKartsiz ? (blockIndex.isEven ? 1 : 3) : blockIndex % 4;
 
         if (pattern == 0) {
           // [LARGE(2) | COMPACT STACK(1)]  – 3 articles
@@ -489,7 +498,9 @@ class KategoriIzgarasi extends StatelessWidget {
         }
       }
 
-      rows.add(const SizedBox(height: 48));
+      // Büyük kartsız telefonda yan kartlar kesintisiz bir liste: araları
+      // yalnız ayırıcı çizgi.
+      if (!(isMobile && buyukKartsiz)) rows.add(const SizedBox(height: 48));
       blockIndex++;
     }
 
