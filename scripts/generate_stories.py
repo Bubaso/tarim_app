@@ -335,6 +335,25 @@ Haber Metni: {content}
 """
 
 
+# ── Model erişimi: SESSİZ DÜŞMESİN (13 Ara 2026) ───────────────────────────
+# Gemini ön ödemeli kredisi bitince her çağrı 402 döndü; hata haber başına
+# "atlanıyor" diye yutuldu, koşu YEŞİL bitti ve hikâye şeridi bir gün boyunca
+# boş kaldı — kimse fark etmedi. Artık:
+#   · kalıcı hata (kredi/fatura, anahtar, yetki) → koşu hemen KIRMIZI biter;
+#   · geçici hata (ör. 429, ağ) sayılır; o koşuda hiç hikâye çıkmadıysa
+#     ve model en az bir kez hata verdiyse koşu yine KIRMIZI biter.
+class ModelErisilemez(RuntimeError):
+    pass
+
+
+KALICI_MODEL_HATASI = (
+    "402", "prepayment", "credits are depleted", "billing",
+    "api key not valid", "api_key_invalid", "permission_denied", "403",
+    "401", "unauthenticated",
+)
+MODEL_HATASI = {"sayi": 0, "son": ""}
+
+
 def generate_story_for_article(model, article):
     """Haberden story verisi üretir; uygun değilse None döner."""
     content = article.get("content", "") or ""
@@ -352,6 +371,16 @@ def generate_story_for_article(model, article):
 
     try:
         response = model.generate_content(prompt)
+    except Exception as error:
+        metin = str(error)
+        if any(iz in metin.lower() for iz in KALICI_MODEL_HATASI):
+            raise ModelErisilemez(metin[:400]) from error
+        MODEL_HATASI["sayi"] += 1
+        MODEL_HATASI["son"] = metin[:300]
+        print(f"    ! Gemini hatası: {metin[:300]}")
+        return None
+
+    try:
         text = response.text.strip()
         if text.startswith("```json"):
             text = text[7:-3]
@@ -359,7 +388,7 @@ def generate_story_for_article(model, article):
             text = text[3:-3]
         data = json.loads(text.strip())
     except Exception as error:
-        print(f"    ! Gemini hatası veya ayrıştırma hatası: {error}")
+        print(f"    ! model çıktısı ayrıştırılamadı: {error}")
         return None
 
     if data.get("is_story_worthy") is not True:
@@ -615,7 +644,17 @@ def run_story_pipeline():
         added += 1
 
     print(f"\n=== TAMAMLANDI. Üretilen yeni hikaye: {added} ===")
+    if added == 0 and MODEL_HATASI["sayi"] > 0:
+        print(f"HATA: model {MODEL_HATASI['sayi']} kez hata verdi ve hiç hikâye "
+              f"üretilemedi. Son hata: {MODEL_HATASI['son']}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":
-    run_story_pipeline()
+    try:
+        run_story_pipeline()
+    except ModelErisilemez as hata:
+        print(f"\nHATA: model erişilemez — koşu durduruldu, hiçbir haber "
+              f"denenmedi.\n  {hata}\n"
+              "Gemini kredisi/faturası ya da GEMINI_API_KEY sırrı kontrol edilmeli.")
+        sys.exit(1)

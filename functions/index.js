@@ -3294,3 +3294,61 @@ export const sosyalKuyrukTetigi = onSchedule(
     }
   },
 );
+
+// ─── Hikâye üretici tetiği (13 Ara 2026) ────────────────────────────────────
+// `tarim_app` deposundaki "Hikaye üretici" iş akışının `schedule:` satırı
+// saat başı diyor, ama GitHub saatlik cron'u kısıyor: gerçekte günde 1-2 kez
+// koşuyordu (12 Ara 14:35, 13 Ara 06:29) ve şerit gün içinde boş kalıyordu.
+// Sosyal kuyruktaki çözümün aynısı: zamanı Cloud Scheduler tutuyor, iş
+// akışını `workflow_dispatch` ile çağırıyor. İş akışının kendi cron'u yedek
+// olarak duruyor; iki koşu çakışırsa iş akışındaki `concurrency` ikincisini
+// bekletiyor, hikâye tekrarını betiğin 7 günlük tekillik kontrolü önlüyor.
+const HIKAYE_DEPO = 'Bubaso/tarim_app';
+const HIKAYE_IS_AKISI = 'generate_stories.yml';
+
+export const hikayeUreticiTetigi = onSchedule(
+  {
+    schedule: '5 * * * *',
+    timeZone: 'Europe/Istanbul',
+    region: REGION,
+    secrets: ['GITHUB_ACTIONS_BELIRTECI'],
+  },
+  async () => {
+    const belirtec = process.env.GITHUB_ACTIONS_BELIRTECI;
+    if (!belirtec) {
+      console.error('hikayeUreticiTetigi: GITHUB_ACTIONS_BELIRTECI sırrı yok.');
+      return;
+    }
+    try {
+      const yanit = await fetch(
+        `https://api.github.com/repos/${HIKAYE_DEPO}/actions/workflows/` +
+          `${HIKAYE_IS_AKISI}/dispatches`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${belirtec}`,
+            Accept: 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28',
+            'Content-Type': 'application/json',
+            'User-Agent': 'tarim-portali-hikaye-tetigi',
+          },
+          body: JSON.stringify({ ref: 'main' }),
+        },
+      );
+      if (yanit.status === 204) {
+        console.log('hikayeUreticiTetigi: koşu tetiklendi.');
+        return;
+      }
+      // 404 yetkisiz belirteçte de dönüyor: belirteç yalnız hat deposuna
+      // tanımlıysa burası 404 verir — çözüm belirtece tarim_app deposunu
+      // "Actions: Read and write" ile eklemek.
+      console.error(
+        `hikayeUreticiTetigi: ${yanit.status} — ` +
+          `${(await yanit.text()).slice(0, 200)} ` +
+          `(belirtecin ${HIKAYE_DEPO} deposunda Actions yazma yetkisi var mı?)`,
+      );
+    } catch (hata) {
+      console.error('hikayeUreticiTetigi hatası:', hata);
+    }
+  },
+);
