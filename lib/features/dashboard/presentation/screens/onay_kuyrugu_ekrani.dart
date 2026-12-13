@@ -11,6 +11,7 @@ import '../../../../core/utils/fade_page_route.dart';
 import '../../../home/data/models/news_article.dart';
 import '../../../home/presentation/screens/article_detail_screen.dart';
 import '../../../home/providers/home_providers.dart';
+import '../../domain/masa_puani.dart';
 import '../../domain/yayin_denetimi.dart';
 import '../widgets/denetim_serisi.dart';
 import '../widgets/metin_duzenleyici.dart';
@@ -72,10 +73,11 @@ int? bayatlikGunu(NewsArticle a, {DateTime? simdi}) {
   return fark < 0 ? 0 : fark;
 }
 
-enum _Siralama { yeniOnce, eskiOnce, bayatOnce, skorOnce }
+enum _Siralama { puanOnce, yeniOnce, eskiOnce, bayatOnce, skorOnce }
 
 extension on _Siralama {
   String get etiket => switch (this) {
+        _Siralama.puanOnce => 'Masa puanı',
         _Siralama.yeniOnce => 'Hatta en yeni',
         _Siralama.eskiOnce => 'Hatta en eski',
         _Siralama.bayatOnce => 'En bayat kaynak',
@@ -98,7 +100,24 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
   /// Denetim şeridi açık mı (haber kimliğine göre).
   String? _acikDenetim;
 
-  _Siralama _siralama = _Siralama.yeniOnce;
+  // Faz 4 · 2. basamak: varsayılan sıra masa puanı.
+  _Siralama _siralama = _Siralama.puanOnce;
+
+  /// Masa puanları (masa_puanlari RPC), haber kimliğine göre.
+  Map<String, MasaPuani> _puanlar = const {};
+
+  Future<void> _puanlariOku() async {
+    try {
+      final v = await ref.read(supabaseClientProvider).rpc('masa_puanlari');
+      final m = <String, MasaPuani>{};
+      for (final r in v as List) {
+        final satir = Map<String, dynamic>.from(r as Map);
+        final p = MasaPuani.oku(satir);
+        if (p != null) m['${satir['article_id']}'] = p;
+      }
+      if (mounted) setState(() => _puanlar = m);
+    } catch (_) {}
+  }
 
   /// Olay masası (Faz 1) ayrı pakette; ilk kartla birlikte iner.
   Future<void>? _masaPaketi;
@@ -126,6 +145,7 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
   void initState() {
     super.initState();
     _bekletilenleriOku();
+    _puanlariOku();
   }
 
   Widget _masa(Widget Function() kur) {
@@ -162,6 +182,12 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
     }).toList();
 
     switch (_siralama) {
+      case _Siralama.puanOnce:
+        // Puanı henüz hesaplanmamış (yeni düşmüş) haber sona; eşitlikte yeni önde.
+        liste.sort((a, b) {
+          final x = _puanlar[a.id]?.puan ?? -1, y = _puanlar[b.id]?.puan ?? -1;
+          return x != y ? y.compareTo(x) : b.createdAt.compareTo(a.createdAt);
+        });
       case _Siralama.yeniOnce:
         liste.sort((a, b) => b.createdAt.compareTo(a.createdAt));
       case _Siralama.eskiOnce:
@@ -596,6 +622,7 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
                     ),
                     const SizedBox(height: 6),
                     _kunye(article),
+                    _puanSatiri(article),
                   ],
                 ),
               ),
@@ -1291,6 +1318,26 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
   }
 
   /// Kaynak · kaynak tarihi · bayatlık · konu · bölge.
+  /// Masa puanı ve en güçlü üç gerekçe: "neden üstte?"
+  Widget _puanSatiri(NewsArticle a) {
+    final p = _puanlar[a.id];
+    if (p == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Text.rich(
+        TextSpan(children: [
+          TextSpan(
+              text: 'Puan ${p.puan}',
+              style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: isDark ? const Color(0xFF8FD18F) : AppColors.primaryGreen)),
+          if (p.gerekceler.isNotEmpty) TextSpan(text: '  ·  ${p.gerekceler.join('  ·  ')}'),
+        ]),
+        style: GoogleFonts.inter(fontSize: 12, color: _soluk, height: 1.4),
+      ),
+    );
+  }
+
   Widget _kunye(NewsArticle a) {
     final gun = bayatlikGunu(a);
     final parcalar = <Widget>[];
@@ -1640,6 +1687,7 @@ class _OnayKuyruguEkraniState extends ConsumerState<OnayKuyruguEkrani> {
     setState(() => _islemde = false);
     ref.invalidate(pendingArticlesProvider);
     ref.invalidate(latestArticlesProvider);
+    _puanlariOku();
   }
 }
 
