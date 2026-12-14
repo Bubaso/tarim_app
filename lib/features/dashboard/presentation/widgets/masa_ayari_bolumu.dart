@@ -26,8 +26,14 @@ class MasaAyariBolumu extends ConsumerStatefulWidget {
   ConsumerState<MasaAyariBolumu> createState() => _MasaAyariBolumuState();
 }
 
-/// Ölçümün anlamlı olması için gereken en az karar (yayın + red).
+/// Ölçümün gösterilmesi için gereken en az karar (yayın + red).
 const enAzKarar = 10;
+
+/// Ağırlık kararı için gereken en az değerlendirilebilir red. 14 Aralık'ta
+/// 53 yayın / 16 redde en iyi ağırlık düzeni bile %54'te kaldı; bu kadar az
+/// redde %43 ile %57 arası yazı turadan ayırt edilemiyor. 30 redde isabetin
+/// payı ±5 puana iner.
+const enAzRed = 30;
 
 /// Bir çip son 7 günün redlerinin bu payını geçerse kural devrine aday.
 const devirPayi = 0.5;
@@ -121,6 +127,7 @@ class _MasaAyariBolumuState extends ConsumerState<MasaAyariBolumu> {
           style: _kucuk));
     } else {
       final isabet = _sayi(a['isabet']) ?? 0;
+      final yeterli = red >= enAzRed;
       final zayif = isabet < 0.6;
       out.add(Text(
           'Sıralama isabeti %${_virgul(isabet * 100, 0)} · yayınlanan ort. '
@@ -129,16 +136,38 @@ class _MasaAyariBolumuState extends ConsumerState<MasaAyariBolumu> {
           style: GoogleFonts.inter(
               fontSize: 12.5,
               fontWeight: FontWeight.w700,
-              color: zayif ? Colors.red.shade700 : AppColors.primaryGreen)));
+              color: !yeterli
+                  ? _metin
+                  : zayif
+                      ? Colors.red.shade700
+                      : AppColors.primaryGreen)));
       out.add(Padding(
         padding: const EdgeInsets.only(top: 2, bottom: 6),
         child: Text(
-            '%50 yazı tura demek; %100 her yayınlanan her reddedilenin üstündeydi.',
+            yeterli
+                ? '%50 yazı tura demek; %100 her yayınlanan her reddedilenin üstündeydi.'
+                : '%50 yazı tura demek. Henüz $red red var; ağırlıklar $enAzRed red '
+                    'birikince bu ölçüme göre ayarlanır, o zamana dek değişmez.',
             style: GoogleFonts.inter(fontSize: 11.5, color: _soluk)),
       ));
-      for (final b in (a['bilesenler'] as List? ?? const [])) {
-        out.add(_bilesenSatiri(Map<String, dynamic>.from(b as Map)));
+      if (yeterli) {
+        for (final b in (a['bilesenler'] as List? ?? const [])) {
+          out.add(_bilesenSatiri(Map<String, dynamic>.from(b as Map)));
+        }
       }
+    }
+    final ayiklanan = [
+      if (_int(a['kopya']) > 0) 'kopya diye reddedilen ${_int(a['kopya'])} haber',
+      if (_int(a['elle']) > 0) 'panelde elle yazılan ${_int(a['elle'])} haber',
+    ];
+    if (ayiklanan.isNotEmpty) {
+      out.add(Padding(
+        padding: const EdgeInsets.only(top: 4),
+        child: Text(
+            'Sayılmadı: ${ayiklanan.join(' ve ')}. Puan haberin değerini ölçer; '
+            'kopyayı ayıklamak kopya denetiminin işi.',
+            style: GoogleFonts.inter(fontSize: 11.5, color: _soluk)),
+      ));
     }
     final cipler = [
       for (final c in (a['cipler_7_gun'] as List? ?? const []))

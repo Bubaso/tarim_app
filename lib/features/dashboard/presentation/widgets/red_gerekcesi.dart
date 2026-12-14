@@ -37,7 +37,8 @@ enum RedGerekcesi {
     for (final g in values) {
       if (g.kod == kod) return g.etiket;
     }
-    return kod == 'gerekcesiz' ? 'Gerekçesiz' : kod;
+    // 'kopya': masa_ayari() "Başka · kopya…" notlu redleri ayrı sayar.
+    return switch (kod) { 'gerekcesiz' => 'Gerekçesiz', 'kopya' => 'Kopya', _ => kod };
   }
 }
 

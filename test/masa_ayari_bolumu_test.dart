@@ -27,8 +27,8 @@ void main() {
 
   testWidgets('isabet, bileşenler ve devir adayı', (t) async {
     await _kur(t, {
-      'yayin': 12,
-      'red': 8,
+      'yayin': 52,
+      'red': 31,
       'isabet': 0.734,
       'yayin_ort': 61.2,
       'red_ort': 44.5,
@@ -47,6 +47,33 @@ void main() {
     expect(find.textContaining('ters çalışıyor', findRichText: true), findsOneWidget);
     expect(find.textContaining('fark yok', findRichText: true), findsOneWidget);
     expect(find.textContaining('Eski 14 (%56)'), findsOneWidget);
+    expect(find.textContaining('makineye devredilmeye aday'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('30 redden azda bileşen hükmü yok, ayıklananlar yazılır', (t) async {
+    await _kur(t, {
+      'yayin': 53,
+      'red': 16,
+      'kopya': 17,
+      'elle': 10,
+      'isabet': 0.441,
+      'yayin_ort': 43.4,
+      'red_ort': 44.8,
+      'bilesenler': [
+        {'ad': 'etki', 'yayin': 10.3, 'red': 11.4, 'tavan': 25},
+      ],
+      'cipler_7_gun': [
+        {'cip': 'kopya', 'n': 17, 'pay': 0.515},
+        {'cip': 'etkisi_dusuk', 'n': 9, 'pay': 0.273},
+      ],
+    });
+    expect(find.textContaining('Sıralama isabeti %44'), findsOneWidget);
+    expect(find.textContaining('Henüz 16 red var'), findsOneWidget);
+    expect(find.textContaining('ters çalışıyor', findRichText: true), findsNothing);
+    expect(find.textContaining('kopya diye reddedilen 17 haber'), findsOneWidget);
+    expect(find.textContaining('elle yazılan 10 haber'), findsOneWidget);
+    expect(find.textContaining('Kopya 17 (%52)'), findsOneWidget);
     expect(find.textContaining('makineye devredilmeye aday'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
