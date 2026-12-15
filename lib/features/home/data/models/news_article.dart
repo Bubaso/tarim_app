@@ -94,6 +94,14 @@ class NewsArticle {
   /// taşımak gerekmemesinin sebebi bu.
   final String? ozelBolum;
 
+  /// Manşet karuselinde YALNIZ dar ekranda (< contentWide) başlığın yerine
+  /// geçen kısa başlık. Boşsa [title] gösterilir. Masaüstü, haber sayfası
+  /// ve paylaşım kartları bu alanı hiç okumaz.
+  final String? mobilBaslik;
+
+  /// [mobilBaslik]ın İngilizcesi; boşsa [titleEn] gösterilir.
+  final String? mobilBaslikEn;
+
   /// SOSYAL MECRA İŞARETLERİ — onay anında okunuyor.
   ///
   /// Haber `published` olduğunda veritabanı tetikleyicisi bu iki bayrağa
@@ -238,6 +246,8 @@ class NewsArticle {
     this.expertInsightEn,
     this.turkiyePin,
     this.ozelBolum,
+    this.mobilBaslik,
+    this.mobilBaslikEn,
     this.sosyalInstagram,
     this.sosyalFacebook,
     this.sosyalReels,
@@ -326,6 +336,8 @@ class NewsArticle {
       expertInsightEn: json['expert_insight_en']?.toString(),
       turkiyePin: json['turkiye_pin'] as bool?,
       ozelBolum: json['ozel_bolum']?.toString(),
+      mobilBaslik: json['mobil_baslik']?.toString(),
+      mobilBaslikEn: json['mobil_baslik_en']?.toString(),
       sosyalInstagram: json['sosyal_instagram'] as bool?,
       sosyalFacebook: json['sosyal_facebook'] as bool?,
       sosyalReels: json['sosyal_reels'] as bool?,
@@ -390,6 +402,8 @@ class NewsArticle {
       'expert_insight_en': expertInsightEn,
       'turkiye_pin': turkiyePin,
       'ozel_bolum': ozelBolum,
+      'mobil_baslik': mobilBaslik,
+      'mobil_baslik_en': mobilBaslikEn,
       // `sosyal_instagram`, `sosyal_facebook` ve `sosyal_reels`
       // toJson'a BİLEREK girmiyor. Üçünü de yazan tek yer
       // `alanlariGuncelle`, o da alan alan yazıyor. Buraya koymak
@@ -504,6 +518,8 @@ class NewsArticle {
       il: il ?? this.il,
       ilGorunum: ilGorunum ?? this.ilGorunum,
       sadakat: sadakat ?? this.sadakat,
+      mobilBaslik: mobilBaslik,
+      mobilBaslikEn: mobilBaslikEn,
     );
   }
 }

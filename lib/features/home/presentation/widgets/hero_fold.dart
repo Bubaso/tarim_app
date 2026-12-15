@@ -645,7 +645,7 @@ class _HeadlineCarouselState extends State<_HeadlineCarousel>
                           onPageChanged: (i) => setState(() => _current = i),
                           itemBuilder: (context, index) {
                             final article = widget.headlines[index];
-                            return _HeadlineSlide(article: article);
+                            return _HeadlineSlide(article: article, dar: isMobile);
                           },
                         ),
                       ),
@@ -725,14 +725,21 @@ class _HeadlineCarouselState extends State<_HeadlineCarousel>
 class _HeadlineSlide extends StatelessWidget {
   final NewsArticle article;
 
-  const _HeadlineSlide({required this.article});
+  /// Dar ekran (< contentWide). Yalnız burada [NewsArticle.mobilBaslik]
+  /// (İngilizcede [NewsArticle.mobilBaslikEn]) doluysa uzun başlığın yerine
+  /// geçer; masaüstü hep tam başlığı gösterir.
+  final bool dar;
+
+  const _HeadlineSlide({required this.article, this.dar = false});
 
   @override
   Widget build(BuildContext context) {
     final isEn = Localizations.localeOf(context).languageCode == 'en';
-    final title = (isEn && article.titleEn != null && article.titleEn!.isNotEmpty)
+    final kisa = (isEn ? article.mobilBaslikEn : article.mobilBaslik)?.trim();
+    final tam = (isEn && article.titleEn != null && article.titleEn!.isNotEmpty)
         ? article.titleEn!
         : article.title;
+    final title = (dar && kisa != null && kisa.isNotEmpty) ? kisa : tam;
 
     return MouseRegion(
       cursor: SystemMouseCursors.click,

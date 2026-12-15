@@ -118,7 +118,7 @@ class HomeRepository {
       // ama ancak bu derleme yayına girdikten SONRA — olmayan bir sütunu
       // istemek PostgREST'te hata, yani site kararması demek
       // (bkz. supabase/dagitim_sonrasi/OKU.md).
-      'ozel_bolum';
+      'ozel_bolum,mobil_baslik,mobil_baslik_en';
 
   //  Sütun daraltma yükü düşürüyor ama BÜYÜMEYİ durdurmuyor; sınırsız sorgu
   //  arşivle birlikte sonsuza kadar şişer. 500 bir yayın kararı: kategori
@@ -1689,6 +1689,10 @@ class HomeRepository {
       final json = article.toJson();
       // Ensure we don't accidentally update the created_at or status unnecessarily
       json.remove('created_at');
+      // Panel formunda karşılığı yok; toJson'da yalnız çevrimdışı önbellek
+      // için duruyor. Burada yazılsa kısa manşet başlığı NULL'a ezilirdi.
+      json.remove('mobil_baslik');
+      json.remove('mobil_baslik_en');
 
       // Automatically translate if missing
       if (json['title_en'] == null || json['title_en'].toString().trim().isEmpty) {
