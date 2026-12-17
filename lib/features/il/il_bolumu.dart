@@ -451,7 +451,6 @@ class _IlKutusuState extends ConsumerState<_IlKutusu> {
   @override
   Widget build(BuildContext context) {
     final isEn = _en(context);
-    final n = ref.watch(ilOzetiProvider).valueOrNull?[widget.il.slug];
 
     final yan = _mobil(context) ? 16.0 : 0.0;
     return FutureBuilder<List<NewsArticle>>(
@@ -500,10 +499,6 @@ class _IlKutusuState extends ConsumerState<_IlKutusu> {
                                   color: _metin)),
                           if (bitti && liste.isEmpty)
                             Text(isEn ? 'No new stories' : 'Yeni haber yok',
-                                style: GoogleFonts.inter(
-                                    fontSize: 13, color: _soluk))
-                          else if (n != null)
-                            Text(isEn ? '$n stories' : '$n haber',
                                 style: GoogleFonts.inter(
                                     fontSize: 13, color: _soluk)),
                         ],
@@ -587,8 +582,8 @@ class _IlKutusuState extends ConsumerState<_IlKutusu> {
                     ),
                     child: Text(
                         isEn
-                            ? 'All ${widget.il.ad} news${n != null ? ' ($n)' : ''} →'
-                            : 'Tüm ${widget.il.ad} haberleri${n != null ? ' ($n)' : ''} →',
+                            ? 'All ${widget.il.ad} news →'
+                            : 'Tüm ${widget.il.ad} haberleri →',
                         style: GoogleFonts.inter(
                             fontSize: 15, fontWeight: FontWeight.w800)),
                   ),
@@ -674,7 +669,6 @@ class _IlSayfasiState extends ConsumerState<IlSayfasi> {
   Widget build(BuildContext context) {
     final isEn = _en(context);
     final il = ilBul(widget.slug);
-    final n = ref.watch(ilOzetiProvider).valueOrNull?[widget.slug];
     final fontScale = ref.watch(fontScaleProvider);
     final isDark = appIsDark;
 
@@ -752,8 +746,7 @@ class _IlSayfasiState extends ConsumerState<IlSayfasi> {
             )
           else ...[
             SliverToBoxAdapter(
-              child:
-                  _ortala(_ust(il, n, isEn, isMobile, textColor, dividerColor)),
+              child: _ortala(_ust(il, isEn, isMobile, textColor, dividerColor)),
             ),
             // YÜKLENİYOR · HATA · BOŞ ayrı (kategori ekranındaki gibi).
             if (_ilk)
@@ -840,11 +833,10 @@ class _IlSayfasiState extends ConsumerState<IlSayfasi> {
       );
 
   /// Kategori ekranının "DİĞER HABERLER" çizgisiyle aynı bölüm başı; altında
-  /// haber sayısı, il değiştirme ve bildirim. Tek satırlık, kart değil.
-  Widget _ust(Il il, int? n, bool isEn, bool isMobile, Color textColor,
-      Color dividerColor) {
+  /// il değiştirme ve bildirim (haber sayısı yok: kullanıcı, 17 Ara 2026). Tek satırlık, kart değil.
+  Widget _ust(
+      Il il, bool isEn, bool isMobile, Color textColor, Color dividerColor) {
     final yan = isMobile ? 16.0 : 24.0;
-    final soluk = textColor.withValues(alpha: 0.62);
     return Padding(
       padding:
           EdgeInsets.fromLTRB(yan, isMobile ? 20 : 32, yan, isMobile ? 20 : 32),
@@ -874,9 +866,6 @@ class _IlSayfasiState extends ConsumerState<IlSayfasi> {
             runSpacing: 8,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              if (n != null)
-                Text(isEn ? '$n stories' : '$n haber',
-                    style: GoogleFonts.inter(fontSize: 14, color: soluk)),
               OutlinedButton.icon(
                 onPressed: () => ilSeciciAc(context,
                     secildi: (yeni) => GoRouter.of(context)
