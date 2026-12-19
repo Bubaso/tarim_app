@@ -1,4 +1,4 @@
-# Hikaye üretici — saatlik çalışır.
+# Hikaye üretici — yeni yayımlanan haberleri gün içinde hikâyeye çevirir.
 #
 # Bu iş akışı olmadan hikayeler yalnızca geliştiricinin bilgisayarında
 # `scripts/generate_stories.py` elle çalıştırıldığında üretiliyordu; şerit
@@ -14,9 +14,12 @@ name: Hikaye üretici
 
 on:
   schedule:
-    # Her saat başı. Haber akışı 36 saatlik pencereden beslendiği için daha
-    # sık çalışmanın faydası yok, model çağrısı maliyeti var.
-    - cron: '0 * * * *'
+    # GitHub zamanlanmış koşuların çoğunu atlıyor: "her saat başı" yazarken
+    # günde 3-5 koşu geliyordu (14 Kas - 19 Ara ölçümü) ve saat başı en yoğun
+    # an. Dört ayrı dakika, gelen koşu sayısını artırmak için. Maliyeti yok:
+    # her haber modele BİR kez soruluyor (betikteki değerlendirme hafızası),
+    # yeni haber yoksa model hiç çağrılmıyor.
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 concurrency:

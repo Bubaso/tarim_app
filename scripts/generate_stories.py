@@ -24,6 +24,7 @@ import struct
 import sys
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 
@@ -64,7 +65,14 @@ class StoryRules:
     #: Ölçüm: son 36 saatte yayınlanan 48 haberin 29'u hikâyeye çevrilmişti —
     #: %60. "Çarpıcı sayısal veri" ölçütü bu kadar geçirgense ölçüt değil;
     #: şeridin değeri seçiciliğinden geliyor.
-    GUC_ESIGI = 7
+    #:
+    #: 19 Aralık 2026: 7 → 6. 7, Gemini'nin puanlarına göre seçilmişti; üretici
+    #: 13 Aralık'ta Claude'a geçince aynı istem daha cimri puanlandı ve şerit
+    #: günde 2-5 karta düştü. Ölçüm (16-19 Aralık, 120 haber): ≥7 alan 15,
+    #: tam 6 alan 29 (mazot zammı, mısır fiyatı, IPARD çağrısı, AB fiyat
+    #: makası), ≤5 alanlar yerel ve sıradan. 6 ile günde ~11 aday çıkıyor,
+    #: tavan 12. Model değişirse bu ölçüm yenilenmeli.
+    GUC_ESIGI = 6
 
     #: Tahmin sorusu için güç eşiği ve aynı anda yayında olabilecek en
     #: fazla soru.
@@ -407,13 +415,28 @@ KALICI_MODEL_HATASI = (
 MODEL_HATASI = {"sayi": 0, "son": ""}
 
 
+def json_oku(metin):
+    """Cevaptaki ilk JSON nesnesi. Model bazen nesnenin ardına açıklama
+    ekliyor ya da onu ``` içine alıyor; ikisi de haberi düşürmemeli."""
+    bas = metin.find("{")
+    if bas < 0:
+        raise ValueError("cevapta JSON yok")
+    return json.JSONDecoder().raw_decode(metin[bas:])[0]
+
+
 def generate_story_for_article(model, article):
     """Haberden story verisi üretir; uygun değilse None döner."""
+    return haberi_degerlendir(model, article)[1]
+
+
+def haberi_degerlendir(model, article):
+    """(karar, kart): karar False ise model cevap veremedi, haber sonra
+    yeniden sorulmalı. True ve kart None ise haber hikâyeye uygun değil."""
     content = article.get("content", "") or ""
     title = article.get("title", "") or ""
 
     if len(content) < 200:
-        return None
+        return True, None
 
     prompt = PROMPT.format(
         categories=", ".join(tr for tr, _ in CATEGORIES),
@@ -430,24 +453,19 @@ def generate_story_for_article(model, article):
             raise ModelErisilemez(metin[:400]) from error
         MODEL_HATASI["sayi"] += 1
         MODEL_HATASI["son"] = metin[:300]
-        print(f"    ! Gemini hatası: {metin[:300]}")
-        return None
+        print(f"    ! model hatası: {metin[:300]}")
+        return False, None
 
     try:
-        text = response.text.strip()
-        if text.startswith("```json"):
-            text = text[7:-3]
-        elif text.startswith("```"):
-            text = text[3:-3]
-        data = json.loads(text.strip())
+        data = json_oku(response.text)
     except Exception as error:
         print(f"    ! model çıktısı ayrıştırılamadı: {error}")
-        return None
+        return False, None
 
     if data.get("is_story_worthy") is not True:
-        return None
+        return True, None
 
-    return validate(data)
+    return True, validate(data)
 
 
 def validate(data):
@@ -538,6 +556,54 @@ def validate(data):
     return data
 
 
+# ── Değerlendirme hafızası (19 Aralık 2026) ──────────────────────────────────
+# Eskiden elenen haber 36 saat boyunca HER koşuda modele yeniden soruluyordu:
+# koşu başına ~40 boş çağrı. Sonuç artık `agent_logs`'a bir satır yazılıyor
+# (agent_name='hikaye'); kart da orada durduğu için bir koşuya sığmayan güçlü
+# haber sonraki koşuda yeniden sorulmadan çıkıyor. Satır yazılamazsa tek
+# bedel, haberin sonraki koşuda bir kez daha sorulması.
+HAFIZA_ADI = "hikaye"
+
+
+def hafizayi_oku(supabase, kimlikler):
+    """{haber kimliği: kart ya da None} — daha önce değerlendirilenler."""
+    hafiza = {}
+    for i in range(0, len(kimlikler), 50):
+        for satir in (
+            supabase.from_("agent_logs")
+            .select("article_id, raw_ai_output")
+            .eq("agent_name", HAFIZA_ADI)
+            .in_("article_id", kimlikler[i:i + 50])
+            .execute()
+        ).data or []:
+            ham = satir.get("raw_ai_output")
+            try:
+                veri = json.loads(ham) if isinstance(ham, str) else (ham or {})
+            except ValueError:
+                continue
+            hafiza[satir["article_id"]] = veri.get("kart")
+    return hafiza
+
+
+def hafizaya_yaz(supabase, haber_id, kart):
+    try:
+        supabase.from_("agent_logs").insert({
+            "article_id": haber_id,
+            "agent_name": HAFIZA_ADI,
+            "action_taken": "kart" if kart else "uygun_degil",
+            "raw_ai_output": json.dumps({"kart": kart}, ensure_ascii=False),
+        }).execute()
+    except Exception as hata:
+        print(f"    ! değerlendirme kaydedilemedi: {str(hata)[:200]}")
+
+
+def rakam_izi(kategori, vurucu):
+    """Aynı konuda aynı sayı: aynı olayın ikinci haberi (ör. tek IPARD
+    çağrısının iki haberi de '52 milyon €')."""
+    deger = re.sub(r"[\s+~]", "", (vurucu or "").casefold())
+    return (kategori, deger) if deger else None
+
+
 # ── Boru hattı ───────────────────────────────────────────────────────────────
 
 def run_story_pipeline():
@@ -548,7 +614,7 @@ def run_story_pipeline():
 
     active = (
         supabase.from_("portal_stories")
-        .select("id")
+        .select("id, group_title, items")
         .gt("expires_at", now.isoformat())
         .execute()
     )
@@ -608,8 +674,42 @@ def run_story_pipeline():
         ad = satir.get("group_title") or ""
         konu_sayaci[ad] = konu_sayaci.get(ad, 0) + 1
 
+    # ── Adaylar: önce hepsi değerlendirilir, sonra güçlüden zayıfa yayımlanır ──
+    # Eskiden sıra tazelikti; tavan dolunca güçlü kart zayıfın arkasında kalıyordu.
+    adaylar = [
+        a for a in articles
+        if a["id"] not in already_used and len((a.get("image_url") or "").strip()) >= 6
+    ]
+    hafiza = hafizayi_oku(supabase, [a["id"] for a in adaylar])
+    yeni = [a for a in adaylar if a["id"] not in hafiza]
+    print(f"Aday haber: {len(adaylar)} · yeni değerlendirilecek: {len(yeni)}")
+
+    def degerlendir(article):
+        width = read_image_width(article["image_url"].strip())
+        if width is not None and width < StoryRules.MIN_IMAGE_WIDTH:
+            # Hafızaya yazılmıyor: editör kapağı değiştirebilir, ölçüm ucuz.
+            return article, False, None, f"görsel {width}px, tam ekranda bulanık"
+        karar, kart = haberi_degerlendir(model, article)
+        return article, karar, kart, None
+
+    with ThreadPoolExecutor(4) as havuz:
+        for article, karar, kart, neden in havuz.map(degerlendir, yeni):
+            if karar:
+                hafizaya_yaz(supabase, article["id"], kart)
+                hafiza[article["id"]] = kart
+            print(f"{'+' if kart else '-'} {article['title'][:80]}"
+                  + (f" — güç {kart['guc']}" if kart else f" — {neden or 'uygun değil'}"))
+
+    # sorted kararlı: aynı güçte son dakika ve taze haber önde kalıyor.
+    hazir = sorted((a for a in adaylar if hafiza.get(a["id"])),
+                   key=lambda a: -hafiza[a["id"]]["guc"])
+    izler = {
+        rakam_izi(s.get("group_title"), it.get("big_stat_value"))
+        for s in (active.data or []) for it in (s.get("items") or [])
+    }
+
     added = 0
-    for article in articles:
+    for article in hazir:
         if active_count + added >= StoryRules.MAX_ACTIVE:
             print(f"Limit {StoryRules.MAX_ACTIVE}'a ulaşıldı.")
             break
@@ -620,23 +720,12 @@ def run_story_pipeline():
             print(f"Günlük tavan ({StoryRules.GUNLUK_EN_FAZLA}) doldu.")
             break
 
-        image_url = (article.get("image_url") or "").strip()
-        if len(image_url) < 6:
+        story = hafiza[article["id"]]
+        iz = rakam_izi(story.get("group_title"), story.get("big_stat_value"))
+        if iz and iz in izler:
+            print(f"· {article['title'][:80]} — aynı rakam zaten yayında, atlandı")
             continue
-        if article["id"] in already_used:
-            continue
-
-        print(f"\nDeğerlendiriliyor: {article['title']}")
-
-        width = read_image_width(image_url)
-        if width is not None and width < StoryRules.MIN_IMAGE_WIDTH:
-            print(f" -> görsel {width}px, tam ekranda bulanık kalır. Atlanıyor.")
-            continue
-
-        story = generate_story_for_article(model, article)
-        if not story:
-            print(" -> Yeterli veri bulunamadı, story üretilmedi.")
-            continue
+        izler.add(iz)
 
         is_breaking = bool(article.get("is_breaking"))
         kategori = story.get("group_title", "")
